@@ -93,6 +93,7 @@ def occ(sym, vade, tip, k):
 def bar_cek(adlar, gun, tf="1Min"):
     bas = datetime(gun.year, gun.month, gun.day, 12, 0, tzinfo=timezone.utc)
     bit = datetime(gun.year, gun.month, gun.day, 23, 0, tzinfo=timezone.utc)
+    bit = min(bit, datetime.now(timezone.utc) - timedelta(minutes=16))  # ucretsiz plan: son 15 dk istenemez (OPRA hatasi)
     top = {}
     adlar = list(adlar)
     for i in range(0, len(adlar), 50):

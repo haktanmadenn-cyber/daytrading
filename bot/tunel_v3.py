@@ -178,6 +178,7 @@ def opsiyon_gun_cek(sembol, gun, strikelar):
     if eksik:
         bas = datetime(gun.year, gun.month, gun.day, 12, 0, tzinfo=timezone.utc)
         bit = datetime(gun.year, gun.month, gun.day, 23, 0, tzinfo=timezone.utc)
+        bit = min(bit, datetime.now(timezone.utc) - timedelta(minutes=16))  # ucretsiz plan: son 15 dk istenemez (OPRA hatasi)
         for i in range(0, len(eksik), 50):
             grup = eksik[i:i + 50]
             adlar = {kontrat_adi(sembol, gun, t, k): (t, k) for t, k in grup}
