@@ -223,7 +223,7 @@ const VB={uyum:{ad:'Yön uyumu',k:[[0,'Ters tarafta'],[1,'Uyumlu']]},
  dun_atr:{ad:'Dünün VWAP\'ına uzaklık (ATR)',e:[-1e9,-1,0,1,1e9],l:['−1 altı','−1–0','0–1','1+']}};
 function kova(def,x){if(x==null)return -1;if(def.k)return def.k.findIndex(z=>z[0]===x);for(let i=0;i<def.e.length-1;i++)if(x>def.e[i]&&x<=def.e[i+1])return i;return -1}
 function vTr(){const s=$('vS').value,ci=+$('vC').value;const out=[];for(const sy of (s?[s]:SYM)){const seen=new Set();for(const t of TR[sy]){if(!(t.m&1)||!t.v)continue;const key=t.a+'|'+t.d+'|'+t.t0+'|'+t.y;if(seen.has(key))continue;seen.add(key);out.push({s:sy,r:t.c[ci],v:t.v})}}return out}
-function auc(x,y){const p=x.map((v,i)=>[v,y[i]]).filter(z=>z[0]!=null).sort((a,b)=>a[0]-b[0]);let np=0,nn=0,rs=0;p.forEach((z,i)=>{if(z[1]){np++;rs+=i+1}else nn++});if(!np||!nn)return null;return (rs-np*(np+1)/2)/(np*nn)}
+function auc(x,y){const p=x.map((v,i)=>[v,y[i]]).filter(z=>z[0]!=null).sort((a,b)=>a[0]-b[0]);let np=0,nn=0,rs=0,i=0;while(i<p.length){let j=i;while(j+1<p.length&&p[j+1][0]===p[i][0])j++;const rk=(i+j+2)/2;for(let k=i;k<=j;k++){if(p[k][1]){np++;rs+=rk}else nn++}i=j+1}if(!np||!nn)return null;return (rs-np*(np+1)/2)/(np*nn)}
 function grp(L){let n=L.length,t=0,k=0,b1=-1e12,b2=-1e12;L.forEach(r=>{t+=r;if(r>0)k++;if(r>b1){b2=b1;b1=r}else if(r>b2)b2=r});return{n,t,k:n?100*k/n:null,o:n?t/n:null,t2:n>=2?t-b1-b2:0}}
 function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
  if(!L.length){$('vK').innerHTML='';$('vTab').innerHTML='<div class="not">VWAP ölçülü işlem henüz yok. Geçmişi doldur çalışınca ya da canlı bot ilk işlemlerini kaydedince dolacak.</div>';return}
