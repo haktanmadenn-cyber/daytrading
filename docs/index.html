@@ -33,8 +33,9 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <h1>Tünel · canlı gözlem (kâğıt defter)</h1>
  <div id="durum" class="cap" style="color:inherit;opacity:.85;margin-top:6px">Yükleniyor…</div>
  <div class="kart" id="kartlar"></div>
+ <div class="ctl" style="color:inherit;margin-top:12px">Veri: <select id="kaynak"><option value="ikisi">Geçmiş + canlı</option><option value="canli">Sadece canlı (ileri test)</option><option value="gecmis">Sadece geçmiş (90 gün)</option></select></div>
 </div></section>
-<nav><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a></nav>
+<nav><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a></nav>
 
 <section class="band" id="bugun"><h2 id="bugunBas">Bugün</h2>
  <p class="cap">Filtre yok, temel çıkış, 1 kontrat. Veri ücretsiz planda ~16 dk gecikmeli; sadece tamamlanmış mumlar kullanılır (backtest ile birebir aynı kurallar).</p>
@@ -54,6 +55,15 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <h3>Yöntem: aday başına ortalama toplam</h3><div id="hYon" class="fig" style="height:560px"></div>
  <h3>Çıkış ailesi: temel kurala göre ortalama fark</h3><div id="hCik" class="fig" style="height:560px"></div>
  <h3>Giriş filtresi: filtre yok'a göre ortalama fark</h3><div id="hFil" class="fig" style="height:600px"></div>
+</section>
+
+<section class="band sec" id="vwap"><h2>VWAP bir şeyleri ayırt ediyor mu?</h2>
+ <p class="cap">Her işlemin girişindeki VWAP ölçüleri (işlem yönüne göre işaretli: + = işlem yönünde). Filtre yok, benzersiz işlemler. "Güç": ölçünün kazanan/kaybedeni ayırma gücü (0 = hiç, 100 = kusursuz).</p>
+ <div class="ctl">Çıkış <select id="vC"></select> Sembol <select id="vS"></select></div>
+ <div class="kart" id="vK"></div>
+ <div id="vTab"></div>
+ <h3>Sembol × VWAP uyumu (işlem başına ort. $)</h3><div id="hVw" class="fig" style="height:560px"></div>
+ <h3>Sembol × bugünkü VWAP kesişme sayısı (işlem başına ort. $)</h3><div id="hVk" class="fig" style="height:560px"></div>
 </section>
 
 <section class="band sec" id="bt"><h2>Backtest → ileri test</h2>
@@ -83,8 +93,8 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
 </section>
 
 <section class="band sec" id="nasil"><h2>Nasıl çalışır</h2><div class="not">
- GitHub Actions piyasa açıkken her 15 dakikada bir botu çalıştırır. Bot bugünü baştan, gerçek veriyle yeniden oynatır: 19 sembol × 12 aday strateji (v4 giriş yarışının her yöntemden ilk 3'ü) × 9 giriş filtresi. Açılan her işlem için 65 çıkış kuralının sonucu gerçek dakikalık opsiyon primiyle hesaplanır. Gün-stop ve lot varyantları bu sayfada hesaplanır; böylece v4'teki bütün kartezyen birleşimler ileri testte izlenir.<br><br>
- Opsiyon: SPY/QQQ 0DTE, diğerleri en yakın vade, ATM. Maliyet ±0,02 $ kayma + 0,05 $ komisyon/kontrat/taraf. Prime göre lot: işlem başına ~100 $ prim. Hiçbir gerçek emir gönderilmez.
+ GitHub Actions piyasa açıkken her 15 dakikada bir botu çalıştırır. Bot bugünü baştan, gerçek veriyle yeniden oynatır: 19 sembol × 12 aday strateji (v4 giriş yarışının her yöntemden ilk 3'ü) × 12 giriş filtresi (3'ü VWAP). Açılan her işlem için 66 çıkış kuralının (biri VWAP) sonucu gerçek dakikalık opsiyon primiyle hesaplanır. Gün-stop ve lot varyantları bu sayfada hesaplanır; böylece v4'teki bütün kartezyen birleşimler ileri testte izlenir.<br><br>
+ Opsiyon: SPY/QQQ 0DTE, diğerleri en yakın vade, ATM. Maliyet ±0,02 $ kayma + 0,05 $ komisyon/kontrat/taraf. Prime göre lot: işlem başına ~100 $ prim. Hiçbir gerçek emir gönderilmez.<br><br><b>Geçmiş:</b> son 90 günün işlemleri aynı kodla bir kez yeniden oynatıldı (Actions → Gecmisi doldur). Üstteki "Veri" seçimiyle geçmiş, canlı ya da ikisi birlikte incelenir.
 </div></section>
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -104,16 +114,22 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const YK={tek:'Tek',m1:'Y1',m2:'Y2',m3:'Y3'};
 let O,G=[],TR={},SYM=[],NF,NC;
 function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';return c}
+let KAYNAK='ikisi',CANLI=null;
 async function yukle(){
  O=await (await fetch('veri/ozet.json?'+Date.now())).json();
  SYM=Object.keys(O.adaylar);NF=O.filtreler.length;NC=O.cikislar.length;
- const gunler=await Promise.all(O.gunler.map(g=>fetch(`veri/gun_${g}.json?`+Date.now()).then(r=>r.json()).catch(()=>null)));
- G=gunler.filter(Boolean);
- SYM.forEach(s=>TR[s]=[]);
- G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c:r[9]}))}});
+ const al=(u,k)=>fetch(u+'?'+Date.now()).then(r=>r.json()).then(j=>(j.kaynak=k,j)).catch(()=>null);
+ const gc=await Promise.all((O.gecmis||[]).map(g=>al(`veri/gecmis/gun_${g}.json`,'geçmiş')));
+ const cn=await Promise.all((O.gunler||[]).map(g=>al(`veri/gun_${g}.json`,'canlı')));
+ const C=cn.filter(Boolean),P=gc.filter(Boolean);CANLI=C.length?C[C.length-1]:null;
+ const cs=new Set(C.map(g=>g.tarih));
+ G=(KAYNAK==='canli'?C:KAYNAK==='gecmis'?P:[...P.filter(g=>!cs.has(g.tarih)),...C]).sort((a,b)=>a.tarih<b.tarih?-1:1);
+ SYM.forEach(s=>TR[s]=[]);ALL=null;
+ G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>{const c=r[9].slice();while(c.length<NC)c.push(r[8]);
+  TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
 // ---- metrik
-function sec(s,a,f){return TR[s].filter(t=>t.a===a&&((t.m>>f)&1))}
+function sec(s,a,f){return (TR[s]||[]).filter(t=>t.a===a&&((t.m>>f)&1))}
 function met(s,a,f,ci,gs,lot){return metL(sec(s,a,f),ci,gs,lot)}
 function metL(L,ci,gs,lot){
  let n=0,top=0,kaz=0,b1=-1e12,b2=-1e12,eq=0,pk=0,dd=0,son=-1,dur=false;const gunT=new Float64Array(G.length),gunA=new Uint8Array(G.length);
@@ -131,7 +147,7 @@ function hepsi(){if(ALL)return ALL;ALL=[];
   const L=sec(s,a,f);if(!L.length)continue;
   for(let ci=0;ci<NC;ci++)for(let gs=0;gs<2;gs++)for(let lot=0;lot<2;lot++){const m=metL(L,ci,gs,lot);if(m.n)ALL.push({s,a,f,ci,gs,lot,...m})}}}
  return ALL}
-const AD=(s,a)=>O.adaylar[s][a].ad;
+const AD=(s,a)=>(O.adaylar[s]&&O.adaylar[s][a])?O.adaylar[s][a].ad:s+" #"+a;
 // ---- bt referans
 const BT={};
 function btAnahtar(s,a,f,ci,gs,lot){return `${s}|${a}|${f}|${ci}|${gs}|${lot}`}
@@ -142,15 +158,15 @@ const BAS='<tr><th class="l">Strateji</th><th class="l">Filtre</th><th class="l"
 function SAT(r){const b=BT[btAnahtar(r.s,r.a,r.f,r.ci,r.gs,r.lot)];
  return `<tr><td class="l">${satirAd(r)}</td><td class="l">${esc(O.filtreler[r.f])}</td><td class="l">${esc(O.cikislar[r.ci])}</td><td>${r.gs?'✓':''}</td><td>${r.lot?'prim':'1'}</td><td>${r.n}</td><td class="${cl(r.toplam)}">${f$(r.toplam)}</td><td class="${cl(r.top2)}">${f$(r.top2)}</td><td>${fp(r.kaz)}</td><td>${fp(r.kg)}</td><td>${fd(r.dd)}</td><td class="${b?cl(b.toplam):''}">${b?f$(b.toplam):'<span class=mut>—</span>'}</td><td>${b?Math.round(b.denge):'—'}</td></tr>`}
 // ---- bugun
-function bugun(){const g=G[G.length-1];if(!g){$('acik').innerHTML='<tr><td class="l mut">Henüz veri yok</td></tr>';return}
+function bugun(){const g=CANLI||G[G.length-1];if(!g){$('acik').innerHTML='<tr><td class="l mut">Henüz veri yok</td></tr>';return}
  $('bugunBas').textContent=`Son işlem günü · ${g.tarih}${g.tamam?' (kapandı)':' (sürüyor, veri '+g.veri_son+')'}`;
  let A=[],K=[];for(const s of SYM){const S=g.S[s];if(!S)continue;S.A.forEach(r=>{if(r[1]&1)A.push({s,r})});S.I.forEach(r=>{if(r[1]&1)K.push({s,r})})}
  $('acik').innerHTML='<tr><th class="l">Sembol</th><th class="l">Strateji</th><th>Yön</th><th>Giriş</th><th>Strike</th><th>Giriş primi</th><th>Şimdi</th><th>Anlık $</th></tr>'+(A.length?A.map(({s,r})=>`<tr><td class="l">${s}</td><td class="l">${esc(AD(s,r[0]))}</td><td>${r[3]>0?'Call':'Put'}</td><td>${r[2]}</td><td>${r[4]??'—'}</td><td>${r[5]??'—'}</td><td>${r[6]??'—'}</td><td class="${cl(r[7])}">${f$(r[7])}</td></tr>`).join(''):'<tr><td class="l mut" colspan="8">Açık pozisyon yok</td></tr>');
  const ia=O.cikislar.indexOf('Yarı kâr %50');
  $('kapanan').innerHTML='<tr><th class="l">Sembol</th><th class="l">Strateji</th><th>Yön</th><th>Giriş → çıkış</th><th>Strike</th><th>Prim</th><th>Temel $</th><th>Yarı kâr $</th><th>En iyi çıkış $</th></tr>'+(K.length?K.map(({s,r})=>{const bi=r[9].indexOf(Math.max(...r[9]));return `<tr><td class="l">${s}</td><td class="l">${esc(AD(s,r[0]))}</td><td>${r[4]>0?'Call':'Put'}</td><td>${r[2]} → ${r[3]}</td><td>${r[5]}</td><td>${r[6]} → ${r[7]}</td><td class="${cl(r[8])}">${f$(r[8])}</td><td class="${cl(r[9][ia])}">${f$(r[9][ia])}</td><td class="${cl(r[9][bi])}" title="${esc(O.cikislar[bi])}">${f$(r[9][bi])}</td></tr>`}).join(''):'<tr><td class="l mut" colspan="9">Bugün kapanan işlem yok</td></tr>');
  const bt=K.reduce((a,x)=>a+x.r[8],0),ac=A.reduce((a,x)=>a+(x.r[7]||0),0);
- const tumT=SYM.reduce((a,s)=>a+TR[s].filter(t=>t.m&1).reduce((b,t)=>b+t.n,0),0);
- $('kartlar').innerHTML=[['Gözlem günü',G.length],['Bugün kapanan',K.length],['Açık pozisyon',A.length],['Bugün temel $',f$(bt)],['Açıkların anlık $',f$(ac)],['Gözlem toplamı (temel)',f$(tumT)]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+ const tumT=SYM.reduce((a,s)=>a+TR[s].filter(t=>t.m&1).reduce((b,t)=>b+t.n,0),0);const nG=G.filter(x=>x.kaynak==='geçmiş').length,nC=G.length-nG;
+ $('kartlar').innerHTML=[['Gün (geçmiş / canlı)',nG+' / '+nC],['Bugün kapanan',K.length],['Açık pozisyon',A.length],['Bugün temel $',f$(bt)],['Açıkların anlık $',f$(ac)],['Seçili veride toplam (temel)',f$(tumT)]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
 }
 // ---- enler
 function enler(){const mn=+$('minN').value||1;const L=hepsi().filter(r=>r.n>=mn);
@@ -161,7 +177,7 @@ function enler(){const mn=+$('minN').value||1;const L=hepsi().filter(r=>r.n>=mn)
 // ---- haritalar
 function harita(id,x,z,txt,hov){Plotly.react(id,[{type:'heatmap',x,y:SYM,z,text:txt||z.map(r=>r.map(v=>v==null?'':Math.round(v))),texttemplate:'%{text}',zmid:0,colorscale:RG(),xgap:2,ygap:2,hovertemplate:hov||'%{y} · %{x}: %{text}<extra></extra>',colorbar:{title:'$'}}],{...PL(),yaxis:{autorange:'reversed'},xaxis:{tickangle:-30}},CF)}
 function haritalar(){
- harita('hGun',O.gunler.slice(-G.length),SYM.map(s=>G.map((_,d)=>{const L=TR[s].filter(t=>t.d===d&&(t.m&1));return L.length?L.reduce((a,t)=>a+t.n,0):null})));
+ harita('hGun',G.map(g=>g.tarih.slice(5)),SYM.map(s=>G.map((_,d)=>{const L=TR[s].filter(t=>t.d===d&&(t.m&1));return L.length?L.reduce((a,t)=>a+t.n,0):null})));
  const Y=['tek','m1','m2','m3'];
  harita('hYon',Y.map(y=>YK[y]),SYM.map(s=>Y.map(y=>{const ix=O.adaylar[s].map((a,i)=>a.yontem===y?i:-1).filter(i=>i>=0);if(!ix.length)return null;return ix.reduce((a,i)=>a+met(s,i,0,0,0,0).toplam,0)/ix.length})));
  const FAM=['Erken çıkış','Yarı kâr','İz süren','Geri çekilme','Kâr al %X','X→Y stop'];const fi={};O.cikislar.forEach((c,i)=>{const f=aile(c);(fi[f]=fi[f]||[]).push(i)});
@@ -185,8 +201,8 @@ function gezginHazir(){$('gS').innerHTML=SYM.map(s=>`<option>${s}</option>`).joi
 function gezgin(){const s=$('gS').value,a=+$('gA').value,f=+$('gF').value,ci=+$('gC').value,gs=+$('gG').value,lot=+$('gL').value;const m=met(s,a,f,ci,gs,lot),b=BT[btAnahtar(s,a,f,ci,gs,lot)];
  $('gK').innerHTML=[['İşlem',m.n],['Toplam',f$(m.toplam)],['Büyük 2 hariç',f$(m.top2)],['Kazanma',fp(m.kaz)],['Kârlı gün',fp(m.kg)],['Max düşüş',fd(m.dd)],['BT toplam',b?f$(b.toplam):'—']].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
  const L=[];let eq=0,son=-1,dur=false;for(const t of TR[s]){if(t.a!==a||!((t.m>>f)&1))continue;if(t.d!==son){son=t.d;dur=false}if(gs&&dur)continue;let r=t.c[ci];if(lot)r*=O.lot_hedef/(t.p0*100);eq+=r;if(r<=0)dur=true;L.push({...t,r,eq})}
- Plotly.react('hG',[{x:L.map(t=>`${O.gunler[t.d].slice(5)} ${t.t0}`),y:L.map(t=>t.eq),mode:'lines+markers',line:{color:'#3b8cf0',width:2.5},marker:{size:6}}],{...PL(),xaxis:{type:'category'},yaxis:{title:'$'}},CF);
- $('gT').innerHTML='<tr><th class="l">Gün</th><th>Giriş → çıkış</th><th>Yön</th><th>Strike</th><th>Prim</th><th>Temel $</th><th>Bu çıkışla $</th><th>Kasa</th></tr>'+L.slice().reverse().map(t=>`<tr><td class="l">${O.gunler[t.d]}</td><td>${t.t0} → ${t.t1}</td><td>${t.y>0?'Call':'Put'}</td><td>${t.k}</td><td>${t.p0} → ${t.p1}</td><td class="${cl(t.n)}">${f$(t.n)}</td><td class="${cl(t.r)}">${f$(t.r)}</td><td>${f$(t.eq)}</td></tr>`).join('')}
+ Plotly.react('hG',[{x:L.map(t=>`${G[t.d].tarih.slice(5)} ${t.t0}`),y:L.map(t=>t.eq),mode:'lines+markers',line:{color:'#3b8cf0',width:2.5},marker:{size:6}}],{...PL(),xaxis:{type:'category'},yaxis:{title:'$'}},CF);
+ $('gT').innerHTML='<tr><th class="l">Gün</th><th>Giriş → çıkış</th><th>Yön</th><th>Strike</th><th>Prim</th><th>Temel $</th><th>Bu çıkışla $</th><th>Kasa</th></tr>'+L.slice().reverse().map(t=>`<tr><td class="l">${G[t.d].tarih}</td><td>${t.t0} → ${t.t1}</td><td>${t.y>0?'Call':'Put'}</td><td>${t.k}</td><td>${t.p0} → ${t.p1}</td><td class="${cl(t.n)}">${f$(t.n)}</td><td class="${cl(t.r)}">${f$(t.r)}</td><td>${f$(t.eq)}</td></tr>`).join('')}
 // ---- tum
 function tumHazir(){$('tS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');$('tF').innerHTML='<option value="">Tüm filtreler</option>'+O.filtreler.map((f,i)=>`<option value="${i}">${esc(f)}</option>`).join('');
  $('tC').innerHTML='<option value="">Tüm çıkışlar</option>'+[...new Set(O.cikislar.map(aile))].map(a=>`<option value="aile:${a}">[aile] ${a}</option>`).join('')+O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');
@@ -196,11 +212,35 @@ function tum(){const s=$('tS').value,y=$('tY').value,f=$('tF').value,c=$('tC').v
  const tot=L.length;L=L.sort((a,b)=>o==='dd'?a.dd-b.dd:(b[o]??-1e9)-(a[o]??-1e9)).slice(0,250);
  $('tBilgi').textContent=`${hepsi().length.toLocaleString('tr-TR')} birleşimin en az bir işlemi var · filtreye uyan ${tot.toLocaleString('tr-TR')} · ilk 250 gösteriliyor`;
  $('tT').innerHTML=BAS+L.map(SAT).join('')}
+
+// ---- VWAP
+const VB={uyum:{ad:'Yön uyumu',k:[[0,'Ters tarafta'],[1,'Uyumlu']]},
+ uzak_atr:{ad:'VWAP uzaklığı (ATR)',e:[-1e9,0,0.5,1,1.5,1e9],l:['ters taraf','0–0,5','0,5–1','1–1,5','1,5+']},
+ egim_atr:{ad:'VWAP eğimi 30 dk (ATR)',e:[-1e9,0,0.1,0.25,1e9],l:['ters','0–0,1','0,1–0,25','0,25+']},
+ bant_z:{ad:'Bant konumu (σ)',e:[-1e9,0,1,2,1e9],l:['ters','0–1σ','1–2σ','2σ+']},
+ kesis:{ad:'Bugünkü VWAP kesişme',e:[-1,0.5,1.5,2.5,3.5,1e9],l:['0','1','2','3','4+']},
+ cift_kirilim:{ad:'Tünel + VWAP aynı mumda kırıldı',k:[[0,'Hayır'],[1,'Evet']]},
+ dun_atr:{ad:'Dünün VWAP\'ına uzaklık (ATR)',e:[-1e9,-1,0,1,1e9],l:['−1 altı','−1–0','0–1','1+']}};
+function kova(def,x){if(x==null)return -1;if(def.k)return def.k.findIndex(z=>z[0]===x);for(let i=0;i<def.e.length-1;i++)if(x>def.e[i]&&x<=def.e[i+1])return i;return -1}
+function vTr(){const s=$('vS').value,ci=+$('vC').value;const out=[];for(const sy of (s?[s]:SYM)){const seen=new Set();for(const t of TR[sy]){if(!(t.m&1)||!t.v)continue;const key=t.a+'|'+t.d+'|'+t.t0+'|'+t.y;if(seen.has(key))continue;seen.add(key);out.push({s:sy,r:t.c[ci],v:t.v})}}return out}
+function auc(x,y){const p=x.map((v,i)=>[v,y[i]]).filter(z=>z[0]!=null).sort((a,b)=>a[0]-b[0]);let np=0,nn=0,rs=0;p.forEach((z,i)=>{if(z[1]){np++;rs+=i+1}else nn++});if(!np||!nn)return null;return (rs-np*(np+1)/2)/(np*nn)}
+function grp(L){let n=L.length,t=0,k=0,b1=-1e12,b2=-1e12;L.forEach(r=>{t+=r;if(r>0)k++;if(r>b1){b2=b1;b1=r}else if(r>b2)b2=r});return{n,t,k:n?100*k/n:null,o:n?t/n:null,t2:n>=2?t-b1-b2:0}}
+function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
+ if(!L.length){$('vK').innerHTML='';$('vTab').innerHTML='<div class="not">VWAP ölçülü işlem henüz yok. Geçmişi doldur çalışınca ya da canlı bot ilk işlemlerini kaydedince dolacak.</div>';return}
+ const y=L.map(z=>z.r>0?1:0);
+ $('vK').innerHTML=ol.map((k,i)=>{const a=auc(L.map(z=>z.v[i]),y);const g=a==null?null:Math.abs(a-0.5)*200;return `<div>${VB[k].ad}<b>${g==null?'—':Math.round(g)}</b><span class="mut">${a==null?'':a>0.5?'yüksek = iyi':'düşük = iyi'}</span></div>`}).join('');
+ $('vTab').innerHTML=ol.map((k,i)=>{const d=VB[k],lab=d.k?d.k.map(z=>z[1]):d.l;const B=lab.map(()=>[]);L.forEach(z=>{const b=kova(d,z.v[i]);if(b>=0)B[b].push(z.r)});
+  return `<h3>${d.ad}</h3><div class="scroll"><table><tr><th class="l">Grup</th><th>İşlem</th><th>Kazanma</th><th>Ort. $</th><th>Toplam</th><th>2 hariç</th></tr>${lab.map((l,b)=>{const g=grp(B[b]);return `<tr><td class="l">${l}</td><td>${g.n}</td><td>${fp(g.k)}</td><td class="${cl(g.o)}">${g.o==null?'—':f$(g.o)}</td><td class="${cl(g.t)}">${f$(g.t)}</td><td class="${cl(g.t2)}">${f$(g.t2)}</td></tr>`}).join('')}</table></div>`}).join('');
+ const ci=+$('vC').value,hm=(id,k,i)=>{const d=VB[k],lab=d.k?d.k.map(z=>z[1]):d.l;
+  harita(id,lab,SYM.map(sy=>{const B=lab.map(()=>[]);const seen=new Set();TR[sy].forEach(t=>{if(!(t.m&1)||!t.v)return;const key=t.a+'|'+t.d+'|'+t.t0+'|'+t.y;if(seen.has(key))return;seen.add(key);const b=kova(d,t.v[i]);if(b>=0)B[b].push(t.c[ci])});return B.map(x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null)}))};
+ hm('hVw','uyum',ol.indexOf('uyum'));hm('hVk','kesis',ol.indexOf('kesis'))}
+function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('vS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');['vC','vS'].forEach(i=>$(i).onchange=vwapBolum)}
 // ---- baslat
-yukle().then(()=>{btHazirla();
- $('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
- bugun();enler();haritalar();btBolum();gezginHazir();gezgin();tumHazir();tum();$('minN').onchange=enler;
- matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{haritalar();btBolum();gezgin()});
+function ciz(){$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
+ bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
+yukle().then(()=>{btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
+ $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{haritalar();vwapBolum();btBolum();gezgin()});
 }).catch(e=>{$('durum').textContent='Veri henüz yok ya da okunamadı. Bot ilk çalıştığında burası dolacak.';console.error(e)});
 }
 </script>

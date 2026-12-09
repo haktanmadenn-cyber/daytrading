@@ -1,0 +1,68 @@
+name: Gecmisi doldur
+
+on:
+  workflow_dispatch:
+    inputs:
+      gun:
+        description: "Kac islem gunu geriye (90 takvim gunu ~ 64)"
+        default: "64"
+
+permissions:
+  contents: write
+
+jobs:
+  parca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2          # Alpaca ucretsiz plan: dakikada ~200 istek
+      matrix:
+        sembol: [QQQ, SPY, NVDA, TSLA, AAPL, AMZN, META, MSFT, GOOGL, AMD, PLTR, COIN, MSTR, SNDK, TSM, UNG, GLD, SLV, FCX]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - name: Gecmis
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python bot/gecmis.py --sembol ${{ matrix.sembol }} --gun ${{ inputs.gun }} --cikti parca
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parca-${{ matrix.sembol }}
+          path: parca/
+          retention-days: 3
+
+  birlestir:
+    needs: parca
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tunel-canli
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parca-*
+          path: parca
+          merge-multiple: true
+      - run: python bot/gecmis_birlestir.py parca
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"
+          git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/veri
+          if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
+          git commit -m "Gecmis doldurma: VWAP olculeriyle"
+          git pull --rebase origin main
+          git push

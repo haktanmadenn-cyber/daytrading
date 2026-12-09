@@ -329,7 +329,12 @@ def simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=None, log=None, acik=None):
     s_, e_ = A.L["s"], A.L["e"]
     son_mum, ilk, son_dk, atr = A.L["son_mum"], A.L["ilk"], A.L["son_dk"], A.L["atr"]
     Ug, Lg, Uc, Lc, Ua, La = (x.tolist() for x in (Ug, Lg, Uc, Lc, Ua, La))
-    kap = kapali.tolist() if kapali is not None else None
+    if isinstance(kapali, tuple):               # (long kapali, short kapali)
+        kapL, kapS = kapali[0].tolist(), kapali[1].tolist()
+    elif kapali is not None:
+        kapL = kapS = kapali.tolist()
+    else:
+        kapL = kapS = None
     Dt, Do, Dh, Dl = D.t, D.o, D.h, D.l
     TAMPON, TMUM, KOV, SON = T.TAMPON, T.TMUM, T.KOVALAMA, T.SON_GIRIS
     out = []
@@ -401,23 +406,27 @@ def simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=None, log=None, acik=None):
             if log is not None and ham:
                 log.append((i, ham, "ilk mum" if ilk[i] else ("son mum" if son_mum[i] else "son giriş saati")))
             continue
-        if kap is not None and kap[i]:
+        kL = kapL is not None and kapL[i]
+        kS = kapS is not None and kapS[i]
+        if kL and kS:
             if log is not None and ham:
                 log.append((i, ham, "filtre (yatay)"))
             continue
         g = Ug[i]
-        if ci > g + tp and o[i] <= g and ci - g <= KOV * at:
+        if not kL and ci > g + tp and o[i] <= g and ci - g <= KOV * at:
             poz = 1
             gdel = (Dt[e_[i]] - Dt[e_[ls]]) / DK_NS if ls >= 0 else 0.0
             gpct = (ci / lsc - 1) * 100 if ls >= 0 else 0.0
         else:
             g = Lg[i]
-            if ci < g - tp and o[i] >= g and g - ci <= KOV * at:
+            if not kS and ci < g - tp and o[i] >= g and g - ci <= KOV * at:
                 poz = -1
                 gdel = (Dt[e_[i]] - Dt[e_[ss]]) / DK_NS if ss >= 0 else 0.0
                 gpct = (1 - ci / ssc) * 100 if ss >= 0 else 0.0
         if poz:
             gi, gdk, gf = i, e_[i], ci
+        elif log is not None and ham and ((ham > 0 and kL) or (ham < 0 and kS)):
+            log.append((i, ham, "filtre (VWAP)"))
         elif log is not None and ham:
             g = Ug[i] if ham > 0 else Lg[i]
             taze = (o[i] <= g) if ham > 0 else (o[i] >= g)

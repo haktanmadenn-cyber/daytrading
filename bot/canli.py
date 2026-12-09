@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 import tunel_v3 as T
 import tunel_v4 as V4
+import vwap as VW
 
 GECIKME_DK = 16          # ucretsiz SIP verisi en az 15 dk eski olmali
 GECMIS_GUN = 200         # RSI isinmasi icin gecmis (takvim gunu) - backtest ile ayni
@@ -113,10 +114,11 @@ def ny_saat(t_ns):
     return str(pd.Timestamp(int(t_ns), tz="UTC").tz_convert(NY))[11:16]
 
 
-def sembol_isle(sym, adaylar, gun, t_son_ny, hist):
+def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
     son_dk = t_son_ny.hour * 60 + t_son_ny.minute
     bit_utc = t_son_ny.tz_convert("UTC").to_pydatetime()
-    bg = bugun_cek(sym, gun, bit_utc)
+    if bg is None:
+        bg = bugun_cek(sym, gun, bit_utc)
     if bg is None or bg.empty:
         return None
     df = pd.concat([hist[hist.index.date < gun], bg])
@@ -135,7 +137,7 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist):
     M30r = T.Mumlar(Dr, 30)
     Rj = V4.rejim_hesapla(Dr, M30r, Dr.gun_no.get(gun, 0))
     KAPr = V4.dakika_kapilari(Dr, M30r, Rj)
-    filtreler = list(KAPr.keys()) + V4.FILTRELER_GUN
+    filtreler = list(KAPr.keys()) + V4.FILTRELER_GUN + VW.VWAP_FILTRELER
     bilanco = Dr.gun_no.get(gun, -1) in Rj["bilanco"]
     islemler, acik = {}, {}
     V4.AKTIF_SYM[0] = sym
@@ -158,6 +160,8 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist):
             A.son_mum[-1] = False
             A.L["son_mum"][-1] = False
         C = T.Cizgiler(M, A)
+        W = VW.vwap_seti(D, M30)
+        VK = VW.kapilar(W, D)
         i0 = max(int(np.searchsorted(A.gun, g0)) - 1, 0)
         harita = np.searchsorted(Dr.t, D.t, side="right") - 1
         gecerli = harita >= 0
@@ -170,20 +174,28 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist):
                     kap = np.where(gecerli, KAPr[f][np.maximum(harita, 0)], False)
                     ac = []
                     isl = V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=kap[A.e], acik=ac)
-                else:       # bilanco/haber gunu haric
+                elif f in V4.FILTRELER_GUN:       # bilanco/haber gunu haric
                     if bilanco:
                         continue
                     ac = []
                     isl = V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, acik=ac)
+                else:                             # VWAP filtreleri (yone gore)
+                    kL, kS = VK[f]
+                    ac = []
+                    isl = V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=(kL[A.e], kS[A.e]), acik=ac)
                 X = V4.degerlendir4(isl, D, ops, g0, 1)
                 if X is not None:
                     for k in np.flatnonzero(X["gecerli"]):
                         anah = (ai, int(D.t[X["gdk"][k]]), int(X["yon"][k]))
                         if anah not in islemler:
-                            vek, _ = V4.cikis_matrisi(X, k, D, A, ops)
-                            islemler[anah] = [ai, 0, ny_saat(D.t[X["gdk"][k]]), ny_saat(D.t[X["cdk"][k]]), int(X["yon"][k]),
+                            vek, yol = V4.cikis_matrisi(X, k, D, A, ops)
+                            gdk_, yon_ = int(X["gdk"][k]), int(X["yon"][k])
+                            vwc = VW.cikis(W, D, np.arange(gdk_, gdk_ + (len(yol) if yol is not None else 0)), yol, yon_,
+                                           float(X["p0"][k]), float(X["net"][k]), V4.net_v)
+                            islemler[anah] = [ai, 0, ny_saat(D.t[gdk_]), ny_saat(D.t[X["cdk"][k]]), yon_,
                                               float(X["strike"][k]), round(float(X["p0"][k]), 2), round(float(X["p1"][k]), 2),
-                                              round(float(X["net"][k]), 1), [round(float(v), 1) for v in vek]]
+                                              round(float(X["net"][k]), 1), [round(float(v), 1) for v in vek] + [vwc],
+                                              VW.olcu(W, D, A, int(X["gi"][k]), gdk_, yon_)]
                         islemler[anah][1] |= (1 << fi)
                 for (poz, gi_, gdk, gf) in ac:
                     if D.gun[gdk] != g0:
@@ -201,6 +213,13 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist):
     return {"bilanco": bool(bilanco), "vade": str(vade) if vade else None, "adim": adim, "fiyat": round(son_fiyat, 2),
             "acilis": round(S0, 2), "kontrat": len(depo),
             "I": sorted(islemler.values(), key=lambda z: (z[2], z[0])), "A": sorted(acik.values(), key=lambda z: (z[2], z[0]))}, filtreler
+
+
+def gecmis_listesi():
+    d = os.path.join(CIKTI, "gecmis")
+    if not os.path.isdir(d):
+        return []
+    return sorted(f[4:14] for f in os.listdir(d) if f.startswith("gun_") and f.endswith(".json"))
 
 
 def main():
@@ -258,7 +277,8 @@ def main():
     gunler = sorted(f[4:14] for f in os.listdir(CIKTI) if f.startswith("gun_") and f.endswith(".json"))
     bt = json.load(open(BT_DOSYA, encoding="utf-8")) if os.path.exists(BT_DOSYA) else {}
     oz = {"gunler": gunler, "son": kayit["guncelleme"], "veri_son": kayit["veri_son"], "bugun": str(gun), "tamam": kayit["tamam"],
-          "adaylar": ADAY, "filtreler": filtreler or [], "cikislar": V4.CIKIS, "lot_hedef": V4.LOT_HEDEF,
+          "adaylar": ADAY, "filtreler": filtreler or [], "cikislar": V4.CIKIS + [VW.VWAP_CIKIS], "lot_hedef": V4.LOT_HEDEF,
+          "vwap_olcu": VW.VWAP_OLCU, "gecmis": gecmis_listesi(),
           "gecikme_dk": GECIKME_DK, "bt": bt}
     json.dump(oz, open(oz_d, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     yaz(f"Kaydedildi: {dosya}")
