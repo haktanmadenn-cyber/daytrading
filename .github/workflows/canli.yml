@@ -2,8 +2,8 @@ name: Tunel canli gozlem
 
 on:
   schedule:
-    - cron: "*/15 13-21 * * 1-5"   # piyasa saatleri (UTC); bot NY saatine gore kendisi kontrol eder
-    - cron: "35 22 * * 1-5"        # gun sonu son calisma
+    - cron: "7,22,37,52 13-21 * * 1-5"   # piyasa saatleri (UTC); bot NY saatine gore kendisi kontrol eder
+    - cron: "41 22 * * 1-5"        # gun sonu son calisma
   workflow_dispatch:
     inputs:
       zorla:
