@@ -232,7 +232,13 @@ def main():
     for sym, adaylar in ADAY.items():
         t0 = time.time()
         try:
-            hist = T.hisse_cek(sym, bas_hist, bit_hist)
+            try:
+                hist = T.hisse_cek(sym, bas_hist, bit_hist)
+            except Exception:       # bozuk/uyumsuz onbellek dosyasi: sil ve yeniden indir
+                f_ = os.path.join(T.ONBELLEK, f"v3_hisse_{sym}_{bas_hist:%Y%m%d}_{bit_hist:%Y%m%d%H}.pkl")
+                if os.path.exists(f_):
+                    os.remove(f_)
+                hist = T.hisse_cek(sym, bas_hist, bit_hist)
             r = sembol_isle(sym, adaylar, gun, t_son, hist)
             if r is None:
                 yaz(f"{sym}: bugun veri yok")
