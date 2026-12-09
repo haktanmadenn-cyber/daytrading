@@ -86,7 +86,7 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
   <select id="tF"></select><select id="tC"></select>
   <select id="tG"><option value="">Gün-stop: hepsi</option><option value="0">yok</option><option value="1">var</option></select>
   <select id="tL"><option value="">Lot: hepsi</option><option value="0">1 kontrat</option><option value="1">prime göre</option></select>
-  <select id="tO"><option value="toplam">Sırala: toplam</option><option value="top2">büyük 2 hariç</option><option value="kaz">kazanma</option><option value="kg">kârlı gün</option><option value="dd">en küçük düşüş</option></select>
+  <select id="tO"><option value="toplam">Sırala: toplam</option><option value="prim">prim %</option><option value="top2">büyük 2 hariç</option><option value="kaz">kazanma</option><option value="kg">kârlı gün</option><option value="dd">en küçük düşüş</option></select>
   <span>en az işlem</span><input id="tN" type="number" min="1" value="3" style="width:64px"></div>
  <div class="mut" id="tBilgi" style="font-size:13px"></div>
  <div class="scroll" style="max-height:640px;overflow:auto"><table id="tT"></table></div>
@@ -94,7 +94,7 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
 
 <section class="band sec" id="nasil"><h2>Nasıl çalışır</h2><div class="not">
  GitHub Actions piyasa açıkken her 15 dakikada bir botu çalıştırır. Bot bugünü baştan, gerçek veriyle yeniden oynatır: 19 sembol × 12 aday strateji (v4 giriş yarışının her yöntemden ilk 3'ü) × 12 giriş filtresi (3'ü VWAP). Açılan her işlem için 66 çıkış kuralının (biri VWAP) sonucu gerçek dakikalık opsiyon primiyle hesaplanır. Gün-stop ve lot varyantları bu sayfada hesaplanır; böylece v4'teki bütün kartezyen birleşimler ileri testte izlenir.<br><br>
- Opsiyon: SPY/QQQ 0DTE, diğerleri en yakın vade, ATM. Maliyet ±0,02 $ kayma + 0,05 $ komisyon/kontrat/taraf. Prime göre lot: işlem başına ~100 $ prim. Hiçbir gerçek emir gönderilmez.<br><br><b>Geçmiş:</b> son 90 günün işlemleri aynı kodla bir kez yeniden oynatıldı (Actions → Gecmisi doldur). Üstteki "Veri" seçimiyle geçmiş, canlı ya da ikisi birlikte incelenir.
+ Opsiyon: SPY/QQQ 0DTE, diğerleri en yakın vade, ATM. Maliyet ±0,02 $ kayma + 0,05 $ komisyon/kontrat/taraf. Prime göre lot: işlem başına ~100 $ prim. <b>Kasa %</b>: toplam kârın 1.000 $ sermayeye oranı (en anlamlısı prime göre lot ile; 1 kontratta pahalı primler 1.000 $'ı aşabilir). <b>Prim %</b>: her işlemin yatırılan prime göre getirisinin ortalaması. Hiçbir gerçek emir gönderilmez.<br><br><b>Geçmiş:</b> son 90 günün işlemleri aynı kodla bir kez yeniden oynatıldı (Actions → Gecmisi doldur). Üstteki "Veri" seçimiyle geçmiş, canlı ya da ikisi birlikte incelenir.
 </div></section>
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -131,15 +131,17 @@ async function yukle(){
 // ---- metrik
 function sec(s,a,f){return (TR[s]||[]).filter(t=>t.a===a&&((t.m>>f)&1))}
 function met(s,a,f,ci,gs,lot){return metL(sec(s,a,f),ci,gs,lot)}
+const SERMAYE=1000;
+const fy=v=>v==null||!isFinite(v)?'—':(v>0?'+':v<0?'−':'')+'%'+Math.abs(v).toLocaleString('tr-TR',{maximumFractionDigits:1});
 function metL(L,ci,gs,lot){
- let n=0,top=0,kaz=0,b1=-1e12,b2=-1e12,eq=0,pk=0,dd=0,son=-1,dur=false;const gunT=new Float64Array(G.length),gunA=new Uint8Array(G.length);
+ let pg=0,n=0,top=0,kaz=0,b1=-1e12,b2=-1e12,eq=0,pk=0,dd=0,son=-1,dur=false;const gunT=new Float64Array(G.length),gunA=new Uint8Array(G.length);
  for(const t of L){
   if(t.d!==son){son=t.d;dur=false}if(gs&&dur)continue;
   let r=t.c[ci];if(lot)r*=O.lot_hedef/(t.p0*100);
-  n++;top+=r;if(r>0)kaz++;if(r>b1){b2=b1;b1=r}else if(r>b2)b2=r;eq+=r;if(eq>pk)pk=eq;if(pk-eq>dd)dd=pk-eq;gunT[t.d]+=r;gunA[t.d]=1;if(r<=0)dur=true}
+  pg+=r/(lot?O.lot_hedef:t.p0*100);n++;top+=r;if(r>0)kaz++;if(r>b1){b2=b1;b1=r}else if(r>b2)b2=r;eq+=r;if(eq>pk)pk=eq;if(pk-eq>dd)dd=pk-eq;gunT[t.d]+=r;gunA[t.d]=1;if(r<=0)dur=true}
  let kg=0,ga=0;for(let i=0;i<G.length;i++){if(gunA[i]){ga++;if(gunT[i]>0)kg++}}
  const top2=n>=2?top-b1-b2:0;
- return{n,toplam:top,top2,kaz:n?100*kaz/n:null,dd,kg:ga?100*kg/ga:null}}
+ return{n,toplam:top,top2,kaz:n?100*kaz/n:null,dd,kg:ga?100*kg/ga:null,kasa:100*top/SERMAYE,ddp:100*dd/SERMAYE,prim:n?100*pg/n:null}}
 // ---- tum birlesimler (bir kez)
 let ALL=null;
 function hepsi(){if(ALL)return ALL;ALL=[];
@@ -154,9 +156,9 @@ function btAnahtar(s,a,f,ci,gs,lot){return `${s}|${a}|${f}|${ci}|${gs}|${lot}`}
 function btHazirla(){const K=O.bt.kolon||[];const ek=r=>{if(!r)return;const o={};K.forEach((k,i)=>o[k]=r[i]);BT[btAnahtar(o.sym,o.aday,o.filtre,o.cikis,o.gunstop,o.lot)]=o};
  (O.bt.sampiyon||[]).forEach(ek);(O.bt.enler||[]).forEach(k=>k.satir.forEach(ek));Object.values(O.bt.ust||{}).forEach(L=>L.forEach(ek))}
 const satirAd=r=>`${esc(AD(r.s,r.a))}`;
-const BAS='<tr><th class="l">Strateji</th><th class="l">Filtre</th><th class="l">Çıkış</th><th>Gün-stop</th><th>Lot</th><th>İşlem</th><th>Toplam</th><th>2 hariç</th><th>Kazanma</th><th>Kârlı gün</th><th>Max düşüş</th><th>BT toplam</th><th>BT denge</th></tr>';
+const BAS='<tr><th class="l">Strateji</th><th class="l">Filtre</th><th class="l">Çıkış</th><th>Gün-stop</th><th>Lot</th><th>İşlem</th><th>Toplam</th><th title="1.000 $ sermayeye göre">Kasa %</th><th title="İşlem başına, yatırılan prime göre ortalama">Prim %</th><th>2 hariç</th><th>Kazanma</th><th>Kârlı gün</th><th>Max düşüş</th><th title="1.000 $ sermayeye göre">Düşüş %</th><th>BT toplam</th><th>BT denge</th></tr>';
 function SAT(r){const b=BT[btAnahtar(r.s,r.a,r.f,r.ci,r.gs,r.lot)];
- return `<tr><td class="l">${satirAd(r)}</td><td class="l">${esc(O.filtreler[r.f])}</td><td class="l">${esc(O.cikislar[r.ci])}</td><td>${r.gs?'✓':''}</td><td>${r.lot?'prim':'1'}</td><td>${r.n}</td><td class="${cl(r.toplam)}">${f$(r.toplam)}</td><td class="${cl(r.top2)}">${f$(r.top2)}</td><td>${fp(r.kaz)}</td><td>${fp(r.kg)}</td><td>${fd(r.dd)}</td><td class="${b?cl(b.toplam):''}">${b?f$(b.toplam):'<span class=mut>—</span>'}</td><td>${b?Math.round(b.denge):'—'}</td></tr>`}
+ return `<tr><td class="l">${satirAd(r)}</td><td class="l">${esc(O.filtreler[r.f])}</td><td class="l">${esc(O.cikislar[r.ci])}</td><td>${r.gs?'✓':''}</td><td>${r.lot?'prim':'1'}</td><td>${r.n}</td><td class="${cl(r.toplam)}">${f$(r.toplam)}</td><td class="${cl(r.kasa)}">${fy(r.kasa)}</td><td class="${cl(r.prim)}">${fy(r.prim)}</td><td class="${cl(r.top2)}">${f$(r.top2)}</td><td>${fp(r.kaz)}</td><td>${fp(r.kg)}</td><td>${fd(r.dd)}</td><td>${r.ddp?'−'+fy(r.ddp).replace('+',''):'%0'}</td><td class="${b?cl(b.toplam):''}">${b?f$(b.toplam):'<span class=mut>—</span>'}</td><td>${b?Math.round(b.denge):'—'}</td></tr>`}
 // ---- bugun
 function bugun(){const g=CANLI||G[G.length-1];if(!g){$('acik').innerHTML='<tr><td class="l mut">Henüz veri yok</td></tr>';return}
  $('bugunBas').textContent=`Son işlem günü · ${g.tarih}${g.tamam?' (kapandı)':' (sürüyor, veri '+g.veri_son+')'}`;
@@ -199,7 +201,7 @@ function gezginHazir(){$('gS').innerHTML=SYM.map(s=>`<option>${s}</option>`).joi
  const as=()=>{$('gA').innerHTML=O.adaylar[$('gS').value].map((a,i)=>`<option value="${i}">${esc(a.ad)}</option>`).join('')};as();
  $('gS').onchange=()=>{as();gezgin()};['gA','gF','gC','gG','gL'].forEach(i=>$(i).onchange=gezgin)}
 function gezgin(){const s=$('gS').value,a=+$('gA').value,f=+$('gF').value,ci=+$('gC').value,gs=+$('gG').value,lot=+$('gL').value;const m=met(s,a,f,ci,gs,lot),b=BT[btAnahtar(s,a,f,ci,gs,lot)];
- $('gK').innerHTML=[['İşlem',m.n],['Toplam',f$(m.toplam)],['Büyük 2 hariç',f$(m.top2)],['Kazanma',fp(m.kaz)],['Kârlı gün',fp(m.kg)],['Max düşüş',fd(m.dd)],['BT toplam',b?f$(b.toplam):'—']].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+ $('gK').innerHTML=[['İşlem',m.n],['Toplam',f$(m.toplam)],['Kasa % (1.000 $)',fy(m.kasa)],['İşlem başı prim %',fy(m.prim)],['Büyük 2 hariç',f$(m.top2)],['Kazanma',fp(m.kaz)],['Kârlı gün',fp(m.kg)],['Max düşüş',fd(m.dd)+' ('+(m.ddp?fy(-m.ddp):'%0')+')'],['BT toplam',b?f$(b.toplam):'—']].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
  const L=[];let eq=0,son=-1,dur=false;for(const t of TR[s]){if(t.a!==a||!((t.m>>f)&1))continue;if(t.d!==son){son=t.d;dur=false}if(gs&&dur)continue;let r=t.c[ci];if(lot)r*=O.lot_hedef/(t.p0*100);eq+=r;if(r<=0)dur=true;L.push({...t,r,eq})}
  Plotly.react('hG',[{x:L.map(t=>`${G[t.d].tarih.slice(5)} ${t.t0}`),y:L.map(t=>t.eq),mode:'lines+markers',line:{color:'#3b8cf0',width:2.5},marker:{size:6}}],{...PL(),xaxis:{type:'category'},yaxis:{title:'$'}},CF);
  $('gT').innerHTML='<tr><th class="l">Gün</th><th>Giriş → çıkış</th><th>Yön</th><th>Strike</th><th>Prim</th><th>Temel $</th><th>Bu çıkışla $</th><th>Kasa</th></tr>'+L.slice().reverse().map(t=>`<tr><td class="l">${G[t.d].tarih}</td><td>${t.t0} → ${t.t1}</td><td>${t.y>0?'Call':'Put'}</td><td>${t.k}</td><td>${t.p0} → ${t.p1}</td><td class="${cl(t.n)}">${f$(t.n)}</td><td class="${cl(t.r)}">${f$(t.r)}</td><td>${f$(t.eq)}</td></tr>`).join('')}
