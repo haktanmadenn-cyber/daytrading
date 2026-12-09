@@ -50,8 +50,8 @@ jobs:
           BASLA=$(date +%s)
           SINIR=$((320 * 60))            # 5 saat 20 dk sonra yeni ise devret
           while true; do
-            HM=$(TZ=America/New_York date +%H%M); GUN=$(TZ=America/New_York date +%u)
-            if [ "$GUN" -le 5 ] && [ "10#$HM" -ge 1000 ] && [ "10#$HM" -le 1800 ]; then
+            HM=$((10#$(TZ=America/New_York date +%H%M))); GUN=$(TZ=America/New_York date +%u)
+            if [ "$GUN" -le 5 ] && [ "$HM" -ge 1000 ] && [ "$HM" -le 1800 ]; then
               echo "== NY $HM: bot calisiyor"
               git pull -q --rebase origin main || true
               python bot/canli.py || echo "bot hata verdi, dongu devam"
