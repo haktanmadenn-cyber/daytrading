@@ -94,7 +94,7 @@ def ops_bugun(sym, gun, vade, adim, lo, hi):
     for a, key in adlar.items():
         l = var.get(a) or []
         if l:
-            t = pd.to_datetime([b["t"] for b in l], utc=True).values.astype("int64")
+            t = pd.to_datetime([b["t"] for b in l], utc=True).values.astype("datetime64[ns]").astype("int64")
             o = np.argsort(t)
             depo[key] = (t[o], np.array([b["c"] for b in l], float)[o], np.array([b.get("v", 0) for b in l], float)[o])
     return depo

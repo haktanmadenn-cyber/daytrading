@@ -197,7 +197,7 @@ def opsiyon_gun_cek(sembol, gun, strikelar):
                 if a not in adlar:
                     continue
                 if l:
-                    t = pd.to_datetime([b["t"] for b in l], utc=True).values.astype("int64")
+                    t = pd.to_datetime([b["t"] for b in l], utc=True).values.astype("datetime64[ns]").astype("int64")
                     c = np.array([b["c"] for b in l], float)
                     v = np.array([b.get("v", 0) for b in l], float)
                     o = np.argsort(t)
