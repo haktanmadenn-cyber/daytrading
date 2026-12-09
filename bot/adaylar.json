@@ -1,0 +1,3004 @@
+{
+"QQQ": [
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 30,
+"ad": "QQQ Tek · RSI 3 · 55/45 · 30dk",
+"bt_net_gun": 5.9,
+"bt_test_gun": 11.0,
+"bt_n": 69
+},
+{
+"yontem": "tek",
+"cfg": [
+6
+],
+"tf": 45,
+"ad": "QQQ Tek · RSI 6 · 55/45 · 45dk",
+"bt_net_gun": 15.8,
+"bt_test_gun": 2.0,
+"bt_n": 17
+},
+{
+"yontem": "tek",
+"cfg": [
+5
+],
+"tf": 45,
+"ad": "QQQ Tek · RSI 5 · 55/45 · 45dk",
+"bt_net_gun": 4.6,
+"bt_test_gun": 11.9,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+21,
+40
+],
+"tf": 30,
+"ad": "QQQ Y1 · Aday 3 · Radar 21 · Onay 40 · 30dk",
+"bt_net_gun": 16.3,
+"bt_test_gun": 16.5,
+"bt_n": 31
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+18,
+40
+],
+"tf": 30,
+"ad": "QQQ Y1 · Aday 3 · Radar 18 · Onay 40 · 30dk",
+"bt_net_gun": 16.3,
+"bt_test_gun": 16.5,
+"bt_n": 30
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+25,
+40
+],
+"tf": 30,
+"ad": "QQQ Y1 · Aday 3 · Radar 25 · Onay 40 · 30dk",
+"bt_net_gun": 16.9,
+"bt_test_gun": 13.9,
+"bt_n": 30
+},
+{
+"yontem": "m2",
+"cfg": [
+15,
+50,
+52.5,
+55
+],
+"tf": 30,
+"ad": "QQQ Y2 · RSI 15 · Aday 50 · Onay 55 · 30dk",
+"bt_net_gun": 17.3,
+"bt_test_gun": 15.0,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+57.5,
+60,
+62.5
+],
+"tf": 45,
+"ad": "QQQ Y2 · RSI 2 · Aday 57.5 · Onay 62.5 · 45dk",
+"bt_net_gun": 16.3,
+"bt_test_gun": 13.2,
+"bt_n": 39
+},
+{
+"yontem": "m2",
+"cfg": [
+6,
+60,
+62.5,
+65
+],
+"tf": 30,
+"ad": "QQQ Y2 · RSI 6 · Aday 60 · Onay 65 · 30dk",
+"bt_net_gun": 13.5,
+"bt_test_gun": 14.4,
+"bt_n": 22
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+0
+],
+"tf": 60,
+"ad": "QQQ Y3 · 3@52.5 · 5@55 · 7@57.5 · 60dk",
+"bt_net_gun": 19.2,
+"bt_test_gun": 20.0,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+7,
+14,
+0
+],
+"tf": 60,
+"ad": "QQQ Y3 · 3@52.5 · 7@55 · 14@57.5 · 60dk",
+"bt_net_gun": 17.3,
+"bt_test_gun": 16.0,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+14,
+0
+],
+"tf": 60,
+"ad": "QQQ Y3 · 3@52.5 · 5@55 · 14@57.5 · 60dk",
+"bt_net_gun": 17.3,
+"bt_test_gun": 16.0,
+"bt_n": 16
+}
+],
+"SPY": [
+{
+"yontem": "tek",
+"cfg": [
+4
+],
+"tf": 30,
+"ad": "SPY Tek · RSI 4 · 55/45 · 30dk",
+"bt_net_gun": 6.4,
+"bt_test_gun": 3.9,
+"bt_n": 34
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 90,
+"ad": "SPY Tek · RSI 2 · 55/45 · 90dk",
+"bt_net_gun": 4.3,
+"bt_test_gun": -6.2,
+"bt_n": 16
+},
+{
+"yontem": "tek",
+"cfg": [
+7
+],
+"tf": 30,
+"ad": "SPY Tek · RSI 7 · 55/45 · 30dk",
+"bt_net_gun": -0.7,
+"bt_test_gun": -6.3,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+18,
+40
+],
+"tf": 45,
+"ad": "SPY Y1 · Aday 3 · Radar 18 · Onay 40 · 45dk",
+"bt_net_gun": 4.4,
+"bt_test_gun": 0.6,
+"bt_n": 15
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+14,
+40
+],
+"tf": 30,
+"ad": "SPY Y1 · Aday 3 · Radar 14 · Onay 40 · 30dk",
+"bt_net_gun": 0.2,
+"bt_test_gun": -4.1,
+"bt_n": 19
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+18,
+40
+],
+"tf": 30,
+"ad": "SPY Y1 · Aday 3 · Radar 18 · Onay 40 · 30dk",
+"bt_net_gun": -1.3,
+"bt_test_gun": -5.6,
+"bt_n": 22
+},
+{
+"yontem": "m2",
+"cfg": [
+11,
+52.5,
+55,
+57.5
+],
+"tf": 45,
+"ad": "SPY Y2 · RSI 11 · Aday 52.5 · Onay 57.5 · 45dk",
+"bt_net_gun": 18.6,
+"bt_test_gun": 32.8,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+11,
+50,
+52.5,
+57.5
+],
+"tf": 45,
+"ad": "SPY Y2 · RSI 11 · Aday 50 · Onay 57.5 · 45dk",
+"bt_net_gun": 17.8,
+"bt_test_gun": 32.8,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+16,
+50,
+52.5,
+55
+],
+"tf": 30,
+"ad": "SPY Y2 · RSI 16 · Aday 50 · Onay 55 · 30dk",
+"bt_net_gun": 18.2,
+"bt_test_gun": 39.5,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+14,
+35,
+0
+],
+"tf": 30,
+"ad": "SPY Y3 · 3@52.5 · 14@55 · 35@57.5 · 30dk",
+"bt_net_gun": 5.1,
+"bt_test_gun": -0.2,
+"bt_n": 18
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+21,
+35,
+0
+],
+"tf": 30,
+"ad": "SPY Y3 · 3@52.5 · 21@55 · 35@57.5 · 30dk",
+"bt_net_gun": 4.7,
+"bt_test_gun": -1.5,
+"bt_n": 19
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+25,
+35,
+0
+],
+"tf": 30,
+"ad": "SPY Y3 · 3@52.5 · 25@55 · 35@57.5 · 30dk",
+"bt_net_gun": 4.7,
+"bt_test_gun": -1.5,
+"bt_n": 19
+}
+],
+"NVDA": [
+{
+"yontem": "tek",
+"cfg": [
+9
+],
+"tf": 30,
+"ad": "NVDA Tek · RSI 9 · 55/45 · 30dk",
+"bt_net_gun": 10.9,
+"bt_test_gun": 4.3,
+"bt_n": 15
+},
+{
+"yontem": "tek",
+"cfg": [
+5
+],
+"tf": 45,
+"ad": "NVDA Tek · RSI 5 · 55/45 · 45dk",
+"bt_net_gun": -0.3,
+"bt_test_gun": -0.1,
+"bt_n": 18
+},
+{
+"yontem": "tek",
+"cfg": [
+7
+],
+"tf": 30,
+"ad": "NVDA Tek · RSI 7 · 55/45 · 30dk",
+"bt_net_gun": 1.0,
+"bt_test_gun": -1.8,
+"bt_n": 19
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+7,
+35
+],
+"tf": 30,
+"ad": "NVDA Y1 · Aday 5 · Radar 7 · Onay 35 · 30dk",
+"bt_net_gun": 3.9,
+"bt_test_gun": -0.5,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+7,
+25
+],
+"tf": 30,
+"ad": "NVDA Y1 · Aday 5 · Radar 7 · Onay 25 · 30dk",
+"bt_net_gun": 5.4,
+"bt_test_gun": -0.5,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+11,
+18,
+21
+],
+"tf": 30,
+"ad": "NVDA Y1 · Aday 11 · Radar 18 · Onay 21 · 30dk",
+"bt_net_gun": 6.1,
+"bt_test_gun": -1.7,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+12,
+55,
+57.5,
+60
+],
+"tf": 30,
+"ad": "NVDA Y2 · RSI 12 · Aday 55 · Onay 60 · 30dk",
+"bt_net_gun": 14.0,
+"bt_test_gun": 12.2,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+12,
+50,
+55,
+60
+],
+"tf": 30,
+"ad": "NVDA Y2 · RSI 12 · Aday 50 · Onay 60 · 30dk",
+"bt_net_gun": 13.3,
+"bt_test_gun": 12.2,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+12,
+52.5,
+55,
+60
+],
+"tf": 30,
+"ad": "NVDA Y2 · RSI 12 · Aday 52.5 · Onay 60 · 30dk",
+"bt_net_gun": 13.8,
+"bt_test_gun": 12.2,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+1
+],
+"tf": 30,
+"ad": "NVDA Y3 · 3@52.5 · 5@55 · 7@60 · 30dk",
+"bt_net_gun": 6.8,
+"bt_test_gun": 5.7,
+"bt_n": 28
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+18,
+2
+],
+"tf": 30,
+"ad": "NVDA Y3 · 3@50 · 5@55 · 18@60 · 30dk",
+"bt_net_gun": 4.9,
+"bt_test_gun": 4.4,
+"bt_n": 25
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+2
+],
+"tf": 30,
+"ad": "NVDA Y3 · 3@50 · 5@55 · 7@60 · 30dk",
+"bt_net_gun": 7.4,
+"bt_test_gun": 4.3,
+"bt_n": 32
+}
+],
+"TSLA": [
+{
+"yontem": "tek",
+"cfg": [
+15
+],
+"tf": 30,
+"ad": "TSLA Tek · RSI 15 · 55/45 · 30dk",
+"bt_net_gun": -0.4,
+"bt_test_gun": -2.9,
+"bt_n": 18
+},
+{
+"yontem": "tek",
+"cfg": [
+13
+],
+"tf": 30,
+"ad": "TSLA Tek · RSI 13 · 55/45 · 30dk",
+"bt_net_gun": 2.5,
+"bt_test_gun": -2.9,
+"bt_n": 15
+},
+{
+"yontem": "tek",
+"cfg": [
+14
+],
+"tf": 30,
+"ad": "TSLA Tek · RSI 14 · 55/45 · 30dk",
+"bt_net_gun": 1.3,
+"bt_test_gun": -3.2,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+9,
+21
+],
+"tf": 45,
+"ad": "TSLA Y1 · Aday 3 · Radar 9 · Onay 21 · 45dk",
+"bt_net_gun": 1.8,
+"bt_test_gun": -0.2,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+11,
+21
+],
+"tf": 45,
+"ad": "TSLA Y1 · Aday 3 · Radar 11 · Onay 21 · 45dk",
+"bt_net_gun": 1.8,
+"bt_test_gun": -0.2,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+18,
+21
+],
+"tf": 45,
+"ad": "TSLA Y1 · Aday 3 · Radar 18 · Onay 21 · 45dk",
+"bt_net_gun": 2.5,
+"bt_test_gun": -0.2,
+"bt_n": 16
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+57.5,
+60,
+62.5
+],
+"tf": 30,
+"ad": "TSLA Y2 · RSI 3 · Aday 57.5 · Onay 62.5 · 30dk",
+"bt_net_gun": 9.5,
+"bt_test_gun": 18.9,
+"bt_n": 48
+},
+{
+"yontem": "m2",
+"cfg": [
+14,
+50,
+52.5,
+55
+],
+"tf": 30,
+"ad": "TSLA Y2 · RSI 14 · Aday 50 · Onay 55 · 30dk",
+"bt_net_gun": 6.1,
+"bt_test_gun": 14.2,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+55,
+57.5,
+62.5
+],
+"tf": 30,
+"ad": "TSLA Y2 · RSI 3 · Aday 55 · Onay 62.5 · 30dk",
+"bt_net_gun": 4.3,
+"bt_test_gun": 10.4,
+"bt_n": 48
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+7,
+11,
+0
+],
+"tf": 30,
+"ad": "TSLA Y3 · 5@52.5 · 7@55 · 11@57.5 · 30dk",
+"bt_net_gun": -6.0,
+"bt_test_gun": -6.6,
+"bt_n": 19
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+9,
+11,
+0
+],
+"tf": 30,
+"ad": "TSLA Y3 · 5@52.5 · 9@55 · 11@57.5 · 30dk",
+"bt_net_gun": -6.0,
+"bt_test_gun": -6.6,
+"bt_n": 19
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+11,
+0
+],
+"tf": 30,
+"ad": "TSLA Y3 · 3@52.5 · 5@55 · 11@57.5 · 30dk",
+"bt_net_gun": -5.4,
+"bt_test_gun": -8.4,
+"bt_n": 29
+}
+],
+"AAPL": [
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 45,
+"ad": "AAPL Tek · RSI 3 · 55/45 · 45dk",
+"bt_net_gun": 12.0,
+"bt_test_gun": 20.4,
+"bt_n": 32
+},
+{
+"yontem": "tek",
+"cfg": [
+4
+],
+"tf": 45,
+"ad": "AAPL Tek · RSI 4 · 55/45 · 45dk",
+"bt_net_gun": 7.7,
+"bt_test_gun": 15.9,
+"bt_n": 35
+},
+{
+"yontem": "tek",
+"cfg": [
+8
+],
+"tf": 45,
+"ad": "AAPL Tek · RSI 8 · 55/45 · 45dk",
+"bt_net_gun": 2.5,
+"bt_test_gun": 1.4,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+9,
+11
+],
+"tf": 45,
+"ad": "AAPL Y1 · Aday 3 · Radar 9 · Onay 11 · 45dk",
+"bt_net_gun": 8.9,
+"bt_test_gun": 21.7,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+11
+],
+"tf": 45,
+"ad": "AAPL Y1 · Aday 3 · Radar 5 · Onay 11 · 45dk",
+"bt_net_gun": 8.9,
+"bt_test_gun": 21.7,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+7,
+11
+],
+"tf": 45,
+"ad": "AAPL Y1 · Aday 3 · Radar 7 · Onay 11 · 45dk",
+"bt_net_gun": 8.9,
+"bt_test_gun": 21.7,
+"bt_n": 17
+},
+{
+"yontem": "m2",
+"cfg": [
+4,
+52.5,
+55,
+57.5
+],
+"tf": 30,
+"ad": "AAPL Y2 · RSI 4 · Aday 52.5 · Onay 57.5 · 30dk",
+"bt_net_gun": 11.0,
+"bt_test_gun": 11.4,
+"bt_n": 49
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+52.5,
+55,
+57.5
+],
+"tf": 45,
+"ad": "AAPL Y2 · RSI 3 · Aday 52.5 · Onay 57.5 · 45dk",
+"bt_net_gun": 12.1,
+"bt_test_gun": 17.1,
+"bt_n": 31
+},
+{
+"yontem": "m2",
+"cfg": [
+4,
+50,
+52.5,
+57.5
+],
+"tf": 30,
+"ad": "AAPL Y2 · RSI 4 · Aday 50 · Onay 57.5 · 30dk",
+"bt_net_gun": 10.3,
+"bt_test_gun": 11.9,
+"bt_n": 48
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+7,
+9,
+1
+],
+"tf": 30,
+"ad": "AAPL Y3 · 5@52.5 · 7@55 · 9@60 · 30dk",
+"bt_net_gun": 6.6,
+"bt_test_gun": 11.7,
+"bt_n": 21
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+7,
+9,
+2
+],
+"tf": 30,
+"ad": "AAPL Y3 · 5@50 · 7@55 · 9@60 · 30dk",
+"bt_net_gun": 5.5,
+"bt_test_gun": 10.5,
+"bt_n": 21
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+0
+],
+"tf": 30,
+"ad": "AAPL Y3 · 3@52.5 · 5@55 · 7@57.5 · 30dk",
+"bt_net_gun": 6.0,
+"bt_test_gun": 1.6,
+"bt_n": 32
+}
+],
+"AMZN": [
+{
+"yontem": "tek",
+"cfg": [
+14
+],
+"tf": 30,
+"ad": "AMZN Tek · RSI 14 · 55/45 · 30dk",
+"bt_net_gun": 15.3,
+"bt_test_gun": 20.3,
+"bt_n": 20
+},
+{
+"yontem": "tek",
+"cfg": [
+15
+],
+"tf": 30,
+"ad": "AMZN Tek · RSI 15 · 55/45 · 30dk",
+"bt_net_gun": 13.0,
+"bt_test_gun": 24.9,
+"bt_n": 15
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 60,
+"ad": "AMZN Tek · RSI 2 · 55/45 · 60dk",
+"bt_net_gun": 3.7,
+"bt_test_gun": 8.4,
+"bt_n": 31
+},
+{
+"yontem": "m1",
+"cfg": [
+14,
+18,
+21
+],
+"tf": 30,
+"ad": "AMZN Y1 · Aday 14 · Radar 18 · Onay 21 · 30dk",
+"bt_net_gun": 14.1,
+"bt_test_gun": 16.0,
+"bt_n": 18
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+14,
+21
+],
+"tf": 30,
+"ad": "AMZN Y1 · Aday 3 · Radar 14 · Onay 21 · 30dk",
+"bt_net_gun": 10.9,
+"bt_test_gun": 8.6,
+"bt_n": 28
+},
+{
+"yontem": "m1",
+"cfg": [
+14,
+18,
+35
+],
+"tf": 30,
+"ad": "AMZN Y1 · Aday 14 · Radar 18 · Onay 35 · 30dk",
+"bt_net_gun": 8.4,
+"bt_test_gun": 8.6,
+"bt_n": 18
+},
+{
+"yontem": "m2",
+"cfg": [
+14,
+50,
+52.5,
+55
+],
+"tf": 30,
+"ad": "AMZN Y2 · RSI 14 · Aday 50 · Onay 55 · 30dk",
+"bt_net_gun": 15.6,
+"bt_test_gun": 20.5,
+"bt_n": 17
+},
+{
+"yontem": "m2",
+"cfg": [
+5,
+55,
+57.5,
+62.5
+],
+"tf": 30,
+"ad": "AMZN Y2 · RSI 5 · Aday 55 · Onay 62.5 · 30dk",
+"bt_net_gun": 14.5,
+"bt_test_gun": 18.4,
+"bt_n": 27
+},
+{
+"yontem": "m2",
+"cfg": [
+5,
+52.5,
+57.5,
+62.5
+],
+"tf": 30,
+"ad": "AMZN Y2 · RSI 5 · Aday 52.5 · Onay 62.5 · 30dk",
+"bt_net_gun": 13.5,
+"bt_test_gun": 18.1,
+"bt_n": 27
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+25,
+35,
+0
+],
+"tf": 30,
+"ad": "AMZN Y3 · 3@52.5 · 25@55 · 35@57.5 · 30dk",
+"bt_net_gun": 11.1,
+"bt_test_gun": 18.9,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+30,
+35,
+0
+],
+"tf": 30,
+"ad": "AMZN Y3 · 3@52.5 · 30@55 · 35@57.5 · 30dk",
+"bt_net_gun": 11.1,
+"bt_test_gun": 18.9,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+21,
+35,
+0
+],
+"tf": 30,
+"ad": "AMZN Y3 · 3@52.5 · 21@55 · 35@57.5 · 30dk",
+"bt_net_gun": 11.1,
+"bt_test_gun": 18.9,
+"bt_n": 16
+}
+],
+"META": [
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 90,
+"ad": "META Tek · RSI 2 · 55/45 · 90dk",
+"bt_net_gun": 48.6,
+"bt_test_gun": 67.2,
+"bt_n": 20
+},
+{
+"yontem": "tek",
+"cfg": [
+7
+],
+"tf": 45,
+"ad": "META Tek · RSI 7 · 55/45 · 45dk",
+"bt_net_gun": 40.8,
+"bt_test_gun": 54.4,
+"bt_n": 19
+},
+{
+"yontem": "tek",
+"cfg": [
+10
+],
+"tf": 30,
+"ad": "META Tek · RSI 10 · 55/45 · 30dk",
+"bt_net_gun": 43.8,
+"bt_test_gun": 21.2,
+"bt_n": 29
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+7,
+11
+],
+"tf": 30,
+"ad": "META Y1 · Aday 3 · Radar 7 · Onay 11 · 30dk",
+"bt_net_gun": 18.7,
+"bt_test_gun": 17.1,
+"bt_n": 33
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+11
+],
+"tf": 30,
+"ad": "META Y1 · Aday 3 · Radar 5 · Onay 11 · 30dk",
+"bt_net_gun": 18.2,
+"bt_test_gun": 17.1,
+"bt_n": 33
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+7
+],
+"tf": 60,
+"ad": "META Y1 · Aday 3 · Radar 5 · Onay 7 · 60dk",
+"bt_net_gun": 45.8,
+"bt_test_gun": 103.0,
+"bt_n": 17
+},
+{
+"yontem": "m2",
+"cfg": [
+10,
+50,
+52.5,
+55
+],
+"tf": 30,
+"ad": "META Y2 · RSI 10 · Aday 50 · Onay 55 · 30dk",
+"bt_net_gun": 53.2,
+"bt_test_gun": 43.9,
+"bt_n": 26
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+52.5,
+55,
+57.5
+],
+"tf": 90,
+"ad": "META Y2 · RSI 2 · Aday 52.5 · Onay 57.5 · 90dk",
+"bt_net_gun": 47.4,
+"bt_test_gun": 60.7,
+"bt_n": 19
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+50,
+52.5,
+57.5
+],
+"tf": 90,
+"ad": "META Y2 · RSI 2 · Aday 50 · Onay 57.5 · 90dk",
+"bt_net_gun": 46.7,
+"bt_test_gun": 59.8,
+"bt_n": 19
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+9,
+40,
+0
+],
+"tf": 30,
+"ad": "META Y3 · 3@52.5 · 9@55 · 40@57.5 · 30dk",
+"bt_net_gun": 17.4,
+"bt_test_gun": 13.0,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+11,
+40,
+0
+],
+"tf": 30,
+"ad": "META Y3 · 3@52.5 · 11@55 · 40@57.5 · 30dk",
+"bt_net_gun": 12.8,
+"bt_test_gun": 13.0,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+14,
+40,
+0
+],
+"tf": 30,
+"ad": "META Y3 · 3@52.5 · 14@55 · 40@57.5 · 30dk",
+"bt_net_gun": 12.8,
+"bt_test_gun": 13.0,
+"bt_n": 15
+}
+],
+"MSFT": [
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 30,
+"ad": "MSFT Tek · RSI 3 · 55/45 · 30dk",
+"bt_net_gun": 36.3,
+"bt_test_gun": 34.8,
+"bt_n": 50
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 240,
+"ad": "MSFT Tek · RSI 2 · 55/45 · 240dk",
+"bt_net_gun": 34.1,
+"bt_test_gun": 27.9,
+"bt_n": 16
+},
+{
+"yontem": "tek",
+"cfg": [
+5
+],
+"tf": 240,
+"ad": "MSFT Tek · RSI 5 · 55/45 · 240dk",
+"bt_net_gun": 24.0,
+"bt_test_gun": 35.2,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+14,
+18,
+21
+],
+"tf": 45,
+"ad": "MSFT Y1 · Aday 14 · Radar 18 · Onay 21 · 45dk",
+"bt_net_gun": 25.1,
+"bt_test_gun": 27.3,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+9,
+21
+],
+"tf": 45,
+"ad": "MSFT Y1 · Aday 5 · Radar 9 · Onay 21 · 45dk",
+"bt_net_gun": 23.7,
+"bt_test_gun": 25.9,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+7,
+21
+],
+"tf": 45,
+"ad": "MSFT Y1 · Aday 5 · Radar 7 · Onay 21 · 45dk",
+"bt_net_gun": 23.7,
+"bt_test_gun": 25.9,
+"bt_n": 17
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+60,
+62.5,
+70
+],
+"tf": 30,
+"ad": "MSFT Y2 · RSI 2 · Aday 60 · Onay 70 · 30dk",
+"bt_net_gun": 54.0,
+"bt_test_gun": 74.2,
+"bt_n": 61
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+57.5,
+62.5,
+70
+],
+"tf": 30,
+"ad": "MSFT Y2 · RSI 2 · Aday 57.5 · Onay 70 · 30dk",
+"bt_net_gun": 52.1,
+"bt_test_gun": 75.1,
+"bt_n": 61
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+55,
+60,
+70
+],
+"tf": 30,
+"ad": "MSFT Y2 · RSI 2 · Aday 55 · Onay 70 · 30dk",
+"bt_net_gun": 49.0,
+"bt_test_gun": 66.4,
+"bt_n": 60
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+11,
+18,
+1
+],
+"tf": 30,
+"ad": "MSFT Y3 · 3@52.5 · 11@55 · 18@60 · 30dk",
+"bt_net_gun": 26.0,
+"bt_test_gun": 18.6,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+14,
+18,
+1
+],
+"tf": 30,
+"ad": "MSFT Y3 · 3@52.5 · 14@55 · 18@60 · 30dk",
+"bt_net_gun": 26.0,
+"bt_test_gun": 18.6,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+7,
+18,
+1
+],
+"tf": 30,
+"ad": "MSFT Y3 · 3@52.5 · 7@55 · 18@60 · 30dk",
+"bt_net_gun": 25.4,
+"bt_test_gun": 16.8,
+"bt_n": 15
+}
+],
+"GOOGL": [
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 45,
+"ad": "GOOGL Tek · RSI 3 · 55/45 · 45dk",
+"bt_net_gun": 26.3,
+"bt_test_gun": 64.8,
+"bt_n": 30
+},
+{
+"yontem": "tek",
+"cfg": [
+4
+],
+"tf": 30,
+"ad": "GOOGL Tek · RSI 4 · 55/45 · 30dk",
+"bt_net_gun": 14.3,
+"bt_test_gun": 32.2,
+"bt_n": 41
+},
+{
+"yontem": "tek",
+"cfg": [
+14
+],
+"tf": 30,
+"ad": "GOOGL Tek · RSI 14 · 55/45 · 30dk",
+"bt_net_gun": 7.6,
+"bt_test_gun": 17.8,
+"bt_n": 22
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+30
+],
+"tf": 30,
+"ad": "GOOGL Y1 · Aday 3 · Radar 5 · Onay 30 · 30dk",
+"bt_net_gun": 16.2,
+"bt_test_gun": 21.4,
+"bt_n": 28
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+25,
+30
+],
+"tf": 30,
+"ad": "GOOGL Y1 · Aday 3 · Radar 25 · Onay 30 · 30dk",
+"bt_net_gun": 15.8,
+"bt_test_gun": 20.7,
+"bt_n": 32
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+18,
+30
+],
+"tf": 30,
+"ad": "GOOGL Y1 · Aday 3 · Radar 18 · Onay 30 · 30dk",
+"bt_net_gun": 15.6,
+"bt_test_gun": 20.7,
+"bt_n": 32
+},
+{
+"yontem": "m2",
+"cfg": [
+4,
+52.5,
+55,
+60
+],
+"tf": 30,
+"ad": "GOOGL Y2 · RSI 4 · Aday 52.5 · Onay 60 · 30dk",
+"bt_net_gun": 35.3,
+"bt_test_gun": 41.8,
+"bt_n": 38
+},
+{
+"yontem": "m2",
+"cfg": [
+4,
+50,
+55,
+60
+],
+"tf": 30,
+"ad": "GOOGL Y2 · RSI 4 · Aday 50 · Onay 60 · 30dk",
+"bt_net_gun": 34.5,
+"bt_test_gun": 41.5,
+"bt_n": 37
+},
+{
+"yontem": "m2",
+"cfg": [
+4,
+55,
+57.5,
+60
+],
+"tf": 30,
+"ad": "GOOGL Y2 · RSI 4 · Aday 55 · Onay 60 · 30dk",
+"bt_net_gun": 33.1,
+"bt_test_gun": 39.3,
+"bt_n": 38
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+7,
+11,
+0
+],
+"tf": 45,
+"ad": "GOOGL Y3 · 3@52.5 · 7@55 · 11@57.5 · 45dk",
+"bt_net_gun": 15.6,
+"bt_test_gun": 16.5,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+9,
+11,
+0
+],
+"tf": 45,
+"ad": "GOOGL Y3 · 3@52.5 · 9@55 · 11@57.5 · 45dk",
+"bt_net_gun": 14.4,
+"bt_test_gun": 16.5,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+14,
+0
+],
+"tf": 30,
+"ad": "GOOGL Y3 · 3@52.5 · 5@55 · 14@57.5 · 30dk",
+"bt_net_gun": 27.6,
+"bt_test_gun": 57.2,
+"bt_n": 27
+}
+],
+"AMD": [
+{
+"yontem": "tek",
+"cfg": [
+14
+],
+"tf": 30,
+"ad": "AMD Tek · RSI 14 · 55/45 · 30dk",
+"bt_net_gun": 2.1,
+"bt_test_gun": 0.0,
+"bt_n": 15
+},
+{
+"yontem": "tek",
+"cfg": [
+4
+],
+"tf": 30,
+"ad": "AMD Tek · RSI 4 · 55/45 · 30dk",
+"bt_net_gun": 22.2,
+"bt_test_gun": 68.3,
+"bt_n": 42
+},
+{
+"yontem": "tek",
+"cfg": [
+13
+],
+"tf": 30,
+"ad": "AMD Tek · RSI 13 · 55/45 · 30dk",
+"bt_net_gun": -4.6,
+"bt_test_gun": 0.0,
+"bt_n": 20
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+7,
+18
+],
+"tf": 30,
+"ad": "AMD Y1 · Aday 5 · Radar 7 · Onay 18 · 30dk",
+"bt_net_gun": 20.1,
+"bt_test_gun": 19.9,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+14,
+18
+],
+"tf": 30,
+"ad": "AMD Y1 · Aday 5 · Radar 14 · Onay 18 · 30dk",
+"bt_net_gun": 19.1,
+"bt_test_gun": 19.9,
+"bt_n": 18
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+9,
+18
+],
+"tf": 30,
+"ad": "AMD Y1 · Aday 5 · Radar 9 · Onay 18 · 30dk",
+"bt_net_gun": 18.4,
+"bt_test_gun": 19.9,
+"bt_n": 17
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+52.5,
+55,
+60
+],
+"tf": 30,
+"ad": "AMD Y2 · RSI 2 · Aday 52.5 · Onay 60 · 30dk",
+"bt_net_gun": 39.4,
+"bt_test_gun": 64.2,
+"bt_n": 85
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+62.5,
+65,
+70
+],
+"tf": 30,
+"ad": "AMD Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30dk",
+"bt_net_gun": 32.2,
+"bt_test_gun": 24.8,
+"bt_n": 35
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+50,
+55,
+60
+],
+"tf": 30,
+"ad": "AMD Y2 · RSI 2 · Aday 50 · Onay 60 · 30dk",
+"bt_net_gun": 35.6,
+"bt_test_gun": 60.1,
+"bt_n": 85
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+11,
+14,
+0
+],
+"tf": 30,
+"ad": "AMD Y3 · 5@52.5 · 11@55 · 14@57.5 · 30dk",
+"bt_net_gun": 13.8,
+"bt_test_gun": 6.1,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+9,
+14,
+0
+],
+"tf": 30,
+"ad": "AMD Y3 · 5@52.5 · 9@55 · 14@57.5 · 30dk",
+"bt_net_gun": 13.8,
+"bt_test_gun": 6.1,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+9,
+11,
+0
+],
+"tf": 30,
+"ad": "AMD Y3 · 5@52.5 · 9@55 · 11@57.5 · 30dk",
+"bt_net_gun": 10.6,
+"bt_test_gun": 5.9,
+"bt_n": 18
+}
+],
+"PLTR": [
+{
+"yontem": "tek",
+"cfg": [
+4
+],
+"tf": 45,
+"ad": "PLTR Tek · RSI 4 · 55/45 · 45dk",
+"bt_net_gun": 4.4,
+"bt_test_gun": 8.5,
+"bt_n": 36
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 60,
+"ad": "PLTR Tek · RSI 2 · 55/45 · 60dk",
+"bt_net_gun": 4.3,
+"bt_test_gun": 9.2,
+"bt_n": 34
+},
+{
+"yontem": "tek",
+"cfg": [
+8
+],
+"tf": 30,
+"ad": "PLTR Tek · RSI 8 · 55/45 · 30dk",
+"bt_net_gun": 3.7,
+"bt_test_gun": 9.2,
+"bt_n": 35
+},
+{
+"yontem": "m1",
+"cfg": [
+7,
+14,
+21
+],
+"tf": 30,
+"ad": "PLTR Y1 · Aday 7 · Radar 14 · Onay 21 · 30dk",
+"bt_net_gun": 13.2,
+"bt_test_gun": 9.1,
+"bt_n": 20
+},
+{
+"yontem": "m1",
+"cfg": [
+11,
+14,
+21
+],
+"tf": 30,
+"ad": "PLTR Y1 · Aday 11 · Radar 14 · Onay 21 · 30dk",
+"bt_net_gun": 8.6,
+"bt_test_gun": 9.9,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+7,
+14,
+18
+],
+"tf": 30,
+"ad": "PLTR Y1 · Aday 7 · Radar 14 · Onay 18 · 30dk",
+"bt_net_gun": 8.5,
+"bt_test_gun": 6.7,
+"bt_n": 23
+},
+{
+"yontem": "m2",
+"cfg": [
+15,
+52.5,
+55,
+57.5
+],
+"tf": 30,
+"ad": "PLTR Y2 · RSI 15 · Aday 52.5 · Onay 57.5 · 30dk",
+"bt_net_gun": 10.4,
+"bt_test_gun": 5.7,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+15,
+50,
+52.5,
+57.5
+],
+"tf": 30,
+"ad": "PLTR Y2 · RSI 15 · Aday 50 · Onay 57.5 · 30dk",
+"bt_net_gun": 9.3,
+"bt_test_gun": 5.7,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+4,
+57.5,
+62.5,
+70
+],
+"tf": 45,
+"ad": "PLTR Y2 · RSI 4 · Aday 57.5 · Onay 70 · 45dk",
+"bt_net_gun": 6.0,
+"bt_test_gun": 8.3,
+"bt_n": 18
+},
+{
+"yontem": "m3",
+"cfg": [
+7,
+9,
+11,
+0
+],
+"tf": 30,
+"ad": "PLTR Y3 · 7@52.5 · 9@55 · 11@57.5 · 30dk",
+"bt_net_gun": 7.7,
+"bt_test_gun": 6.4,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+7,
+11,
+14,
+0
+],
+"tf": 30,
+"ad": "PLTR Y3 · 7@52.5 · 11@55 · 14@57.5 · 30dk",
+"bt_net_gun": 9.6,
+"bt_test_gun": 5.5,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+7,
+9,
+14,
+0
+],
+"tf": 30,
+"ad": "PLTR Y3 · 7@52.5 · 9@55 · 14@57.5 · 30dk",
+"bt_net_gun": 9.6,
+"bt_test_gun": 5.5,
+"bt_n": 16
+}
+],
+"COIN": [
+{
+"yontem": "tek",
+"cfg": [
+8
+],
+"tf": 30,
+"ad": "COIN Tek · RSI 8 · 55/45 · 30dk",
+"bt_net_gun": 25.2,
+"bt_test_gun": 12.8,
+"bt_n": 29
+},
+{
+"yontem": "tek",
+"cfg": [
+7
+],
+"tf": 30,
+"ad": "COIN Tek · RSI 7 · 55/45 · 30dk",
+"bt_net_gun": 19.3,
+"bt_test_gun": 12.8,
+"bt_n": 27
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 60,
+"ad": "COIN Tek · RSI 2 · 55/45 · 60dk",
+"bt_net_gun": 10.6,
+"bt_test_gun": 9.9,
+"bt_n": 36
+},
+{
+"yontem": "m1",
+"cfg": [
+7,
+21,
+25
+],
+"tf": 30,
+"ad": "COIN Y1 · Aday 7 · Radar 21 · Onay 25 · 30dk",
+"bt_net_gun": 12.9,
+"bt_test_gun": 12.2,
+"bt_n": 15
+},
+{
+"yontem": "m1",
+"cfg": [
+7,
+18,
+25
+],
+"tf": 30,
+"ad": "COIN Y1 · Aday 7 · Radar 18 · Onay 25 · 30dk",
+"bt_net_gun": 12.9,
+"bt_test_gun": 12.2,
+"bt_n": 15
+},
+{
+"yontem": "m1",
+"cfg": [
+7,
+11,
+25
+],
+"tf": 30,
+"ad": "COIN Y1 · Aday 7 · Radar 11 · Onay 25 · 30dk",
+"bt_net_gun": 11.6,
+"bt_test_gun": 12.2,
+"bt_n": 16
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+55,
+57.5,
+60
+],
+"tf": 30,
+"ad": "COIN Y2 · RSI 3 · Aday 55 · Onay 60 · 30dk",
+"bt_net_gun": 15.2,
+"bt_test_gun": 14.6,
+"bt_n": 59
+},
+{
+"yontem": "m2",
+"cfg": [
+7,
+50,
+52.5,
+55
+],
+"tf": 30,
+"ad": "COIN Y2 · RSI 7 · Aday 50 · Onay 55 · 30dk",
+"bt_net_gun": 25.4,
+"bt_test_gun": 14.0,
+"bt_n": 24
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+55,
+57.5,
+62.5
+],
+"tf": 30,
+"ad": "COIN Y2 · RSI 3 · Aday 55 · Onay 62.5 · 30dk",
+"bt_net_gun": 15.2,
+"bt_test_gun": 13.6,
+"bt_n": 52
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+7,
+9,
+0
+],
+"tf": 30,
+"ad": "COIN Y3 · 5@52.5 · 7@55 · 9@57.5 · 30dk",
+"bt_net_gun": 18.5,
+"bt_test_gun": 7.4,
+"bt_n": 29
+},
+{
+"yontem": "m3",
+"cfg": [
+7,
+9,
+30,
+0
+],
+"tf": 30,
+"ad": "COIN Y3 · 7@52.5 · 9@55 · 30@57.5 · 30dk",
+"bt_net_gun": 7.6,
+"bt_test_gun": 9.4,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+7,
+9,
+0
+],
+"tf": 45,
+"ad": "COIN Y3 · 3@52.5 · 7@55 · 9@57.5 · 45dk",
+"bt_net_gun": 13.1,
+"bt_test_gun": 5.6,
+"bt_n": 19
+}
+],
+"MSTR": [
+{
+"yontem": "tek",
+"cfg": [
+6
+],
+"tf": 30,
+"ad": "MSTR Tek · RSI 6 · 55/45 · 30dk",
+"bt_net_gun": 9.2,
+"bt_test_gun": 13.1,
+"bt_n": 25
+},
+{
+"yontem": "tek",
+"cfg": [
+4
+],
+"tf": 30,
+"ad": "MSTR Tek · RSI 4 · 55/45 · 30dk",
+"bt_net_gun": 9.3,
+"bt_test_gun": 18.2,
+"bt_n": 39
+},
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 45,
+"ad": "MSTR Tek · RSI 3 · 55/45 · 45dk",
+"bt_net_gun": 4.2,
+"bt_test_gun": 6.2,
+"bt_n": 35
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+7,
+14
+],
+"tf": 30,
+"ad": "MSTR Y1 · Aday 5 · Radar 7 · Onay 14 · 30dk",
+"bt_net_gun": 4.5,
+"bt_test_gun": 3.2,
+"bt_n": 18
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+9,
+14
+],
+"tf": 30,
+"ad": "MSTR Y1 · Aday 5 · Radar 9 · Onay 14 · 30dk",
+"bt_net_gun": 4.3,
+"bt_test_gun": 2.5,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+11,
+14
+],
+"tf": 30,
+"ad": "MSTR Y1 · Aday 5 · Radar 11 · Onay 14 · 30dk",
+"bt_net_gun": 4.3,
+"bt_test_gun": 2.5,
+"bt_n": 17
+},
+{
+"yontem": "m2",
+"cfg": [
+5,
+52.5,
+55,
+57.5
+],
+"tf": 30,
+"ad": "MSTR Y2 · RSI 5 · Aday 52.5 · Onay 57.5 · 30dk",
+"bt_net_gun": 12.1,
+"bt_test_gun": 8.8,
+"bt_n": 30
+},
+{
+"yontem": "m2",
+"cfg": [
+5,
+50,
+52.5,
+57.5
+],
+"tf": 30,
+"ad": "MSTR Y2 · RSI 5 · Aday 50 · Onay 57.5 · 30dk",
+"bt_net_gun": 10.5,
+"bt_test_gun": 5.5,
+"bt_n": 29
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+55,
+57.5,
+62.5
+],
+"tf": 30,
+"ad": "MSTR Y2 · RSI 3 · Aday 55 · Onay 62.5 · 30dk",
+"bt_net_gun": 11.7,
+"bt_test_gun": 23.7,
+"bt_n": 58
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+0
+],
+"tf": 30,
+"ad": "MSTR Y3 · 3@52.5 · 5@55 · 7@57.5 · 30dk",
+"bt_net_gun": 3.9,
+"bt_test_gun": 3.9,
+"bt_n": 24
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+9,
+21,
+0
+],
+"tf": 30,
+"ad": "MSTR Y3 · 5@52.5 · 9@55 · 21@57.5 · 30dk",
+"bt_net_gun": 6.5,
+"bt_test_gun": 3.8,
+"bt_n": 18
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+18,
+21,
+0
+],
+"tf": 30,
+"ad": "MSTR Y3 · 5@52.5 · 18@55 · 21@57.5 · 30dk",
+"bt_net_gun": 6.5,
+"bt_test_gun": 3.8,
+"bt_n": 18
+}
+],
+"SNDK": [
+{
+"yontem": "tek",
+"cfg": [
+9
+],
+"tf": 30,
+"ad": "SNDK Tek · RSI 9 · 55/45 · 30dk",
+"bt_net_gun": 19.4,
+"bt_test_gun": 23.2,
+"bt_n": 18
+},
+{
+"yontem": "tek",
+"cfg": [
+7
+],
+"tf": 30,
+"ad": "SNDK Tek · RSI 7 · 55/45 · 30dk",
+"bt_net_gun": 95.4,
+"bt_test_gun": 11.3,
+"bt_n": 23
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 45,
+"ad": "SNDK Tek · RSI 2 · 55/45 · 45dk",
+"bt_net_gun": 16.4,
+"bt_test_gun": 43.6,
+"bt_n": 38
+},
+{
+"yontem": "m1",
+"cfg": [
+9,
+11,
+14
+],
+"tf": 30,
+"ad": "SNDK Y1 · Aday 9 · Radar 11 · Onay 14 · 30dk",
+"bt_net_gun": 38.7,
+"bt_test_gun": 31.0,
+"bt_n": 15
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+7
+],
+"tf": 30,
+"ad": "SNDK Y1 · Aday 3 · Radar 5 · Onay 7 · 30dk",
+"bt_net_gun": 69.4,
+"bt_test_gun": 25.4,
+"bt_n": 36
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+7,
+30
+],
+"tf": 30,
+"ad": "SNDK Y1 · Aday 3 · Radar 7 · Onay 30 · 30dk",
+"bt_net_gun": 82.8,
+"bt_test_gun": 19.0,
+"bt_n": 20
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+52.5,
+55,
+57.5
+],
+"tf": 45,
+"ad": "SNDK Y2 · RSI 2 · Aday 52.5 · Onay 57.5 · 45dk",
+"bt_net_gun": 46.2,
+"bt_test_gun": 44.8,
+"bt_n": 43
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+52.5,
+55,
+60
+],
+"tf": 45,
+"ad": "SNDK Y2 · RSI 2 · Aday 52.5 · Onay 60 · 45dk",
+"bt_net_gun": 55.7,
+"bt_test_gun": 44.6,
+"bt_n": 50
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+50,
+55,
+60
+],
+"tf": 45,
+"ad": "SNDK Y2 · RSI 2 · Aday 50 · Onay 60 · 45dk",
+"bt_net_gun": 48.3,
+"bt_test_gun": 36.7,
+"bt_n": 50
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+21,
+35,
+0
+],
+"tf": 30,
+"ad": "SNDK Y3 · 3@52.5 · 21@55 · 35@57.5 · 30dk",
+"bt_net_gun": 83.3,
+"bt_test_gun": 33.2,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+18,
+35,
+0
+],
+"tf": 30,
+"ad": "SNDK Y3 · 3@52.5 · 18@55 · 35@57.5 · 30dk",
+"bt_net_gun": 87.1,
+"bt_test_gun": 33.2,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+11,
+35,
+0
+],
+"tf": 30,
+"ad": "SNDK Y3 · 3@52.5 · 11@55 · 35@57.5 · 30dk",
+"bt_net_gun": 86.4,
+"bt_test_gun": 31.0,
+"bt_n": 16
+}
+],
+"TSM": [
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 30,
+"ad": "TSM Tek · RSI 2 · 55/45 · 30dk",
+"bt_net_gun": 33.3,
+"bt_test_gun": 10.3,
+"bt_n": 82
+},
+{
+"yontem": "tek",
+"cfg": [
+5
+],
+"tf": 30,
+"ad": "TSM Tek · RSI 5 · 55/45 · 30dk",
+"bt_net_gun": 11.4,
+"bt_test_gun": 8.6,
+"bt_n": 27
+},
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 30,
+"ad": "TSM Tek · RSI 3 · 55/45 · 30dk",
+"bt_net_gun": 10.5,
+"bt_test_gun": 14.3,
+"bt_n": 53
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+7,
+18
+],
+"tf": 30,
+"ad": "TSM Y1 · Aday 3 · Radar 7 · Onay 18 · 30dk",
+"bt_net_gun": 15.0,
+"bt_test_gun": 13.3,
+"bt_n": 22
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+18
+],
+"tf": 30,
+"ad": "TSM Y1 · Aday 3 · Radar 5 · Onay 18 · 30dk",
+"bt_net_gun": 14.3,
+"bt_test_gun": 11.3,
+"bt_n": 23
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+21
+],
+"tf": 30,
+"ad": "TSM Y1 · Aday 3 · Radar 5 · Onay 21 · 30dk",
+"bt_net_gun": 10.6,
+"bt_test_gun": 11.3,
+"bt_n": 26
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+57.5,
+62.5,
+70
+],
+"tf": 30,
+"ad": "TSM Y2 · RSI 3 · Aday 57.5 · Onay 70 · 30dk",
+"bt_net_gun": 34.5,
+"bt_test_gun": 29.0,
+"bt_n": 42
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+60,
+62.5,
+70
+],
+"tf": 30,
+"ad": "TSM Y2 · RSI 3 · Aday 60 · Onay 70 · 30dk",
+"bt_net_gun": 33.9,
+"bt_test_gun": 27.7,
+"bt_n": 43
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+52.5,
+60,
+70
+],
+"tf": 30,
+"ad": "TSM Y2 · RSI 3 · Aday 52.5 · Onay 70 · 30dk",
+"bt_net_gun": 30.5,
+"bt_test_gun": 25.1,
+"bt_n": 42
+},
+{
+"yontem": "m3",
+"cfg": [
+5,
+7,
+21,
+1
+],
+"tf": 30,
+"ad": "TSM Y3 · 5@52.5 · 7@55 · 21@60 · 30dk",
+"bt_net_gun": 20.8,
+"bt_test_gun": 17.2,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+9,
+21,
+2
+],
+"tf": 30,
+"ad": "TSM Y3 · 3@50 · 9@55 · 21@60 · 30dk",
+"bt_net_gun": 27.8,
+"bt_test_gun": 14.8,
+"bt_n": 18
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+21,
+2
+],
+"tf": 30,
+"ad": "TSM Y3 · 3@50 · 5@55 · 21@60 · 30dk",
+"bt_net_gun": 26.9,
+"bt_test_gun": 14.8,
+"bt_n": 16
+}
+],
+"UNG": [
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 45,
+"ad": "UNG Tek · RSI 3 · 55/45 · 45dk",
+"bt_net_gun": -0.5,
+"bt_test_gun": 0.2,
+"bt_n": 16
+},
+{
+"yontem": "tek",
+"cfg": [
+11
+],
+"tf": 30,
+"ad": "UNG Tek · RSI 11 · 55/45 · 30dk",
+"bt_net_gun": -0.9,
+"bt_test_gun": -1.0,
+"bt_n": 17
+},
+{
+"yontem": "tek",
+"cfg": [
+6
+],
+"tf": 30,
+"ad": "UNG Tek · RSI 6 · 55/45 · 30dk",
+"bt_net_gun": -0.9,
+"bt_test_gun": -1.0,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+11,
+14
+],
+"tf": 30,
+"ad": "UNG Y1 · Aday 3 · Radar 11 · Onay 14 · 30dk",
+"bt_net_gun": -0.5,
+"bt_test_gun": -0.6,
+"bt_n": 20
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+14
+],
+"tf": 30,
+"ad": "UNG Y1 · Aday 3 · Radar 5 · Onay 14 · 30dk",
+"bt_net_gun": -0.5,
+"bt_test_gun": -0.6,
+"bt_n": 20
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+7,
+14
+],
+"tf": 30,
+"ad": "UNG Y1 · Aday 3 · Radar 7 · Onay 14 · 30dk",
+"bt_net_gun": -0.5,
+"bt_test_gun": -0.6,
+"bt_n": 20
+},
+{
+"yontem": "m2",
+"cfg": [
+6,
+52.5,
+55,
+57.5
+],
+"tf": 30,
+"ad": "UNG Y2 · RSI 6 · Aday 52.5 · Onay 57.5 · 30dk",
+"bt_net_gun": -0.5,
+"bt_test_gun": -0.4,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+60,
+62.5,
+65
+],
+"tf": 60,
+"ad": "UNG Y2 · RSI 2 · Aday 60 · Onay 65 · 60dk",
+"bt_net_gun": -0.4,
+"bt_test_gun": 0.0,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+5,
+55,
+57.5,
+60
+],
+"tf": 45,
+"ad": "UNG Y2 · RSI 5 · Aday 55 · Onay 60 · 45dk",
+"bt_net_gun": -0.6,
+"bt_test_gun": -0.7,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+0
+],
+"tf": 30,
+"ad": "UNG Y3 · 3@52.5 · 5@55 · 7@57.5 · 30dk",
+"bt_net_gun": -0.3,
+"bt_test_gun": -0.1,
+"bt_n": 20
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+9,
+11,
+0
+],
+"tf": 30,
+"ad": "UNG Y3 · 3@52.5 · 9@55 · 11@57.5 · 30dk",
+"bt_net_gun": -0.4,
+"bt_test_gun": -0.6,
+"bt_n": 18
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+11,
+0
+],
+"tf": 30,
+"ad": "UNG Y3 · 3@52.5 · 5@55 · 11@57.5 · 30dk",
+"bt_net_gun": -0.4,
+"bt_test_gun": -0.6,
+"bt_n": 18
+}
+],
+"GLD": [
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 30,
+"ad": "GLD Tek · RSI 3 · 55/45 · 30dk",
+"bt_net_gun": 8.1,
+"bt_test_gun": 21.2,
+"bt_n": 54
+},
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 45,
+"ad": "GLD Tek · RSI 3 · 55/45 · 45dk",
+"bt_net_gun": 10.2,
+"bt_test_gun": 27.2,
+"bt_n": 31
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 60,
+"ad": "GLD Tek · RSI 2 · 55/45 · 60dk",
+"bt_net_gun": 9.1,
+"bt_test_gun": 26.2,
+"bt_n": 32
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+21,
+40
+],
+"tf": 45,
+"ad": "GLD Y1 · Aday 3 · Radar 21 · Onay 40 · 45dk",
+"bt_net_gun": 5.8,
+"bt_test_gun": 6.1,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+18,
+40
+],
+"tf": 45,
+"ad": "GLD Y1 · Aday 3 · Radar 18 · Onay 40 · 45dk",
+"bt_net_gun": 5.8,
+"bt_test_gun": 6.1,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+14,
+35
+],
+"tf": 45,
+"ad": "GLD Y1 · Aday 3 · Radar 14 · Onay 35 · 45dk",
+"bt_net_gun": 4.6,
+"bt_test_gun": 5.0,
+"bt_n": 18
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+62.5,
+65,
+70
+],
+"tf": 45,
+"ad": "GLD Y2 · RSI 3 · Aday 62.5 · Onay 70 · 45dk",
+"bt_net_gun": 9.9,
+"bt_test_gun": 15.1,
+"bt_n": 25
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+55,
+60,
+70
+],
+"tf": 45,
+"ad": "GLD Y2 · RSI 3 · Aday 55 · Onay 70 · 45dk",
+"bt_net_gun": 8.9,
+"bt_test_gun": 14.7,
+"bt_n": 24
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+60,
+62.5,
+65
+],
+"tf": 45,
+"ad": "GLD Y2 · RSI 2 · Aday 60 · Onay 65 · 45dk",
+"bt_net_gun": 9.2,
+"bt_test_gun": 16.1,
+"bt_n": 37
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+1
+],
+"tf": 30,
+"ad": "GLD Y3 · 3@52.5 · 5@55 · 7@60 · 30dk",
+"bt_net_gun": 9.0,
+"bt_test_gun": 17.4,
+"bt_n": 30
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+7,
+9,
+1
+],
+"tf": 30,
+"ad": "GLD Y3 · 3@52.5 · 7@55 · 9@60 · 30dk",
+"bt_net_gun": 5.2,
+"bt_test_gun": 10.7,
+"bt_n": 22
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+9,
+1
+],
+"tf": 30,
+"ad": "GLD Y3 · 3@52.5 · 5@55 · 9@60 · 30dk",
+"bt_net_gun": 5.2,
+"bt_test_gun": 10.7,
+"bt_n": 22
+}
+],
+"SLV": [
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 60,
+"ad": "SLV Tek · RSI 2 · 55/45 · 60dk",
+"bt_net_gun": 1.2,
+"bt_test_gun": 3.6,
+"bt_n": 35
+},
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 60,
+"ad": "SLV Tek · RSI 3 · 55/45 · 60dk",
+"bt_net_gun": 0.0,
+"bt_test_gun": -0.5,
+"bt_n": 16
+},
+{
+"yontem": "tek",
+"cfg": [
+2
+],
+"tf": 90,
+"ad": "SLV Tek · RSI 2 · 55/45 · 90dk",
+"bt_net_gun": -0.6,
+"bt_test_gun": -0.3,
+"bt_n": 17
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+35,
+50
+],
+"tf": 30,
+"ad": "SLV Y1 · Aday 3 · Radar 35 · Onay 50 · 30dk",
+"bt_net_gun": -0.2,
+"bt_test_gun": -0.8,
+"bt_n": 16
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+25,
+50
+],
+"tf": 30,
+"ad": "SLV Y1 · Aday 3 · Radar 25 · Onay 50 · 30dk",
+"bt_net_gun": -1.1,
+"bt_test_gun": -0.8,
+"bt_n": 15
+},
+{
+"yontem": "m1",
+"cfg": [
+5,
+11,
+14
+],
+"tf": 30,
+"ad": "SLV Y1 · Aday 5 · Radar 11 · Onay 14 · 30dk",
+"bt_net_gun": -1.6,
+"bt_test_gun": -1.3,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+62.5,
+65,
+70
+],
+"tf": 30,
+"ad": "SLV Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30dk",
+"bt_net_gun": 1.0,
+"bt_test_gun": 0.8,
+"bt_n": 42
+},
+{
+"yontem": "m2",
+"cfg": [
+4,
+55,
+57.5,
+60
+],
+"tf": 45,
+"ad": "SLV Y2 · RSI 4 · Aday 55 · Onay 60 · 45dk",
+"bt_net_gun": 1.1,
+"bt_test_gun": 1.8,
+"bt_n": 22
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+60,
+62.5,
+70
+],
+"tf": 30,
+"ad": "SLV Y2 · RSI 3 · Aday 60 · Onay 70 · 30dk",
+"bt_net_gun": 1.2,
+"bt_test_gun": 0.7,
+"bt_n": 41
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+14,
+1
+],
+"tf": 30,
+"ad": "SLV Y3 · 3@52.5 · 5@55 · 14@60 · 30dk",
+"bt_net_gun": 0.9,
+"bt_test_gun": 1.5,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+9,
+14,
+1
+],
+"tf": 30,
+"ad": "SLV Y3 · 3@52.5 · 9@55 · 14@60 · 30dk",
+"bt_net_gun": 0.9,
+"bt_test_gun": 1.5,
+"bt_n": 15
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+11,
+14,
+1
+],
+"tf": 30,
+"ad": "SLV Y3 · 3@52.5 · 11@55 · 14@60 · 30dk",
+"bt_net_gun": 0.9,
+"bt_test_gun": 1.5,
+"bt_n": 15
+}
+],
+"FCX": [
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 30,
+"ad": "FCX Tek · RSI 3 · 55/45 · 30dk",
+"bt_net_gun": -0.8,
+"bt_test_gun": -1.2,
+"bt_n": 26
+},
+{
+"yontem": "tek",
+"cfg": [
+7
+],
+"tf": 30,
+"ad": "FCX Tek · RSI 7 · 55/45 · 30dk",
+"bt_net_gun": -1.0,
+"bt_test_gun": -0.4,
+"bt_n": 15
+},
+{
+"yontem": "tek",
+"cfg": [
+3
+],
+"tf": 45,
+"ad": "FCX Tek · RSI 3 · 55/45 · 45dk",
+"bt_net_gun": -1.1,
+"bt_test_gun": -1.3,
+"bt_n": 25
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+5,
+7
+],
+"tf": 30,
+"ad": "FCX Y1 · Aday 3 · Radar 5 · Onay 7 · 30dk",
+"bt_net_gun": 0.1,
+"bt_test_gun": 0.0,
+"bt_n": 19
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+9,
+11
+],
+"tf": 30,
+"ad": "FCX Y1 · Aday 3 · Radar 9 · Onay 11 · 30dk",
+"bt_net_gun": -0.3,
+"bt_test_gun": 0.2,
+"bt_n": 15
+},
+{
+"yontem": "m1",
+"cfg": [
+3,
+7,
+11
+],
+"tf": 30,
+"ad": "FCX Y1 · Aday 3 · Radar 7 · Onay 11 · 30dk",
+"bt_net_gun": -0.4,
+"bt_test_gun": 0.2,
+"bt_n": 15
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+50,
+52.5,
+57.5
+],
+"tf": 30,
+"ad": "FCX Y2 · RSI 3 · Aday 50 · Onay 57.5 · 30dk",
+"bt_net_gun": 3.0,
+"bt_test_gun": 5.8,
+"bt_n": 22
+},
+{
+"yontem": "m2",
+"cfg": [
+2,
+52.5,
+60,
+70
+],
+"tf": 45,
+"ad": "FCX Y2 · RSI 2 · Aday 52.5 · Onay 70 · 45dk",
+"bt_net_gun": 1.4,
+"bt_test_gun": 1.7,
+"bt_n": 28
+},
+{
+"yontem": "m2",
+"cfg": [
+3,
+52.5,
+55,
+57.5
+],
+"tf": 30,
+"ad": "FCX Y2 · RSI 3 · Aday 52.5 · Onay 57.5 · 30dk",
+"bt_net_gun": 2.8,
+"bt_test_gun": 5.9,
+"bt_n": 25
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+9,
+0
+],
+"tf": 30,
+"ad": "FCX Y3 · 3@52.5 · 5@55 · 9@57.5 · 30dk",
+"bt_net_gun": -1.6,
+"bt_test_gun": -1.6,
+"bt_n": 16
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+7,
+9,
+0
+],
+"tf": 30,
+"ad": "FCX Y3 · 3@52.5 · 7@55 · 9@57.5 · 30dk",
+"bt_net_gun": -1.6,
+"bt_test_gun": -1.6,
+"bt_n": 17
+},
+{
+"yontem": "m3",
+"cfg": [
+3,
+5,
+7,
+2
+],
+"tf": 30,
+"ad": "FCX Y3 · 3@50 · 5@55 · 7@60 · 30dk",
+"bt_net_gun": -1.1,
+"bt_test_gun": -2.1,
+"bt_n": 15
+}
+]
+}

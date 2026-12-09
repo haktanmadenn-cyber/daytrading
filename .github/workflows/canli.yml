@@ -1,0 +1,76 @@
+name: Tunel canli gozlem
+
+on:
+  schedule:
+    - cron: "*/15 13-21 * * 1-5"   # piyasa saatleri (UTC); bot NY saatine gore kendisi kontrol eder
+    - cron: "35 22 * * 1-5"        # gun sonu son calisma
+  workflow_dispatch:
+    inputs:
+      zorla:
+        description: "Saat kontrolunu atla (test)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tunel-canli
+  cancel-in-progress: false
+
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Saat kontrolu (New York)
+        id: z
+        run: |
+          HM=$(TZ=America/New_York date +%H%M); GUN=$(TZ=America/New_York date +%u)
+          echo "NY saat $HM, gun $GUN"
+          if [ "${{ inputs.zorla }}" = "true" ] || { [ "$GUN" -le 5 ] && [ "$HM" -ge 1000 ] && [ "$HM" -le 1800 ]; }; then
+            echo "calis=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "calis=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "d=$(TZ=America/New_York date +%Y%m%d)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.z.outputs.calis == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.z.outputs.calis == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+
+      - name: Paketler
+        if: steps.z.outputs.calis == 'true'
+        run: pip install -r bot/requirements.txt
+
+      - name: Veri onbellegi
+        if: steps.z.outputs.calis == 'true'
+        uses: actions/cache@v4
+        with:
+          path: bot/veri_onbellek
+          key: onbellek-${{ steps.z.outputs.d }}
+          restore-keys: onbellek-
+
+      - name: Bot
+        if: steps.z.outputs.calis == 'true'
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python bot/canli.py
+
+      - name: Sonuclari kaydet
+        if: steps.z.outputs.calis == 'true'
+        run: |
+          git config user.name "tunel-bot"
+          git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/veri
+          if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
+          git commit -m "Canli veri $(TZ=America/New_York date +'%Y-%m-%d %H:%M') NY"
+          git pull --rebase origin main
+          git push

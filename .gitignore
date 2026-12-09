@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+bot/veri_onbellek/
+# anahtar dosyalari asla yuklenmesin
+bot/*.txt
+!bot/requirements.txt
+*.key
+.env
