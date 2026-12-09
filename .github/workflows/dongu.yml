@@ -1,0 +1,79 @@
+name: Tunel dongu (15 dk)
+
+# Kendi kendini surduren dongu: tek bir is icinde 15 dakikada bir botu calistirir,
+# ~5,5 saat dolunca bir sonraki isi kendisi baslatir. GitHub zamanlayicisina bagli degil.
+# Zamanlayici (cron) sadece yedek: zincir koparsa gunde birkac kez yeniden baslatmayi dener.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 1,7,13,19 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tunel-dongu
+  cancel-in-progress: false
+
+jobs:
+  dongu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+
+      - name: Paketler
+        run: pip install -r bot/requirements.txt
+
+      - name: Veri onbellegi
+        uses: actions/cache@v4
+        with:
+          path: bot/veri_onbellek
+          key: onbellek2-dongu-${{ github.run_id }}
+          restore-keys: onbellek2-
+
+      - name: Dongu
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          git config user.name "tunel-bot"
+          git config user.email "tunel-bot@users.noreply.github.com"
+          BASLA=$(date +%s)
+          SINIR=$((320 * 60))            # 5 saat 20 dk sonra yeni ise devret
+          while true; do
+            HM=$(TZ=America/New_York date +%H%M); GUN=$(TZ=America/New_York date +%u)
+            if [ "$GUN" -le 5 ] && [ "10#$HM" -ge 1000 ] && [ "10#$HM" -le 1800 ]; then
+              echo "== NY $HM: bot calisiyor"
+              git pull -q --rebase origin main || true
+              python bot/canli.py || echo "bot hata verdi, dongu devam"
+              git add docs/veri
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Canli veri $(TZ=America/New_York date +'%Y-%m-%d %H:%M') NY"
+                for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
+              fi
+              BEKLE=900
+            else
+              echo "== NY $HM: piyasa saati disi"
+              BEKLE=1800
+            fi
+            GECEN=$(( $(date +%s) - BASLA ))
+            if [ $((GECEN + BEKLE)) -ge $SINIR ]; then break; fi
+            # bir sonraki 15 dakikalik dilime hizala
+            SIMDI=$(date +%s); BEKLE=$(( BEKLE - SIMDI % BEKLE + 30 ))
+            sleep $BEKLE
+          done
+
+      - name: Sonraki isi baslat
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/dongu.yml/dispatches" -f ref=main
