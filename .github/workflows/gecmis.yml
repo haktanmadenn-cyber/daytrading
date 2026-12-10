@@ -6,19 +6,38 @@ on:
       gun:
         description: "Kac islem gunu geriye (90 takvim gunu ~ 64)"
         default: "64"
+      semboller:
+        description: "Virgulle semboller (bos = adaylar.json'daki hepsi)"
+        default: ""
 
 permissions:
   contents: write
 
 jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          s = "${{ inputs.semboller }}".strip()
+          L = [x.strip() for x in s.split(",") if x.strip()] if s else list(json.load(open("bot/adaylar.json")))
+          print("liste=" + json.dumps(L))
+          PY
+
   parca:
+    needs: hazirla
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 2          # Alpaca ucretsiz plan: dakikada ~200 istek
       matrix:
-        sembol: [QQQ, SPY, NVDA, TSLA, AAPL, AMZN, META, MSFT, GOOGL, AMD, PLTR, COIN, MSTR, SNDK, TSM, UNG, GLD, SLV, FCX]
+        sembol: ${{ fromJSON(needs.hazirla.outputs.liste) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

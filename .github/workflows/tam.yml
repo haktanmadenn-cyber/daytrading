@@ -1,0 +1,128 @@
+name: Tam tarama (17.776 strateji)
+
+# gecmis: son N islem gunu (bir kez) · gunluk: bugun (dongu kapanistan sonra kendisi baslatir)
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "gecmis ya da gunluk"
+        type: choice
+        options: [gunluk, gecmis]
+        default: gunluk
+      gun:
+        description: "gecmis modunda kac islem gunu"
+        default: "64"
+      semboller:
+        description: "Virgulle semboller"
+        default: "QQQ,SPY,NVDA,TSLA,AAPL,AMZN,META,MSFT,GOOGL,AMD,PLTR,COIN,MSTR,SNDK,TSM,UNG,GLD,SLV,FCX,MU,AVGO,IWM,TQQQ"
+      aday:
+        description: "Aday listesi cikarilacak (canli bota eklenecek) yeni semboller"
+        default: "MU,AVGO,IWM,TQQQ"
+
+permissions:
+  contents: write
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: echo "liste=$(echo '${{ inputs.semboller }}' | python3 -c 'import sys,json;print(json.dumps([s.strip() for s in sys.stdin.read().split(",") if s.strip()]))')" >> "$GITHUB_OUTPUT"
+
+  tara:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        sembol: ${{ fromJSON(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - name: Tara
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          EK=""
+          if [ "${{ inputs.mod }}" = "gunluk" ]; then EK="--bugun"; fi
+          if [ "${{ inputs.mod }}" = "gecmis" ]; then
+            case ",${{ inputs.aday }}," in *",${{ matrix.sembol }},"*) EK="$EK --aday";; esac
+          fi
+          python bot/tam.py --sembol ${{ matrix.sembol }} --gun ${{ inputs.gun }} --cikti tam $EK
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tam-${{ matrix.sembol }}
+          path: tam/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  birlestir:
+    needs: tara
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ana
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r ana/bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tam-*
+          path: gelen
+          merge-multiple: true
+      - name: Veri dalina yaz
+        run: |
+          set -e
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$URL" tam-veri >/dev/null; then
+            git clone -q --depth 1 -b tam-veri "$URL" veri
+          else
+            mkdir veri && cd veri && git init -q -b tam-veri && git remote add origin "$URL" && cd ..
+          fi
+          mkdir -p veri/gecmis veri/gun
+          for f in gelen/*.npz; do
+            [ -e "$f" ] || continue
+            case "$f" in *_gecmis.npz) cp "$f" veri/gecmis/;; *) cp "$f" veri/gun/;; esac
+          done
+          cd veri
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Tam tarama verisi (${{ inputs.mod }}) $(TZ=America/New_York date +%F)"
+          git push -q origin tam-veri
+      - name: Ozet + aday listesi
+        run: |
+          set -e
+          python ana/bot/tam_ozet.py veri ana/docs/tam/ozet.json
+          python - <<'PY'
+          import json, glob, os
+          f = "ana/bot/adaylar.json"
+          A = json.load(open(f, encoding="utf-8"))
+          ek = []
+          for p in glob.glob("gelen/aday_*.json"):
+              for s, L in json.load(open(p, encoding="utf-8")).items():
+                  if s not in A and L:
+                      A[s] = L; ek.append(s)
+          json.dump(A, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print("eklenen semboller:", ek)
+          PY
+      - name: Kaydet
+        run: |
+          cd ana
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/tam bot/adaylar.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Tam tarama ozeti (${{ inputs.mod }}) $(TZ=America/New_York date +'%F %H:%M') NY"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done

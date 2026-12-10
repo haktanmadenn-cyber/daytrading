@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tünel · 17.776 strateji tam tarama</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0f0f);--ink:light-dark(#111,#eceeed);--mut:light-dark(#5f6360,#9aa09d);--line:light-dark(#e6e6e6,#262928);--card:light-dark(#f6f7f6,#161918);--mint:light-dark(#b8f5d0,#163a27);--mintk:light-dark(#0c3a22,#b8f5d0);--up:light-dark(#0a7a3c,#5fe39a);--dn:light-dark(#c0262d,#ff7b7b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(24px,4vw,38px)}h2{font-size:clamp(19px,2.4vw,25px);margin-bottom:6px}h3{font-size:15px;margin:14px 0 6px}
+.band{padding:clamp(16px,3vw,32px) max(4vw,14px);max-width:1240px;margin:0 auto}
+.hero{background:var(--mint);color:var(--mintk)}
+.sec{border-top:1px solid var(--line)}
+.cap{color:var(--mut);font-size:13.5px;margin:0 0 10px;max-width:90ch}
+.kart{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kart div{background:light-dark(rgba(255,255,255,.6),rgba(0,0,0,.25));border-radius:12px;padding:10px 12px;font-size:13px}
+.kart b{display:block;font:700 22px "Space Grotesk",Inter,sans-serif}
+nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px max(4vw,14px);border-bottom:1px solid var(--line);z-index:5}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12.5px}td.l,th.l{text-align:left}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;font-size:13.5px;color:var(--mut)}
+select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
+.fig{width:100%}
+.not{background:var(--card);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:8px 0}
+.yuk{padding:40px;text-align:center;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rozet{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.r-edge{background:light-dark(#c9f2d9,#173d29);color:var(--up)}.r-sans{background:light-dark(#ffe6c2,#3d2c12);color:light-dark(#8a5300,#ffc56b)}
+.r-zar{background:light-dark(#fbd3d5,#3d1719);color:var(--dn)}.r-bel{background:var(--card);color:var(--mut)}
+.mini{display:inline-flex;gap:2px;align-items:flex-end;height:22px;vertical-align:middle}.mini i{display:block;width:7px;border-radius:2px}
+</style></head><body>
+<section class="hero"><div class="band">
+ <h1>Tam tarama · 17.776 strateji</h1>
+ <div id="durum" class="cap" style="color:inherit;opacity:.85;margin-top:6px">Yükleniyor…</div>
+ <div class="kart" id="kartlar"></div>
+ <div class="ctl" style="color:inherit;margin-top:12px">Giriş filtresi: <select id="fS"></select> <a href="../" style="color:inherit">← canlı panel</a></div>
+</div></section>
+<nav><a href="#sans">Edge mi şans mı?</a><a href="#harita">Yöntem × zaman dilimi</a><a href="#vwap">VWAP etkisi</a><a href="#liste">Strateji listesi</a><a href="#nasil">Nasıl okunur</a></nav>
+
+<section class="band" id="sans"><h2>Gerçek edge mi, şans mı?</h2>
+ <p class="cap">Gerçek bir avantaj zamanla kaybolmaz: bir dönemde iyi olan strateji sonraki dönemde de iyi olmalı. Şansla iyi görünenler ise sonraki dönemde ortalamaya döner.</p>
+ <h3>1) Sıra kalıcılığı: bir 10 günlük dönemdeki sıralama sonrakinde de tutuyor mu?</h3>
+ <div id="kalK" class="kart"></div>
+ <div id="hKal" class="fig" style="height:300px"></div>
+ <h3>2) Yürüyen test: önceki 30 günün en iyi 10 stratejisi, hiç görmediği sonraki 10 günde ne yaptı?</h3>
+ <div id="hYur" class="fig" style="height:300px"></div><div id="yurN" class="not"></div>
+ <h3>3) Sınıflar (sembol başına, en az <span id="minN"></span> işlemli stratejiler)</h3>
+ <div class="scroll"><table id="sinifT"></table></div>
+</section>
+
+<section class="band sec" id="harita"><h2>Yöntem × zaman dilimi</h2>
+ <p class="cap">Hücre: o bölgedeki stratejilerin yüzde kaçı kârlı (bütün semboller, en az <span class="minN2"></span> işlem). Geniş yeşil bölge = sağlam bölge; tek yeşil nokta = muhtemelen şans.</p>
+ <div id="hHar" class="fig" style="height:340px"></div>
+</section>
+
+<section class="band sec" id="vwap"><h2>VWAP kuralları stratejilerin çoğunda işe yarıyor mu?</h2>
+ <p class="cap">Her sembolde, filtresiz hali en az <span class="minN2"></span> işlem yapan stratejilerin yüzde kaçında bu filtre toplamı artırdı.</p>
+ <div id="hVw" class="fig" style="height:620px"></div>
+</section>
+
+<section class="band sec" id="liste"><h2>Strateji listesi</h2>
+ <p class="cap">Her sembolün her filtrede t-değerine göre en iyi 60 stratejisi. Dönem çubukları: 10 işlem günlük dönemlerin sonucu (yeşil kâr, kırmızı zarar). Tutarlar her işleme 100 $ prim yatırılmış gibi.</p>
+ <div class="ctl"><select id="lS"></select><select id="lY"><option value="">Tüm yöntemler</option><option>Tek</option><option>Y1</option><option>Y2</option><option>Y3</option></select>
+  <select id="lC"><option value="">Tüm sınıflar</option><option>edge adayı</option><option>şanslı</option><option>belirsiz</option><option>zararlı</option></select>
+  <select id="lO"><option value="t">Sırala: t-değeri</option><option value="top">toplam</option><option value="kt">komşu t</option><option value="dk">kârlı dönem</option></select></div>
+ <div class="mut" id="lBilgi" style="font-size:13px"></div>
+ <div class="scroll" style="max-height:700px;overflow:auto"><table id="lT"></table></div>
+</section>
+
+<section class="band sec" id="nasil"><h2>Nasıl okunur</h2><div class="not">
+<b>t-değeri:</b> günlük getirinin ortalaması ÷ dalgalanması × √gün. 2'nin üstü "tesadüf olma ihtimali düşük" demektir. Ama 17.776 strateji denendiğinde salt şansla bile birkaç tanesi yüksek çıkar: sembol başına beklenen en yüksek şans değeri ≈ <b id="sansT"></b>.<br>
+<b>Komşu t:</b> RSI ayarı bir adım farklı ya da zaman dilimi bir kademe farklı "komşu" stratejilerin ortalama t-değeri. Gerçek bir avantaj genelde komşulara da yayılır; şans tek bir noktada parlar.<br>
+<b>Kârlı dönem:</b> işlem yapılan 10 günlük dönemlerin yüzde kaçı kârlı.<br>
+<b>Sınıflar:</b> <span class="rozet r-edge">edge adayı</span> t ≥ 2,5, kârlı dönem ≥ %70, komşu t ≥ 1 ve en iyi 2 gün toplamın %60'ından azı · <span class="rozet r-sans">şanslı</span> kârlı ama komşuları zayıf, ya da kâr 2 güne dayalı, ya da dönemlerin yarısından azı kârlı · <span class="rozet r-zar">zararlı</span> · <span class="rozet r-bel">belirsiz</span> diğerleri.<br>
+<b>Çıkış:</b> her stratejide temel çıkış (aday çizgisi), zarar stopu ve kâr al yok. <b>Opsiyon:</b> SPY/QQQ 0DTE, diğerleri en yakın vade, ATM; maliyet ±0,02 $ kayma + 0,05 $ komisyon/taraf.<br>
+Geçmiş bir kez dolduruldu; her işlem günü kapanıştan sonra o gün eklenir ve dönemler kendiliğinden uzar.</div></section>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const RG=()=>dark()?[[0,'#c0262d'],[0.5,'#26292a'],[1,'#1fae5b']]:[[0,'#d73a3f'],[0.5,'#f2f2f2'],[1,'#0f9d58']];
+const PL=()=>({paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:css('--ink'),size:12},margin:{l:60,r:16,t:10,b:60}});
+const CF={displayModeBar:false,responsive:true};
+const f$=v=>v==null||isNaN(v)?'—':(v<0?'−':'+')+Math.abs(Math.round(v)).toLocaleString('tr-TR')+' $';
+const fp=v=>v==null||isNaN(v)?'—':'%'+Math.round(v);
+const cl=v=>v==null?'':(v>=0?'up':'dn');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RZ={'edge adayı':'r-edge','şanslı':'r-sans','zararlı':'r-zar','belirsiz':'r-bel','az işlem':'r-bel'};
+let O;
+const F=()=>+$('fS').value;
+function mini(b){const m=Math.max(1,...b.map(Math.abs));return '<span class="mini">'+b.map(v=>`<i title="${f$(v)}" style="height:${Math.max(2,20*Math.abs(v)/m)}px;background:${v>=0?'var(--up)':'var(--dn)'}"></i>`).join('')+'</span>'}
+function kartlar(){const f=F();let ye=0,ed=0,sa=0,za=0,g=0;O.semboller.forEach(s=>{const x=O.sembol[s].f[f];ye+=x.yeter;ed+=x.edge;sa+=x.sansli;za+=x.zararli;g=Math.max(g,O.sembol[s].gun)});
+ const k=O.kalici[f]||{};
+ $('kartlar').innerHTML=[['Strateji × sembol',(O.strateji_sayisi*O.semboller.length).toLocaleString('tr-TR')],['Yeterli işlem yapan',ye.toLocaleString('tr-TR')],['Edge adayı',ed],['Şanslı',sa.toLocaleString('tr-TR')],['Zararlı',za.toLocaleString('tr-TR')],['Sıra kalıcılığı',k.ort==null?'—':k.ort.toFixed(2)]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}
+function sans(){const f=F(),K=O.kalici[f]||{detay:[]};
+ const ort=K.ort;$('kalK').innerHTML=[['Ortalama sıra korelasyonu',ort==null?'—':ort.toFixed(2)],['Yorum',ort==null?'veri az':ort>0.3?'Sıralama kalıcı: edge var':ort>0.1?'Zayıf kalıcılık':'Sıralama tutmuyor: büyük ölçüde şans']].map(([a,b])=>`<div>${a}<b style="font-size:17px">${b}</b></div>`).join('');
+ const by={};K.detay.forEach(([s,b,c])=>{(by[s]=by[s]||[]).push([b,c])});
+ Plotly.react('hKal',Object.entries(by).map(([s,L])=>({x:L.map(z=>`${z[0]}→${z[0]+1}`),y:L.map(z=>z[1]),name:s,mode:'lines+markers',line:{width:1.5}})),{...PL(),yaxis:{title:'sıra korelasyonu',zeroline:true},xaxis:{title:'dönem geçişi',type:'category'},showlegend:true,legend:{font:{size:10}}},CF);
+ const Y=O.yuruyen[f]||[];
+ Plotly.react('hYur',[{type:'bar',name:'Seçilen 10 (geçmişin en iyileri)',x:Y.map(z=>z.donem+'. dönem'),y:Y.map(z=>z.secilen),marker:{color:'#3b8cf0'}},{type:'bar',name:'Bütün stratejilerin ortalaması',x:Y.map(z=>z.donem+'. dönem'),y:Y.map(z=>z.ortalama),marker:{color:'#9aa09d'}}],{...PL(),barmode:'group',yaxis:{title:'strateji başına $ (10 gün)'},legend:{orientation:'h'}},CF);
+ const a=Y.reduce((t,z)=>t+z.secilen,0),b=Y.reduce((t,z)=>t+z.ortalama,0);
+ $('yurN').innerHTML=Y.length?`Seçilenler toplam <b class="${cl(a)}">${f$(a)}</b>, ortalama strateji <b class="${cl(b)}">${f$(b)}</b>. ${a>b*1.2&&a>0?'Geçmişe bakarak seçmek işe yarıyor.':'Geçmişe bakarak seçmek ortalamadan belirgin iyi değil: seçim büyük ölçüde şans.'}`:'Yürüyen test için en az 4 dönem gerekiyor.';
+ $('sinifT').innerHTML='<tr><th class="l">Sembol</th><th>Gün</th><th>Yeterli</th><th>Kârlı %</th><th>Medyan $</th><th>En yüksek t</th><th>Edge adayı</th><th>Şanslı</th><th>Zararlı</th></tr>'+O.semboller.map(s=>{const x=O.sembol[s].f[f];return `<tr><td class="l">${s}</td><td>${O.sembol[s].gun}</td><td>${x.yeter}</td><td>${fp(x.karli_pct)}</td><td class="${cl(x.medyan)}">${f$(x.medyan)}</td><td class="${x.en_t>=O.sans_t_sembol?'up':''}">${x.en_t}</td><td><span class="rozet r-edge">${x.edge}</span></td><td><span class="rozet r-sans">${x.sansli}</span></td><td><span class="rozet r-zar">${x.zararli}</span></td></tr>`}).join('')}
+function harita(){const f=F(),H=O.harita[f]||{},Y=Object.keys(O.yontem),TF=O.tf;
+ Plotly.react('hHar',[{type:'heatmap',x:TF.map(t=>t+' dk'),y:Y.map(y=>O.yontem[y]),z:Y.map(y=>TF.map(t=>(H[y+'|'+t]||[null])[0])),text:Y.map(y=>TF.map(t=>{const v=H[y+'|'+t];return v?`%${Math.round(v[0])}`:''})),texttemplate:'%{text}',zmid:50,zmin:0,zmax:100,colorscale:RG(),xgap:2,ygap:2,hovertemplate:'%{y} · %{x}: kârlı %{z:.0f}%<extra></extra>',colorbar:{title:'kârlı %'}}],{...PL(),yaxis:{autorange:'reversed'}},CF)}
+function vwap(){const FL=O.filtreler.slice(1);
+ Plotly.react('hVw',[{type:'heatmap',x:FL,y:O.semboller,z:O.semboller.map(s=>FL.map((_,j)=>(O.vwap[s]&&O.vwap[s][j+1])?O.vwap[s][j+1].iyilesen:null)),text:O.semboller.map(s=>FL.map((_,j)=>{const v=O.vwap[s]&&O.vwap[s][j+1];return v?`%${Math.round(v.iyilesen)} · ${f$(v.medyan_fark)}`:''})),texttemplate:'%{text}',zmid:50,zmin:0,zmax:100,colorscale:RG(),xgap:2,ygap:2,hovertemplate:'%{y} · %{x}: %{text}<extra></extra>',colorbar:{title:'iyileşen %'}}],{...PL(),yaxis:{autorange:'reversed'},xaxis:{tickangle:-20},margin:{l:60,r:16,t:10,b:110}},CF)}
+function liste(){const f=F(),s=$('lS').value,y=$('lY').value,c=$('lC').value,o=$('lO').value;
+ const ix={t:7,top:4,kt:8,dk:9};
+ let L=O.liste.filter(r=>r[2]===f&&(!s||r[0]===s)&&(!y||O.adlar[r[1]].startsWith(y+' '))&&(!c||r[12]===c));
+ L.sort((a,b)=>(b[ix[o]]??-1e9)-(a[ix[o]]??-1e9));const tot=L.length;L=L.slice(0,400);
+ $('lBilgi').textContent=`${tot} strateji · ilk 400 gösteriliyor`;
+ $('lT').innerHTML='<tr><th class="l">Sembol</th><th class="l">Strateji</th><th>Sınıf</th><th>İşlem</th><th>Toplam</th><th>1 kontrat $</th><th>Kazanma</th><th>t</th><th>Komşu t</th><th>Kârlı dönem</th><th>En iyi 2 gün</th><th>Max düşüş</th><th class="l">10 günlük dönemler</th></tr>'+
+  L.map(r=>`<tr><td class="l">${r[0]}</td><td class="l">${esc(O.adlar[r[1]])}</td><td><span class="rozet ${RZ[r[12]]||'r-bel'}">${r[12]}</span></td><td>${r[3]}</td><td class="${cl(r[4])}">${f$(r[4])}</td><td class="${cl(r[5])}">${f$(r[5])}</td><td>${fp(r[6])}</td><td>${r[7]}</td><td class="${r[8]>=1?'up':r[8]<0?'dn':''}">${r[8]}</td><td>${fp(r[9])}</td><td>${f$(r[10])}</td><td>${f$(-r[11]).replace('+','')}</td><td class="l">${mini(r[13])}</td></tr>`).join('')}
+function ciz(){kartlar();sans();harita();vwap();liste()}
+fetch('ozet.json?'+Date.now()).then(r=>r.json()).then(o=>{O=o;
+ $('fS').innerHTML=O.filtreler.map((f,i)=>`<option value="${i}">${esc(f)}</option>`).join('');
+ $('lS').innerHTML='<option value="">Tüm semboller</option>'+O.semboller.map(s=>`<option>${s}</option>`).join('');
+ $('minN').textContent=O.min_n;document.querySelectorAll('.minN2').forEach(e=>e.textContent=O.min_n);$('sansT').textContent=O.sans_t_sembol;
+ const g=O.semboller.map(s=>O.sembol[s]);$('durum').textContent=`${O.semboller.length} sembol · ${g.length?g[0].ilk:''} → ${g.length?g[0].son:''} · ${Math.max(...g.map(x=>x.gun))} işlem günü · her işlem günü kapanıştan sonra güncellenir`;
+ ['fS'].forEach(i=>$(i).onchange=ciz);['lS','lY','lC','lO'].forEach(i=>$(i).onchange=liste);ciz();
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{sans();harita();vwap()});
+}).catch(e=>{$('durum').textContent='Tam tarama verisi henüz yok. İlk çalışma bitince burası dolacak.';console.error(e)});
+}
+</script>
+</body></html>

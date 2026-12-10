@@ -16,6 +16,11 @@ def main(parca):
             gunler.setdefault(g, {})[z["sym"]] = S
     simdi = pd.Timestamp.now(tz="America/New_York").strftime("%Y-%m-%d %H:%M")
     for g, S in gunler.items():
+        yol = os.path.join(CIKTI, f"gun_{g}.json")
+        if os.path.exists(yol):            # baska sembollerin onceki sonuclarini koru, gelenleri ustune yaz
+            eski = json.load(open(yol, encoding="utf-8")).get("S", {})
+            eski.update(S)
+            S = eski
         json.dump({"tarih": g, "veri_son": "16:00", "guncelleme": simdi, "tamam": True, "S": S},
                   open(os.path.join(CIKTI, f"gun_{g}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     oz = os.path.join(KOK, "docs", "veri", "ozet.json")

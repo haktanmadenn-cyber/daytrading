@@ -44,6 +44,7 @@ jobs:
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "tunel-bot"
           git config user.email "tunel-bot@users.noreply.github.com"
@@ -61,6 +62,11 @@ jobs:
                 for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
               fi
               BEKLE=900
+              # kapanistan sonra gunde bir kez: 17.776 stratejinin tam taramasi
+              GUNAD=$(TZ=America/New_York date +%F)
+              if [ "$HM" -ge 1645 ] && [ ! -f "/tmp/tam_$GUNAD" ]; then
+                gh api -X POST "repos/${{ github.repository }}/actions/workflows/tam.yml/dispatches" -f ref=main -f 'inputs[mod]=gunluk' && touch "/tmp/tam_$GUNAD" || echo "tam tarama baslatilamadi"
+              fi
             else
               echo "== NY $HM: piyasa saati disi"
               BEKLE=1800
