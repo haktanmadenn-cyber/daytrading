@@ -1,0 +1,62 @@
+name: Arastirma verisi
+
+# Elle calisir. Sonuclar repoya yazilmaz, indirilebilir dosya (artifact) olarak kalir.
+on:
+  workflow_dispatch:
+    inputs:
+      gun:
+        description: "Kac islem gunu geriye"
+        default: "64"
+
+permissions:
+  contents: read
+
+jobs:
+  yol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        sembol: [QQQ, SPY, NVDA, TSLA, AAPL, AMZN, META, MSFT, GOOGL, AMD, PLTR, COIN, MSTR, SNDK, TSM, UNG, GLD, SLV, FCX]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - name: Yollar
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python bot/arastirma.py --sembol ${{ matrix.sembol }} --gun ${{ inputs.gun }} --cikti ara
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ara-${{ matrix.sembol }}
+          path: ara/
+          retention-days: 7
+
+  tarama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - name: Tarama
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python bot/tarama.py --cikti tarama.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarama
+          path: tarama.json
+          retention-days: 7
