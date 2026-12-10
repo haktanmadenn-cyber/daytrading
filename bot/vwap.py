@@ -2,7 +2,12 @@
 """VWAP olculeri, VWAP filtreleri ve VWAP cikis kurali (canli bot + gecmis doldurma)."""
 import numpy as np
 
-VWAP_FILTRELER = ["VWAP uyumlu (Call üstte, Put altta)", "VWAP'tan 1,5 ATR'den uzaksa girme", "Bugün VWAP'ı ≥4 kez kestiyse girme"]
+VWAP_FILTRELER = ["VWAP uyumlu (Call üstte, Put altta)", "VWAP'tan 1,5 ATR'den uzaksa girme", "Bugün VWAP'ı ≥4 kez kestiyse girme",
+                  "14:00'ten sonra girme", "VWAP'a yapışıkken (0–1σ) girme", "14:00 sonrası + VWAP'a yapışık girme (ikisi)"]
+SAAT_ESIK = 840          # 14:00 NY
+YAPISIK = (0.0, 1.0)     # islem yonunde VWAP'tan 0-1 sigma
+STOPLAR = [-0.3, -0.4, -0.5]
+STOP_CIKIS = [f"Zarar stop %{int(round(y * 100))}" for y in STOPLAR]
 VWAP_CIKIS = "VWAP ters kesişimde çık"
 VWAP_OLCU = ["uyum", "uzak_atr", "egim_atr", "bant_z", "kesis", "cift_kirilim", "dun_atr"]
 UZAK_ESIK = 1.5
@@ -68,9 +73,28 @@ def kapilar(W, D):
     c, vw, at = D.c, W["vw"], np.nan_to_num(W["atr30"], nan=np.inf)
     uz = (c - vw) / at
     kes = W["kes"] >= KESIS_ESIK
+    sig = W["sig"]
+    z = np.where(sig > 0, (c - vw) / np.where(sig > 0, sig, 1), np.nan)
+    yL = (z >= YAPISIK[0]) & (z < YAPISIK[1])
+    yS = (-z >= YAPISIK[0]) & (-z < YAPISIK[1])
+    gec = D.dk >= SAAT_ESIK
     return {VWAP_FILTRELER[0]: (c <= vw, c >= vw),
             VWAP_FILTRELER[1]: (uz > UZAK_ESIK, -uz > UZAK_ESIK),
-            VWAP_FILTRELER[2]: (kes, kes)}
+            VWAP_FILTRELER[2]: (kes, kes),
+            VWAP_FILTRELER[3]: (gec, gec),
+            VWAP_FILTRELER[4]: (yL, yS),
+            VWAP_FILTRELER[5]: (gec | yL, gec | yS)}
+
+
+def stoplar(yol, p0, temel, net_v):
+    """Saf zarar stopu: prim p0*(1+y) altina ilk indigi dakikanin fiyatindan (kayma dahil) cik."""
+    out = []
+    for y in STOPLAR:
+        if yol is None or len(yol) < 2:
+            out.append(round(float(temel), 1)); continue
+        k = np.flatnonzero(yol[1:] <= p0 * (1 + y))
+        out.append(round(float(net_v(p0, yol[1 + k[0]])), 1) if len(k) else round(float(temel), 1))
+    return out
 
 
 def cikis(W, D, dk, yol, yon, p0, temel, net_v):

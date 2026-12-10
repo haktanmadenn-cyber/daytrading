@@ -195,7 +195,7 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
                                            float(X["p0"][k]), float(X["net"][k]), V4.net_v)
                             islemler[anah] = [ai, 0, ny_saat(D.t[gdk_]), ny_saat(D.t[X["cdk"][k]]), yon_,
                                               float(X["strike"][k]), round(float(X["p0"][k]), 2), round(float(X["p1"][k]), 2),
-                                              round(float(X["net"][k]), 1), [round(float(v), 1) for v in vek] + [vwc],
+                                              round(float(X["net"][k]), 1), [round(float(v), 1) for v in vek] + [vwc] + VW.stoplar(yol, float(X["p0"][k]), float(X["net"][k]), V4.net_v),
                                               VW.olcu(W, D, A, int(X["gi"][k]), gdk_, yon_)]
                         islemler[anah][1] |= (1 << fi)
                 for (poz, gi_, gdk, gf) in ac:
@@ -278,7 +278,7 @@ def main():
     gunler = sorted(f[4:14] for f in os.listdir(CIKTI) if f.startswith("gun_") and f.endswith(".json"))
     bt = json.load(open(BT_DOSYA, encoding="utf-8")) if os.path.exists(BT_DOSYA) else {}
     oz = {"gunler": gunler, "son": kayit["guncelleme"], "veri_son": kayit["veri_son"], "bugun": str(gun), "tamam": kayit["tamam"],
-          "adaylar": ADAY, "filtreler": filtreler or [], "cikislar": V4.CIKIS + [VW.VWAP_CIKIS], "lot_hedef": V4.LOT_HEDEF,
+          "adaylar": ADAY, "filtreler": filtreler or [], "cikislar": V4.CIKIS + [VW.VWAP_CIKIS] + VW.STOP_CIKIS, "lot_hedef": V4.LOT_HEDEF,
           "vwap_olcu": VW.VWAP_OLCU, "gecmis": gecmis_listesi(),
           "gecikme_dk": GECIKME_DK, "bt": bt}
     json.dump(oz, open(oz_d, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

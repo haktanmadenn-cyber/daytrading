@@ -113,7 +113,7 @@ const cl=v=>v==null?'':(v>=0?'up':'dn');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const YK={tek:'Tek',m1:'Y1',m2:'Y2',m3:'Y3'};
 let O,G=[],TR={},SYM=[],NF,NC;
-function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';return c}
+function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';if(c.startsWith('Zarar stop'))return'Zarar stop';return c}
 let KAYNAK='ikisi',CANLI=null;
 async function yukle(){
  O=await (await fetch('veri/ozet.json?'+Date.now())).json();
@@ -182,7 +182,7 @@ function haritalar(){
  harita('hGun',G.map(g=>g.tarih.slice(5)),SYM.map(s=>G.map((_,d)=>{const L=TR[s].filter(t=>t.d===d&&(t.m&1));return L.length?L.reduce((a,t)=>a+t.n,0):null})));
  const Y=['tek','m1','m2','m3'];
  harita('hYon',Y.map(y=>YK[y]),SYM.map(s=>Y.map(y=>{const ix=O.adaylar[s].map((a,i)=>a.yontem===y?i:-1).filter(i=>i>=0);if(!ix.length)return null;return ix.reduce((a,i)=>a+met(s,i,0,0,0,0).toplam,0)/ix.length})));
- const FAM=['Erken çıkış','Yarı kâr','İz süren','Geri çekilme','Kâr al %X','X→Y stop'];const fi={};O.cikislar.forEach((c,i)=>{const f=aile(c);(fi[f]=fi[f]||[]).push(i)});
+ const FAM=['Erken çıkış','Yarı kâr','İz süren','Geri çekilme','Kâr al %X','X→Y stop','Zarar stop'].filter(F=>O.cikislar.some(c=>aile(c)===F));const fi={};O.cikislar.forEach((c,i)=>{const f=aile(c);(fi[f]=fi[f]||[]).push(i)});
  harita('hCik',FAM,SYM.map(s=>FAM.map(F=>{let t=0,c=0;O.adaylar[s].forEach((_,a)=>{const L=sec(s,a,0);if(!L.length)return;const b=metL(L,0,0,0).toplam;fi[F].forEach(ci=>{t+=metL(L,ci,0,0).toplam-b;c++})});return c?t/c:null})));
  const FL=O.filtreler.slice(1);
  harita('hFil',FL,SYM.map(s=>FL.map((_,j)=>{let t=0,c=0;O.adaylar[s].forEach((_,a)=>{const b=met(s,a,0,0,0,0).toplam,m=met(s,a,j+1,0,0,0).toplam;t+=m-b;c++});return c?t/c:null})));
