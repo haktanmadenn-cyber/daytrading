@@ -4,7 +4,8 @@ import numpy as np
 
 VWAP_FILTRELER = ["VWAP uyumlu (Call üstte, Put altta)", "VWAP'tan 1,5 ATR'den uzaksa girme", "Bugün VWAP'ı ≥4 kez kestiyse girme",
                   "14:00'ten sonra girme", "VWAP'a yapışıkken (0–1σ) girme", "14:00 sonrası + VWAP'a yapışık girme (ikisi)",
-                  "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)"]
+                  "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)",
+                  "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)"]
 SAAT_ESIK = 840          # 14:00 NY
 YAPISIK = (0.0, 1.0)     # islem yonunde VWAP'tan 0-1 sigma
 STOPLAR = [-0.3, -0.4, -0.5]
@@ -87,7 +88,8 @@ def kapilar(W, D):
             VWAP_FILTRELER[3]: (gec, gec),
             VWAP_FILTRELER[4]: (yL, yS),
             VWAP_FILTRELER[5]: (gec | yL, gec | yS),
-            VWAP_FILTRELER[6]: (gec | ((z >= 0.5) & (z < 1.0)), gec | ((-z >= 0.5) & (-z < 1.0)))}
+            VWAP_FILTRELER[6]: (gec | ((z >= 0.5) & (z < 1.0)), gec | ((-z >= 0.5) & (-z < 1.0))),
+            VWAP_FILTRELER[7]: ((z >= 0.5) & (z < 1.0), (-z >= 0.5) & (-z < 1.0))}
 
 
 def stoplar(yol, p0, temel, net_v):

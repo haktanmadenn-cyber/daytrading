@@ -1,0 +1,62 @@
+[
+ {
+  "no": 1,
+  "sembol": "GOOGL",
+  "aday": 6,
+  "strateji": "Y2 · RSI 4 · Aday 52.5 · Onay 60 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-10",
+  "izlemede": "2026-12-08",
+  "grup": "v4 ilk seçim"
+ },
+ {
+  "no": 2,
+  "sembol": "GOOGL",
+  "aday": 7,
+  "strateji": "Y2 · RSI 4 · Aday 50 · Onay 60 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-10",
+  "izlemede": "2026-12-08",
+  "grup": "v4 ilk seçim"
+ },
+ {
+  "no": 3,
+  "sembol": "COIN",
+  "aday": 12,
+  "strateji": "Y1 · Aday 3 · Radar 5 · Onay 7 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-10",
+  "izlemede": "2026-12-10",
+  "grup": "⭐ yıldız (ortak küme)"
+ },
+ {
+  "no": 4,
+  "sembol": "TSM",
+  "aday": 6,
+  "strateji": "Y2 · RSI 3 · Aday 57.5 · Onay 70 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)",
+  "secim": "2026-12-10",
+  "izlemede": "2026-12-08",
+  "grup": "v4 ilk seçim"
+ },
+ {
+  "no": 5,
+  "sembol": "TSM",
+  "aday": 12,
+  "strateji": "Y2 · RSI 3 · Aday 55 · Onay 70 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)",
+  "secim": "2026-12-10",
+  "izlemede": "2026-12-10",
+  "grup": "⭐ yıldız (ortak küme)"
+ },
+ {
+  "no": 6,
+  "sembol": "TSM",
+  "aday": 12,
+  "strateji": "Y2 · RSI 3 · Aday 55 · Onay 70 · 30 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+  "secim": "2026-12-10",
+  "izlemede": "2026-12-10",
+  "grup": "⭐ yıldız (ortak küme)"
+ }
+]

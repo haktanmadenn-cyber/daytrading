@@ -9,7 +9,9 @@
    "ad": "QQQ Tek · RSI 3 · 55/45 · 30dk",
    "bt_net_gun": 5.9,
    "bt_test_gun": 11.0,
-   "bt_n": 69
+   "bt_n": 69,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -20,7 +22,9 @@
    "ad": "QQQ Tek · RSI 6 · 55/45 · 45dk",
    "bt_net_gun": 15.8,
    "bt_test_gun": 2.0,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -31,7 +35,9 @@
    "ad": "QQQ Tek · RSI 5 · 55/45 · 45dk",
    "bt_net_gun": 4.6,
    "bt_test_gun": 11.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -44,7 +50,9 @@
    "ad": "QQQ Y1 · Aday 3 · Radar 21 · Onay 40 · 30dk",
    "bt_net_gun": 16.3,
    "bt_test_gun": 16.5,
-   "bt_n": 31
+   "bt_n": 31,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -57,7 +65,9 @@
    "ad": "QQQ Y1 · Aday 3 · Radar 18 · Onay 40 · 30dk",
    "bt_net_gun": 16.3,
    "bt_test_gun": 16.5,
-   "bt_n": 30
+   "bt_n": 30,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -70,7 +80,9 @@
    "ad": "QQQ Y1 · Aday 3 · Radar 25 · Onay 40 · 30dk",
    "bt_net_gun": 16.9,
    "bt_test_gun": 13.9,
-   "bt_n": 30
+   "bt_n": 30,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -84,7 +96,9 @@
    "ad": "QQQ Y2 · RSI 15 · Aday 50 · Onay 55 · 30dk",
    "bt_net_gun": 17.3,
    "bt_test_gun": 15.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -98,7 +112,9 @@
    "ad": "QQQ Y2 · RSI 2 · Aday 57.5 · Onay 62.5 · 45dk",
    "bt_net_gun": 16.3,
    "bt_test_gun": 13.2,
-   "bt_n": 39
+   "bt_n": 39,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -112,7 +128,9 @@
    "ad": "QQQ Y2 · RSI 6 · Aday 60 · Onay 65 · 30dk",
    "bt_net_gun": 13.5,
    "bt_test_gun": 14.4,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -126,7 +144,9 @@
    "ad": "QQQ Y3 · 3@52.5 · 5@55 · 7@57.5 · 60dk",
    "bt_net_gun": 19.2,
    "bt_test_gun": 20.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -140,7 +160,9 @@
    "ad": "QQQ Y3 · 3@52.5 · 7@55 · 14@57.5 · 60dk",
    "bt_net_gun": 17.3,
    "bt_test_gun": 16.0,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -154,7 +176,9 @@
    "ad": "QQQ Y3 · 3@52.5 · 5@55 · 14@57.5 · 60dk",
    "bt_net_gun": 17.3,
    "bt_test_gun": 16.0,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "SPY": [
@@ -167,7 +191,9 @@
    "ad": "SPY Tek · RSI 4 · 55/45 · 30dk",
    "bt_net_gun": 6.4,
    "bt_test_gun": 3.9,
-   "bt_n": 34
+   "bt_n": 34,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -178,7 +204,9 @@
    "ad": "SPY Tek · RSI 2 · 55/45 · 90dk",
    "bt_net_gun": 4.3,
    "bt_test_gun": -6.2,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -189,7 +217,9 @@
    "ad": "SPY Tek · RSI 7 · 55/45 · 30dk",
    "bt_net_gun": -0.7,
    "bt_test_gun": -6.3,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -202,7 +232,9 @@
    "ad": "SPY Y1 · Aday 3 · Radar 18 · Onay 40 · 45dk",
    "bt_net_gun": 4.4,
    "bt_test_gun": 0.6,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -215,7 +247,9 @@
    "ad": "SPY Y1 · Aday 3 · Radar 14 · Onay 40 · 30dk",
    "bt_net_gun": 0.2,
    "bt_test_gun": -4.1,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -228,7 +262,9 @@
    "ad": "SPY Y1 · Aday 3 · Radar 18 · Onay 40 · 30dk",
    "bt_net_gun": -1.3,
    "bt_test_gun": -5.6,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -242,7 +278,9 @@
    "ad": "SPY Y2 · RSI 11 · Aday 52.5 · Onay 57.5 · 45dk",
    "bt_net_gun": 18.6,
    "bt_test_gun": 32.8,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -256,7 +294,9 @@
    "ad": "SPY Y2 · RSI 11 · Aday 50 · Onay 57.5 · 45dk",
    "bt_net_gun": 17.8,
    "bt_test_gun": 32.8,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -270,7 +310,9 @@
    "ad": "SPY Y2 · RSI 16 · Aday 50 · Onay 55 · 30dk",
    "bt_net_gun": 18.2,
    "bt_test_gun": 39.5,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -284,7 +326,9 @@
    "ad": "SPY Y3 · 3@52.5 · 14@55 · 35@57.5 · 30dk",
    "bt_net_gun": 5.1,
    "bt_test_gun": -0.2,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -298,7 +342,9 @@
    "ad": "SPY Y3 · 3@52.5 · 21@55 · 35@57.5 · 30dk",
    "bt_net_gun": 4.7,
    "bt_test_gun": -1.5,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -312,7 +358,9 @@
    "ad": "SPY Y3 · 3@52.5 · 25@55 · 35@57.5 · 30dk",
    "bt_net_gun": 4.7,
    "bt_test_gun": -1.5,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "NVDA": [
@@ -325,7 +373,9 @@
    "ad": "NVDA Tek · RSI 9 · 55/45 · 30dk",
    "bt_net_gun": 10.9,
    "bt_test_gun": 4.3,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -336,7 +386,9 @@
    "ad": "NVDA Tek · RSI 5 · 55/45 · 45dk",
    "bt_net_gun": -0.3,
    "bt_test_gun": -0.1,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -347,7 +399,9 @@
    "ad": "NVDA Tek · RSI 7 · 55/45 · 30dk",
    "bt_net_gun": 1.0,
    "bt_test_gun": -1.8,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -360,7 +414,9 @@
    "ad": "NVDA Y1 · Aday 5 · Radar 7 · Onay 35 · 30dk",
    "bt_net_gun": 3.9,
    "bt_test_gun": -0.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -373,7 +429,9 @@
    "ad": "NVDA Y1 · Aday 5 · Radar 7 · Onay 25 · 30dk",
    "bt_net_gun": 5.4,
    "bt_test_gun": -0.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -386,7 +444,9 @@
    "ad": "NVDA Y1 · Aday 11 · Radar 18 · Onay 21 · 30dk",
    "bt_net_gun": 6.1,
    "bt_test_gun": -1.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -400,7 +460,9 @@
    "ad": "NVDA Y2 · RSI 12 · Aday 55 · Onay 60 · 30dk",
    "bt_net_gun": 14.0,
    "bt_test_gun": 12.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -414,7 +476,9 @@
    "ad": "NVDA Y2 · RSI 12 · Aday 50 · Onay 60 · 30dk",
    "bt_net_gun": 13.3,
    "bt_test_gun": 12.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -428,7 +492,9 @@
    "ad": "NVDA Y2 · RSI 12 · Aday 52.5 · Onay 60 · 30dk",
    "bt_net_gun": 13.8,
    "bt_test_gun": 12.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -442,7 +508,9 @@
    "ad": "NVDA Y3 · 3@52.5 · 5@55 · 7@60 · 30dk",
    "bt_net_gun": 6.8,
    "bt_test_gun": 5.7,
-   "bt_n": 28
+   "bt_n": 28,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -456,7 +524,9 @@
    "ad": "NVDA Y3 · 3@50 · 5@55 · 18@60 · 30dk",
    "bt_net_gun": 4.9,
    "bt_test_gun": 4.4,
-   "bt_n": 25
+   "bt_n": 25,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -470,7 +540,9 @@
    "ad": "NVDA Y3 · 3@50 · 5@55 · 7@60 · 30dk",
    "bt_net_gun": 7.4,
    "bt_test_gun": 4.3,
-   "bt_n": 32
+   "bt_n": 32,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -481,10 +553,12 @@
     57.5
    ],
    "tf": 30,
-   "ad": "NVDA Y2 · RSI 6 · Aday 52.5 · Onay 57.5 · 30 dk · medyan listesi #11",
+   "ad": "NVDA Y2 · RSI 6 · Aday 52.5 · Onay 57.5 · 30 dk · medyan listesi #11 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 211.8,
-   "bt_karli_donem": 6
+   "bt_karli_donem": 6,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m1",
@@ -494,10 +568,12 @@
     21
    ],
    "tf": 30,
-   "ad": "NVDA Y1 · Aday 5 · Radar 11 · Onay 21 · 30 dk · medyan listesi #13",
+   "ad": "NVDA Y1 · Aday 5 · Radar 11 · Onay 21 · 30 dk · medyan listesi #13 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 191.0,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m2",
@@ -508,10 +584,12 @@
     57.5
    ],
    "tf": 30,
-   "ad": "NVDA Y2 · RSI 6 · Aday 50 · Onay 57.5 · 30 dk · medyan listesi #23",
+   "ad": "NVDA Y2 · RSI 6 · Aday 50 · Onay 57.5 · 30 dk · medyan listesi #23 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 166.5,
-   "bt_karli_donem": 6
+   "bt_karli_donem": 6,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   }
  ],
  "TSLA": [
@@ -524,7 +602,9 @@
    "ad": "TSLA Tek · RSI 15 · 55/45 · 30dk",
    "bt_net_gun": -0.4,
    "bt_test_gun": -2.9,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -535,7 +615,9 @@
    "ad": "TSLA Tek · RSI 13 · 55/45 · 30dk",
    "bt_net_gun": 2.5,
    "bt_test_gun": -2.9,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -546,7 +628,9 @@
    "ad": "TSLA Tek · RSI 14 · 55/45 · 30dk",
    "bt_net_gun": 1.3,
    "bt_test_gun": -3.2,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -559,7 +643,9 @@
    "ad": "TSLA Y1 · Aday 3 · Radar 9 · Onay 21 · 45dk",
    "bt_net_gun": 1.8,
    "bt_test_gun": -0.2,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -572,7 +658,9 @@
    "ad": "TSLA Y1 · Aday 3 · Radar 11 · Onay 21 · 45dk",
    "bt_net_gun": 1.8,
    "bt_test_gun": -0.2,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -585,7 +673,9 @@
    "ad": "TSLA Y1 · Aday 3 · Radar 18 · Onay 21 · 45dk",
    "bt_net_gun": 2.5,
    "bt_test_gun": -0.2,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -599,7 +689,9 @@
    "ad": "TSLA Y2 · RSI 3 · Aday 57.5 · Onay 62.5 · 30dk",
    "bt_net_gun": 9.5,
    "bt_test_gun": 18.9,
-   "bt_n": 48
+   "bt_n": 48,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -613,7 +705,9 @@
    "ad": "TSLA Y2 · RSI 14 · Aday 50 · Onay 55 · 30dk",
    "bt_net_gun": 6.1,
    "bt_test_gun": 14.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -627,7 +721,9 @@
    "ad": "TSLA Y2 · RSI 3 · Aday 55 · Onay 62.5 · 30dk",
    "bt_net_gun": 4.3,
    "bt_test_gun": 10.4,
-   "bt_n": 48
+   "bt_n": 48,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -641,7 +737,9 @@
    "ad": "TSLA Y3 · 5@52.5 · 7@55 · 11@57.5 · 30dk",
    "bt_net_gun": -6.0,
    "bt_test_gun": -6.6,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -655,7 +753,9 @@
    "ad": "TSLA Y3 · 5@52.5 · 9@55 · 11@57.5 · 30dk",
    "bt_net_gun": -6.0,
    "bt_test_gun": -6.6,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -669,7 +769,9 @@
    "ad": "TSLA Y3 · 3@52.5 · 5@55 · 11@57.5 · 30dk",
    "bt_net_gun": -5.4,
    "bt_test_gun": -8.4,
-   "bt_n": 29
+   "bt_n": 29,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "AAPL": [
@@ -682,7 +784,9 @@
    "ad": "AAPL Tek · RSI 3 · 55/45 · 45dk",
    "bt_net_gun": 12.0,
    "bt_test_gun": 20.4,
-   "bt_n": 32
+   "bt_n": 32,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -693,7 +797,9 @@
    "ad": "AAPL Tek · RSI 4 · 55/45 · 45dk",
    "bt_net_gun": 7.7,
    "bt_test_gun": 15.9,
-   "bt_n": 35
+   "bt_n": 35,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -704,7 +810,9 @@
    "ad": "AAPL Tek · RSI 8 · 55/45 · 45dk",
    "bt_net_gun": 2.5,
    "bt_test_gun": 1.4,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -717,7 +825,9 @@
    "ad": "AAPL Y1 · Aday 3 · Radar 9 · Onay 11 · 45dk",
    "bt_net_gun": 8.9,
    "bt_test_gun": 21.7,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -730,7 +840,9 @@
    "ad": "AAPL Y1 · Aday 3 · Radar 5 · Onay 11 · 45dk",
    "bt_net_gun": 8.9,
    "bt_test_gun": 21.7,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -743,7 +855,9 @@
    "ad": "AAPL Y1 · Aday 3 · Radar 7 · Onay 11 · 45dk",
    "bt_net_gun": 8.9,
    "bt_test_gun": 21.7,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -757,7 +871,9 @@
    "ad": "AAPL Y2 · RSI 4 · Aday 52.5 · Onay 57.5 · 30dk",
    "bt_net_gun": 11.0,
    "bt_test_gun": 11.4,
-   "bt_n": 49
+   "bt_n": 49,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -771,7 +887,9 @@
    "ad": "AAPL Y2 · RSI 3 · Aday 52.5 · Onay 57.5 · 45dk",
    "bt_net_gun": 12.1,
    "bt_test_gun": 17.1,
-   "bt_n": 31
+   "bt_n": 31,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -785,7 +903,9 @@
    "ad": "AAPL Y2 · RSI 4 · Aday 50 · Onay 57.5 · 30dk",
    "bt_net_gun": 10.3,
    "bt_test_gun": 11.9,
-   "bt_n": 48
+   "bt_n": 48,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -799,7 +919,9 @@
    "ad": "AAPL Y3 · 5@52.5 · 7@55 · 9@60 · 30dk",
    "bt_net_gun": 6.6,
    "bt_test_gun": 11.7,
-   "bt_n": 21
+   "bt_n": 21,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -813,7 +935,9 @@
    "ad": "AAPL Y3 · 5@50 · 7@55 · 9@60 · 30dk",
    "bt_net_gun": 5.5,
    "bt_test_gun": 10.5,
-   "bt_n": 21
+   "bt_n": 21,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -827,7 +951,9 @@
    "ad": "AAPL Y3 · 3@52.5 · 5@55 · 7@57.5 · 30dk",
    "bt_net_gun": 6.0,
    "bt_test_gun": 1.6,
-   "bt_n": 32
+   "bt_n": 32,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "AMZN": [
@@ -840,7 +966,9 @@
    "ad": "AMZN Tek · RSI 14 · 55/45 · 30dk",
    "bt_net_gun": 15.3,
    "bt_test_gun": 20.3,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -851,7 +979,9 @@
    "ad": "AMZN Tek · RSI 15 · 55/45 · 30dk",
    "bt_net_gun": 13.0,
    "bt_test_gun": 24.9,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -862,7 +992,9 @@
    "ad": "AMZN Tek · RSI 2 · 55/45 · 60dk",
    "bt_net_gun": 3.7,
    "bt_test_gun": 8.4,
-   "bt_n": 31
+   "bt_n": 31,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -875,7 +1007,9 @@
    "ad": "AMZN Y1 · Aday 14 · Radar 18 · Onay 21 · 30dk",
    "bt_net_gun": 14.1,
    "bt_test_gun": 16.0,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -888,7 +1022,9 @@
    "ad": "AMZN Y1 · Aday 3 · Radar 14 · Onay 21 · 30dk",
    "bt_net_gun": 10.9,
    "bt_test_gun": 8.6,
-   "bt_n": 28
+   "bt_n": 28,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -901,7 +1037,9 @@
    "ad": "AMZN Y1 · Aday 14 · Radar 18 · Onay 35 · 30dk",
    "bt_net_gun": 8.4,
    "bt_test_gun": 8.6,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -915,7 +1053,9 @@
    "ad": "AMZN Y2 · RSI 14 · Aday 50 · Onay 55 · 30dk",
    "bt_net_gun": 15.6,
    "bt_test_gun": 20.5,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -929,7 +1069,9 @@
    "ad": "AMZN Y2 · RSI 5 · Aday 55 · Onay 62.5 · 30dk",
    "bt_net_gun": 14.5,
    "bt_test_gun": 18.4,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -943,7 +1085,9 @@
    "ad": "AMZN Y2 · RSI 5 · Aday 52.5 · Onay 62.5 · 30dk",
    "bt_net_gun": 13.5,
    "bt_test_gun": 18.1,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -957,7 +1101,9 @@
    "ad": "AMZN Y3 · 3@52.5 · 25@55 · 35@57.5 · 30dk",
    "bt_net_gun": 11.1,
    "bt_test_gun": 18.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -971,7 +1117,9 @@
    "ad": "AMZN Y3 · 3@52.5 · 30@55 · 35@57.5 · 30dk",
    "bt_net_gun": 11.1,
    "bt_test_gun": 18.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -985,7 +1133,9 @@
    "ad": "AMZN Y3 · 3@52.5 · 21@55 · 35@57.5 · 30dk",
    "bt_net_gun": 11.1,
    "bt_test_gun": 18.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -996,10 +1146,12 @@
     70
    ],
    "tf": 30,
-   "ad": "AMZN Y2 · RSI 2 · Aday 52.5 · Onay 70 · 30 dk · medyan listesi #18",
+   "ad": "AMZN Y2 · RSI 2 · Aday 52.5 · Onay 70 · 30 dk · medyan listesi #18 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 172.3,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   }
  ],
  "META": [
@@ -1012,7 +1164,9 @@
    "ad": "META Tek · RSI 2 · 55/45 · 90dk",
    "bt_net_gun": 48.6,
    "bt_test_gun": 67.2,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1023,7 +1177,9 @@
    "ad": "META Tek · RSI 7 · 55/45 · 45dk",
    "bt_net_gun": 40.8,
    "bt_test_gun": 54.4,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1034,7 +1190,9 @@
    "ad": "META Tek · RSI 10 · 55/45 · 30dk",
    "bt_net_gun": 43.8,
    "bt_test_gun": 21.2,
-   "bt_n": 29
+   "bt_n": 29,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1047,7 +1205,9 @@
    "ad": "META Y1 · Aday 3 · Radar 7 · Onay 11 · 30dk",
    "bt_net_gun": 18.7,
    "bt_test_gun": 17.1,
-   "bt_n": 33
+   "bt_n": 33,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1060,7 +1220,9 @@
    "ad": "META Y1 · Aday 3 · Radar 5 · Onay 11 · 30dk",
    "bt_net_gun": 18.2,
    "bt_test_gun": 17.1,
-   "bt_n": 33
+   "bt_n": 33,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1073,7 +1235,9 @@
    "ad": "META Y1 · Aday 3 · Radar 5 · Onay 7 · 60dk",
    "bt_net_gun": 45.8,
    "bt_test_gun": 103.0,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1087,7 +1251,9 @@
    "ad": "META Y2 · RSI 10 · Aday 50 · Onay 55 · 30dk",
    "bt_net_gun": 53.2,
    "bt_test_gun": 43.9,
-   "bt_n": 26
+   "bt_n": 26,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1101,7 +1267,9 @@
    "ad": "META Y2 · RSI 2 · Aday 52.5 · Onay 57.5 · 90dk",
    "bt_net_gun": 47.4,
    "bt_test_gun": 60.7,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1115,7 +1283,9 @@
    "ad": "META Y2 · RSI 2 · Aday 50 · Onay 57.5 · 90dk",
    "bt_net_gun": 46.7,
    "bt_test_gun": 59.8,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1129,7 +1299,9 @@
    "ad": "META Y3 · 3@52.5 · 9@55 · 40@57.5 · 30dk",
    "bt_net_gun": 17.4,
    "bt_test_gun": 13.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1143,7 +1315,9 @@
    "ad": "META Y3 · 3@52.5 · 11@55 · 40@57.5 · 30dk",
    "bt_net_gun": 12.8,
    "bt_test_gun": 13.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1157,7 +1331,9 @@
    "ad": "META Y3 · 3@52.5 · 14@55 · 40@57.5 · 30dk",
    "bt_net_gun": 12.8,
    "bt_test_gun": 13.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "MSFT": [
@@ -1170,7 +1346,9 @@
    "ad": "MSFT Tek · RSI 3 · 55/45 · 30dk",
    "bt_net_gun": 36.3,
    "bt_test_gun": 34.8,
-   "bt_n": 50
+   "bt_n": 50,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1181,7 +1359,9 @@
    "ad": "MSFT Tek · RSI 2 · 55/45 · 240dk",
    "bt_net_gun": 34.1,
    "bt_test_gun": 27.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1192,7 +1372,9 @@
    "ad": "MSFT Tek · RSI 5 · 55/45 · 240dk",
    "bt_net_gun": 24.0,
    "bt_test_gun": 35.2,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1205,7 +1387,9 @@
    "ad": "MSFT Y1 · Aday 14 · Radar 18 · Onay 21 · 45dk",
    "bt_net_gun": 25.1,
    "bt_test_gun": 27.3,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1218,7 +1402,9 @@
    "ad": "MSFT Y1 · Aday 5 · Radar 9 · Onay 21 · 45dk",
    "bt_net_gun": 23.7,
    "bt_test_gun": 25.9,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1231,7 +1417,9 @@
    "ad": "MSFT Y1 · Aday 5 · Radar 7 · Onay 21 · 45dk",
    "bt_net_gun": 23.7,
    "bt_test_gun": 25.9,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1245,7 +1433,9 @@
    "ad": "MSFT Y2 · RSI 2 · Aday 60 · Onay 70 · 30dk",
    "bt_net_gun": 54.0,
    "bt_test_gun": 74.2,
-   "bt_n": 61
+   "bt_n": 61,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1259,7 +1449,9 @@
    "ad": "MSFT Y2 · RSI 2 · Aday 57.5 · Onay 70 · 30dk",
    "bt_net_gun": 52.1,
    "bt_test_gun": 75.1,
-   "bt_n": 61
+   "bt_n": 61,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1273,7 +1465,9 @@
    "ad": "MSFT Y2 · RSI 2 · Aday 55 · Onay 70 · 30dk",
    "bt_net_gun": 49.0,
    "bt_test_gun": 66.4,
-   "bt_n": 60
+   "bt_n": 60,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1287,7 +1481,9 @@
    "ad": "MSFT Y3 · 3@52.5 · 11@55 · 18@60 · 30dk",
    "bt_net_gun": 26.0,
    "bt_test_gun": 18.6,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1301,7 +1497,9 @@
    "ad": "MSFT Y3 · 3@52.5 · 14@55 · 18@60 · 30dk",
    "bt_net_gun": 26.0,
    "bt_test_gun": 18.6,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1315,7 +1513,9 @@
    "ad": "MSFT Y3 · 3@52.5 · 7@55 · 18@60 · 30dk",
    "bt_net_gun": 25.4,
    "bt_test_gun": 16.8,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1326,10 +1526,12 @@
     65
    ],
    "tf": 30,
-   "ad": "MSFT Y2 · RSI 4 · Aday 60 · Onay 65 · 30 dk · medyan listesi #24",
+   "ad": "MSFT Y2 · RSI 4 · Aday 60 · Onay 65 · 30 dk · medyan listesi #24 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 163.7,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   }
  ],
  "GOOGL": [
@@ -1342,7 +1544,9 @@
    "ad": "GOOGL Tek · RSI 3 · 55/45 · 45dk",
    "bt_net_gun": 26.3,
    "bt_test_gun": 64.8,
-   "bt_n": 30
+   "bt_n": 30,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1353,7 +1557,9 @@
    "ad": "GOOGL Tek · RSI 4 · 55/45 · 30dk",
    "bt_net_gun": 14.3,
    "bt_test_gun": 32.2,
-   "bt_n": 41
+   "bt_n": 41,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1364,7 +1570,9 @@
    "ad": "GOOGL Tek · RSI 14 · 55/45 · 30dk",
    "bt_net_gun": 7.6,
    "bt_test_gun": 17.8,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1377,7 +1585,9 @@
    "ad": "GOOGL Y1 · Aday 3 · Radar 5 · Onay 30 · 30dk",
    "bt_net_gun": 16.2,
    "bt_test_gun": 21.4,
-   "bt_n": 28
+   "bt_n": 28,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1390,7 +1600,9 @@
    "ad": "GOOGL Y1 · Aday 3 · Radar 25 · Onay 30 · 30dk",
    "bt_net_gun": 15.8,
    "bt_test_gun": 20.7,
-   "bt_n": 32
+   "bt_n": 32,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1403,7 +1615,9 @@
    "ad": "GOOGL Y1 · Aday 3 · Radar 18 · Onay 30 · 30dk",
    "bt_net_gun": 15.6,
    "bt_test_gun": 20.7,
-   "bt_n": 32
+   "bt_n": 32,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1417,7 +1631,9 @@
    "ad": "GOOGL Y2 · RSI 4 · Aday 52.5 · Onay 60 · 30dk",
    "bt_net_gun": 35.3,
    "bt_test_gun": 41.8,
-   "bt_n": 38
+   "bt_n": 38,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1431,7 +1647,9 @@
    "ad": "GOOGL Y2 · RSI 4 · Aday 50 · Onay 60 · 30dk",
    "bt_net_gun": 34.5,
    "bt_test_gun": 41.5,
-   "bt_n": 37
+   "bt_n": 37,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1445,7 +1663,9 @@
    "ad": "GOOGL Y2 · RSI 4 · Aday 55 · Onay 60 · 30dk",
    "bt_net_gun": 33.1,
    "bt_test_gun": 39.3,
-   "bt_n": 38
+   "bt_n": 38,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1459,7 +1679,9 @@
    "ad": "GOOGL Y3 · 3@52.5 · 7@55 · 11@57.5 · 45dk",
    "bt_net_gun": 15.6,
    "bt_test_gun": 16.5,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1473,7 +1695,9 @@
    "ad": "GOOGL Y3 · 3@52.5 · 9@55 · 11@57.5 · 45dk",
    "bt_net_gun": 14.4,
    "bt_test_gun": 16.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1487,7 +1711,9 @@
    "ad": "GOOGL Y3 · 3@52.5 · 5@55 · 14@57.5 · 30dk",
    "bt_net_gun": 27.6,
    "bt_test_gun": 57.2,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1498,10 +1724,12 @@
     57.5
    ],
    "tf": 60,
-   "ad": "GOOGL Y2 · RSI 2 · Aday 52.5 · Onay 57.5 · 60 dk · medyan listesi #4",
+   "ad": "GOOGL Y2 · RSI 2 · Aday 52.5 · Onay 57.5 · 60 dk · medyan listesi #4 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 261.1,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m2",
@@ -1512,10 +1740,12 @@
     57.5
    ],
    "tf": 60,
-   "ad": "GOOGL Y2 · RSI 2 · Aday 50 · Onay 57.5 · 60 dk · medyan listesi #5",
+   "ad": "GOOGL Y2 · RSI 2 · Aday 50 · Onay 57.5 · 60 dk · medyan listesi #5 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 258.3,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m2",
@@ -1526,10 +1756,12 @@
     70
    ],
    "tf": 45,
-   "ad": "GOOGL Y2 · RSI 2 · Aday 55 · Onay 70 · 45 dk · medyan listesi #19",
+   "ad": "GOOGL Y2 · RSI 2 · Aday 55 · Onay 70 · 45 dk · medyan listesi #19 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 170.9,
-   "bt_karli_donem": 6
+   "bt_karli_donem": 6,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m2",
@@ -1540,10 +1772,12 @@
     70
    ],
    "tf": 45,
-   "ad": "GOOGL Y2 · RSI 2 · Aday 52.5 · Onay 70 · 45 dk · medyan listesi #20",
+   "ad": "GOOGL Y2 · RSI 2 · Aday 52.5 · Onay 70 · 45 dk · medyan listesi #20 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 169.3,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m2",
@@ -1554,10 +1788,12 @@
     70
    ],
    "tf": 45,
-   "ad": "GOOGL Y2 · RSI 2 · Aday 50 · Onay 70 · 45 dk · medyan listesi #21",
+   "ad": "GOOGL Y2 · RSI 2 · Aday 50 · Onay 70 · 45 dk · medyan listesi #21 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 168.5,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   }
  ],
  "AMD": [
@@ -1570,7 +1806,9 @@
    "ad": "AMD Tek · RSI 14 · 55/45 · 30dk",
    "bt_net_gun": 2.1,
    "bt_test_gun": 0.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1581,7 +1819,9 @@
    "ad": "AMD Tek · RSI 4 · 55/45 · 30dk",
    "bt_net_gun": 22.2,
    "bt_test_gun": 68.3,
-   "bt_n": 42
+   "bt_n": 42,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1592,7 +1832,9 @@
    "ad": "AMD Tek · RSI 13 · 55/45 · 30dk",
    "bt_net_gun": -4.6,
    "bt_test_gun": 0.0,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1605,7 +1847,9 @@
    "ad": "AMD Y1 · Aday 5 · Radar 7 · Onay 18 · 30dk",
    "bt_net_gun": 20.1,
    "bt_test_gun": 19.9,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1618,7 +1862,9 @@
    "ad": "AMD Y1 · Aday 5 · Radar 14 · Onay 18 · 30dk",
    "bt_net_gun": 19.1,
    "bt_test_gun": 19.9,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1631,7 +1877,9 @@
    "ad": "AMD Y1 · Aday 5 · Radar 9 · Onay 18 · 30dk",
    "bt_net_gun": 18.4,
    "bt_test_gun": 19.9,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1645,7 +1893,9 @@
    "ad": "AMD Y2 · RSI 2 · Aday 52.5 · Onay 60 · 30dk",
    "bt_net_gun": 39.4,
    "bt_test_gun": 64.2,
-   "bt_n": 85
+   "bt_n": 85,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1659,7 +1909,9 @@
    "ad": "AMD Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30dk",
    "bt_net_gun": 32.2,
    "bt_test_gun": 24.8,
-   "bt_n": 35
+   "bt_n": 35,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1673,7 +1925,9 @@
    "ad": "AMD Y2 · RSI 2 · Aday 50 · Onay 60 · 30dk",
    "bt_net_gun": 35.6,
    "bt_test_gun": 60.1,
-   "bt_n": 85
+   "bt_n": 85,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1687,7 +1941,9 @@
    "ad": "AMD Y3 · 5@52.5 · 11@55 · 14@57.5 · 30dk",
    "bt_net_gun": 13.8,
    "bt_test_gun": 6.1,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1701,7 +1957,9 @@
    "ad": "AMD Y3 · 5@52.5 · 9@55 · 14@57.5 · 30dk",
    "bt_net_gun": 13.8,
    "bt_test_gun": 6.1,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1715,7 +1973,9 @@
    "ad": "AMD Y3 · 5@52.5 · 9@55 · 11@57.5 · 30dk",
    "bt_net_gun": 10.6,
    "bt_test_gun": 5.9,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "PLTR": [
@@ -1728,7 +1988,9 @@
    "ad": "PLTR Tek · RSI 4 · 55/45 · 45dk",
    "bt_net_gun": 4.4,
    "bt_test_gun": 8.5,
-   "bt_n": 36
+   "bt_n": 36,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1739,7 +2001,9 @@
    "ad": "PLTR Tek · RSI 2 · 55/45 · 60dk",
    "bt_net_gun": 4.3,
    "bt_test_gun": 9.2,
-   "bt_n": 34
+   "bt_n": 34,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1750,7 +2014,9 @@
    "ad": "PLTR Tek · RSI 8 · 55/45 · 30dk",
    "bt_net_gun": 3.7,
    "bt_test_gun": 9.2,
-   "bt_n": 35
+   "bt_n": 35,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1763,7 +2029,9 @@
    "ad": "PLTR Y1 · Aday 7 · Radar 14 · Onay 21 · 30dk",
    "bt_net_gun": 13.2,
    "bt_test_gun": 9.1,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1776,7 +2044,9 @@
    "ad": "PLTR Y1 · Aday 11 · Radar 14 · Onay 21 · 30dk",
    "bt_net_gun": 8.6,
    "bt_test_gun": 9.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1789,7 +2059,9 @@
    "ad": "PLTR Y1 · Aday 7 · Radar 14 · Onay 18 · 30dk",
    "bt_net_gun": 8.5,
    "bt_test_gun": 6.7,
-   "bt_n": 23
+   "bt_n": 23,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1803,7 +2075,9 @@
    "ad": "PLTR Y2 · RSI 15 · Aday 52.5 · Onay 57.5 · 30dk",
    "bt_net_gun": 10.4,
    "bt_test_gun": 5.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1817,7 +2091,9 @@
    "ad": "PLTR Y2 · RSI 15 · Aday 50 · Onay 57.5 · 30dk",
    "bt_net_gun": 9.3,
    "bt_test_gun": 5.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1831,7 +2107,9 @@
    "ad": "PLTR Y2 · RSI 4 · Aday 57.5 · Onay 70 · 45dk",
    "bt_net_gun": 6.0,
    "bt_test_gun": 8.3,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1845,7 +2123,9 @@
    "ad": "PLTR Y3 · 7@52.5 · 9@55 · 11@57.5 · 30dk",
    "bt_net_gun": 7.7,
    "bt_test_gun": 6.4,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1859,7 +2139,9 @@
    "ad": "PLTR Y3 · 7@52.5 · 11@55 · 14@57.5 · 30dk",
    "bt_net_gun": 9.6,
    "bt_test_gun": 5.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -1873,7 +2155,9 @@
    "ad": "PLTR Y3 · 7@52.5 · 9@55 · 14@57.5 · 30dk",
    "bt_net_gun": 9.6,
    "bt_test_gun": 5.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "COIN": [
@@ -1886,7 +2170,9 @@
    "ad": "COIN Tek · RSI 8 · 55/45 · 30dk",
    "bt_net_gun": 25.2,
    "bt_test_gun": 12.8,
-   "bt_n": 29
+   "bt_n": 29,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1897,7 +2183,9 @@
    "ad": "COIN Tek · RSI 7 · 55/45 · 30dk",
    "bt_net_gun": 19.3,
    "bt_test_gun": 12.8,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -1908,7 +2196,9 @@
    "ad": "COIN Tek · RSI 2 · 55/45 · 60dk",
    "bt_net_gun": 10.6,
    "bt_test_gun": 9.9,
-   "bt_n": 36
+   "bt_n": 36,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1921,7 +2211,9 @@
    "ad": "COIN Y1 · Aday 7 · Radar 21 · Onay 25 · 30dk",
    "bt_net_gun": 12.9,
    "bt_test_gun": 12.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1934,7 +2226,9 @@
    "ad": "COIN Y1 · Aday 7 · Radar 18 · Onay 25 · 30dk",
    "bt_net_gun": 12.9,
    "bt_test_gun": 12.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -1947,7 +2241,9 @@
    "ad": "COIN Y1 · Aday 7 · Radar 11 · Onay 25 · 30dk",
    "bt_net_gun": 11.6,
    "bt_test_gun": 12.2,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1961,7 +2257,9 @@
    "ad": "COIN Y2 · RSI 3 · Aday 55 · Onay 60 · 30dk",
    "bt_net_gun": 15.2,
    "bt_test_gun": 14.6,
-   "bt_n": 59
+   "bt_n": 59,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1975,7 +2273,9 @@
    "ad": "COIN Y2 · RSI 7 · Aday 50 · Onay 55 · 30dk",
    "bt_net_gun": 25.4,
    "bt_test_gun": 14.0,
-   "bt_n": 24
+   "bt_n": 24,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -1989,7 +2289,9 @@
    "ad": "COIN Y2 · RSI 3 · Aday 55 · Onay 62.5 · 30dk",
    "bt_net_gun": 15.2,
    "bt_test_gun": 13.6,
-   "bt_n": 52
+   "bt_n": 52,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2003,7 +2305,9 @@
    "ad": "COIN Y3 · 5@52.5 · 7@55 · 9@57.5 · 30dk",
    "bt_net_gun": 18.5,
    "bt_test_gun": 7.4,
-   "bt_n": 29
+   "bt_n": 29,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2017,7 +2321,9 @@
    "ad": "COIN Y3 · 7@52.5 · 9@55 · 30@57.5 · 30dk",
    "bt_net_gun": 7.6,
    "bt_test_gun": 9.4,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2031,7 +2337,22 @@
    "ad": "COIN Y3 · 3@52.5 · 7@55 · 9@57.5 · 45dk",
    "bt_net_gun": 13.1,
    "bt_test_gun": 5.6,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
+  },
+  {
+   "yontem": "m1",
+   "cfg": [
+    3,
+    5,
+    7
+   ],
+   "tf": 30,
+   "ad": "COIN Y1 · Aday 3 · Radar 5 · Onay 7 · 30 dk · ⭐ yıldız #3 · eklendi 10.12",
+   "kaynak": "yildiz",
+   "eklendi": "2026-12-10",
+   "grup": "⭐ yıldız (ortak küme)"
   }
  ],
  "MSTR": [
@@ -2044,7 +2365,9 @@
    "ad": "MSTR Tek · RSI 6 · 55/45 · 30dk",
    "bt_net_gun": 9.2,
    "bt_test_gun": 13.1,
-   "bt_n": 25
+   "bt_n": 25,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2055,7 +2378,9 @@
    "ad": "MSTR Tek · RSI 4 · 55/45 · 30dk",
    "bt_net_gun": 9.3,
    "bt_test_gun": 18.2,
-   "bt_n": 39
+   "bt_n": 39,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2066,7 +2391,9 @@
    "ad": "MSTR Tek · RSI 3 · 55/45 · 45dk",
    "bt_net_gun": 4.2,
    "bt_test_gun": 6.2,
-   "bt_n": 35
+   "bt_n": 35,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2079,7 +2406,9 @@
    "ad": "MSTR Y1 · Aday 5 · Radar 7 · Onay 14 · 30dk",
    "bt_net_gun": 4.5,
    "bt_test_gun": 3.2,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2092,7 +2421,9 @@
    "ad": "MSTR Y1 · Aday 5 · Radar 9 · Onay 14 · 30dk",
    "bt_net_gun": 4.3,
    "bt_test_gun": 2.5,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2105,7 +2436,9 @@
    "ad": "MSTR Y1 · Aday 5 · Radar 11 · Onay 14 · 30dk",
    "bt_net_gun": 4.3,
    "bt_test_gun": 2.5,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2119,7 +2452,9 @@
    "ad": "MSTR Y2 · RSI 5 · Aday 52.5 · Onay 57.5 · 30dk",
    "bt_net_gun": 12.1,
    "bt_test_gun": 8.8,
-   "bt_n": 30
+   "bt_n": 30,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2133,7 +2468,9 @@
    "ad": "MSTR Y2 · RSI 5 · Aday 50 · Onay 57.5 · 30dk",
    "bt_net_gun": 10.5,
    "bt_test_gun": 5.5,
-   "bt_n": 29
+   "bt_n": 29,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2147,7 +2484,9 @@
    "ad": "MSTR Y2 · RSI 3 · Aday 55 · Onay 62.5 · 30dk",
    "bt_net_gun": 11.7,
    "bt_test_gun": 23.7,
-   "bt_n": 58
+   "bt_n": 58,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2161,7 +2500,9 @@
    "ad": "MSTR Y3 · 3@52.5 · 5@55 · 7@57.5 · 30dk",
    "bt_net_gun": 3.9,
    "bt_test_gun": 3.9,
-   "bt_n": 24
+   "bt_n": 24,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2175,7 +2516,9 @@
    "ad": "MSTR Y3 · 5@52.5 · 9@55 · 21@57.5 · 30dk",
    "bt_net_gun": 6.5,
    "bt_test_gun": 3.8,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2189,7 +2532,9 @@
    "ad": "MSTR Y3 · 5@52.5 · 18@55 · 21@57.5 · 30dk",
    "bt_net_gun": 6.5,
    "bt_test_gun": 3.8,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "SNDK": [
@@ -2202,7 +2547,9 @@
    "ad": "SNDK Tek · RSI 9 · 55/45 · 30dk",
    "bt_net_gun": 19.4,
    "bt_test_gun": 23.2,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2213,7 +2560,9 @@
    "ad": "SNDK Tek · RSI 7 · 55/45 · 30dk",
    "bt_net_gun": 95.4,
    "bt_test_gun": 11.3,
-   "bt_n": 23
+   "bt_n": 23,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2224,7 +2573,9 @@
    "ad": "SNDK Tek · RSI 2 · 55/45 · 45dk",
    "bt_net_gun": 16.4,
    "bt_test_gun": 43.6,
-   "bt_n": 38
+   "bt_n": 38,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2237,7 +2588,9 @@
    "ad": "SNDK Y1 · Aday 9 · Radar 11 · Onay 14 · 30dk",
    "bt_net_gun": 38.7,
    "bt_test_gun": 31.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2250,7 +2603,9 @@
    "ad": "SNDK Y1 · Aday 3 · Radar 5 · Onay 7 · 30dk",
    "bt_net_gun": 69.4,
    "bt_test_gun": 25.4,
-   "bt_n": 36
+   "bt_n": 36,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2263,7 +2618,9 @@
    "ad": "SNDK Y1 · Aday 3 · Radar 7 · Onay 30 · 30dk",
    "bt_net_gun": 82.8,
    "bt_test_gun": 19.0,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2277,7 +2634,9 @@
    "ad": "SNDK Y2 · RSI 2 · Aday 52.5 · Onay 57.5 · 45dk",
    "bt_net_gun": 46.2,
    "bt_test_gun": 44.8,
-   "bt_n": 43
+   "bt_n": 43,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2291,7 +2650,9 @@
    "ad": "SNDK Y2 · RSI 2 · Aday 52.5 · Onay 60 · 45dk",
    "bt_net_gun": 55.7,
    "bt_test_gun": 44.6,
-   "bt_n": 50
+   "bt_n": 50,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2305,7 +2666,9 @@
    "ad": "SNDK Y2 · RSI 2 · Aday 50 · Onay 60 · 45dk",
    "bt_net_gun": 48.3,
    "bt_test_gun": 36.7,
-   "bt_n": 50
+   "bt_n": 50,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2319,7 +2682,9 @@
    "ad": "SNDK Y3 · 3@52.5 · 21@55 · 35@57.5 · 30dk",
    "bt_net_gun": 83.3,
    "bt_test_gun": 33.2,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2333,7 +2698,9 @@
    "ad": "SNDK Y3 · 3@52.5 · 18@55 · 35@57.5 · 30dk",
    "bt_net_gun": 87.1,
    "bt_test_gun": 33.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2347,7 +2714,9 @@
    "ad": "SNDK Y3 · 3@52.5 · 11@55 · 35@57.5 · 30dk",
    "bt_net_gun": 86.4,
    "bt_test_gun": 31.0,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "TSM": [
@@ -2360,7 +2729,9 @@
    "ad": "TSM Tek · RSI 2 · 55/45 · 30dk",
    "bt_net_gun": 33.3,
    "bt_test_gun": 10.3,
-   "bt_n": 82
+   "bt_n": 82,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2371,7 +2742,9 @@
    "ad": "TSM Tek · RSI 5 · 55/45 · 30dk",
    "bt_net_gun": 11.4,
    "bt_test_gun": 8.6,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2382,7 +2755,9 @@
    "ad": "TSM Tek · RSI 3 · 55/45 · 30dk",
    "bt_net_gun": 10.5,
    "bt_test_gun": 14.3,
-   "bt_n": 53
+   "bt_n": 53,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2395,7 +2770,9 @@
    "ad": "TSM Y1 · Aday 3 · Radar 7 · Onay 18 · 30dk",
    "bt_net_gun": 15.0,
    "bt_test_gun": 13.3,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2408,7 +2785,9 @@
    "ad": "TSM Y1 · Aday 3 · Radar 5 · Onay 18 · 30dk",
    "bt_net_gun": 14.3,
    "bt_test_gun": 11.3,
-   "bt_n": 23
+   "bt_n": 23,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2421,7 +2800,9 @@
    "ad": "TSM Y1 · Aday 3 · Radar 5 · Onay 21 · 30dk",
    "bt_net_gun": 10.6,
    "bt_test_gun": 11.3,
-   "bt_n": 26
+   "bt_n": 26,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2435,7 +2816,9 @@
    "ad": "TSM Y2 · RSI 3 · Aday 57.5 · Onay 70 · 30dk",
    "bt_net_gun": 34.5,
    "bt_test_gun": 29.0,
-   "bt_n": 42
+   "bt_n": 42,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2449,7 +2832,9 @@
    "ad": "TSM Y2 · RSI 3 · Aday 60 · Onay 70 · 30dk",
    "bt_net_gun": 33.9,
    "bt_test_gun": 27.7,
-   "bt_n": 43
+   "bt_n": 43,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2463,7 +2848,9 @@
    "ad": "TSM Y2 · RSI 3 · Aday 52.5 · Onay 70 · 30dk",
    "bt_net_gun": 30.5,
    "bt_test_gun": 25.1,
-   "bt_n": 42
+   "bt_n": 42,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2477,7 +2864,9 @@
    "ad": "TSM Y3 · 5@52.5 · 7@55 · 21@60 · 30dk",
    "bt_net_gun": 20.8,
    "bt_test_gun": 17.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2491,7 +2880,9 @@
    "ad": "TSM Y3 · 3@50 · 9@55 · 21@60 · 30dk",
    "bt_net_gun": 27.8,
    "bt_test_gun": 14.8,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2505,7 +2896,23 @@
    "ad": "TSM Y3 · 3@50 · 5@55 · 21@60 · 30dk",
    "bt_net_gun": 26.9,
    "bt_test_gun": 14.8,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    3,
+    55,
+    60,
+    70
+   ],
+   "tf": 30,
+   "ad": "TSM Y2 · RSI 3 · Aday 55 · Onay 70 · 30 dk · ⭐ yıldız #5 · eklendi 10.12",
+   "kaynak": "yildiz",
+   "eklendi": "2026-12-10",
+   "grup": "⭐ yıldız (ortak küme)"
   }
  ],
  "UNG": [
@@ -2518,7 +2925,9 @@
    "ad": "UNG Tek · RSI 3 · 55/45 · 45dk",
    "bt_net_gun": -0.5,
    "bt_test_gun": 0.2,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2529,7 +2938,9 @@
    "ad": "UNG Tek · RSI 11 · 55/45 · 30dk",
    "bt_net_gun": -0.9,
    "bt_test_gun": -1.0,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2540,7 +2951,9 @@
    "ad": "UNG Tek · RSI 6 · 55/45 · 30dk",
    "bt_net_gun": -0.9,
    "bt_test_gun": -1.0,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2553,7 +2966,9 @@
    "ad": "UNG Y1 · Aday 3 · Radar 11 · Onay 14 · 30dk",
    "bt_net_gun": -0.5,
    "bt_test_gun": -0.6,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2566,7 +2981,9 @@
    "ad": "UNG Y1 · Aday 3 · Radar 5 · Onay 14 · 30dk",
    "bt_net_gun": -0.5,
    "bt_test_gun": -0.6,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2579,7 +2996,9 @@
    "ad": "UNG Y1 · Aday 3 · Radar 7 · Onay 14 · 30dk",
    "bt_net_gun": -0.5,
    "bt_test_gun": -0.6,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2593,7 +3012,9 @@
    "ad": "UNG Y2 · RSI 6 · Aday 52.5 · Onay 57.5 · 30dk",
    "bt_net_gun": -0.5,
    "bt_test_gun": -0.4,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2607,7 +3028,9 @@
    "ad": "UNG Y2 · RSI 2 · Aday 60 · Onay 65 · 60dk",
    "bt_net_gun": -0.4,
    "bt_test_gun": 0.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2621,7 +3044,9 @@
    "ad": "UNG Y2 · RSI 5 · Aday 55 · Onay 60 · 45dk",
    "bt_net_gun": -0.6,
    "bt_test_gun": -0.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2635,7 +3060,9 @@
    "ad": "UNG Y3 · 3@52.5 · 5@55 · 7@57.5 · 30dk",
    "bt_net_gun": -0.3,
    "bt_test_gun": -0.1,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2649,7 +3076,9 @@
    "ad": "UNG Y3 · 3@52.5 · 9@55 · 11@57.5 · 30dk",
    "bt_net_gun": -0.4,
    "bt_test_gun": -0.6,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2663,7 +3092,9 @@
    "ad": "UNG Y3 · 3@52.5 · 5@55 · 11@57.5 · 30dk",
    "bt_net_gun": -0.4,
    "bt_test_gun": -0.6,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "GLD": [
@@ -2676,7 +3107,9 @@
    "ad": "GLD Tek · RSI 3 · 55/45 · 30dk",
    "bt_net_gun": 8.1,
    "bt_test_gun": 21.2,
-   "bt_n": 54
+   "bt_n": 54,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2687,7 +3120,9 @@
    "ad": "GLD Tek · RSI 3 · 55/45 · 45dk",
    "bt_net_gun": 10.2,
    "bt_test_gun": 27.2,
-   "bt_n": 31
+   "bt_n": 31,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2698,7 +3133,9 @@
    "ad": "GLD Tek · RSI 2 · 55/45 · 60dk",
    "bt_net_gun": 9.1,
    "bt_test_gun": 26.2,
-   "bt_n": 32
+   "bt_n": 32,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2711,7 +3148,9 @@
    "ad": "GLD Y1 · Aday 3 · Radar 21 · Onay 40 · 45dk",
    "bt_net_gun": 5.8,
    "bt_test_gun": 6.1,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2724,7 +3163,9 @@
    "ad": "GLD Y1 · Aday 3 · Radar 18 · Onay 40 · 45dk",
    "bt_net_gun": 5.8,
    "bt_test_gun": 6.1,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2737,7 +3178,9 @@
    "ad": "GLD Y1 · Aday 3 · Radar 14 · Onay 35 · 45dk",
    "bt_net_gun": 4.6,
    "bt_test_gun": 5.0,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2751,7 +3194,9 @@
    "ad": "GLD Y2 · RSI 3 · Aday 62.5 · Onay 70 · 45dk",
    "bt_net_gun": 9.9,
    "bt_test_gun": 15.1,
-   "bt_n": 25
+   "bt_n": 25,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2765,7 +3210,9 @@
    "ad": "GLD Y2 · RSI 3 · Aday 55 · Onay 70 · 45dk",
    "bt_net_gun": 8.9,
    "bt_test_gun": 14.7,
-   "bt_n": 24
+   "bt_n": 24,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2779,7 +3226,9 @@
    "ad": "GLD Y2 · RSI 2 · Aday 60 · Onay 65 · 45dk",
    "bt_net_gun": 9.2,
    "bt_test_gun": 16.1,
-   "bt_n": 37
+   "bt_n": 37,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2793,7 +3242,9 @@
    "ad": "GLD Y3 · 3@52.5 · 5@55 · 7@60 · 30dk",
    "bt_net_gun": 9.0,
    "bt_test_gun": 17.4,
-   "bt_n": 30
+   "bt_n": 30,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2807,7 +3258,9 @@
    "ad": "GLD Y3 · 3@52.5 · 7@55 · 9@60 · 30dk",
    "bt_net_gun": 5.2,
    "bt_test_gun": 10.7,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2821,7 +3274,9 @@
    "ad": "GLD Y3 · 3@52.5 · 5@55 · 9@60 · 30dk",
    "bt_net_gun": 5.2,
    "bt_test_gun": 10.7,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2832,10 +3287,12 @@
     65
    ],
    "tf": 30,
-   "ad": "GLD Y2 · RSI 2 · Aday 50 · Onay 65 · 30 dk · medyan listesi #12",
+   "ad": "GLD Y2 · RSI 2 · Aday 50 · Onay 65 · 30 dk · medyan listesi #12 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 194.2,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   }
  ],
  "SLV": [
@@ -2848,7 +3305,9 @@
    "ad": "SLV Tek · RSI 2 · 55/45 · 60dk",
    "bt_net_gun": 1.2,
    "bt_test_gun": 3.6,
-   "bt_n": 35
+   "bt_n": 35,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2859,7 +3318,9 @@
    "ad": "SLV Tek · RSI 3 · 55/45 · 60dk",
    "bt_net_gun": 0.0,
    "bt_test_gun": -0.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -2870,7 +3331,9 @@
    "ad": "SLV Tek · RSI 2 · 55/45 · 90dk",
    "bt_net_gun": -0.6,
    "bt_test_gun": -0.3,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2883,7 +3346,9 @@
    "ad": "SLV Y1 · Aday 3 · Radar 35 · Onay 50 · 30dk",
    "bt_net_gun": -0.2,
    "bt_test_gun": -0.8,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2896,7 +3361,9 @@
    "ad": "SLV Y1 · Aday 3 · Radar 25 · Onay 50 · 30dk",
    "bt_net_gun": -1.1,
    "bt_test_gun": -0.8,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -2909,7 +3376,9 @@
    "ad": "SLV Y1 · Aday 5 · Radar 11 · Onay 14 · 30dk",
    "bt_net_gun": -1.6,
    "bt_test_gun": -1.3,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2923,7 +3392,9 @@
    "ad": "SLV Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30dk",
    "bt_net_gun": 1.0,
    "bt_test_gun": 0.8,
-   "bt_n": 42
+   "bt_n": 42,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2937,7 +3408,9 @@
    "ad": "SLV Y2 · RSI 4 · Aday 55 · Onay 60 · 45dk",
    "bt_net_gun": 1.1,
    "bt_test_gun": 1.8,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -2951,7 +3424,9 @@
    "ad": "SLV Y2 · RSI 3 · Aday 60 · Onay 70 · 30dk",
    "bt_net_gun": 1.2,
    "bt_test_gun": 0.7,
-   "bt_n": 41
+   "bt_n": 41,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2965,7 +3440,9 @@
    "ad": "SLV Y3 · 3@52.5 · 5@55 · 14@60 · 30dk",
    "bt_net_gun": 0.9,
    "bt_test_gun": 1.5,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2979,7 +3456,9 @@
    "ad": "SLV Y3 · 3@52.5 · 9@55 · 14@60 · 30dk",
    "bt_net_gun": 0.9,
    "bt_test_gun": 1.5,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -2993,7 +3472,9 @@
    "ad": "SLV Y3 · 3@52.5 · 11@55 · 14@60 · 30dk",
    "bt_net_gun": 0.9,
    "bt_test_gun": 1.5,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "FCX": [
@@ -3006,7 +3487,9 @@
    "ad": "FCX Tek · RSI 3 · 55/45 · 30dk",
    "bt_net_gun": -0.8,
    "bt_test_gun": -1.2,
-   "bt_n": 26
+   "bt_n": 26,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -3017,7 +3500,9 @@
    "ad": "FCX Tek · RSI 7 · 55/45 · 30dk",
    "bt_net_gun": -1.0,
    "bt_test_gun": -0.4,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "tek",
@@ -3028,7 +3513,9 @@
    "ad": "FCX Tek · RSI 3 · 55/45 · 45dk",
    "bt_net_gun": -1.1,
    "bt_test_gun": -1.3,
-   "bt_n": 25
+   "bt_n": 25,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -3041,7 +3528,9 @@
    "ad": "FCX Y1 · Aday 3 · Radar 5 · Onay 7 · 30dk",
    "bt_net_gun": 0.1,
    "bt_test_gun": 0.0,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -3054,7 +3543,9 @@
    "ad": "FCX Y1 · Aday 3 · Radar 9 · Onay 11 · 30dk",
    "bt_net_gun": -0.3,
    "bt_test_gun": 0.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m1",
@@ -3067,7 +3558,9 @@
    "ad": "FCX Y1 · Aday 3 · Radar 7 · Onay 11 · 30dk",
    "bt_net_gun": -0.4,
    "bt_test_gun": 0.2,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -3081,7 +3574,9 @@
    "ad": "FCX Y2 · RSI 3 · Aday 50 · Onay 57.5 · 30dk",
    "bt_net_gun": 3.0,
    "bt_test_gun": 5.8,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -3095,7 +3590,9 @@
    "ad": "FCX Y2 · RSI 2 · Aday 52.5 · Onay 70 · 45dk",
    "bt_net_gun": 1.4,
    "bt_test_gun": 1.7,
-   "bt_n": 28
+   "bt_n": 28,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m2",
@@ -3109,7 +3606,9 @@
    "ad": "FCX Y2 · RSI 3 · Aday 52.5 · Onay 57.5 · 30dk",
    "bt_net_gun": 2.8,
    "bt_test_gun": 5.9,
-   "bt_n": 25
+   "bt_n": 25,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -3123,7 +3622,9 @@
    "ad": "FCX Y3 · 3@52.5 · 5@55 · 9@57.5 · 30dk",
    "bt_net_gun": -1.6,
    "bt_test_gun": -1.6,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -3137,7 +3638,9 @@
    "ad": "FCX Y3 · 3@52.5 · 7@55 · 9@57.5 · 30dk",
    "bt_net_gun": -1.6,
    "bt_test_gun": -1.6,
-   "bt_n": 17
+   "bt_n": 17,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   },
   {
    "yontem": "m3",
@@ -3151,7 +3654,9 @@
    "ad": "FCX Y3 · 3@50 · 5@55 · 7@60 · 30dk",
    "bt_net_gun": -1.1,
    "bt_test_gun": -2.1,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-08",
+   "grup": "v4 ilk seçim"
   }
  ],
  "MU": [
@@ -3161,10 +3666,12 @@
     2
    ],
    "tf": 30,
-   "ad": "MU Tek 2 · 30dk",
+   "ad": "MU Tek 2 · 30dk · eklendi 10.12",
    "bt_net_gun": 29.3,
    "bt_test_gun": 25.9,
-   "bt_n": 90
+   "bt_n": 90,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3172,10 +3679,12 @@
     2
    ],
    "tf": 45,
-   "ad": "MU Tek 2 · 45dk",
+   "ad": "MU Tek 2 · 45dk · eklendi 10.12",
    "bt_net_gun": 27.5,
    "bt_test_gun": 19.1,
-   "bt_n": 53
+   "bt_n": 53,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3183,10 +3692,12 @@
     3
    ],
    "tf": 60,
-   "ad": "MU Tek 3 · 60dk",
+   "ad": "MU Tek 3 · 60dk · eklendi 10.12",
    "bt_net_gun": 1.1,
    "bt_test_gun": 1.1,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3196,10 +3707,12 @@
     35
    ],
    "tf": 30,
-   "ad": "MU Y1 3/5/35 · 30dk",
+   "ad": "MU Y1 3/5/35 · 30dk · eklendi 10.12",
    "bt_net_gun": 47.5,
    "bt_test_gun": 10.6,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3209,10 +3722,12 @@
     40
    ],
    "tf": 30,
-   "ad": "MU Y1 3/5/40 · 30dk",
+   "ad": "MU Y1 3/5/40 · 30dk · eklendi 10.12",
    "bt_net_gun": 46.6,
    "bt_test_gun": 10.6,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3222,10 +3737,12 @@
     40
    ],
    "tf": 30,
-   "ad": "MU Y1 3/35/40 · 30dk",
+   "ad": "MU Y1 3/35/40 · 30dk · eklendi 10.12",
    "bt_net_gun": 45.1,
    "bt_test_gun": 5.2,
-   "bt_n": 31
+   "bt_n": 31,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3236,10 +3753,12 @@
     62.5
    ],
    "tf": 45,
-   "ad": "MU Y2 3/57.5/60/62.5 · 45dk",
+   "ad": "MU Y2 3/57.5/60/62.5 · 45dk · eklendi 10.12",
    "bt_net_gun": 67.1,
    "bt_test_gun": 74.5,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3250,10 +3769,12 @@
     62.5
    ],
    "tf": 45,
-   "ad": "MU Y2 3/55/57.5/62.5 · 45dk",
+   "ad": "MU Y2 3/55/57.5/62.5 · 45dk · eklendi 10.12",
    "bt_net_gun": 65.7,
    "bt_test_gun": 73.6,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3264,10 +3785,12 @@
     62.5
    ],
    "tf": 45,
-   "ad": "MU Y2 3/52.5/57.5/62.5 · 45dk",
+   "ad": "MU Y2 3/52.5/57.5/62.5 · 45dk · eklendi 10.12",
    "bt_net_gun": 63.9,
    "bt_test_gun": 70.4,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3278,10 +3801,12 @@
     1
    ],
    "tf": 30,
-   "ad": "MU Y3 3/5/30/1 · 30dk",
+   "ad": "MU Y3 3/5/30/1 · 30dk · eklendi 10.12",
    "bt_net_gun": 56.9,
    "bt_test_gun": 17.9,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3292,10 +3817,12 @@
     1
    ],
    "tf": 30,
-   "ad": "MU Y3 3/7/30/1 · 30dk",
+   "ad": "MU Y3 3/7/30/1 · 30dk · eklendi 10.12",
    "bt_net_gun": 56.9,
    "bt_test_gun": 17.9,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3306,10 +3833,12 @@
     1
    ],
    "tf": 30,
-   "ad": "MU Y3 3/14/30/1 · 30dk",
+   "ad": "MU Y3 3/14/30/1 · 30dk · eklendi 10.12",
    "bt_net_gun": 47.1,
    "bt_test_gun": 4.4,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   }
  ],
  "IWM": [
@@ -3319,10 +3848,12 @@
     27
    ],
    "tf": 30,
-   "ad": "IWM Tek 27 · 30dk",
+   "ad": "IWM Tek 27 · 30dk · eklendi 10.12",
    "bt_net_gun": 5.7,
    "bt_test_gun": 5.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3330,10 +3861,12 @@
     8
    ],
    "tf": 30,
-   "ad": "IWM Tek 8 · 30dk",
+   "ad": "IWM Tek 8 · 30dk · eklendi 10.12",
    "bt_net_gun": 5.5,
    "bt_test_gun": 7.4,
-   "bt_n": 28
+   "bt_n": 28,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3341,10 +3874,12 @@
     6
    ],
    "tf": 30,
-   "ad": "IWM Tek 6 · 30dk",
+   "ad": "IWM Tek 6 · 30dk · eklendi 10.12",
    "bt_net_gun": 7.7,
    "bt_test_gun": 16.8,
-   "bt_n": 29
+   "bt_n": 29,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3354,10 +3889,12 @@
     11
    ],
    "tf": 30,
-   "ad": "IWM Y1 7/9/11 · 30dk",
+   "ad": "IWM Y1 7/9/11 · 30dk · eklendi 10.12",
    "bt_net_gun": 5.8,
    "bt_test_gun": 6.1,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3367,10 +3904,12 @@
     11
    ],
    "tf": 30,
-   "ad": "IWM Y1 5/7/11 · 30dk",
+   "ad": "IWM Y1 5/7/11 · 30dk · eklendi 10.12",
    "bt_net_gun": 7.1,
    "bt_test_gun": 4.0,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3380,10 +3919,12 @@
     11
    ],
    "tf": 30,
-   "ad": "IWM Y1 5/9/11 · 30dk",
+   "ad": "IWM Y1 5/9/11 · 30dk · eklendi 10.12",
    "bt_net_gun": 6.9,
    "bt_test_gun": 4.0,
-   "bt_n": 21
+   "bt_n": 21,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3394,10 +3935,12 @@
     55
    ],
    "tf": 60,
-   "ad": "IWM Y2 4/50/52.5/55 · 60dk",
+   "ad": "IWM Y2 4/50/52.5/55 · 60dk · eklendi 10.12",
    "bt_net_gun": 7.8,
    "bt_test_gun": 6.7,
-   "bt_n": 24
+   "bt_n": 24,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3408,10 +3951,12 @@
     65
    ],
    "tf": 30,
-   "ad": "IWM Y2 2/60/62.5/65 · 30dk",
+   "ad": "IWM Y2 2/60/62.5/65 · 30dk · eklendi 10.12",
    "bt_net_gun": 7.2,
    "bt_test_gun": 8.9,
-   "bt_n": 75
+   "bt_n": 75,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3422,10 +3967,12 @@
     55
    ],
    "tf": 30,
-   "ad": "IWM Y2 8/50/52.5/55 · 30dk",
+   "ad": "IWM Y2 8/50/52.5/55 · 30dk · eklendi 10.12",
    "bt_net_gun": 7.1,
    "bt_test_gun": 6.2,
-   "bt_n": 27
+   "bt_n": 27,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3436,10 +3983,12 @@
     2
    ],
    "tf": 30,
-   "ad": "IWM Y3 3/7/21/2 · 30dk",
+   "ad": "IWM Y3 3/7/21/2 · 30dk · eklendi 10.12",
    "bt_net_gun": 9.5,
    "bt_test_gun": 4.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3450,10 +3999,12 @@
     0
    ],
    "tf": 45,
-   "ad": "IWM Y3 5/7/9/0 · 45dk",
+   "ad": "IWM Y3 5/7/9/0 · 45dk · eklendi 10.12",
    "bt_net_gun": 4.6,
    "bt_test_gun": 6.5,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3464,10 +4015,12 @@
     2
    ],
    "tf": 30,
-   "ad": "IWM Y3 3/18/21/2 · 30dk",
+   "ad": "IWM Y3 3/18/21/2 · 30dk · eklendi 10.12",
    "bt_net_gun": 9.1,
    "bt_test_gun": 3.5,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3478,10 +4031,12 @@
     65
    ],
    "tf": 30,
-   "ad": "IWM Y2 · RSI 2 · Aday 52.5 · Onay 65 · 30 dk · medyan listesi #8",
+   "ad": "IWM Y2 · RSI 2 · Aday 52.5 · Onay 65 · 30 dk · medyan listesi #8 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 234.6,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m2",
@@ -3492,10 +4047,12 @@
     65
    ],
    "tf": 30,
-   "ad": "IWM Y2 · RSI 2 · Aday 50 · Onay 65 · 30 dk · medyan listesi #9",
+   "ad": "IWM Y2 · RSI 2 · Aday 50 · Onay 65 · 30 dk · medyan listesi #9 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 232.6,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   },
   {
    "yontem": "m2",
@@ -3506,10 +4063,12 @@
     55
    ],
    "tf": 30,
-   "ad": "IWM Y2 · RSI 6 · Aday 50 · Onay 55 · 30 dk · medyan listesi #25",
+   "ad": "IWM Y2 · RSI 6 · Aday 50 · Onay 55 · 30 dk · medyan listesi #25 · eklendi 10.12",
    "kaynak": "medyan",
    "bt_medyan_donem": 156.7,
-   "bt_karli_donem": 5
+   "bt_karli_donem": 5,
+   "eklendi": "2026-12-10",
+   "grup": "medyan listesi (10 günlük)"
   }
  ],
  "TQQQ": [
@@ -3519,10 +4078,12 @@
     3
    ],
    "tf": 90,
-   "ad": "TQQQ Tek 3 · 90dk",
+   "ad": "TQQQ Tek 3 · 90dk · eklendi 10.12",
    "bt_net_gun": 8.5,
    "bt_test_gun": 7.9,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3530,10 +4091,12 @@
     5
    ],
    "tf": 45,
-   "ad": "TQQQ Tek 5 · 45dk",
+   "ad": "TQQQ Tek 5 · 45dk · eklendi 10.12",
    "bt_net_gun": 5.4,
    "bt_test_gun": 4.6,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3541,10 +4104,12 @@
     5
    ],
    "tf": 60,
-   "ad": "TQQQ Tek 5 · 60dk",
+   "ad": "TQQQ Tek 5 · 60dk · eklendi 10.12",
    "bt_net_gun": 1.1,
    "bt_test_gun": 1.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3554,10 +4119,12 @@
     18
    ],
    "tf": 45,
-   "ad": "TQQQ Y1 5/7/18 · 45dk",
+   "ad": "TQQQ Y1 5/7/18 · 45dk · eklendi 10.12",
    "bt_net_gun": 3.8,
    "bt_test_gun": 3.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3567,10 +4134,12 @@
     18
    ],
    "tf": 45,
-   "ad": "TQQQ Y1 5/14/18 · 45dk",
+   "ad": "TQQQ Y1 5/14/18 · 45dk · eklendi 10.12",
    "bt_net_gun": 3.8,
    "bt_test_gun": 3.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3580,10 +4149,12 @@
     14
    ],
    "tf": 45,
-   "ad": "TQQQ Y1 5/7/14 · 45dk",
+   "ad": "TQQQ Y1 5/7/14 · 45dk · eklendi 10.12",
    "bt_net_gun": 2.6,
    "bt_test_gun": 3.0,
-   "bt_n": 19
+   "bt_n": 19,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3594,10 +4165,12 @@
     55
    ],
    "tf": 90,
-   "ad": "TQQQ Y2 3/50/52.5/55 · 90dk",
+   "ad": "TQQQ Y2 3/50/52.5/55 · 90dk · eklendi 10.12",
    "bt_net_gun": 8.3,
    "bt_test_gun": 7.7,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3608,10 +4181,12 @@
     65
    ],
    "tf": 30,
-   "ad": "TQQQ Y2 6/60/62.5/65 · 30dk",
+   "ad": "TQQQ Y2 6/60/62.5/65 · 30dk · eklendi 10.12",
    "bt_net_gun": 4.4,
    "bt_test_gun": 3.5,
-   "bt_n": 26
+   "bt_n": 26,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3622,10 +4197,12 @@
     62.5
    ],
    "tf": 45,
-   "ad": "TQQQ Y2 2/55/57.5/62.5 · 45dk",
+   "ad": "TQQQ Y2 2/55/57.5/62.5 · 45dk · eklendi 10.12",
    "bt_net_gun": 3.7,
    "bt_test_gun": 2.9,
-   "bt_n": 41
+   "bt_n": 41,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3636,10 +4213,12 @@
     0
    ],
    "tf": 60,
-   "ad": "TQQQ Y3 3/7/11/0 · 60dk",
+   "ad": "TQQQ Y3 3/7/11/0 · 60dk · eklendi 10.12",
    "bt_net_gun": 3.6,
    "bt_test_gun": 3.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3650,10 +4229,12 @@
     0
    ],
    "tf": 60,
-   "ad": "TQQQ Y3 3/9/11/0 · 60dk",
+   "ad": "TQQQ Y3 3/9/11/0 · 60dk · eklendi 10.12",
    "bt_net_gun": 3.6,
    "bt_test_gun": 3.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3664,10 +4245,12 @@
     0
    ],
    "tf": 60,
-   "ad": "TQQQ Y3 3/5/11/0 · 60dk",
+   "ad": "TQQQ Y3 3/5/11/0 · 60dk · eklendi 10.12",
    "bt_net_gun": 3.6,
    "bt_test_gun": 3.9,
-   "bt_n": 16
+   "bt_n": 16,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   }
  ],
  "AVGO": [
@@ -3677,10 +4260,12 @@
     2
    ],
    "tf": 90,
-   "ad": "AVGO Tek 2 · 90dk",
+   "ad": "AVGO Tek 2 · 90dk · eklendi 10.12",
    "bt_net_gun": 18.8,
    "bt_test_gun": 27.4,
-   "bt_n": 18
+   "bt_n": 18,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3688,10 +4273,12 @@
     5
    ],
    "tf": 30,
-   "ad": "AVGO Tek 5 · 30dk",
+   "ad": "AVGO Tek 5 · 30dk · eklendi 10.12",
    "bt_net_gun": 13.0,
    "bt_test_gun": 16.9,
-   "bt_n": 31
+   "bt_n": 31,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "tek",
@@ -3699,10 +4286,12 @@
     2
    ],
    "tf": 60,
-   "ad": "AVGO Tek 2 · 60dk",
+   "ad": "AVGO Tek 2 · 60dk · eklendi 10.12",
    "bt_net_gun": 10.6,
    "bt_test_gun": 19.8,
-   "bt_n": 31
+   "bt_n": 31,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3712,10 +4301,12 @@
     9
    ],
    "tf": 30,
-   "ad": "AVGO Y1 5/7/9 · 30dk",
+   "ad": "AVGO Y1 5/7/9 · 30dk · eklendi 10.12",
    "bt_net_gun": 13.5,
    "bt_test_gun": 4.7,
-   "bt_n": 29
+   "bt_n": 29,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3725,10 +4316,12 @@
     35
    ],
    "tf": 30,
-   "ad": "AVGO Y1 5/30/35 · 30dk",
+   "ad": "AVGO Y1 5/30/35 · 30dk · eklendi 10.12",
    "bt_net_gun": 5.9,
    "bt_test_gun": 3.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m1",
@@ -3738,10 +4331,12 @@
     35
    ],
    "tf": 30,
-   "ad": "AVGO Y1 5/7/35 · 30dk",
+   "ad": "AVGO Y1 5/7/35 · 30dk · eklendi 10.12",
    "bt_net_gun": 12.9,
    "bt_test_gun": 3.0,
-   "bt_n": 15
+   "bt_n": 15,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3752,10 +4347,12 @@
     60
    ],
    "tf": 30,
-   "ad": "AVGO Y2 2/50/55/60 · 30dk",
+   "ad": "AVGO Y2 2/50/55/60 · 30dk · eklendi 10.12",
    "bt_net_gun": 15.5,
    "bt_test_gun": 17.1,
-   "bt_n": 87
+   "bt_n": 87,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3766,10 +4363,12 @@
     70
    ],
    "tf": 45,
-   "ad": "AVGO Y2 2/62.5/65/70 · 45dk",
+   "ad": "AVGO Y2 2/62.5/65/70 · 45dk · eklendi 10.12",
    "bt_net_gun": 14.7,
    "bt_test_gun": 18.6,
-   "bt_n": 42
+   "bt_n": 42,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m2",
@@ -3780,10 +4379,12 @@
     60
    ],
    "tf": 30,
-   "ad": "AVGO Y2 2/52.5/55/60 · 30dk",
+   "ad": "AVGO Y2 2/52.5/55/60 · 30dk · eklendi 10.12",
    "bt_net_gun": 13.0,
    "bt_test_gun": 14.2,
-   "bt_n": 87
+   "bt_n": 87,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3794,10 +4395,12 @@
     2
    ],
    "tf": 30,
-   "ad": "AVGO Y3 3/5/11/2 · 30dk",
+   "ad": "AVGO Y3 3/5/11/2 · 30dk · eklendi 10.12",
    "bt_net_gun": 9.4,
    "bt_test_gun": 9.3,
-   "bt_n": 20
+   "bt_n": 20,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3808,10 +4411,12 @@
     2
    ],
    "tf": 30,
-   "ad": "AVGO Y3 3/7/11/2 · 30dk",
+   "ad": "AVGO Y3 3/7/11/2 · 30dk · eklendi 10.12",
    "bt_net_gun": 7.8,
    "bt_test_gun": 4.1,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   },
   {
    "yontem": "m3",
@@ -3822,10 +4427,12 @@
     2
    ],
    "tf": 30,
-   "ad": "AVGO Y3 3/9/11/2 · 30dk",
+   "ad": "AVGO Y3 3/9/11/2 · 30dk · eklendi 10.12",
    "bt_net_gun": 7.8,
    "bt_test_gun": 4.1,
-   "bt_n": 22
+   "bt_n": 22,
+   "eklendi": "2026-12-10",
+   "grup": "yeni sembol (v4 yöntemi)"
   }
  ]
 }

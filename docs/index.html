@@ -35,9 +35,12 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <div class="kart" id="kartlar"></div>
  <div class="ctl" style="color:inherit;margin-top:12px">Veri: <select id="kaynak"><option value="ikisi">Geçmiş + canlı</option><option value="canli">Sadece canlı (ileri test)</option><option value="gecmis">Sadece geçmiş (90 gün)</option></select></div>
 </div></section>
-<nav><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a></nav>
+<nav><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a></nav>
 
-<section class="band" id="bugun"><h2 id="bugunBas">Bugün</h2>
+<section class="band" id="yildiz"><h2>⭐ Yıldız tablo</h2>
+ <p class="cap">10, 5 ve 3 günlük dönemlerin üçünde de istikrar şartını geçen 6 strateji (17.776 × 23 sembol taramasından). Temel çıkış, SL/TP yok, her işleme ~100 $ prim. <b>Backtest</b> = seçim tarihinden önceki günler · <b>Canlı</b> = seçim tarihinden (10.12) sonraki günler, asıl sınav. Sonradan eklenen stratejilerin adında eklenme tarihi yazar.</p>
+ <div class="scroll"><table id="yT"></table></div></section>
+<section class="band sec" id="bugun"><h2 id="bugunBas">Bugün</h2>
  <p class="cap">Filtre yok, temel çıkış, 1 kontrat. Veri ücretsiz planda ~16 dk gecikmeli; sadece tamamlanmış mumlar kullanılır (backtest ile birebir aynı kurallar).</p>
  <h3>Açık pozisyonlar</h3><div class="scroll"><table id="acik"></table></div>
  <h3>Bugün kapanan işlemler</h3><div class="scroll"><table id="kapanan"></table></div>
@@ -113,11 +116,12 @@ const fp=v=>v==null||isNaN(v)?'—':'%'+Math.round(v);
 const cl=v=>v==null?'':(v>=0?'up':'dn');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const YK={tek:'Tek',m1:'Y1',m2:'Y2',m3:'Y3'};
-let O,G=[],TR={},SYM=[],NF,NC;
+let O,G=[],TR={},SYM=[],NF,NC,YZ=[];
 function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';if(c.startsWith('Zarar stop'))return'Zarar stop';return c}
 let KAYNAK='ikisi',CANLI=null;
 async function yukle(){
  O=await (await fetch('veri/ozet.json?'+Date.now())).json();
+ YZ=await fetch('veri/yildizlar.json?'+Date.now()).then(r=>r.json()).catch(()=>[]);
  SYM=Object.keys(O.adaylar);NF=O.filtreler.length;NC=O.cikislar.length;
  const al=(u,k)=>fetch(u+'?'+Date.now()).then(r=>r.json()).then(j=>(j.kaynak=k,j)).catch(()=>null);
  const gc=await Promise.all((O.gecmis||[]).map(g=>al(`veri/gecmis/gun_${g}.json`,'geçmiş')));
@@ -129,6 +133,14 @@ async function yukle(){
  G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>{const c=r[9].slice();while(c.length<NC)c.push(r[8]);
   TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
+// ---- yildiz tablo
+function yst(L){let n=0,top=0,k=0,kz=0,kp=0,ks=0;for(const t of L){const r=t.c[0]*O.lot_hedef/(t.p0*100);n++;top+=r;if(r>0){k++;kz+=r}else{kp+=-r;ks++}}
+ return{n,top,kaz:n?100*k/n:null,rr:(k&&ks&&kp>0)?(kz/k)/(kp/ks):null}}
+function yildizCiz(){if(!YZ.length){$('yT').innerHTML='';return}
+ const h=v=>v==null?'—':v.toFixed(2);
+ $('yT').innerHTML='<tr><th>#</th><th class="l">Sembol</th><th class="l">Strateji</th><th class="l">Filtre</th><th>BT işlem</th><th>BT kazanma</th><th>BT kazanç/kayıp</th><th>BT toplam</th><th>Canlı işlem</th><th>Canlı kazanma</th><th>Canlı kazanç/kayıp</th><th>Canlı toplam</th><th class="l">Son canlı işlem</th></tr>'+
+ YZ.map(z=>{const fi=O.filtreler.indexOf(z.filtre);const L=fi<0?[]:sec(z.sembol,z.aday,fi);const B=yst(L.filter(t=>G[t.d].tarih<z.secim)),C=L.filter(t=>G[t.d].tarih>=z.secim),Cs=yst(C);const son=C[C.length-1];
+  return `<tr><td>⭐${z.no}</td><td class="l"><b>${esc(z.sembol)}</b></td><td class="l">${esc(z.strateji)}</td><td class="l mut">${esc(z.filtre)}<br><small>izlemede: ${esc(z.izlemede)} · yıldız seçimi: ${esc(z.secim)}</small></td><td>${B.n}</td><td>${fp(B.kaz)}</td><td>${h(B.rr)}</td><td class="${cl(B.top)}">${f$(B.top)}</td><td><b>${Cs.n}</b></td><td>${fp(Cs.kaz)}</td><td>${h(Cs.rr)}</td><td class="${cl(Cs.top)}"><b>${f$(Cs.top)}</b></td><td class="l mut">${son?`${G[son.d].tarih} ${son.t0}→${son.t1} ${son.y>0?'Call':'Put'} <span class="${cl(son.c[0])}">${f$(son.c[0]*O.lot_hedef/(son.p0*100))}</span>`:'henüz yok'}</td></tr>`}).join('')}
 // ---- metrik
 function sec(s,a,f){return (TR[s]||[]).filter(t=>t.a===a&&((t.m>>f)&1))}
 function met(s,a,f,ci,gs,lot){return metL(sec(s,a,f),ci,gs,lot)}
@@ -241,7 +253,7 @@ function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
  hm('hVw','uyum',ol.indexOf('uyum'));hm('hVk','kesis',ol.indexOf('kesis'))}
 function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('vS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');['vC','vS'].forEach(i=>$(i).onchange=vwapBolum)}
 // ---- baslat
-function ciz(){$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
+function ciz(){yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
  bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
 yukle().then(()=>{btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
  $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
