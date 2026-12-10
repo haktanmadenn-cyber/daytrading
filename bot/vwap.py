@@ -23,11 +23,13 @@ def vwap_seti(D, M30):
     uz = son - bas + 1
     p = (D.h + D.l + D.c) / 3
     vw = D.vwap
-    cv, cpp = np.cumsum(D.v), np.cumsum(D.v * p * p)
+    cv, cp, cpp = np.cumsum(D.v), np.cumsum(D.v * p), np.cumsum(D.v * p * p)
     b_v = np.repeat(np.r_[0, cv[son[:-1]]], uz)
+    b_p = np.repeat(np.r_[0, cp[son[:-1]]], uz)
     b_pp = np.repeat(np.r_[0, cpp[son[:-1]]], uz)
     hv = np.maximum(cv - b_v, 1e-9)
-    sig = np.sqrt(np.maximum((cpp - b_pp) / hv - vw * vw, 0))
+    ort = (cp - b_p) / hv            # varyans ayni (tipik fiyat) ortalamaya gore: bar vw'si ile karistirilinca negatif cikiyordu
+    sig = np.sqrt(np.maximum((cpp - b_pp) / hv - ort * ort, 0))
     # kesisme: gunun ilk 5 dakikasi sayilmaz
     s = np.sign(D.c - vw)
     s[D.dk < 575] = 0
