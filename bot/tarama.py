@@ -61,7 +61,7 @@ def main():
                  "dolar_hacim_m": round(float(np.mean(c * v)) / 1e6, 0)}
             # opsiyon: son 5 islem gununde ATM +-2 basamak, en yakin vade
             gunler = [pd.Timestamp(t).date() for t in d["t"]][-5:]
-            hacim, vadeler = [], []
+            hacim, vadeler, primler = [], [], []
             for g in gunler:
                 S = float(d["o"].iloc[[pd.Timestamp(t).date() for t in d["t"]].index(g)])
                 vade, adim = V4.vade_ve_adim(sym, g, S)
@@ -73,7 +73,14 @@ def main():
                 adlar = [V4.occ(sym, vade, t, k) for k in ks for t in "CP"]
                 var = V4.bar_cek(adlar, g, "1Hour")
                 hacim.append(sum(b.get("v", 0) for l_ in var.values() for b in l_))
+                # ATM prim (ilk saat kapanisi, call+put ortalamasi) / hisse fiyati = opsiyonun "fiyatladigi" hareket
+                atm = [V4.occ(sym, vade, t, k) for k in (round(f, 2), round(f + adim, 2)) for t in "CP"]
+                pp = [var[x][0]["c"] for x in atm if var.get(x)]
+                if pp:
+                    primler.append(float(np.mean(pp)) / S * 100)
             r["ops_hacim"] = int(np.mean(hacim)) if hacim else 0
+            r["atm_prim"] = round(float(np.median(primler)), 2) if primler else None
+            r["hareket_prim"] = round(r["aralik"] / r["atm_prim"], 2) if primler and r["atm_prim"] else None
             r["vade_gun"] = round(float(np.mean(vadeler)), 1) if vadeler else None
             # alis-satis farki: indicative anlik (yaklasik)
             try:

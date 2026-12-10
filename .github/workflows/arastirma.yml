@@ -7,12 +7,18 @@ on:
       gun:
         description: "Kac islem gunu geriye"
         default: "64"
+      is:
+        description: "Hangi is"
+        type: choice
+        options: [hepsi, tarama, yol]
+        default: hepsi
 
 permissions:
   contents: read
 
 jobs:
   yol:
+    if: inputs.is != 'tarama'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -40,6 +46,7 @@ jobs:
           retention-days: 7
 
   tarama:
+    if: inputs.is != 'yol'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
