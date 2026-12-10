@@ -471,6 +471,47 @@
    "bt_net_gun": 7.4,
    "bt_test_gun": 4.3,
    "bt_n": 32
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    6,
+    52.5,
+    55,
+    57.5
+   ],
+   "tf": 30,
+   "ad": "NVDA Y2 · RSI 6 · Aday 52.5 · Onay 57.5 · 30 dk · medyan listesi #11",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 211.8,
+   "bt_karli_donem": 6
+  },
+  {
+   "yontem": "m1",
+   "cfg": [
+    5,
+    11,
+    21
+   ],
+   "tf": 30,
+   "ad": "NVDA Y1 · Aday 5 · Radar 11 · Onay 21 · 30 dk · medyan listesi #13",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 191.0,
+   "bt_karli_donem": 5
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    6,
+    50,
+    52.5,
+    57.5
+   ],
+   "tf": 30,
+   "ad": "NVDA Y2 · RSI 6 · Aday 50 · Onay 57.5 · 30 dk · medyan listesi #23",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 166.5,
+   "bt_karli_donem": 6
   }
  ],
  "TSLA": [
@@ -945,6 +986,20 @@
    "bt_net_gun": 11.1,
    "bt_test_gun": 18.9,
    "bt_n": 16
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    52.5,
+    60,
+    70
+   ],
+   "tf": 30,
+   "ad": "AMZN Y2 · RSI 2 · Aday 52.5 · Onay 70 · 30 dk · medyan listesi #18",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 172.3,
+   "bt_karli_donem": 5
   }
  ],
  "META": [
@@ -1261,6 +1316,20 @@
    "bt_net_gun": 25.4,
    "bt_test_gun": 16.8,
    "bt_n": 15
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    4,
+    60,
+    62.5,
+    65
+   ],
+   "tf": 30,
+   "ad": "MSFT Y2 · RSI 4 · Aday 60 · Onay 65 · 30 dk · medyan listesi #24",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 163.7,
+   "bt_karli_donem": 5
   }
  ],
  "GOOGL": [
@@ -1419,6 +1488,76 @@
    "bt_net_gun": 27.6,
    "bt_test_gun": 57.2,
    "bt_n": 27
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    52.5,
+    55,
+    57.5
+   ],
+   "tf": 60,
+   "ad": "GOOGL Y2 · RSI 2 · Aday 52.5 · Onay 57.5 · 60 dk · medyan listesi #4",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 261.1,
+   "bt_karli_donem": 5
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    50,
+    52.5,
+    57.5
+   ],
+   "tf": 60,
+   "ad": "GOOGL Y2 · RSI 2 · Aday 50 · Onay 57.5 · 60 dk · medyan listesi #5",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 258.3,
+   "bt_karli_donem": 5
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    55,
+    60,
+    70
+   ],
+   "tf": 45,
+   "ad": "GOOGL Y2 · RSI 2 · Aday 55 · Onay 70 · 45 dk · medyan listesi #19",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 170.9,
+   "bt_karli_donem": 6
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    52.5,
+    60,
+    70
+   ],
+   "tf": 45,
+   "ad": "GOOGL Y2 · RSI 2 · Aday 52.5 · Onay 70 · 45 dk · medyan listesi #20",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 169.3,
+   "bt_karli_donem": 5
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    50,
+    57.5,
+    70
+   ],
+   "tf": 45,
+   "ad": "GOOGL Y2 · RSI 2 · Aday 50 · Onay 70 · 45 dk · medyan listesi #21",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 168.5,
+   "bt_karli_donem": 5
   }
  ],
  "AMD": [
@@ -2683,6 +2822,20 @@
    "bt_net_gun": 5.2,
    "bt_test_gun": 10.7,
    "bt_n": 22
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    50,
+    57.5,
+    65
+   ],
+   "tf": 30,
+   "ad": "GLD Y2 · RSI 2 · Aday 50 · Onay 65 · 30 dk · medyan listesi #12",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 194.2,
+   "bt_karli_donem": 5
   }
  ],
  "SLV": [
@@ -3315,6 +3468,48 @@
    "bt_net_gun": 9.1,
    "bt_test_gun": 3.5,
    "bt_n": 16
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    52.5,
+    57.5,
+    65
+   ],
+   "tf": 30,
+   "ad": "IWM Y2 · RSI 2 · Aday 52.5 · Onay 65 · 30 dk · medyan listesi #8",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 234.6,
+   "bt_karli_donem": 5
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    50,
+    57.5,
+    65
+   ],
+   "tf": 30,
+   "ad": "IWM Y2 · RSI 2 · Aday 50 · Onay 65 · 30 dk · medyan listesi #9",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 232.6,
+   "bt_karli_donem": 5
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    6,
+    50,
+    52.5,
+    55
+   ],
+   "tf": 30,
+   "ad": "IWM Y2 · RSI 6 · Aday 50 · Onay 55 · 30 dk · medyan listesi #25",
+   "kaynak": "medyan",
+   "bt_medyan_donem": 156.7,
+   "bt_karli_donem": 5
   }
  ],
  "TQQQ": [
