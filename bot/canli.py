@@ -140,6 +140,7 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
     filtreler = list(KAPr.keys()) + V4.FILTRELER_GUN + VW.VWAP_FILTRELER
     bilanco = Dr.gun_no.get(gun, -1) in Rj["bilanco"]
     islemler, acik = {}, {}
+    t_veri_son = int(df.index[-1].value)
     V4.AKTIF_SYM[0] = sym
     for tf in sorted({a["tf"] for a in adaylar}):
         kd = kesim_dk(tf, son_dk)
@@ -205,7 +206,7 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
                         k_ = float(ks[np.argmin(np.abs(ks - gf))]) if len(ks) else None
                         seri = depo.get(("C" if poz > 0 else "P", k_)) if k_ is not None else None
                         p0 = T.ops_fiyat(seri, D.t[gdk])
-                        pn = T.ops_fiyat(seri, D.t[-1], 120)
+                        pn = T.ops_fiyat(seri, t_veri_son, 120)      # en son dakika (TF mumunun kapanisi degil)
                         un = None if (np.isnan(p0) or np.isnan(pn)) else round(float(V4.net_v(p0, pn)), 1)
                         acik[anah] = [ai, 0, ny_saat(D.t[gdk]), int(poz), k_, None if np.isnan(p0) else round(float(p0), 2),
                                       None if np.isnan(pn) else round(float(pn), 2), un]
