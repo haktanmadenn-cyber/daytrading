@@ -1,0 +1,83 @@
+name: Uzun tarama (Subat 2024 - bugun)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bas:
+        description: "Baslangic tarihi"
+        default: "2024-02-01"
+      semboller:
+        description: "Virgulle semboller"
+        default: "QQQ,SPY,NVDA,TSLA,AAPL,AMZN,META,MSFT,GOOGL,AMD,PLTR,COIN,MSTR,SNDK,TSM,UNG,GLD,SLV,FCX,MU,AVGO,IWM,TQQQ"
+
+permissions:
+  contents: write
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: echo "liste=$(echo '${{ inputs.semboller }}' | python3 -c 'import sys,json;print(json.dumps([s.strip() for s in sys.stdin.read().split(",") if s.strip()]))')" >> "$GITHUB_OUTPUT"
+
+  tara:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        sembol: ${{ fromJSON(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - name: Opsiyon onbellegi (yeniden calistirmada tekrar indirmemek icin)
+        uses: actions/cache@v4
+        with:
+          path: bot/veri_onbellek
+          key: uzun-${{ matrix.sembol }}-${{ github.run_id }}
+          restore-keys: uzun-${{ matrix.sembol }}-
+      - name: Tara
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          ISTEK_BEKLE: "0.65"
+        run: python bot/tam_uzun.py --sembol ${{ matrix.sembol }} --bas ${{ inputs.bas }} --cikti uzun
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uzun-${{ matrix.sembol }}
+          path: uzun/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  ozet:
+    needs: tara
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: uzun-*
+          path: gelen
+          merge-multiple: true
+      - run: ls -la gelen && python bot/uzun_ozet.py gelen docs/uzun/ozet.json
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Uzun tarama ozeti (${{ inputs.bas }} -> bugun)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
