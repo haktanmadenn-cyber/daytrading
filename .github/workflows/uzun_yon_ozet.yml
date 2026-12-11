@@ -1,0 +1,37 @@
+name: Long-short analizini yeniden hesapla
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Long-short tarama calismasinin numarasi"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  analiz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: uzun-yon-*
+          path: gelen
+          merge-multiple: true
+      - run: python bot/uzun_yon.py gelen docs/uzun/yatay docs/uzun/yon.json
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun/yon.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Long-short analizi yeniden hesaplandi"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done

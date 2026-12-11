@@ -42,7 +42,7 @@ def main(klasor, yatay, cikti):
     aylar = sorted(tum_ay); NA = len(aylar)
     # aylik birikim: [tanim(tam/ilk)][grup][taraf] -> toplam, sayi
     egri = {t: {g: {"L": np.zeros(NA), "S": np.zeros(NA), "n": np.zeros(NA)} for g in GRUP} for t in ("tam", "ilk")}
-    sem_tab, ornek, kayit = {}, [], []
+    sem_tab, ornek, kayit, ikisi = {}, [], [], []
     for f in on:
         sym = os.path.basename(f).split("_")[0]
         z = np.load(f); K = {str(k): i for i, k in enumerate(z["kol"])}; M = z["M"]
@@ -94,6 +94,12 @@ def main(klasor, yatay, cikti):
                         E["L"][var] += ML[m][:, var].sum(0); E["S"][var] += MS[m][:, var].sum(0); E["n"][var] += m.sum()
             kayit.append(pd.DataFrame({"sym": sym, "fi": fi, "yontem": P_Y[ok], "tf": P_TF[ok], "gr": gr, "L": L, "S": Sh, "kazL": kazL, "kazS": kazS,
                                        "nL": nLT[ok, fi], "nS": nS[ok]}))
+            # ikisinde de kazananlar: skor = min(call, put)
+            mn = np.minimum(L, Sh)
+            for j in np.flatnonzero(mn > 0)[np.argsort(-mn[mn > 0])][:40]:
+                ikisi.append({"sym": sym, "f": fi, "ad": AD[ok[j]], "L": round(float(L[j])), "S": round(float(Sh[j])), "top": round(float(L[j] + Sh[j])),
+                              "kazL": round(100 * float(kazL[j])), "kazS": round(100 * float(kazS[j])), "nL": int(nLT[ok[j], fi]), "nS": int(nS[ok[j]]),
+                              "L1": round(float(L1[j])), "S1": round(float(S1[j])), "L2": round(float(L2[j])), "S2": round(float(S2[j]))})
             if fi in (0, 3):
                 for k, skor in (("LG", L - Sh), ("SG", Sh - L)):
                     m = np.flatnonzero(gr == k)
@@ -120,6 +126,7 @@ def main(klasor, yatay, cikti):
                     "kaz": D.groupby("gr")[["kazL", "kazS"]].median().mul(100).round(1).to_dict("index"),
                     "islem": D.groupby("gr")[["nL", "nS"]].median().round(0).to_dict("index")}
     out["ornek"] = ornek
+    out["ikisi"] = sorted(ikisi, key=lambda r: -min(r["L"], r["S"]))[:300]
     json.dump(temiz(out), open(cikti, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("bitti", out["genel"]["grup"])
 
