@@ -141,6 +141,9 @@ def metrikler(Rv, gunler_v, n, w, pos, neg, hold, giris, prim):
     return np.stack(M, -1), kol
 
 
+YON = [False]          # --yon: long islemleri ayrica kaydet (short = toplam - long)
+
+
 def tara(sym, bas_tarih, aylik_sinir):
     t0 = time.time()
     simdi = datetime.now(timezone.utc)
@@ -167,6 +170,8 @@ def tara(sym, bas_tarih, aylik_sinir):
     ay_ix = np.array([aylar.index((g.year, g.month)) for g in agun])
     R = np.zeros((NS_, NF_, ngun), np.float32)
     AU = np.zeros((NS_, NF_, len(aylar)), np.float32)       # aylik 1 kontrat $
+    RL = np.zeros((NS_, NF_, ngun), np.float32) if YON[0] else None     # sadece long islemler
+    nL = np.zeros((NS_, NF_), np.float32); wL = np.zeros_like(nL)
     n = np.zeros((NS_, NF_), np.float32); w = np.zeros_like(n); pos = np.zeros_like(n); neg = np.zeros_like(n)
     hold = np.zeros_like(n); giris = np.zeros_like(n); prim = np.zeros_like(n); usd = np.zeros_like(n)
     gec_g = gecerli
@@ -196,6 +201,9 @@ def tara(sym, bas_tarih, aylik_sinir):
                 r = np.where(ok, net / (np.maximum(p0, MIN_P0) * 100), 0.0)
                 np.add.at(R[s, fi], d, r)
                 np.add.at(AU[s, fi], ay_ix[d], net)
+                if RL is not None:
+                    lg = X["yon"][g] > 0
+                    np.add.at(RL[s, fi], d[lg], r[lg]); nL[s, fi] += lg.sum(); wL[s, fi] += (lg & (net > 0)).sum()
                 n[s, fi] += len(g); w[s, fi] += (net > 0).sum(); usd[s, fi] += net.sum()
                 pos[s, fi] += r[r > 0].sum(); neg[s, fi] += r[r <= 0].sum()
                 hold[s, fi] += (X["cdk"][g] - X["gdk"][g]).sum(); giris[s, fi] += D.dk[X["gdk"][g]].sum(); prim[s, fi] += (p0 * 100).sum()
@@ -215,6 +223,8 @@ def tara(sym, bas_tarih, aylik_sinir):
            "aylar": np.array([f"{a[0]}-{a[1]:02d}" for a in aylar]), "gunler": np.array([str(g) for g in gl]),
            "kalite": np.array(json.dumps([[str(g), int(kal[g][0]), kal[g][1], -1 if kal[g][2] is None else int(kal[g][2]), float(kal[g][3])] for g in agun], ensure_ascii=False)),
            "hy_pay": np.array(hy_pay), **{k: v.astype(np.float32) for k, v in ek.items()}}
+    if RL is not None:
+        out["RL"] = RL[:, :, gv].astype(np.float16); out["nL"] = nL; out["wL"] = wL; out["w"] = w
     print(f"{sym}: bitti ({time.time() - t0:.0f} sn), islem (Yok) {int(n[:, 0].sum())}, kapali dakika payi (hacim/yatay) %{100 * hy_pay:.0f}")
     return out
 
@@ -224,7 +234,9 @@ def main():
     ap.add_argument("--sembol", required=True)
     ap.add_argument("--bas", default="2024-02-01")
     ap.add_argument("--cikti", default="uzun")
+    ap.add_argument("--yon", action="store_true")
     a = ap.parse_args()
+    YON[0] = a.yon
     os.makedirs(a.cikti, exist_ok=True)
     os.makedirs(T.ONBELLEK, exist_ok=True)
     canli.anahtar()
