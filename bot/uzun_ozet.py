@@ -93,16 +93,17 @@ def main(klasor, cikti):
                 if c is not None:
                     out["yil_kalicilik"].setdefault(str(fi), []).append([sym, a[3:] + "→" + b[3:], c])
         out["sembol"][sym] = ozet_f
-        for (ys, yf, ya) in YILDIZ:
+        for no, (ys, yf, ya) in enumerate(YILDIZ, 1):
             if ys != sym or ya not in ADIX:
                 continue
             s = ADIX[ya]; m = M[s, yf, :]
             eq = np.cumsum(z["R"][s, yf, :].astype(np.float32)) * 100
-            out["yildiz"].append({"sym": sym, "ad": ya, "f": yf, **{k: round(float(m[i]), 3) for k, i in K.items()},
+            out["yildiz"].append({"no": no, "sym": sym, "ad": ya, "f": yf, **{k: round(float(m[i]), 3) for k, i in K.items()},
                                   "disi": round(float(z["ornek_disi"][s, yf]) * 100), "ici": round(float(z["ornek_ici"][s, yf]) * 100),
                                   "usd": round(float(z["usd"][s, yf])),
                                   "aylik": {str(z["aylar"][j]): round(float(z["AU"][s, yf, j])) for j in range(ay_ad)},
                                   "egri": [[str(z["gunler"][i]), round(float(eq[i]))] for i in range(0, G, 5)]})
+    out["yildiz"].sort(key=lambda z: z["no"])
     K = {k: i for i, k in enumerate(kol)}
     for fi in range(len(FILTRE)):
         h = {k: np.concatenate(v) for k, v in H[fi].items()}
