@@ -1,0 +1,40 @@
+name: Aylik seri analizi (aktif hisseler)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Uzun tarama calismasinin numarasi"
+        required: true
+      semboller:
+        description: "Semboller"
+        default: "SNDK,MSTR,COIN,PLTR,MU,AMD,TSLA,AVGO,NVDA"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  seri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: uzun-*
+          path: gelen
+          merge-multiple: true
+      - run: python bot/uzun_seri.py gelen docs/uzun/yatay docs/uzun/seri_ay.json "${{ inputs.semboller }}"
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun/seri_ay.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Aylik seri analizi (aktif hisseler)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
