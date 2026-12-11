@@ -27,7 +27,7 @@ jobs:
           pattern: uzun-*
           path: gelen
           merge-multiple: true
-      - run: python bot/uzun_ozet.py gelen docs/uzun/ozet.json
+      - run: python bot/uzun_ozet.py gelen docs/uzun/ozet.json && python bot/uzun_teknik.py gelen docs/uzun/teknik.json
       - name: Kaydet
         run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
