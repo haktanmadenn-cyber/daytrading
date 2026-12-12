@@ -149,7 +149,21 @@ def main(klasor, yatay, cikti):
             L.append({"ad": AD[s], "filtre": FILTRE[fi], "top": round(float(sk[s, fi])), "son12": round(float(sk12[s, fi])),
                       "karli_hisse": int(sum(h > 0 for h in hk)), "hisse": {syms[i]: round(hk[i]) for i in range(len(syms))}})
         oneri[ad_] = L
-    out = {"aylar": aylar, "semboller": syms, "durum": DURUM, "isinma": ISINMA, "yeni_gun": YENI, "varyant": VAR,
+    # hisse bazli oneri (mavi ve turuncu yontemlerin bugunku listeleri)
+    hisse_oneri = {}
+    for i, sy in enumerate(syms):
+        H = {}
+        for ad_, g in (("boga", [0, 1]), ("ayi", [2, 3]), ("boga_yeni", [0]), ("boga_oturmus", [1]), ("ayi_yeni", [2]), ("ayi_oturmus", [3])):
+            X = SS[i][g]; sk = X.sum((0, -1)); sk12 = X[:, :, :, -12:].sum((0, -1))
+            ay_k = X.sum(0)                                   # (NS, NF, NA)
+            L = []
+            for s, fi in sec(sk, 5):
+                a = ay_k[s, fi]; dolu = a != 0
+                L.append({"ad": AD[s], "filtre": FILTRE[fi], "top": round(float(sk[s, fi])), "son12": round(float(sk12[s, fi])),
+                          "karli_ay": int((a > 0).sum()), "ay": int(dolu.sum())})
+            H[ad_] = L
+        hisse_oneri[sy] = H
+    out = {"hisse_oneri": hisse_oneri, "aylar": aylar, "semboller": syms, "durum": DURUM, "isinma": ISINMA, "yeni_gun": YENI, "varyant": VAR,
            "sonuc": sonuc, "secimler": secimler, "oneri": oneri, "simdi": simdi, "harita": harita,
            "durum_gun": gun_say.tolist(), "durum_ort_gun": [round(gun_ort[k] / max(gun_say[k], 1), 3) for k in range(ND)]}
     for v in VAR:
