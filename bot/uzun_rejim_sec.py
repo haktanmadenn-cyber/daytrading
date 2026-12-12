@@ -85,6 +85,7 @@ def main(klasor, yatay, cikti):
         "rejim_gelis_5": "Boğa/ayı + yeni/oturmuş ayrı, sepet 5",
         "rejim_12ay_5": "Boğa/ayı sepet 5, sadece son 12 aya bak",
         "rejim_hisse_5": "Boğa/ayı sepet 5, her hisse kendi geçmişine göre",
+        "rejim_hisse_gelis_5": "Her hisse kendi geçmişi + yeni/oturmuş ayrı, sepet 5",
         "rejim_tutarli_5": "Boğa/ayı sepet 5, en çok hissede kârlı olanlar önce",
     }
     sonuc = {v: {"aylik": [], "hisse": {s: [] for s in syms}} for v in VAR}
@@ -114,9 +115,9 @@ def main(klasor, yatay, cikti):
                         for i, sy in enumerate(syms):
                             hs[sy] += SS[i][g][:, s, fi, nx].sum() / SEPET
                     kay["t_boga" if gi == 0 else "t_ayi"] = [AD[s] + " · " + FILTRE[fi] for s, fi in pk]
-            elif v == "rejim_hisse_5":
+            elif v in ("rejim_hisse_5", "rejim_hisse_gelis_5"):
                 for i, sy in enumerate(syms):
-                    for g in GRUP2:
+                    for g in (GRUP2 if v == "rejim_hisse_5" else GRUP4):
                         sk = SS[i][g][:, :, :, :nx].sum((0, -1))
                         pk = sec(sk, SEPET)
                         val = sum(SS[i][g][:, s, fi, nx].sum() for s, fi in pk) / SEPET
