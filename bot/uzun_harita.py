@@ -63,7 +63,13 @@ def main(klasor, yatay, cikti):
                           "sonraki_ay": round(float(MRk[s, fi, j + 1])) if j + 1 < NA else None,
                           "sonrasi": round(float(tot[s, fi] - c[s, fi])),
                           "egri": np.round(C[s, fi], 0).astype(int).tolist()})
-            out.append(L)
+            a = MRk[:, :, j]
+            ay = []
+            for k in np.argsort(-a.ravel())[:TOPN]:
+                s, fi = np.unravel_index(k, a.shape)
+                ay.append({"ad": AD[s], "f": int(fi), "ay": round(float(a[s, fi])), "kadar": round(float(c[s, fi])),
+                           "sonraki_ay": round(float(MRk[s, fi, j + 1])) if j + 1 < NA else None})
+            out.append({"kadar": L, "ay": ay})
         return out
 
     sec = {}
@@ -78,7 +84,7 @@ def main(klasor, yatay, cikti):
     # secim yontemi ne kadar ise yaradi: her ay #1 secilip ertesi ay oynansaydi
     wf = {}
     for k, L in sec.items():
-        seri = [x[0]["sonraki_ay"] for x in L[5:-1]]      # ilk 6 ay sonrasindan itibaren
+        seri = [x["kadar"][0]["sonraki_ay"] for x in L[5:-1]]      # ilk 6 ay sonrasindan itibaren
         wf[k] = {"aylik": seri, "toplam": int(np.nansum([v for v in seri if v is not None])),
                  "karli_ay": int(sum(1 for v in seri if v and v > 0)), "ay": len(seri)}
     json.dump(temiz({"aylar": aylar, "semboller": syms, "filtreler": FILTRE, "isi": isi, "secim": sec, "ileri": wf}),
