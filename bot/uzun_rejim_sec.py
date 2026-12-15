@@ -176,6 +176,8 @@ def main(klasor, yatay, cikti):
                     L.append(None); continue
                 c = C[:, :, nx - 1]
                 s_, fi = np.unravel_index(int(np.argmax(c)), c.shape)
+                if c[s_, fi] <= 0:                     # gecmiste bu durumda karli strateji yok: kapali
+                    L.append(None); continue
                 L.append([AD[s_], FILTRE[fi], round(float(c[s_, fi]))])
             H[ad_] = L
         ileri[sy] = H

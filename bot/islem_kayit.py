@@ -147,7 +147,7 @@ def main():
             if kaynak == "ileri":
                 v = ileri.get(k, [None] * len(tum_ay))[m_all]
                 if not v:
-                    gunler.append([d, -2, 0]); continue             # isinma donemi
+                    gunler.append([d, -2, 0]); continue             # isinma / gecmiste karli strateji yok
                 j = anah[(v[0], v[1])]
             else:
                 j = anah[sabit[k]]
