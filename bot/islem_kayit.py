@@ -43,6 +43,11 @@ def main():
             k = (AD.index(r["ad"]), FILTRE.index(r["filtre"]))
             e = secim.setdefault(k, {"listeler": [], "durumlar": set()})
             e["listeler"].append(f"{ad} #{sira + 1}"); e["durumlar"] |= set(dl)
+    ileri = json.load(open(a.rejim)).get("ileri_hisse", {}).get(sym, {})
+    for key, L in ileri.items():
+        for v in L:
+            if v:
+                e = secim.setdefault((AD.index(v[0]), FILTRE.index(v[1])), {"listeler": [], "durumlar": set()})
     print(sym, len(secim), "strateji", flush=True)
 
     # --- veri (tam_uzun.tara ile ayni) ---
@@ -91,24 +96,76 @@ def main():
             X = V4.degerlendir4(V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=kap), D, ops, gun0, ngun)
             L = []
             if X is not None:
-                for i in np.flatnonzero(X["gecerli"]):
+                for i in range(len(X["yon"])):
                     d = int(X["gun"][i] - gun0)
-                    if d < 0 or d >= ngun or not gecerli[d] or X["p0"][i] < MIN_P0:
+                    if d < 0 or d >= ngun:
                         continue
                     t0 = pd.Timestamp(int(D.t[X["gdk"][i]]), tz="UTC").tz_convert(NY)
                     t1 = pd.Timestamp(int(D.t[X["cdk"][i]]), tz="UTC").tz_convert(NY)
-                    net = float(X["net"][i]); p0 = float(X["p0"][i])
+                    p0 = float(X["p0"][i]) if np.isfinite(X["p0"][i]) else None
+                    p1 = float(X["p1"][i]) if np.isfinite(X["p1"][i]) else None
+                    if not gecerli[d]:
+                        kod = 1                      # gun kalitesi kotu
+                    elif not X["gecerli"][i]:
+                        kod = 2                      # opsiyon fiyati yok
+                    elif p0 < MIN_P0:
+                        kod = 3                      # prim cok dusuk
+                    else:
+                        kod = 0
+                    net = float(X["net"][i]) if kod == 0 else None
                     L.append([sahte_utc(t0), sahte_utc(t1), "C" if X["yon"][i] > 0 else "P",
                               round(float(X["gf"][i]), 2), round(float(X["cf"][i]), 2), float(X["strike"][i]),
-                              round(p0, 2), round(float(X["p1"][i]), 2), round(net), round(100 * net / (p0 * 100), 1),
-                              int(bool(X["gun_sonu"][i])), int(st[d]), int(st[d] in bilgi["durumlar"])])
+                              None if p0 is None else round(p0, 2), None if p1 is None else round(p1, 2),
+                              None if net is None else round(net), None if net is None else round(100 * net / (p0 * 100), 1),
+                              int(bool(X["gun_sonu"][i])), int(st[d]), int(st[d] in bilgi["durumlar"]), kod, d])
             L.sort()
             out_s.append({"ad": AD[s], "filtre": FILTRE[fi], "listeler": bilgi["listeler"], "durumlar": sorted(bilgi["durumlar"]), "islem": L})
-            print(f"  {AD[s]} · {FILTRE[fi]}: {len(L)} islem, kullanilan {sum(r[-1] for r in L)}", flush=True)
-    # gunluk durum (grafikte arka plan icin)
-    gd = [[sahte_utc(pd.Timestamp(g + " 09:30")), int(v)] for g, v in zip(gl, st)]
-    json.dump({"sym": sym, "durum_ad": DURUM, "kolon": ["giris", "cikis", "tip", "hisse_giris", "hisse_cikis", "strike", "prim_giris", "prim_cikis", "net_usd", "yuzde", "gun_sonu", "durum", "kullanilir"],
-               "mum": mum, "gun_durum": gd, "strateji": out_s}, open(os.path.join(a.cikti, f"{sym}.json"), "w", encoding="utf-8"),
+            print(f"  {AD[s]} · {FILTRE[fi]}: {len(L)} sinyal, gecerli {sum(r[13] == 0 for r in L)}", flush=True)
+    # gunluk durum + gun kalitesi
+    gd = [[sahte_utc(pd.Timestamp(g + " 09:30")), int(v), int(gecerli[k]), "" if gecerli[k] else str(kal[agun[k]][1])] for k, (g, v) in enumerate(zip(gl, st))]
+    # sistemler: her gun o gunun durumuna gore secili stratejinin islemleri
+    anah = {(r["ad"], r["filtre"]): j for j, r in enumerate(out_s)}
+    aylar = sorted({g[:7] for g in gl})
+    ay_ix = [aylar.index(g[:7]) for g in gl]
+    tum_ay = json.load(open(a.rejim))["aylar"]
+    GRP2 = {0: "boga", 1: "boga", 2: "ayi", 3: "ayi"}
+    GRP4 = {0: "boga_yeni", 1: "boga_oturmus", 2: "ayi_yeni", 3: "ayi_oturmus"}
+    sabit = {k: (rj[k][0]["ad"], rj[k][0]["filtre"]) for k, _, _ in LISTE}
+    gun_islem = {}
+    for j, r in enumerate(out_s):
+        for row in r["islem"]:
+            gun_islem.setdefault((j, row[14]), []).append(row)
+    sistemler = {}
+    for ad_, grp, kaynak in (("Turuncu · ileri test", GRP2, "ileri"), ("Mavi · ileri test", GRP4, "ileri"),
+                             ("Turuncu · geçmişi bilerek (#1)", GRP2, "sabit"), ("Mavi · geçmişi bilerek (#1)", GRP4, "sabit")):
+        gunler, islem = [], []
+        for d in range(ngun):
+            k = grp.get(int(st[d]))
+            m_all = tum_ay.index(gl[d][:7])
+            if k is None:
+                gunler.append([d, -1, 0]); continue                 # kararsiz: kapali
+            if kaynak == "ileri":
+                v = ileri.get(k, [None] * len(tum_ay))[m_all]
+                if not v:
+                    gunler.append([d, -2, 0]); continue             # isinma donemi
+                j = anah[(v[0], v[1])]
+            else:
+                j = anah[sabit[k]]
+            rows = gun_islem.get((j, d), [])
+            for row in rows:
+                islem.append(row[:14] + [j])
+            gunler.append([d, j, len(rows)])
+        sistemler[ad_] = {"gun": gunler, "islem": islem}
+        ok = [r for r in islem if r[13] == 0]
+        print(f"  SISTEM {ad_}: {len(islem)} sinyal, {len(ok)} gecerli, toplam {sum(r[8] for r in ok)}", flush=True)
+    for r in out_s:
+        L = r["islem"]
+        r["ozet"] = {"sinyal": len(L), "kod": [sum(x[13] == k for x in L) for k in range(4)],
+                     "toplam": sum(x[8] for x in L if x[13] == 0)}
+        if not r["listeler"]:
+            r["islem"] = []
+    json.dump({"sym": sym, "durum_ad": DURUM, "kolon": ["giris", "cikis", "tip", "hisse_giris", "hisse_cikis", "strike", "prim_giris", "prim_cikis", "net_usd", "yuzde", "gun_sonu", "durum", "kullanilir", "kod", "gun_no"],
+               "mum": mum, "gun_durum": gd, "gunler": gl, "strateji": out_s, "sistem": sistemler}, open(os.path.join(a.cikti, f"{sym}.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     print(sym, "bitti", len(mum), "mum", flush=True)
 
