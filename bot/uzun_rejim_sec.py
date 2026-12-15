@@ -163,7 +163,23 @@ def main(klasor, yatay, cikti):
                           "karli_ay": int((a > 0).sum()), "ay": int(dolu.sum())})
             H[ad_] = L
         hisse_oneri[sy] = H
-    out = {"hisse_oneri": hisse_oneri, "aylar": aylar, "semboller": syms, "durum": DURUM, "isinma": ISINMA, "yeni_gun": YENI, "varyant": VAR,
+    # ileri test secimleri: her hisse, her ay, her durum grubu icin o aya kadarki (onceki aylar) en iyi 1
+    GR = {"boga": [0, 1], "ayi": [2, 3], "boga_yeni": [0], "boga_oturmus": [1], "ayi_yeni": [2], "ayi_oturmus": [3]}
+    ileri = {}
+    for i, sy in enumerate(syms):
+        H = {}
+        for ad_, g in GR.items():
+            C = np.cumsum(SS[i][g].sum(0), -1)          # (NS, NF, NA) birikimli
+            L = []
+            for nx in range(NA):
+                if nx < ISINMA:
+                    L.append(None); continue
+                c = C[:, :, nx - 1]
+                s_, fi = np.unravel_index(int(np.argmax(c)), c.shape)
+                L.append([AD[s_], FILTRE[fi], round(float(c[s_, fi]))])
+            H[ad_] = L
+        ileri[sy] = H
+    out = {"ileri_hisse": ileri, "hisse_oneri": hisse_oneri, "aylar": aylar, "semboller": syms, "durum": DURUM, "isinma": ISINMA, "yeni_gun": YENI, "varyant": VAR,
            "sonuc": sonuc, "secimler": secimler, "oneri": oneri, "simdi": simdi, "harita": harita,
            "durum_gun": gun_say.tolist(), "durum_ort_gun": [round(gun_ort[k] / max(gun_say[k], 1), 3) for k in range(ND)]}
     for v in VAR:
