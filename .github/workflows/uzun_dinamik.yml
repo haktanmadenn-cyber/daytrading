@@ -1,0 +1,105 @@
+name: Dinamik MA kurallari ileri testi
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        default: "48789315316"
+      maopt_run:
+        default: "49618647179"
+      semboller:
+        default: "SNDK,MSTR,COIN,PLTR,MU,AMD,TSLA,AVGO,NVDA"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: echo "liste=$(echo '${{ inputs.semboller }}' | python3 -c 'import sys,json;print(json.dumps([s.strip() for s in sys.stdin.read().split(",") if s.strip()]))')" >> "$GITHUB_OUTPUT"
+
+  gunluk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python bot/gunluk_cek.py "${{ inputs.semboller }},QQQ,SPY,VTI" gunluk 2023-01-01
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gunluk-din
+          path: gunluk/
+
+  test:
+    needs: [hazirla, gunluk]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sembol: ${{ fromJSON(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          name: uzun-yon-${{ matrix.sembol }}
+          path: gelen
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.maopt_run }}
+          github-token: ${{ github.token }}
+          name: ma-${{ matrix.sembol }}
+          path: maopt
+      - uses: actions/download-artifact@v4
+        with:
+          name: gunluk-din
+          path: gunluk
+      - run: mkdir -p din && python bot/uzun_dinamik.py gelen gunluk maopt din/${{ matrix.sembol }}.npz ${{ matrix.sembol }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: din-${{ matrix.sembol }}
+          path: din/
+          retention-days: 30
+
+  topla:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: din-[A-Z]*
+          path: din
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: gunluk-din
+          path: docs/uzun/gunluk
+      - run: python bot/uzun_dinamik_ozet.py din docs/uzun/dinamik.json
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun/dinamik.json docs/uzun/gunluk
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Dinamik MA kurallari ileri testi"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
