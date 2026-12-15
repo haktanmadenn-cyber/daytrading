@@ -22,8 +22,26 @@ jobs:
       - id: l
         run: echo "liste=$(echo '${{ inputs.semboller }}' | python3 -c 'import sys,json;print(json.dumps([s.strip() for s in sys.stdin.read().split(",") if s.strip()]))')" >> "$GITHUB_OUTPUT"
 
+  gunluk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - name: Bolunmeye gore duzeltilmis gunluk mumlar (2023'ten)
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python bot/gunluk_cek.py "${{ inputs.semboller }}" gunluk 2023-01-01
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gunluk
+          path: gunluk/
+
   ma:
-    needs: hazirla
+    needs: [hazirla, gunluk]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -41,7 +59,11 @@ jobs:
           github-token: ${{ github.token }}
           name: uzun-yon-${{ matrix.sembol }}
           path: gelen
-      - run: mkdir -p ma && python bot/uzun_ma_opt.py gelen docs/uzun/yatay ma/${{ matrix.sembol }}.npz ${{ matrix.sembol }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: gunluk
+          path: gunluk
+      - run: mkdir -p ma && python bot/uzun_ma_opt.py gelen gunluk ma/${{ matrix.sembol }}.npz ${{ matrix.sembol }}
       - uses: actions/upload-artifact@v4
         with:
           name: ma-${{ matrix.sembol }}
@@ -60,14 +82,18 @@ jobs:
       - run: pip install -r bot/requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          pattern: ma-*
+          pattern: ma-[A-Z]*
           path: ma
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: gunluk
+          path: docs/uzun/gunluk
       - run: python bot/uzun_ma_ozet.py ma docs/uzun/ma_opt.json
       - name: Kaydet
         run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
-          git add docs/uzun/ma_opt.json
+          git add docs/uzun/ma_opt.json docs/uzun/gunluk
           git diff --cached --quiet && exit 0
           git commit -q -m "Boga-ayi MA optimizasyonu"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
