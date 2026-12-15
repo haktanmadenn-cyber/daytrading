@@ -1,0 +1,73 @@
+name: Boga-ayi MA optimizasyonu
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Long-short tarama calismasinin numarasi"
+        default: "48789315316"
+      semboller:
+        default: "SNDK,MSTR,COIN,PLTR,MU,AMD,TSLA,AVGO,NVDA"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: echo "liste=$(echo '${{ inputs.semboller }}' | python3 -c 'import sys,json;print(json.dumps([s.strip() for s in sys.stdin.read().split(",") if s.strip()]))')" >> "$GITHUB_OUTPUT"
+
+  ma:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sembol: ${{ fromJSON(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          name: uzun-yon-${{ matrix.sembol }}
+          path: gelen
+      - run: mkdir -p ma && python bot/uzun_ma_opt.py gelen docs/uzun/yatay ma/${{ matrix.sembol }}.npz ${{ matrix.sembol }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ma-${{ matrix.sembol }}
+          path: ma/
+          retention-days: 30
+
+  topla:
+    needs: ma
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ma-*
+          path: ma
+          merge-multiple: true
+      - run: python bot/uzun_ma_ozet.py ma docs/uzun/ma_opt.json
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun/ma_opt.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Boga-ayi MA optimizasyonu"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
