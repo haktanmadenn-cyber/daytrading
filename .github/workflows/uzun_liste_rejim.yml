@@ -1,0 +1,46 @@
+name: Listeler ve sampiyonlar MA ve tunel rejimiyle
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Uzun tarama (23 hisse)"
+        default: "48731376859"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: uzun-*
+          path: gelen
+          merge-multiple: true
+      - name: Gunluk mumlar (bolunme duzeltmeli, 2023'ten)
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          S=$(ls gelen/*_uzun.npz gelen/**/*_uzun.npz 2>/dev/null | xargs -n1 basename | sed 's/_uzun.npz//' | sort -u | paste -sd, -)
+          echo "$S"
+          python bot/gunluk_cek.py "$S" docs/uzun/gunluk 2023-01-01
+      - run: python bot/uzun_liste_rejim.py gelen docs/uzun/gunluk docs/uzun/ozet.json docs/uzun/genel.json docs/uzun/liste_rejim.json
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun/liste_rejim.json docs/uzun/gunluk
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Listeler ve sampiyonlar MA ve tunel rejimiyle"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
