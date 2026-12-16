@@ -1,0 +1,37 @@
+name: Bull Bear zirveleri
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        default: "48731376859"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: uzun-*
+          path: gelen
+          merge-multiple: true
+      - run: python bot/bb_zirve.py gelen docs/uzun/gunluk docs/uzun/bb_zirve.json
+      - name: Kaydet
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun/bb_zirve.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Bull Bear zirveleri"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
