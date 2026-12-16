@@ -291,7 +291,7 @@ def main():
     if tamam:
         t_son = pd.Timestamp(f"{gun} 16:00", tz=NY)
     dosya = os.path.join(CIKTI, f"gun_{gun}.json")
-    if os.path.exists(dosya) and json.load(open(dosya)).get("tamam"):
+    if os.path.exists(dosya) and json.load(open(dosya)).get("tamam") and os.environ.get("YENIDEN") != "true":
         yaz("Bugun zaten tamamlandi.")
         return
     anahtar()

@@ -6,6 +6,9 @@ on:
       zorla:
         description: "Saat kontrolunu atla (test)"
         type: boolean
+      yeniden:
+        description: "Bitmis gunu yeni adaylarla yeniden hesapla"
+        type: boolean
         default: false
 
 permissions:
@@ -59,6 +62,7 @@ jobs:
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          YENIDEN: ${{ inputs.yeniden }}
         run: python bot/canli.py
 
       - name: Sonuclari kaydet
