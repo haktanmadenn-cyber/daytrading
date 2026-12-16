@@ -1,0 +1,2664 @@
+{
+ "secim": "2026-12-17",
+ "sermaye_tl": 100000,
+ "kur": 51.2,
+ "sermaye_usd": 1953,
+ "ay": 35,
+ "aciklama": "Her stratejiye 1 kontrat. Kural: 35 ayın hiçbirinde hepsi birden zararda değil. Sığma: açık pozisyon primleri + 1,5 × en büyük düşüş ≤ 1.953 $.",
+ "uyeler": {
+  "B2": {
+   "kisa": "COIN Y3",
+   "taraf": "bull",
+   "no": 6,
+   "sembol": "COIN",
+   "aday": 13,
+   "strateji": "Y3 · 3@52.5 · 5@55 · 9@60 · 30 dk",
+   "filtre": "14:00'ten sonra girme",
+   "kontrat": 360
+  },
+  "B3": {
+   "kisa": "AMD 240dk",
+   "taraf": "bull",
+   "no": 10,
+   "sembol": "AMD",
+   "aday": 17,
+   "strateji": "Y2 · RSI 2 · Aday 62.5 · Onay 70 · 240 dk",
+   "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)",
+   "kontrat": 420
+  },
+  "B4": {
+   "kisa": "GOOGL",
+   "taraf": "bull",
+   "no": 11,
+   "sembol": "GOOGL",
+   "aday": 17,
+   "strateji": "Y2 · RSI 4 · Aday 52.5 · Onay 57.5 · 240 dk",
+   "filtre": "Yok",
+   "kontrat": 147
+  },
+  "B5": {
+   "kisa": "GLD",
+   "taraf": "bull",
+   "no": 12,
+   "sembol": "GLD",
+   "aday": 13,
+   "strateji": "Y2 · RSI 26 · Aday 52.5 · Onay 60 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)",
+   "kontrat": 60
+  },
+  "B6": {
+   "kisa": "AVGO",
+   "taraf": "bull",
+   "no": 15,
+   "sembol": "AVGO",
+   "aday": 12,
+   "strateji": "Y2 · RSI 12 · Aday 55 · Onay 60 · 45 dk",
+   "filtre": "Yok",
+   "kontrat": 225
+  },
+  "B7": {
+   "kisa": "TQQQ",
+   "taraf": "bull",
+   "no": 17,
+   "sembol": "TQQQ",
+   "aday": 13,
+   "strateji": "Y2 · RSI 5 · Aday 52.5 · Onay 70 · 240 dk",
+   "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+   "kontrat": 75
+  },
+  "R2": {
+   "kisa": "AMD RSI 10",
+   "taraf": "bear",
+   "no": 24,
+   "sembol": "AMD",
+   "aday": 18,
+   "strateji": "Y2 · RSI 10 · Aday 52.5 · Onay 57.5 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 420
+  },
+  "R3": {
+   "kisa": "MSTR RSI 11",
+   "taraf": "bear",
+   "no": 26,
+   "sembol": "MSTR",
+   "aday": 12,
+   "strateji": "Y2 · RSI 11 · Aday 60 · Onay 65 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)",
+   "kontrat": 335
+  },
+  "R4": {
+   "kisa": "AMD RSI 9",
+   "taraf": "bear",
+   "no": 27,
+   "sembol": "AMD",
+   "aday": 19,
+   "strateji": "Y2 · RSI 9 · Aday 52.5 · Onay 57.5 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)",
+   "kontrat": 420
+  },
+  "R5": {
+   "kisa": "COIN RSI 4",
+   "taraf": "bear",
+   "no": 29,
+   "sembol": "COIN",
+   "aday": 17,
+   "strateji": "Y2 · RSI 4 · Aday 60 · Onay 65 · 30 dk",
+   "filtre": "14:00'ten sonra girme",
+   "kontrat": 360
+  },
+  "R6": {
+   "kisa": "MSTR RSI 8",
+   "taraf": "bear",
+   "no": 31,
+   "sembol": "MSTR",
+   "aday": 14,
+   "strateji": "Y2 · RSI 8 · Aday 57.5 · Onay 70 · 30 dk",
+   "filtre": "14:00'ten sonra girme",
+   "kontrat": 335
+  },
+  "R7": {
+   "kisa": "MSTR RSI 23",
+   "taraf": "bear",
+   "no": 37,
+   "sembol": "MSTR",
+   "aday": 17,
+   "strateji": "Y2 · RSI 23 · Aday 50 · Onay 55 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 335
+  },
+  "R8": {
+   "kisa": "MSTR RSI 22",
+   "taraf": "bear",
+   "no": 38,
+   "sembol": "MSTR",
+   "aday": 18,
+   "strateji": "Y2 · RSI 22 · Aday 50 · Onay 55 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 335
+  },
+  "R9": {
+   "kisa": "MSTR Y3",
+   "taraf": "bear",
+   "no": 39,
+   "sembol": "MSTR",
+   "aday": 19,
+   "strateji": "Y3 · 3@52.5 · 9@55 · 11@57.5 · 45 dk",
+   "filtre": "14:00'ten sonra girme",
+   "kontrat": 335
+  },
+  "R10": {
+   "kisa": "MSTR RSI 25",
+   "taraf": "bear",
+   "no": 36,
+   "sembol": "MSTR",
+   "aday": 16,
+   "strateji": "Y2 · RSI 25 · Aday 50 · Onay 55 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 335
+  },
+  "R11": {
+   "kisa": "MSTR RSI 24",
+   "taraf": "bear",
+   "no": 40,
+   "sembol": "MSTR",
+   "aday": 20,
+   "strateji": "Y2 · RSI 24 · Aday 50 · Onay 55 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 335
+  }
+ },
+ "portfoyler": [
+  {
+   "sira": 1,
+   "k": 5,
+   "uyeler": [
+    "B2",
+    "B5",
+    "B7",
+    "R4",
+    "R10"
+   ],
+   "bt": {
+    "kar": 28672,
+    "t26": 8067,
+    "zarar_ay": 9,
+    "kotu_ay": -382,
+    "dusus": -401,
+    "gerek": 1851,
+    "kurtarma": 60,
+    "oran": 71.6
+   }
+  },
+  {
+   "sira": 2,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B5",
+    "R4",
+    "R10"
+   ],
+   "bt": {
+    "kar": 28209,
+    "t26": 7543,
+    "zarar_ay": 10,
+    "kotu_ay": -484,
+    "dusus": -503,
+    "gerek": 1929,
+    "kurtarma": 43,
+    "oran": 56.1
+   }
+  },
+  {
+   "sira": 3,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R2",
+    "R7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 27557,
+    "t26": 9974,
+    "zarar_ay": 11,
+    "kotu_ay": -413,
+    "dusus": -458,
+    "gerek": 1912,
+    "kurtarma": 56,
+    "oran": 60.1
+   }
+  },
+  {
+   "sira": 4,
+   "k": 5,
+   "uyeler": [
+    "B2",
+    "B5",
+    "B6",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 27416,
+    "t26": 9694,
+    "zarar_ay": 7,
+    "kotu_ay": -523,
+    "dusus": -523,
+    "gerek": 1839,
+    "kurtarma": 63,
+    "oran": 52.5
+   }
+  },
+  {
+   "sira": 5,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B5",
+    "B6",
+    "R3"
+   ],
+   "bt": {
+    "kar": 26953,
+    "t26": 9170,
+    "zarar_ay": 8,
+    "kotu_ay": -586,
+    "dusus": -586,
+    "gerek": 1860,
+    "kurtarma": 53,
+    "oran": 46.0
+   }
+  },
+  {
+   "sira": 6,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B6",
+    "R5",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 26538,
+    "t26": 7646,
+    "zarar_ay": 9,
+    "kotu_ay": -410,
+    "dusus": -410,
+    "gerek": 1930,
+    "kurtarma": 59,
+    "oran": 64.7
+   }
+  },
+  {
+   "sira": 7,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B6",
+    "B7",
+    "R5"
+   ],
+   "bt": {
+    "kar": 26143,
+    "t26": 8273,
+    "zarar_ay": 9,
+    "kotu_ay": -446,
+    "dusus": -605,
+    "gerek": 1928,
+    "kurtarma": 65,
+    "oran": 43.2
+   }
+  },
+  {
+   "sira": 8,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B6",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 25775,
+    "t26": 9148,
+    "zarar_ay": 10,
+    "kotu_ay": -510,
+    "dusus": -510,
+    "gerek": 1892,
+    "kurtarma": 41,
+    "oran": 50.5
+   }
+  },
+  {
+   "sira": 9,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "R6",
+    "R9",
+    "R10"
+   ],
+   "bt": {
+    "kar": 25604,
+    "t26": 7386,
+    "zarar_ay": 10,
+    "kotu_ay": -423,
+    "dusus": -423,
+    "gerek": 1847,
+    "kurtarma": 53,
+    "oran": 60.5
+   }
+  },
+  {
+   "sira": 10,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B6",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 25453,
+    "t26": 8571,
+    "zarar_ay": 9,
+    "kotu_ay": -544,
+    "dusus": -544,
+    "gerek": 1811,
+    "kurtarma": 43,
+    "oran": 46.8
+   }
+  },
+  {
+   "sira": 11,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "R5",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 25127,
+    "t26": 6984,
+    "zarar_ay": 10,
+    "kotu_ay": -466,
+    "dusus": -466,
+    "gerek": 1936,
+    "kurtarma": 55,
+    "oran": 53.9
+   }
+  },
+  {
+   "sira": 12,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B4",
+    "B6",
+    "B7"
+   ],
+   "bt": {
+    "kar": 24593,
+    "t26": 9171,
+    "zarar_ay": 9,
+    "kotu_ay": -757,
+    "dusus": -757,
+    "gerek": 1943,
+    "kurtarma": 47,
+    "oran": 32.5
+   }
+  },
+  {
+   "sira": 13,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B6",
+    "B7",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 24275,
+    "t26": 8548,
+    "zarar_ay": 10,
+    "kotu_ay": -427,
+    "dusus": -502,
+    "gerek": 1895,
+    "kurtarma": 55,
+    "oran": 48.4
+   }
+  },
+  {
+   "sira": 14,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B6",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 23812,
+    "t26": 8024,
+    "zarar_ay": 10,
+    "kotu_ay": -422,
+    "dusus": -450,
+    "gerek": 1742,
+    "kurtarma": 33,
+    "oran": 52.9
+   }
+  },
+  {
+   "sira": 15,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R2",
+    "R10",
+    "R11"
+   ],
+   "bt": {
+    "kar": 23645,
+    "t26": 9303,
+    "zarar_ay": 13,
+    "kotu_ay": -372,
+    "dusus": -372,
+    "gerek": 1870,
+    "kurtarma": 48,
+    "oran": 63.6
+   }
+  },
+  {
+   "sira": 16,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "R6",
+    "R7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 23192,
+    "t26": 5077,
+    "zarar_ay": 11,
+    "kotu_ay": -590,
+    "dusus": -590,
+    "gerek": 1949,
+    "kurtarma": 38,
+    "oran": 39.3
+   }
+  },
+  {
+   "sira": 17,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R2",
+    "R7"
+   ],
+   "bt": {
+    "kar": 22951,
+    "t26": 9656,
+    "zarar_ay": 12,
+    "kotu_ay": -537,
+    "dusus": -553,
+    "gerek": 1720,
+    "kurtarma": 36,
+    "oran": 41.5
+   }
+  },
+  {
+   "sira": 18,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R6",
+    "R7"
+   ],
+   "bt": {
+    "kar": 22891,
+    "t26": 7103,
+    "zarar_ay": 10,
+    "kotu_ay": -579,
+    "dusus": -579,
+    "gerek": 1821,
+    "kurtarma": 47,
+    "oran": 39.5
+   }
+  },
+  {
+   "sira": 19,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "bt": {
+    "kar": 22713,
+    "t26": 8475,
+    "zarar_ay": 8,
+    "kotu_ay": -735,
+    "dusus": -735,
+    "gerek": 1823,
+    "kurtarma": 62,
+    "oran": 30.9
+   }
+  },
+  {
+   "sira": 20,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R6",
+    "R8"
+   ],
+   "bt": {
+    "kar": 22633,
+    "t26": 6741,
+    "zarar_ay": 10,
+    "kotu_ay": -445,
+    "dusus": -558,
+    "gerek": 1789,
+    "kurtarma": 50,
+    "oran": 40.5
+   }
+  },
+  {
+   "sira": 21,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "R6",
+    "R7"
+   ],
+   "bt": {
+    "kar": 22428,
+    "t26": 6578,
+    "zarar_ay": 10,
+    "kotu_ay": -522,
+    "dusus": -522,
+    "gerek": 1659,
+    "kurtarma": 42,
+    "oran": 43.0
+   }
+  },
+  {
+   "sira": 22,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "R6",
+    "R8"
+   ],
+   "bt": {
+    "kar": 22170,
+    "t26": 6217,
+    "zarar_ay": 10,
+    "kotu_ay": -451,
+    "dusus": -507,
+    "gerek": 1637,
+    "kurtarma": 50,
+    "oran": 43.8
+   }
+  },
+  {
+   "sira": 23,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B5",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 22065,
+    "t26": 6312,
+    "zarar_ay": 8,
+    "kotu_ay": -735,
+    "dusus": -735,
+    "gerek": 1933,
+    "kurtarma": 50,
+    "oran": 30.0
+   }
+  },
+  {
+   "sira": 24,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B6",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 21932,
+    "t26": 7328,
+    "zarar_ay": 10,
+    "kotu_ay": -414,
+    "dusus": -495,
+    "gerek": 1722,
+    "kurtarma": 27,
+    "oran": 44.3
+   }
+  },
+  {
+   "sira": 25,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 21845,
+    "t26": 6590,
+    "zarar_ay": 13,
+    "kotu_ay": -466,
+    "dusus": -466,
+    "gerek": 1864,
+    "kurtarma": 47,
+    "oran": 46.9
+   }
+  },
+  {
+   "sira": 26,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R5",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 21747,
+    "t26": 5689,
+    "zarar_ay": 11,
+    "kotu_ay": -424,
+    "dusus": -424,
+    "gerek": 1801,
+    "kurtarma": 65,
+    "oran": 51.3
+   }
+  },
+  {
+   "sira": 27,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "R2",
+    "R10"
+   ],
+   "bt": {
+    "kar": 21675,
+    "t26": 9312,
+    "zarar_ay": 10,
+    "kotu_ay": -639,
+    "dusus": -649,
+    "gerek": 1876,
+    "kurtarma": 50,
+    "oran": 33.4
+   }
+  },
+  {
+   "sira": 28,
+   "k": 3,
+   "uyeler": [
+    "B2",
+    "B5",
+    "R10"
+   ],
+   "bt": {
+    "kar": 21602,
+    "t26": 5787,
+    "zarar_ay": 9,
+    "kotu_ay": -656,
+    "dusus": -751,
+    "gerek": 1882,
+    "kurtarma": 22,
+    "oran": 28.8
+   }
+  },
+  {
+   "sira": 29,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R6",
+    "R9"
+   ],
+   "bt": {
+    "kar": 21460,
+    "t26": 7592,
+    "zarar_ay": 8,
+    "kotu_ay": -522,
+    "dusus": -522,
+    "gerek": 1736,
+    "kurtarma": 62,
+    "oran": 41.1
+   }
+  },
+  {
+   "sira": 30,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 21382,
+    "t26": 6065,
+    "zarar_ay": 12,
+    "kotu_ay": -530,
+    "dusus": -530,
+    "gerek": 1885,
+    "kurtarma": 46,
+    "oran": 40.3
+   }
+  },
+  {
+   "sira": 31,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "R5",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 21285,
+    "t26": 5164,
+    "zarar_ay": 12,
+    "kotu_ay": -382,
+    "dusus": -382,
+    "gerek": 1662,
+    "kurtarma": 54,
+    "oran": 55.8
+   }
+  },
+  {
+   "sira": 32,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B6",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 21146,
+    "t26": 6724,
+    "zarar_ay": 8,
+    "kotu_ay": -599,
+    "dusus": -599,
+    "gerek": 1853,
+    "kurtarma": 50,
+    "oran": 35.3
+   }
+  },
+  {
+   "sira": 33,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "R6",
+    "R9"
+   ],
+   "bt": {
+    "kar": 20997,
+    "t26": 7068,
+    "zarar_ay": 9,
+    "kotu_ay": -465,
+    "dusus": -465,
+    "gerek": 1574,
+    "kurtarma": 54,
+    "oran": 45.2
+   }
+  },
+  {
+   "sira": 34,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 20984,
+    "t26": 7190,
+    "zarar_ay": 11,
+    "kotu_ay": -373,
+    "dusus": -373,
+    "gerek": 1536,
+    "kurtarma": 47,
+    "oran": 56.3
+   }
+  },
+  {
+   "sira": 35,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R6",
+    "R8"
+   ],
+   "bt": {
+    "kar": 20670,
+    "t26": 5617,
+    "zarar_ay": 11,
+    "kotu_ay": -589,
+    "dusus": -640,
+    "gerek": 1852,
+    "kurtarma": 40,
+    "oran": 32.3
+   }
+  },
+  {
+   "sira": 36,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 20521,
+    "t26": 6666,
+    "zarar_ay": 10,
+    "kotu_ay": -307,
+    "dusus": -307,
+    "gerek": 1363,
+    "kurtarma": 50,
+    "oran": 66.7
+   }
+  },
+  {
+   "sira": 37,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "R6",
+    "R7"
+   ],
+   "bt": {
+    "kar": 20465,
+    "t26": 5455,
+    "zarar_ay": 11,
+    "kotu_ay": -665,
+    "dusus": -665,
+    "gerek": 1814,
+    "kurtarma": 44,
+    "oran": 30.8
+   }
+  },
+  {
+   "sira": 38,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R3",
+    "R6"
+   ],
+   "bt": {
+    "kar": 20294,
+    "t26": 7488,
+    "zarar_ay": 9,
+    "kotu_ay": -515,
+    "dusus": -525,
+    "gerek": 1739,
+    "kurtarma": 44,
+    "oran": 38.7
+   }
+  },
+  {
+   "sira": 39,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "R6",
+    "R8"
+   ],
+   "bt": {
+    "kar": 20207,
+    "t26": 5093,
+    "zarar_ay": 11,
+    "kotu_ay": -569,
+    "dusus": -588,
+    "gerek": 1699,
+    "kurtarma": 44,
+    "oran": 34.4
+   }
+  },
+  {
+   "sira": 40,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 20197,
+    "t26": 6587,
+    "zarar_ay": 9,
+    "kotu_ay": -402,
+    "dusus": -402,
+    "gerek": 1555,
+    "kurtarma": 50,
+    "oran": 50.3
+   }
+  },
+  {
+   "sira": 41,
+   "k": 4,
+   "uyeler": [
+    "B7",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 19882,
+    "t26": 5466,
+    "zarar_ay": 15,
+    "kotu_ay": -488,
+    "dusus": -488,
+    "gerek": 1837,
+    "kurtarma": 46,
+    "oran": 40.8
+   }
+  },
+  {
+   "sira": 42,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "R2",
+    "R10"
+   ],
+   "bt": {
+    "kar": 19795,
+    "t26": 8616,
+    "zarar_ay": 11,
+    "kotu_ay": -607,
+    "dusus": -737,
+    "gerek": 1920,
+    "kurtarma": 25,
+    "oran": 26.9
+   }
+  },
+  {
+   "sira": 43,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 19734,
+    "t26": 6063,
+    "zarar_ay": 9,
+    "kotu_ay": -344,
+    "dusus": -344,
+    "gerek": 1393,
+    "kurtarma": 50,
+    "oran": 57.3
+   }
+  },
+  {
+   "sira": 44,
+   "k": 4,
+   "uyeler": [
+    "B3",
+    "B4",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 19660,
+    "t26": 6516,
+    "zarar_ay": 12,
+    "kotu_ay": -587,
+    "dusus": -640,
+    "gerek": 1937,
+    "kurtarma": 33,
+    "oran": 30.7
+   }
+  },
+  {
+   "sira": 45,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R6",
+    "R9"
+   ],
+   "bt": {
+    "kar": 19498,
+    "t26": 6468,
+    "zarar_ay": 9,
+    "kotu_ay": -666,
+    "dusus": -666,
+    "gerek": 1891,
+    "kurtarma": 50,
+    "oran": 29.3
+   }
+  },
+  {
+   "sira": 46,
+   "k": 3,
+   "uyeler": [
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 19419,
+    "t26": 4942,
+    "zarar_ay": 11,
+    "kotu_ay": -552,
+    "dusus": -552,
+    "gerek": 1857,
+    "kurtarma": 50,
+    "oran": 35.2
+   }
+  },
+  {
+   "sira": 47,
+   "k": 3,
+   "uyeler": [
+    "R5",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 19322,
+    "t26": 4040,
+    "zarar_ay": 12,
+    "kotu_ay": -382,
+    "dusus": -436,
+    "gerek": 1685,
+    "kurtarma": 38,
+    "oran": 44.3
+   }
+  },
+  {
+   "sira": 48,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R6",
+    "R7"
+   ],
+   "bt": {
+    "kar": 19048,
+    "t26": 5283,
+    "zarar_ay": 9,
+    "kotu_ay": -591,
+    "dusus": -627,
+    "gerek": 1745,
+    "kurtarma": 50,
+    "oran": 30.4
+   }
+  },
+  {
+   "sira": 49,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "R6",
+    "R9"
+   ],
+   "bt": {
+    "kar": 19035,
+    "t26": 5944,
+    "zarar_ay": 10,
+    "kotu_ay": -608,
+    "dusus": -608,
+    "gerek": 1729,
+    "kurtarma": 56,
+    "oran": 31.3
+   }
+  },
+  {
+   "sira": 50,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 19021,
+    "t26": 6066,
+    "zarar_ay": 14,
+    "kotu_ay": -525,
+    "dusus": -525,
+    "gerek": 1704,
+    "kurtarma": 33,
+    "oran": 36.2
+   }
+  },
+  {
+   "sira": 51,
+   "k": 4,
+   "uyeler": [
+    "B2",
+    "B5",
+    "B7",
+    "R11"
+   ],
+   "bt": {
+    "kar": 18966,
+    "t26": 5461,
+    "zarar_ay": 10,
+    "kotu_ay": -735,
+    "dusus": -735,
+    "gerek": 1933,
+    "kurtarma": 44,
+    "oran": 25.8
+   }
+  },
+  {
+   "sira": 52,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B6",
+    "B7",
+    "R3",
+    "R10"
+   ],
+   "bt": {
+    "kar": 18869,
+    "t26": 6364,
+    "zarar_ay": 7,
+    "kotu_ay": -499,
+    "dusus": -499,
+    "gerek": 1866,
+    "kurtarma": 61,
+    "oran": 37.8
+   }
+  },
+  {
+   "sira": 53,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R6",
+    "R8"
+   ],
+   "bt": {
+    "kar": 18790,
+    "t26": 4921,
+    "zarar_ay": 11,
+    "kotu_ay": -457,
+    "dusus": -756,
+    "gerek": 1939,
+    "kurtarma": 38,
+    "oran": 24.9
+   }
+  },
+  {
+   "sira": 54,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "R6",
+    "R7"
+   ],
+   "bt": {
+    "kar": 18585,
+    "t26": 4759,
+    "zarar_ay": 9,
+    "kotu_ay": -533,
+    "dusus": -533,
+    "gerek": 1530,
+    "kurtarma": 50,
+    "oran": 34.8
+   }
+  },
+  {
+   "sira": 55,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 18558,
+    "t26": 5542,
+    "zarar_ay": 12,
+    "kotu_ay": -532,
+    "dusus": -532,
+    "gerek": 1640,
+    "kurtarma": 22,
+    "oran": 34.9
+   }
+  },
+  {
+   "sira": 56,
+   "k": 3,
+   "uyeler": [
+    "B2",
+    "B5",
+    "R11"
+   ],
+   "bt": {
+    "kar": 18504,
+    "t26": 4936,
+    "zarar_ay": 10,
+    "kotu_ay": -656,
+    "dusus": -728,
+    "gerek": 1847,
+    "kurtarma": 27,
+    "oran": 25.4
+   }
+  },
+  {
+   "sira": 57,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R3",
+    "R6"
+   ],
+   "bt": {
+    "kar": 18332,
+    "t26": 6364,
+    "zarar_ay": 10,
+    "kotu_ay": -536,
+    "dusus": -606,
+    "gerek": 1802,
+    "kurtarma": 38,
+    "oran": 30.2
+   }
+  },
+  {
+   "sira": 58,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "R6",
+    "R8"
+   ],
+   "bt": {
+    "kar": 18327,
+    "t26": 4397,
+    "zarar_ay": 10,
+    "kotu_ay": -468,
+    "dusus": -468,
+    "gerek": 1431,
+    "kurtarma": 33,
+    "oran": 39.2
+   }
+  },
+  {
+   "sira": 59,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 18235,
+    "t26": 5463,
+    "zarar_ay": 10,
+    "kotu_ay": -572,
+    "dusus": -572,
+    "gerek": 1750,
+    "kurtarma": 43,
+    "oran": 31.9
+   }
+  },
+  {
+   "sira": 60,
+   "k": 4,
+   "uyeler": [
+    "B3",
+    "B5",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 17780,
+    "t26": 5820,
+    "zarar_ay": 11,
+    "kotu_ay": -555,
+    "dusus": -571,
+    "gerek": 1747,
+    "kurtarma": 56,
+    "oran": 31.1
+   }
+  },
+  {
+   "sira": 61,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R3",
+    "R5"
+   ],
+   "bt": {
+    "kar": 17775,
+    "t26": 6271,
+    "zarar_ay": 9,
+    "kotu_ay": -361,
+    "dusus": -543,
+    "gerek": 1869,
+    "kurtarma": 63,
+    "oran": 32.7
+   }
+  },
+  {
+   "sira": 62,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 17772,
+    "t26": 4939,
+    "zarar_ay": 10,
+    "kotu_ay": -579,
+    "dusus": -579,
+    "gerek": 1685,
+    "kurtarma": 62,
+    "oran": 30.7
+   }
+  },
+  {
+   "sira": 63,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R5",
+    "R10"
+   ],
+   "bt": {
+    "kar": 17678,
+    "t26": 5370,
+    "zarar_ay": 10,
+    "kotu_ay": -281,
+    "dusus": -522,
+    "gerek": 1839,
+    "kurtarma": 61,
+    "oran": 33.8
+   }
+  },
+  {
+   "sira": 64,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "R9"
+   ],
+   "bt": {
+    "kar": 17391,
+    "t26": 7273,
+    "zarar_ay": 8,
+    "kotu_ay": -432,
+    "dusus": -733,
+    "gerek": 1941,
+    "kurtarma": 63,
+    "oran": 23.7
+   }
+  },
+  {
+   "sira": 65,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 17141,
+    "t26": 5370,
+    "zarar_ay": 15,
+    "kotu_ay": -280,
+    "dusus": -506,
+    "gerek": 1589,
+    "kurtarma": 33,
+    "oran": 33.9
+   }
+  },
+  {
+   "sira": 66,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R3",
+    "R5",
+    "R10"
+   ],
+   "bt": {
+    "kar": 17128,
+    "t26": 4107,
+    "zarar_ay": 12,
+    "kotu_ay": -418,
+    "dusus": -525,
+    "gerek": 1952,
+    "kurtarma": 43,
+    "oran": 32.7
+   }
+  },
+  {
+   "sira": 67,
+   "k": 5,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R3",
+    "R10"
+   ],
+   "bt": {
+    "kar": 16989,
+    "t26": 5667,
+    "zarar_ay": 6,
+    "kotu_ay": -573,
+    "dusus": -573,
+    "gerek": 1889,
+    "kurtarma": 68,
+    "oran": 29.7
+   }
+  },
+  {
+   "sira": 68,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "R5"
+   ],
+   "bt": {
+    "kar": 16914,
+    "t26": 6871,
+    "zarar_ay": 10,
+    "kotu_ay": -377,
+    "dusus": -559,
+    "gerek": 1705,
+    "kurtarma": 52,
+    "oran": 30.3
+   }
+  },
+  {
+   "sira": 69,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "R5",
+    "R6"
+   ],
+   "bt": {
+    "kar": 16678,
+    "t26": 4846,
+    "zarar_ay": 14,
+    "kotu_ay": -242,
+    "dusus": -290,
+    "gerek": 1190,
+    "kurtarma": 29,
+    "oran": 57.5
+   }
+  },
+  {
+   "sira": 70,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R3",
+    "R6"
+   ],
+   "bt": {
+    "kar": 16452,
+    "t26": 5668,
+    "zarar_ay": 10,
+    "kotu_ay": -531,
+    "dusus": -532,
+    "gerek": 1602,
+    "kurtarma": 33,
+    "oran": 30.9
+   }
+  },
+  {
+   "sira": 71,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 16355,
+    "t26": 4767,
+    "zarar_ay": 11,
+    "kotu_ay": -436,
+    "dusus": -627,
+    "gerek": 1745,
+    "kurtarma": 31,
+    "oran": 26.1
+   }
+  },
+  {
+   "sira": 72,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R5",
+    "R10"
+   ],
+   "bt": {
+    "kar": 16267,
+    "t26": 4708,
+    "zarar_ay": 12,
+    "kotu_ay": -471,
+    "dusus": -616,
+    "gerek": 1901,
+    "kurtarma": 33,
+    "oran": 26.4
+   }
+  },
+  {
+   "sira": 73,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 16225,
+    "t26": 7169,
+    "zarar_ay": 6,
+    "kotu_ay": -423,
+    "dusus": -423,
+    "gerek": 1476,
+    "kurtarma": 67,
+    "oran": 38.4
+   }
+  },
+  {
+   "sira": 74,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 16128,
+    "t26": 6268,
+    "zarar_ay": 10,
+    "kotu_ay": -342,
+    "dusus": -342,
+    "gerek": 1355,
+    "kurtarma": 44,
+    "oran": 47.1
+   }
+  },
+  {
+   "sira": 75,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "R6",
+    "R10"
+   ],
+   "bt": {
+    "kar": 15892,
+    "t26": 4243,
+    "zarar_ay": 11,
+    "kotu_ay": -449,
+    "dusus": -570,
+    "gerek": 1586,
+    "kurtarma": 33,
+    "oran": 27.9
+   }
+  },
+  {
+   "sira": 76,
+   "k": 3,
+   "uyeler": [
+    "B3",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 15817,
+    "t26": 4696,
+    "zarar_ay": 13,
+    "kotu_ay": -493,
+    "dusus": -590,
+    "gerek": 1715,
+    "kurtarma": 38,
+    "oran": 26.8
+   }
+  },
+  {
+   "sira": 77,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R6"
+   ],
+   "bt": {
+    "kar": 15591,
+    "t26": 6269,
+    "zarar_ay": 9,
+    "kotu_ay": -543,
+    "dusus": -702,
+    "gerek": 1671,
+    "kurtarma": 42,
+    "oran": 22.2
+   }
+  },
+  {
+   "sira": 78,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R3",
+    "R10"
+   ],
+   "bt": {
+    "kar": 15578,
+    "t26": 5006,
+    "zarar_ay": 10,
+    "kotu_ay": -342,
+    "dusus": -342,
+    "gerek": 1465,
+    "kurtarma": 44,
+    "oran": 45.5
+   }
+  },
+  {
+   "sira": 79,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B6",
+    "B7",
+    "R9"
+   ],
+   "bt": {
+    "kar": 15428,
+    "t26": 6149,
+    "zarar_ay": 9,
+    "kotu_ay": -409,
+    "dusus": -751,
+    "gerek": 1908,
+    "kurtarma": 50,
+    "oran": 20.5
+   }
+  },
+  {
+   "sira": 80,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R6",
+    "R11"
+   ],
+   "bt": {
+    "kar": 15136,
+    "t26": 4612,
+    "zarar_ay": 13,
+    "kotu_ay": -609,
+    "dusus": -609,
+    "gerek": 1806,
+    "kurtarma": 38,
+    "oran": 24.8
+   }
+  },
+  {
+   "sira": 81,
+   "k": 4,
+   "uyeler": [
+    "B6",
+    "B7",
+    "R3",
+    "R10"
+   ],
+   "bt": {
+    "kar": 15026,
+    "t26": 4544,
+    "zarar_ay": 7,
+    "kotu_ay": -573,
+    "dusus": -573,
+    "gerek": 1829,
+    "kurtarma": 55,
+    "oran": 26.2
+   }
+  },
+  {
+   "sira": 82,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B6",
+    "B7",
+    "R5"
+   ],
+   "bt": {
+    "kar": 14952,
+    "t26": 5747,
+    "zarar_ay": 11,
+    "kotu_ay": -405,
+    "dusus": -577,
+    "gerek": 1672,
+    "kurtarma": 47,
+    "oran": 25.9
+   }
+  },
+  {
+   "sira": 83,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R9",
+    "R10"
+   ],
+   "bt": {
+    "kar": 14781,
+    "t26": 3986,
+    "zarar_ay": 11,
+    "kotu_ay": -575,
+    "dusus": -686,
+    "gerek": 1921,
+    "kurtarma": 25,
+    "oran": 21.5
+   }
+  },
+  {
+   "sira": 84,
+   "k": 3,
+   "uyeler": [
+    "B7",
+    "R3",
+    "R6"
+   ],
+   "bt": {
+    "kar": 14489,
+    "t26": 4544,
+    "zarar_ay": 14,
+    "kotu_ay": -553,
+    "dusus": -763,
+    "gerek": 1890,
+    "kurtarma": 29,
+    "oran": 19.0
+   }
+  },
+  {
+   "sira": 85,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R3",
+    "R5"
+   ],
+   "bt": {
+    "kar": 14402,
+    "t26": 4485,
+    "zarar_ay": 15,
+    "kotu_ay": -542,
+    "dusus": -593,
+    "gerek": 1806,
+    "kurtarma": 15,
+    "oran": 24.3
+   }
+  },
+  {
+   "sira": 86,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R4"
+   ],
+   "bt": {
+    "kar": 14286,
+    "t26": 5885,
+    "zarar_ay": 11,
+    "kotu_ay": -590,
+    "dusus": -643,
+    "gerek": 1745,
+    "kurtarma": 47,
+    "oran": 22.2
+   }
+  },
+  {
+   "sira": 87,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B6",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 14262,
+    "t26": 6045,
+    "zarar_ay": 8,
+    "kotu_ay": -422,
+    "dusus": -422,
+    "gerek": 1415,
+    "kurtarma": 56,
+    "oran": 33.8
+   }
+  },
+  {
+   "sira": 88,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B6",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 14165,
+    "t26": 5144,
+    "zarar_ay": 11,
+    "kotu_ay": -342,
+    "dusus": -342,
+    "gerek": 1295,
+    "kurtarma": 29,
+    "oran": 41.5
+   }
+  },
+  {
+   "sira": 89,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R6"
+   ],
+   "bt": {
+    "kar": 13628,
+    "t26": 5145,
+    "zarar_ay": 10,
+    "kotu_ay": -659,
+    "dusus": -784,
+    "gerek": 1733,
+    "kurtarma": 14,
+    "oran": 17.4
+   }
+  },
+  {
+   "sira": 90,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R3",
+    "R10"
+   ],
+   "bt": {
+    "kar": 13615,
+    "t26": 3882,
+    "zarar_ay": 11,
+    "kotu_ay": -589,
+    "dusus": -589,
+    "gerek": 1775,
+    "kurtarma": 33,
+    "oran": 23.1
+   }
+  },
+  {
+   "sira": 91,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R6",
+    "R11"
+   ],
+   "bt": {
+    "kar": 13256,
+    "t26": 3916,
+    "zarar_ay": 14,
+    "kotu_ay": -602,
+    "dusus": -627,
+    "gerek": 1745,
+    "kurtarma": 29,
+    "oran": 21.2
+   }
+  },
+  {
+   "sira": 92,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R5"
+   ],
+   "bt": {
+    "kar": 13072,
+    "t26": 5051,
+    "zarar_ay": 11,
+    "kotu_ay": -204,
+    "dusus": -479,
+    "gerek": 1438,
+    "kurtarma": 50,
+    "oran": 27.3
+   }
+  },
+  {
+   "sira": 93,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R3",
+    "R9"
+   ],
+   "bt": {
+    "kar": 12998,
+    "t26": 4191,
+    "zarar_ay": 11,
+    "kotu_ay": -483,
+    "dusus": -575,
+    "gerek": 1668,
+    "kurtarma": 42,
+    "oran": 22.6
+   }
+  },
+  {
+   "sira": 94,
+   "k": 3,
+   "uyeler": [
+    "B7",
+    "R4",
+    "R9"
+   ],
+   "bt": {
+    "kar": 12939,
+    "t26": 3603,
+    "zarar_ay": 15,
+    "kotu_ay": -550,
+    "dusus": -698,
+    "gerek": 1877,
+    "kurtarma": 14,
+    "oran": 18.5
+   }
+  },
+  {
+   "sira": 95,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R9",
+    "R10"
+   ],
+   "bt": {
+    "kar": 12901,
+    "t26": 3290,
+    "zarar_ay": 9,
+    "kotu_ay": -440,
+    "dusus": -610,
+    "gerek": 1719,
+    "kurtarma": 27,
+    "oran": 21.2
+   }
+  },
+  {
+   "sira": 96,
+   "k": 5,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R3",
+    "R11"
+   ],
+   "bt": {
+    "kar": 12479,
+    "t26": 4155,
+    "zarar_ay": 13,
+    "kotu_ay": -667,
+    "dusus": -667,
+    "gerek": 1953,
+    "kurtarma": 35,
+    "oran": 18.7
+   }
+  },
+  {
+   "sira": 97,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R5",
+    "R10"
+   ],
+   "bt": {
+    "kar": 12424,
+    "t26": 2888,
+    "zarar_ay": 12,
+    "kotu_ay": -424,
+    "dusus": -482,
+    "gerek": 1553,
+    "kurtarma": 33,
+    "oran": 25.8
+   }
+  },
+  {
+   "sira": 98,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 12383,
+    "t26": 5349,
+    "zarar_ay": 8,
+    "kotu_ay": -318,
+    "dusus": -318,
+    "gerek": 1171,
+    "kurtarma": 60,
+    "oran": 39.0
+   }
+  },
+  {
+   "sira": 99,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 12285,
+    "t26": 4448,
+    "zarar_ay": 12,
+    "kotu_ay": -310,
+    "dusus": -310,
+    "gerek": 1161,
+    "kurtarma": 33,
+    "oran": 39.6
+   }
+  },
+  {
+   "sira": 100,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R9"
+   ],
+   "bt": {
+    "kar": 12137,
+    "t26": 4791,
+    "zarar_ay": 7,
+    "kotu_ay": -423,
+    "dusus": -591,
+    "gerek": 1504,
+    "kurtarma": 57,
+    "oran": 20.5
+   }
+  },
+  {
+   "sira": 101,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R6"
+   ],
+   "bt": {
+    "kar": 11748,
+    "t26": 4449,
+    "zarar_ay": 12,
+    "kotu_ay": -527,
+    "dusus": -867,
+    "gerek": 1770,
+    "kurtarma": 25,
+    "oran": 13.6
+   }
+  },
+  {
+   "sira": 102,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R3",
+    "R10"
+   ],
+   "bt": {
+    "kar": 11735,
+    "t26": 3186,
+    "zarar_ay": 7,
+    "kotu_ay": -681,
+    "dusus": -681,
+    "gerek": 1826,
+    "kurtarma": 45,
+    "oran": 17.2
+   }
+  },
+  {
+   "sira": 103,
+   "k": 3,
+   "uyeler": [
+    "B7",
+    "R4",
+    "R10"
+   ],
+   "bt": {
+    "kar": 11676,
+    "t26": 2598,
+    "zarar_ay": 14,
+    "kotu_ay": -550,
+    "dusus": -644,
+    "gerek": 1796,
+    "kurtarma": 33,
+    "oran": 18.1
+   }
+  },
+  {
+   "sira": 104,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "bt": {
+    "kar": 11522,
+    "t26": 5950,
+    "zarar_ay": 11,
+    "kotu_ay": -377,
+    "dusus": -377,
+    "gerek": 1073,
+    "kurtarma": 40,
+    "oran": 30.5
+   }
+  },
+  {
+   "sira": 105,
+   "k": 3,
+   "uyeler": [
+    "B6",
+    "B7",
+    "R5"
+   ],
+   "bt": {
+    "kar": 11109,
+    "t26": 3928,
+    "zarar_ay": 10,
+    "kotu_ay": -205,
+    "dusus": -673,
+    "gerek": 1669,
+    "kurtarma": 44,
+    "oran": 16.5
+   }
+  },
+  {
+   "sira": 106,
+   "k": 3,
+   "uyeler": [
+    "B7",
+    "R3",
+    "R9"
+   ],
+   "bt": {
+    "kar": 11035,
+    "t26": 3067,
+    "zarar_ay": 16,
+    "kotu_ay": -483,
+    "dusus": -742,
+    "gerek": 1858,
+    "kurtarma": 25,
+    "oran": 14.9
+   }
+  },
+  {
+   "sira": 107,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 10971,
+    "t26": 4687,
+    "zarar_ay": 11,
+    "kotu_ay": -297,
+    "dusus": -478,
+    "gerek": 1334,
+    "kurtarma": 25,
+    "oran": 23.0
+   }
+  },
+  {
+   "sira": 108,
+   "k": 3,
+   "uyeler": [
+    "B7",
+    "R9",
+    "R10"
+   ],
+   "bt": {
+    "kar": 10938,
+    "t26": 2166,
+    "zarar_ay": 15,
+    "kotu_ay": -440,
+    "dusus": -785,
+    "gerek": 1923,
+    "kurtarma": 20,
+    "oran": 13.9
+   }
+  },
+  {
+   "sira": 109,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B5",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 10874,
+    "t26": 3786,
+    "zarar_ay": 10,
+    "kotu_ay": -331,
+    "dusus": -331,
+    "gerek": 1114,
+    "kurtarma": 31,
+    "oran": 32.8
+   }
+  },
+  {
+   "sira": 110,
+   "k": 4,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R3",
+    "R11"
+   ],
+   "bt": {
+    "kar": 10516,
+    "t26": 3031,
+    "zarar_ay": 13,
+    "kotu_ay": -667,
+    "dusus": -667,
+    "gerek": 1892,
+    "kurtarma": 36,
+    "oran": 15.8
+   }
+  },
+  {
+   "sira": 111,
+   "k": 3,
+   "uyeler": [
+    "B6",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 10420,
+    "t26": 4225,
+    "zarar_ay": 9,
+    "kotu_ay": -339,
+    "dusus": -441,
+    "gerek": 1297,
+    "kurtarma": 57,
+    "oran": 23.6
+   }
+  },
+  {
+   "sira": 112,
+   "k": 3,
+   "uyeler": [
+    "B6",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 10323,
+    "t26": 3324,
+    "zarar_ay": 13,
+    "kotu_ay": -310,
+    "dusus": -561,
+    "gerek": 1477,
+    "kurtarma": 14,
+    "oran": 18.4
+   }
+  },
+  {
+   "sira": 113,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R9"
+   ],
+   "bt": {
+    "kar": 10175,
+    "t26": 3667,
+    "zarar_ay": 10,
+    "kotu_ay": -384,
+    "dusus": -609,
+    "gerek": 1471,
+    "kurtarma": 12,
+    "oran": 16.7
+   }
+  },
+  {
+   "sira": 114,
+   "k": 3,
+   "uyeler": [
+    "B7",
+    "R3",
+    "R10"
+   ],
+   "bt": {
+    "kar": 9772,
+    "t26": 2062,
+    "zarar_ay": 11,
+    "kotu_ay": -681,
+    "dusus": -792,
+    "gerek": 1933,
+    "kurtarma": 29,
+    "oran": 12.3
+   }
+  },
+  {
+   "sira": 115,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R7"
+   ],
+   "bt": {
+    "kar": 9725,
+    "t26": 2482,
+    "zarar_ay": 10,
+    "kotu_ay": -693,
+    "dusus": -942,
+    "gerek": 1883,
+    "kurtarma": 38,
+    "oran": 10.3
+   }
+  },
+  {
+   "sira": 116,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "B6",
+    "B7"
+   ],
+   "bt": {
+    "kar": 9559,
+    "t26": 4826,
+    "zarar_ay": 13,
+    "kotu_ay": -289,
+    "dusus": -370,
+    "gerek": 1002,
+    "kurtarma": 18,
+    "oran": 25.8
+   }
+  },
+  {
+   "sira": 117,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7",
+    "R11"
+   ],
+   "bt": {
+    "kar": 9187,
+    "t26": 3597,
+    "zarar_ay": 14,
+    "kotu_ay": -516,
+    "dusus": -658,
+    "gerek": 1682,
+    "kurtarma": 38,
+    "oran": 14.0
+   }
+  },
+  {
+   "sira": 118,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R3"
+   ],
+   "bt": {
+    "kar": 9009,
+    "t26": 3564,
+    "zarar_ay": 12,
+    "kotu_ay": -398,
+    "dusus": -398,
+    "gerek": 1154,
+    "kurtarma": 12,
+    "oran": 22.7
+   }
+  },
+  {
+   "sira": 119,
+   "k": 3,
+   "uyeler": [
+    "B4",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 8912,
+    "t26": 2662,
+    "zarar_ay": 12,
+    "kotu_ay": -575,
+    "dusus": -575,
+    "gerek": 1420,
+    "kurtarma": 0,
+    "oran": 15.5
+   }
+  },
+  {
+   "sira": 120,
+   "k": 4,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R3",
+    "R11"
+   ],
+   "bt": {
+    "kar": 8636,
+    "t26": 2335,
+    "zarar_ay": 11,
+    "kotu_ay": -681,
+    "dusus": -681,
+    "gerek": 1826,
+    "kurtarma": 42,
+    "oran": 12.7
+   }
+  },
+  {
+   "sira": 121,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R9"
+   ],
+   "bt": {
+    "kar": 8295,
+    "t26": 2971,
+    "zarar_ay": 12,
+    "kotu_ay": -411,
+    "dusus": -566,
+    "gerek": 1319,
+    "kurtarma": 22,
+    "oran": 14.7
+   }
+  },
+  {
+   "sira": 122,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "bt": {
+    "kar": 7679,
+    "t26": 4130,
+    "zarar_ay": 13,
+    "kotu_ay": -282,
+    "dusus": -428,
+    "gerek": 1002,
+    "kurtarma": 33,
+    "oran": 17.9
+   }
+  },
+  {
+   "sira": 123,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R10"
+   ],
+   "bt": {
+    "kar": 7032,
+    "t26": 1966,
+    "zarar_ay": 9,
+    "kotu_ay": -381,
+    "dusus": -381,
+    "gerek": 1042,
+    "kurtarma": 33,
+    "oran": 18.5
+   }
+  },
+  {
+   "sira": 124,
+   "k": 3,
+   "uyeler": [
+    "B7",
+    "R3",
+    "R11"
+   ],
+   "bt": {
+    "kar": 6674,
+    "t26": 1211,
+    "zarar_ay": 15,
+    "kotu_ay": -681,
+    "dusus": -769,
+    "gerek": 1898,
+    "kurtarma": 29,
+    "oran": 8.7
+   }
+  },
+  {
+   "sira": 125,
+   "k": 3,
+   "uyeler": [
+    "B5",
+    "B7",
+    "R11"
+   ],
+   "bt": {
+    "kar": 3933,
+    "t26": 1115,
+    "zarar_ay": 13,
+    "kotu_ay": -389,
+    "dusus": -898,
+    "gerek": 1818,
+    "kurtarma": 29,
+    "oran": 4.4
+   }
+  }
+ ]
+}

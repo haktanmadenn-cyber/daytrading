@@ -35,8 +35,13 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <div class="kart" id="kartlar"></div>
  <div class="ctl" style="color:inherit;margin-top:12px">Veri: <select id="kaynak"><option value="ikisi">Geçmiş + canlı</option><option value="canli">Sadece canlı (ileri test)</option><option value="gecmis">Sadece geçmiş (90 gün)</option></select></div>
 </div></section>
-<nav><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
+<nav><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
 
+<section class="band" id="portfoy"><h2>💼 100.000 TL portföyleri (3'lü · 4'lü · 5'li)</h2>
+ <p class="cap">Bull/Bear listesinden 3–5 stratejilik 125 kombinasyon (17.12'de eklendi). Her stratejiye <b>1 kontrat</b>. Kural: 2,8 yılda <b>hiçbir ayda hepsi birden zarar etmemiş</b> (2'si zarar ederse en az biri kârda). Sığma: açık pozisyon primleri + 1,5 × en büyük düşüş ≤ 1.953 $ (100.000 TL, kur 51,2). <b>Backtest</b> = Şubat 2024 – Aralık 2026, $ (1 kontrat, ortalama primle). <b>Canlı</b> = 17.12'den sonra, gerçek primle 1 kontrat. <b>Kurtarma</b> = 2+ strateji zarar ettiği aylarda portföyün yine de artıda kaldığı ay payı.</p>
+ <div class="cap">Sırala: <select id="pfS"><option value="kar">BT kâr</option><option value="t26">BT 2026</option><option value="oran">Kâr / düşüş</option><option value="zarar_ay">En az zararlı ay</option><option value="canli">Canlı toplam</option></select>
+  &nbsp; Strateji sayısı: <select id="pfK"><option value="0">Hepsi</option><option value="3">3'lü</option><option value="4">4'lü</option><option value="5">5'li</option></select></div>
+ <div class="scroll"><table id="pfT"></table></div></section>
 <section class="band" id="bullbear"><h2>🟢 Bull / 🔴 Bear canlı test</h2>
  <p class="cap">2,8 yıllık uzun taramadan 8 liste × 5 strateji (17.12'de eklendi). <b>🟢 Bull</b> = MA'sız, her gün çalışır. <b>🔴 Bear</b> = sadece ayı günleri: sabah dünkü kapanışa göre fiyat MA 30'un altında ve MA 20 düşüyorsa açar, değilse o gün kapalı. <b>Backtest</b> = Şubat 2024 – Aralık 2026, işlem başına 100 $ (2024–25 / 2026). <b>Canlı</b> = 17.12'den sonraki gerçek günler, ~100 $ prim.</p>
  <div class="cap" id="bbRej"></div>
@@ -120,13 +125,14 @@ const fp=v=>v==null||isNaN(v)?'—':'%'+Math.round(v);
 const cl=v=>v==null?'':(v>=0?'up':'dn');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const YK={tek:'Tek',m1:'Y1',m2:'Y2',m3:'Y3'};
-let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[];
+let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[],PF=null;
 function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';if(c.startsWith('Zarar stop'))return'Zarar stop';return c}
 let KAYNAK='ikisi',CANLI=null;
 async function yukle(){
  O=await (await fetch('veri/ozet.json?'+Date.now())).json();
  YZ=await fetch('veri/yildizlar.json?'+Date.now()).then(r=>r.json()).catch(()=>[]);
  BB=await fetch('veri/bullbear.json?'+Date.now()).then(r=>r.json()).catch(()=>[]);
+ PF=await fetch('veri/portfoy.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  SYM=Object.keys(O.adaylar);NF=O.filtreler.length;NC=O.cikislar.length;
  const al=(u,k)=>fetch(u+'?'+Date.now()).then(r=>r.json()).then(j=>(j.kaynak=k,j)).catch(()=>null);
  const gc=await Promise.all((O.gecmis||[]).map(g=>al(`veri/gecmis/gun_${g}.json`,'geçmiş')));
@@ -138,6 +144,16 @@ async function yukle(){
  G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>{const c=r[9].slice();while(c.length<NC)c.push(r[8]);
   TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
+// ---- 100k portfoy
+function pfCanli(){const U={};for(const [k,u] of Object.entries(PF.uyeler)){const fi=O.filtreler.indexOf(u.filtre);const L=fi<0?[]:sec(u.sembol,u.aday,fi).filter(t=>G[t.d].tarih>=PF.secim);
+  const g={};L.forEach(t=>{const d=G[t.d].tarih;g[d]=(g[d]||0)+t.n});U[k]={n:L.length,top:L.reduce((a,t)=>a+t.n,0),gun:g}}return U}
+function pfCiz(){if(!PF){$('pfT').innerHTML='';return}
+ const U=pfCanli(),sk=$('pfS').value,kk=+$('pfK').value,lab=k=>`${k[0]==='B'?'🟢':'🔴'} ${esc(PF.uyeler[k].kisa)}`;
+ const R=PF.portfoyler.filter(p=>!kk||p.k===kk).map(p=>{const gun={};let n=0,top=0;p.uyeler.forEach(k=>{n+=U[k].n;top+=U[k].top;for(const [d,v] of Object.entries(U[k].gun))(gun[d]=gun[d]||[]).push(v)});
+  const gl=Object.values(gun);return {...p,cn:n,ct:top,cz:gl.filter(a=>a.reduce((x,y)=>x+y,0)<0).length,ch:gl.filter(a=>a.length===p.k&&a.every(v=>v<0)).length,cg:gl.length}});
+ const key={kar:p=>-p.bt.kar,t26:p=>-p.bt.t26,oran:p=>-p.bt.oran,zarar_ay:p=>p.bt.zarar_ay*1e6-p.bt.kar,canli:p=>-p.ct}[sk];R.sort((a,b)=>key(a)-key(b));
+ $('pfT').innerHTML='<tr><th>#</th><th>Adet</th><th class="l">Stratejiler</th><th>BT kâr</th><th>BT 2026</th><th>Zararlı ay</th><th>En kötü ay</th><th>En büyük düşüş</th><th>Kâr / düşüş</th><th>Kurtarma</th><th>Gereken $</th><th>Canlı işlem</th><th>Canlı gün</th><th>Zararlı gün</th><th>Hepsi zararda gün</th><th>Canlı toplam</th></tr>'+
+ R.map(p=>`<tr><td>${p.sira}</td><td>${p.k}</td><td class="l">${p.uyeler.map(lab).join(' · ')}</td><td class="${cl(p.bt.kar)}"><b>${f$(p.bt.kar)}</b></td><td class="${cl(p.bt.t26)}">${f$(p.bt.t26)}</td><td>${p.bt.zarar_ay}/${PF.ay}</td><td class="${cl(p.bt.kotu_ay)}">${f$(p.bt.kotu_ay)}</td><td class="${cl(p.bt.dusus)}">${f$(p.bt.dusus)}</td><td>${p.bt.oran.toFixed(1).replace('.',',')}</td><td>%${p.bt.kurtarma}</td><td>${p.bt.gerek.toLocaleString('tr-TR')} $</td><td><b>${p.cn}</b></td><td>${p.cg}</td><td>${p.cz}</td><td>${p.ch}</td><td class="${cl(p.ct)}"><b>${f$(p.ct)}</b></td></tr>`).join('')}
 // ---- bull / bear
 function bbCiz(){if(!BB.length){$('bbT').innerHTML='';return}
  const h=v=>v==null?'—':v.toFixed(2),son_g=G.length?G[G.length-1]:null;
@@ -269,9 +285,9 @@ function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
  hm('hVw','uyum',ol.indexOf('uyum'));hm('hVk','kesis',ol.indexOf('kesis'))}
 function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('vS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');['vC','vS'].forEach(i=>$(i).onchange=vwapBolum)}
 // ---- baslat
-function ciz(){bbCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
+function ciz(){pfCiz();bbCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
  bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
-yukle().then(()=>{btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
+yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
  $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{haritalar();vwapBolum();btBolum();gezgin()});
 }).catch(e=>{$('durum').textContent='Veri henüz yok ya da okunamadı. Bot ilk çalıştığında burası dolacak.';console.error(e)});
