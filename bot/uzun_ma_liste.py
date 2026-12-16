@@ -68,6 +68,21 @@ def main(klasor, gunluk, cikti):
                              **{f"{k}{j}": round(float(getattr(r, f"{k}{j}")), 3 if k in ("r2", "kaz") else 0) for j in range(4) for k in ("top", "sec", "test", "n", "kaz", "r2")}})
             out["liste"][sn][ln] = rows
         out["liste"][sn]["_aday"] = int(len(V))
+        if si > 0:
+            # MA'nin kazanma oranini en cok artirdiklari (once/sonra en az MIN_GUN islem gunu, sonra karli)
+            W = V[(V.n0 >= MIN_GUN)].copy()
+            W["artis"] = W[f"kaz{si}"] - W.kaz0
+            rows = []
+            for r in W.nlargest(10, "artis").itertuples():
+                rows.append({"sym": r.sym, "ad": AD[r.s], "filtre": FILTRE[r.f], "artis": round(float(r.artis), 3),
+                             **{f"{k}{j}": round(float(getattr(r, f"{k}{j}")), 3 if k in ("r2", "kaz") else 0) for j in range(4) for k in ("top", "sec", "test", "n", "kaz", "r2")}})
+            out["liste"][sn]["Kazanma oranı en çok artan"] = rows
+            # en yuksek kazanma orani (MA sonrasi), en az 100 islem gunu
+            rows = []
+            for r in V[V[f"n{si}"] >= 100].nlargest(10, f"kaz{si}").itertuples():
+                rows.append({"sym": r.sym, "ad": AD[r.s], "filtre": FILTRE[r.f], "artis": round(float(getattr(r, f"kaz{si}") - r.kaz0), 3),
+                             **{f"{k}{j}": round(float(getattr(r, f"{k}{j}")), 3 if k in ("r2", "kaz") else 0) for j in range(4) for k in ("top", "sec", "test", "n", "kaz", "r2")}})
+            out["liste"][sn]["En yüksek kazanma oranı (100+ işlem günü)"] = rows
     json.dump(temiz(out), open(cikti, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("bitti", flush=True)
 
