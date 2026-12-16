@@ -1,0 +1,722 @@
+[
+ {
+  "no": 1,
+  "taraf": "bull",
+  "liste": "💰 En kârlı",
+  "sembol": "AMD",
+  "aday": 12,
+  "strateji": "Y2 · RSI 2 · Aday 60 · Onay 65 · 60 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 5999.0,
+   "secim": 4468.0,
+   "test": 1530.0,
+   "kaz": 38.6,
+   "istikrar": 0.608,
+   "islem_gunu": 228.0
+  }
+ },
+ {
+  "no": 2,
+  "taraf": "bull",
+  "liste": "💰 En kârlı",
+  "sembol": "AMD",
+  "aday": 13,
+  "strateji": "Y2 · RSI 2 · Aday 55 · Onay 65 · 60 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 5973.0,
+   "secim": 4624.0,
+   "test": 1349.0,
+   "kaz": 39.0,
+   "istikrar": 0.598,
+   "islem_gunu": 228.0
+  }
+ },
+ {
+  "no": 3,
+  "taraf": "bull",
+  "liste": "💰 En kârlı",
+  "sembol": "AMD",
+  "aday": 14,
+  "strateji": "Y2 · RSI 2 · Aday 52.5 · Onay 65 · 60 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 5886.0,
+   "secim": 4534.0,
+   "test": 1352.0,
+   "kaz": 39.5,
+   "istikrar": 0.573,
+   "islem_gunu": 228.0
+  }
+ },
+ {
+  "no": 4,
+  "taraf": "bull",
+  "liste": "💰 En kârlı",
+  "sembol": "AMD",
+  "aday": 15,
+  "strateji": "Y2 · RSI 2 · Aday 57.5 · Onay 65 · 60 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 5853.0,
+   "secim": 4458.0,
+   "test": 1395.0,
+   "kaz": 38.2,
+   "istikrar": 0.594,
+   "islem_gunu": 228.0
+  }
+ },
+ {
+  "no": 5,
+  "taraf": "bull",
+  "liste": "💰 En kârlı",
+  "sembol": "AMD",
+  "aday": 16,
+  "strateji": "Y2 · RSI 2 · Aday 50 · Onay 65 · 60 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 5677.0,
+   "secim": 4417.0,
+   "test": 1260.0,
+   "kaz": 38.2,
+   "istikrar": 0.543,
+   "islem_gunu": 228.0
+  }
+ },
+ {
+  "no": 6,
+  "taraf": "bull",
+  "liste": "📈 En istikrarlı",
+  "sembol": "COIN",
+  "aday": 13,
+  "strateji": "Y3 · 3@52.5 · 5@55 · 9@60 · 30 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 4176.0,
+   "secim": 2949.0,
+   "test": 1227.0,
+   "kaz": 42.9,
+   "istikrar": 0.974,
+   "islem_gunu": 226.0
+  }
+ },
+ {
+  "no": 7,
+  "taraf": "bull",
+  "liste": "📈 En istikrarlı",
+  "sembol": "COIN",
+  "aday": 14,
+  "strateji": "Y3 · 3@52.5 · 7@55 · 9@60 · 30 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 4164.0,
+   "secim": 2937.0,
+   "test": 1227.0,
+   "kaz": 42.5,
+   "istikrar": 0.974,
+   "islem_gunu": 228.0
+  }
+ },
+ {
+  "no": 8,
+  "taraf": "bull",
+  "liste": "📈 En istikrarlı",
+  "sembol": "COIN",
+  "aday": 15,
+  "strateji": "Y3 · 3@50 · 7@55 · 9@60 · 30 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 4170.0,
+   "secim": 3003.0,
+   "test": 1168.0,
+   "kaz": 41.7,
+   "istikrar": 0.974,
+   "islem_gunu": 218.0
+  }
+ },
+ {
+  "no": 9,
+  "taraf": "bull",
+  "liste": "📈 En istikrarlı",
+  "sembol": "COIN",
+  "aday": 16,
+  "strateji": "Y3 · 3@50 · 5@55 · 9@60 · 30 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 4156.0,
+   "secim": 3031.0,
+   "test": 1125.0,
+   "kaz": 41.9,
+   "istikrar": 0.973,
+   "islem_gunu": 215.0
+  }
+ },
+ {
+  "no": 10,
+  "taraf": "bull",
+  "liste": "📈 En istikrarlı",
+  "sembol": "AMD",
+  "aday": 17,
+  "strateji": "Y2 · RSI 2 · Aday 62.5 · Onay 70 · 240 dk",
+  "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2536.0,
+   "secim": 1833.0,
+   "test": 703.0,
+   "kaz": 40.5,
+   "istikrar": 0.97,
+   "islem_gunu": 111.0
+  }
+ },
+ {
+  "no": 11,
+  "taraf": "bull",
+  "liste": "⚖️ Dengeli",
+  "sembol": "GOOGL",
+  "aday": 17,
+  "strateji": "Y2 · RSI 4 · Aday 52.5 · Onay 57.5 · 240 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2614.0,
+   "secim": 1376.0,
+   "test": 1239.0,
+   "kaz": 55.2,
+   "istikrar": 0.912,
+   "islem_gunu": 96.0
+  }
+ },
+ {
+  "no": 12,
+  "taraf": "bull",
+  "liste": "⚖️ Dengeli",
+  "sembol": "GLD",
+  "aday": 13,
+  "strateji": "Y2 · RSI 26 · Aday 52.5 · Onay 60 · 30 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3271.0,
+   "secim": 1398.0,
+   "test": 1873.0,
+   "kaz": 55.1,
+   "istikrar": 0.889,
+   "islem_gunu": 69.0
+  }
+ },
+ {
+  "no": 13,
+  "taraf": "bull",
+  "liste": "⚖️ Dengeli",
+  "sembol": "GLD",
+  "aday": 14,
+  "strateji": "Y2 · RSI 26 · Aday 50 · Onay 60 · 30 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3254.0,
+   "secim": 1382.0,
+   "test": 1873.0,
+   "kaz": 55.1,
+   "istikrar": 0.887,
+   "islem_gunu": 69.0
+  }
+ },
+ {
+  "no": 14,
+  "taraf": "bull",
+  "liste": "⚖️ Dengeli",
+  "sembol": "GOOGL",
+  "aday": 18,
+  "strateji": "Y2 · RSI 4 · Aday 50 · Onay 57.5 · 240 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2570.0,
+   "secim": 1340.0,
+   "test": 1231.0,
+   "kaz": 55.2,
+   "istikrar": 0.908,
+   "islem_gunu": 96.0
+  }
+ },
+ {
+  "no": 15,
+  "taraf": "bull",
+  "liste": "⚖️ Dengeli",
+  "sembol": "AVGO",
+  "aday": 12,
+  "strateji": "Y2 · RSI 12 · Aday 55 · Onay 60 · 45 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2335.0,
+   "secim": 1232.0,
+   "test": 1103.0,
+   "kaz": 51.6,
+   "istikrar": 0.914,
+   "islem_gunu": 93.0
+  }
+ },
+ {
+  "no": 16,
+  "taraf": "bull",
+  "liste": "🎯 En başarılı",
+  "sembol": "TQQQ",
+  "aday": 12,
+  "strateji": "Y2 · RSI 5 · Aday 50 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 601.0,
+   "secim": -98.0,
+   "test": 699.0,
+   "kaz": 62.3,
+   "istikrar": 0.124,
+   "islem_gunu": 61.0
+  }
+ },
+ {
+  "no": 17,
+  "taraf": "bull",
+  "liste": "🎯 En başarılı",
+  "sembol": "TQQQ",
+  "aday": 13,
+  "strateji": "Y2 · RSI 5 · Aday 52.5 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 617.0,
+   "secim": -82.0,
+   "test": 699.0,
+   "kaz": 62.3,
+   "istikrar": 0.149,
+   "islem_gunu": 61.0
+  }
+ },
+ {
+  "no": 18,
+  "taraf": "bull",
+  "liste": "🎯 En başarılı",
+  "sembol": "TQQQ",
+  "aday": 14,
+  "strateji": "Y2 · RSI 5 · Aday 55 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 617.0,
+   "secim": -82.0,
+   "test": 699.0,
+   "kaz": 62.3,
+   "istikrar": 0.149,
+   "islem_gunu": 61.0
+  }
+ },
+ {
+  "no": 19,
+  "taraf": "bull",
+  "liste": "🎯 En başarılı",
+  "sembol": "TQQQ",
+  "aday": 15,
+  "strateji": "Y2 · RSI 5 · Aday 57.5 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 608.0,
+   "secim": -82.0,
+   "test": 689.0,
+   "kaz": 62.3,
+   "istikrar": 0.152,
+   "islem_gunu": 61.0
+  }
+ },
+ {
+  "no": 20,
+  "taraf": "bull",
+  "liste": "🎯 En başarılı",
+  "sembol": "TQQQ",
+  "aday": 16,
+  "strateji": "Y2 · RSI 5 · Aday 60 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 563.0,
+   "secim": -132.0,
+   "test": 696.0,
+   "kaz": 62.3,
+   "istikrar": 0.071,
+   "islem_gunu": 61.0
+  }
+ },
+ {
+  "no": 21,
+  "taraf": "bear",
+  "liste": "💰 En kârlı",
+  "sembol": "MU",
+  "aday": 12,
+  "strateji": "Y2 · RSI 2 · Aday 55 · Onay 60 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3677.0,
+   "secim": 1638.0,
+   "test": 2039.0,
+   "kaz": 47.3,
+   "istikrar": 0.888,
+   "islem_gunu": 184.0
+  }
+ },
+ {
+  "no": 22,
+  "taraf": "bear",
+  "liste": "💰 En kârlı",
+  "sembol": "MU",
+  "aday": 13,
+  "strateji": "Y2 · RSI 2 · Aday 52.5 · Onay 60 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3591.0,
+   "secim": 1627.0,
+   "test": 1964.0,
+   "kaz": 46.4,
+   "istikrar": 0.875,
+   "islem_gunu": 183.0
+  }
+ },
+ {
+  "no": 23,
+  "taraf": "bear",
+  "liste": "💰 En kârlı",
+  "sembol": "MU",
+  "aday": 14,
+  "strateji": "Y2 · RSI 2 · Aday 50 · Onay 60 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3314.0,
+   "secim": 1324.0,
+   "test": 1990.0,
+   "kaz": 40.1,
+   "istikrar": 0.858,
+   "islem_gunu": 182.0
+  }
+ },
+ {
+  "no": 24,
+  "taraf": "bear",
+  "liste": "💰 En kârlı",
+  "sembol": "AMD",
+  "aday": 18,
+  "strateji": "Y2 · RSI 10 · Aday 52.5 · Onay 57.5 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3149.0,
+   "secim": 1441.0,
+   "test": 1708.0,
+   "kaz": 43.9,
+   "istikrar": 0.897,
+   "islem_gunu": 98.0
+  }
+ },
+ {
+  "no": 25,
+  "taraf": "bear",
+  "liste": "💰 En kârlı",
+  "sembol": "MU",
+  "aday": 15,
+  "strateji": "Y2 · RSI 2 · Aday 57.5 · Onay 62.5 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3144.0,
+   "secim": 1313.0,
+   "test": 1830.0,
+   "kaz": 42.3,
+   "istikrar": 0.862,
+   "islem_gunu": 182.0
+  }
+ },
+ {
+  "no": 26,
+  "taraf": "bear",
+  "liste": "📈 En istikrarlı",
+  "sembol": "MSTR",
+  "aday": 12,
+  "strateji": "Y2 · RSI 11 · Aday 60 · Onay 65 · 30 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1404.0,
+   "secim": 1055.0,
+   "test": 349.0,
+   "kaz": 52.2,
+   "istikrar": 0.944,
+   "islem_gunu": 69.0
+  }
+ },
+ {
+  "no": 27,
+  "taraf": "bear",
+  "liste": "📈 En istikrarlı",
+  "sembol": "AMD",
+  "aday": 19,
+  "strateji": "Y2 · RSI 9 · Aday 52.5 · Onay 57.5 · 30 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1573.0,
+   "secim": 1155.0,
+   "test": 418.0,
+   "kaz": 36.7,
+   "istikrar": 0.939,
+   "islem_gunu": 79.0
+  }
+ },
+ {
+  "no": 28,
+  "taraf": "bear",
+  "liste": "📈 En istikrarlı",
+  "sembol": "MSTR",
+  "aday": 12,
+  "strateji": "Y2 · RSI 11 · Aday 60 · Onay 65 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1348.0,
+   "secim": 1037.0,
+   "test": 311.0,
+   "kaz": 51.4,
+   "istikrar": 0.938,
+   "islem_gunu": 70.0
+  }
+ },
+ {
+  "no": 29,
+  "taraf": "bear",
+  "liste": "📈 En istikrarlı",
+  "sembol": "COIN",
+  "aday": 17,
+  "strateji": "Y2 · RSI 4 · Aday 60 · Onay 65 · 30 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1498.0,
+   "secim": 1245.0,
+   "test": 253.0,
+   "kaz": 34.8,
+   "istikrar": 0.938,
+   "islem_gunu": 138.0
+  }
+ },
+ {
+  "no": 30,
+  "taraf": "bear",
+  "liste": "📈 En istikrarlı",
+  "sembol": "MSTR",
+  "aday": 13,
+  "strateji": "Y2 · RSI 11 · Aday 57.5 · Onay 65 · 30 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1251.0,
+   "secim": 949.0,
+   "test": 301.0,
+   "kaz": 50.0,
+   "istikrar": 0.935,
+   "islem_gunu": 70.0
+  }
+ },
+ {
+  "no": 31,
+  "taraf": "bear",
+  "liste": "⚖️ Dengeli",
+  "sembol": "MSTR",
+  "aday": 14,
+  "strateji": "Y2 · RSI 8 · Aday 57.5 · Onay 70 · 30 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2783.0,
+   "secim": 1947.0,
+   "test": 836.0,
+   "kaz": 53.3,
+   "istikrar": 0.892,
+   "islem_gunu": 60.0
+  }
+ },
+ {
+  "no": 32,
+  "taraf": "bear",
+  "liste": "⚖️ Dengeli",
+  "sembol": "MSTR",
+  "aday": 15,
+  "strateji": "Y2 · RSI 8 · Aday 60 · Onay 70 · 30 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2635.0,
+   "secim": 1790.0,
+   "test": 844.0,
+   "kaz": 48.3,
+   "istikrar": 0.901,
+   "islem_gunu": 60.0
+  }
+ },
+ {
+  "no": 33,
+  "taraf": "bear",
+  "liste": "⚖️ Dengeli",
+  "sembol": "MSTR",
+  "aday": 14,
+  "strateji": "Y2 · RSI 8 · Aday 57.5 · Onay 70 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2709.0,
+   "secim": 1809.0,
+   "test": 901.0,
+   "kaz": 49.4,
+   "istikrar": 0.877,
+   "islem_gunu": 77.0
+  }
+ },
+ {
+  "no": 34,
+  "taraf": "bear",
+  "liste": "⚖️ Dengeli",
+  "sembol": "MSTR",
+  "aday": 14,
+  "strateji": "Y2 · RSI 8 · Aday 57.5 · Onay 70 · 30 dk",
+  "filtre": "Düşük hacim / testere (HY)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2710.0,
+   "secim": 1784.0,
+   "test": 926.0,
+   "kaz": 48.6,
+   "istikrar": 0.877,
+   "islem_gunu": 74.0
+  }
+ },
+ {
+  "no": 35,
+  "taraf": "bear",
+  "liste": "⚖️ Dengeli",
+  "sembol": "MU",
+  "aday": 12,
+  "strateji": "Y2 · RSI 2 · Aday 55 · Onay 60 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3677.0,
+   "secim": 1638.0,
+   "test": 2039.0,
+   "kaz": 47.3,
+   "istikrar": 0.888,
+   "islem_gunu": 184.0
+  }
+ },
+ {
+  "no": 36,
+  "taraf": "bear",
+  "liste": "🎯 En başarılı",
+  "sembol": "MSTR",
+  "aday": 16,
+  "strateji": "Y2 · RSI 25 · Aday 50 · Onay 55 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1375.0,
+   "secim": 1293.0,
+   "test": 82.0,
+   "kaz": 61.7,
+   "istikrar": 0.753,
+   "islem_gunu": 60.0
+  }
+ },
+ {
+  "no": 37,
+  "taraf": "bear",
+  "liste": "🎯 En başarılı",
+  "sembol": "MSTR",
+  "aday": 17,
+  "strateji": "Y2 · RSI 23 · Aday 50 · Onay 55 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2179.0,
+   "secim": 1942.0,
+   "test": 236.0,
+   "kaz": 57.1,
+   "istikrar": 0.616,
+   "islem_gunu": 63.0
+  }
+ },
+ {
+  "no": 38,
+  "taraf": "bear",
+  "liste": "🎯 En başarılı",
+  "sembol": "MSTR",
+  "aday": 18,
+  "strateji": "Y2 · RSI 22 · Aday 50 · Onay 55 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2102.0,
+   "secim": 1974.0,
+   "test": 128.0,
+   "kaz": 55.9,
+   "istikrar": 0.498,
+   "islem_gunu": 68.0
+  }
+ },
+ {
+  "no": 39,
+  "taraf": "bear",
+  "liste": "🎯 En başarılı",
+  "sembol": "MSTR",
+  "aday": 19,
+  "strateji": "Y3 · 3@52.5 · 9@55 · 11@57.5 · 45 dk",
+  "filtre": "14:00'ten sonra girme",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1752.0,
+   "secim": 1345.0,
+   "test": 407.0,
+   "kaz": 55.7,
+   "istikrar": 0.841,
+   "islem_gunu": 61.0
+  }
+ },
+ {
+  "no": 40,
+  "taraf": "bear",
+  "liste": "🎯 En başarılı",
+  "sembol": "MSTR",
+  "aday": 20,
+  "strateji": "Y2 · RSI 24 · Aday 50 · Onay 55 · 30 dk",
+  "filtre": "Yok",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 450.0,
+   "secim": 622.0,
+   "test": -172.0,
+   "kaz": 55.0,
+   "istikrar": 0.287,
+   "islem_gunu": 60.0
+  }
+ }
+]

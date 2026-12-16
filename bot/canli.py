@@ -110,6 +110,44 @@ def kesim_dk(tf, son_dk):
     return min(570 + k * adim, 960)
 
 
+EK_FILTRE = ["Düşük hacim / testere (HY)", "14:00 + VWAP 0,5–1σ + HY"]   # sona eklendi (eski bit sirasi bozulmasin)
+HACIM_ORAN = 0.5
+
+
+def dusuk_hacim(D):
+    """Dakika bazli: son 30 dk hacmi < ayni dakikanin onceki 20 gun medyani * HACIM_ORAN (tam_uzun ile ayni)."""
+    gun_ix = D.gun.astype(int)
+    ng = gun_ix.max() + 1
+    dk = (D.dk - 570).astype(int)
+    ok = (dk >= 0) & (dk < 390)
+    V = np.full((ng, 390), np.nan)
+    V[gun_ix[ok], dk[ok]] = D.v[ok]
+    cs = np.cumsum(np.nan_to_num(V), 1)
+    V30 = cs - np.concatenate([np.zeros((ng, 30)), cs[:, :-30]], 1)
+    V30[np.isnan(V)] = np.nan
+    base = np.full_like(V30, np.nan)
+    for g in range(20, ng):
+        base[g] = np.nanmedian(V30[g - 20:g], 0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        dus = (V30 / base) < HACIM_ORAN
+    out = np.zeros(len(D.c), bool)
+    out[ok] = dus[gun_ix[ok], dk[ok]]
+    return out
+
+
+def gunluk_rejim(df, gun):
+    """Dunku kapanisa gore MA 30/20/3: boga / ayi / kararsiz (bear stratejileri sadece ayi gunlerinde acar)."""
+    c = df[df.index.date < gun].groupby(df[df.index.date < gun].index.date)["c"].last()
+    if len(c) < 34:
+        return "kararsiz"
+    u, m = c.rolling(30).mean(), c.rolling(20).mean()
+    if c.iloc[-1] > u.iloc[-1] and m.iloc[-1] > m.iloc[-4]:
+        return "boga"
+    if c.iloc[-1] < u.iloc[-1] and m.iloc[-1] < m.iloc[-4]:
+        return "ayi"
+    return "kararsiz"
+
+
 def ny_saat(t_ns):
     return str(pd.Timestamp(int(t_ns), tz="UTC").tz_convert(NY))[11:16]
 
@@ -137,7 +175,9 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
     M30r = T.Mumlar(Dr, 30)
     Rj = V4.rejim_hesapla(Dr, M30r, Dr.gun_no.get(gun, 0))
     KAPr = V4.dakika_kapilari(Dr, M30r, Rj)
-    filtreler = list(KAPr.keys()) + V4.FILTRELER_GUN + VW.VWAP_FILTRELER
+    filtreler = list(KAPr.keys()) + V4.FILTRELER_GUN + VW.VWAP_FILTRELER + EK_FILTRE
+    HYr = dusuk_hacim(Dr) | KAPr["Testere (3 oy)"]
+    rejim = gunluk_rejim(df, gun)
     bilanco = Dr.gun_no.get(gun, -1) in Rj["bilanco"]
     islemler, acik = {}, {}
     t_veri_son = int(df.index[-1].value)
@@ -166,8 +206,11 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
         i0 = max(int(np.searchsorted(A.gun, g0)) - 1, 0)
         harita = np.searchsorted(Dr.t, D.t, side="right") - 1
         gecerli = harita >= 0
+        hyD = np.where(gecerli, HYr[np.maximum(harita, 0)], False)
         for ai, a in enumerate(adaylar):
             if a["tf"] != tf:
+                continue
+            if a.get("rejim") == "ayi" and rejim != "ayi":       # bear stratejisi: bugun ayi degil, kapali
                 continue
             Ug, Lg, Uc, Lc, Ua, La, _ = T.cizgi_seti(C, a["yontem"], tuple(a["cfg"]))
             for fi, f in enumerate(filtreler):
@@ -175,6 +218,14 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
                     kap = np.where(gecerli, KAPr[f][np.maximum(harita, 0)], False)
                     ac = []
                     isl = V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=kap[A.e], acik=ac)
+                elif f in EK_FILTRE:              # HY: dusuk hacim / testere varken girme
+                    if f == EK_FILTRE[0]:
+                        kL = kS = hyD
+                    else:
+                        dL, dS = VK["14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)"]
+                        kL, kS = dL | hyD, dS | hyD
+                    ac = []
+                    isl = V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=(kL[A.e], kS[A.e]), acik=ac)
                 elif f in V4.FILTRELER_GUN:       # bilanco/haber gunu haric
                     if bilanco:
                         continue
@@ -211,7 +262,7 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
                         acik[anah] = [ai, 0, ny_saat(D.t[gdk]), int(poz), k_, None if np.isnan(p0) else round(float(p0), 2),
                                       None if np.isnan(pn) else round(float(pn), 2), un]
                     acik[anah][1] |= (1 << fi)
-    return {"bilanco": bool(bilanco), "vade": str(vade) if vade else None, "adim": adim, "fiyat": round(son_fiyat, 2),
+    return {"bilanco": bool(bilanco), "rejim": rejim, "vade": str(vade) if vade else None, "adim": adim, "fiyat": round(son_fiyat, 2),
             "acilis": round(S0, 2), "kontrat": len(depo),
             "I": sorted(islemler.values(), key=lambda z: (z[2], z[0])), "A": sorted(acik.values(), key=lambda z: (z[2], z[0]))}, filtreler
 
