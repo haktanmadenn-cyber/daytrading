@@ -718,5 +718,630 @@
    "istikrar": 0.287,
    "islem_gunu": 60.0
   }
+ },
+ {
+  "no": 41,
+  "taraf": "bull",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "TQQQ",
+  "aday": 13,
+  "strateji": "Y2 · RSI 5 · Aday 52.5 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 813,
+   "secim": 98,
+   "test": 714,
+   "kaz": 69.4,
+   "istikrar": 0.502,
+   "islem_gunu": 49
+  },
+  "vwapsiz": {
+   "toplam": 617,
+   "test": 698,
+   "dusus": -455,
+   "istikrar": 0.158
+  },
+  "dusus": -258
+ },
+ {
+  "no": 42,
+  "taraf": "bull",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "TQQQ",
+  "aday": 14,
+  "strateji": "Y2 · RSI 5 · Aday 55 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 813,
+   "secim": 98,
+   "test": 714,
+   "kaz": 69.4,
+   "istikrar": 0.502,
+   "islem_gunu": 49
+  },
+  "vwapsiz": {
+   "toplam": 617,
+   "test": 698,
+   "dusus": -455,
+   "istikrar": 0.158
+  },
+  "dusus": -258
+ },
+ {
+  "no": 43,
+  "taraf": "bull",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "TQQQ",
+  "aday": 12,
+  "strateji": "Y2 · RSI 5 · Aday 50 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 801,
+   "secim": 87,
+   "test": 714,
+   "kaz": 69.4,
+   "istikrar": 0.484,
+   "islem_gunu": 49
+  },
+  "vwapsiz": {
+   "toplam": 600,
+   "test": 698,
+   "dusus": -466,
+   "istikrar": 0.133
+  },
+  "dusus": -264
+ },
+ {
+  "no": 44,
+  "taraf": "bull",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "TQQQ",
+  "aday": 15,
+  "strateji": "Y2 · RSI 5 · Aday 57.5 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 800,
+   "secim": 95,
+   "test": 705,
+   "kaz": 69.4,
+   "istikrar": 0.498,
+   "islem_gunu": 49
+  },
+  "vwapsiz": {
+   "toplam": 608,
+   "test": 689,
+   "dusus": -444,
+   "istikrar": 0.161
+  },
+  "dusus": -269
+ },
+ {
+  "no": 45,
+  "taraf": "bull",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "TQQQ",
+  "aday": 16,
+  "strateji": "Y2 · RSI 5 · Aday 60 · Onay 70 · 240 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 751,
+   "secim": 39,
+   "test": 711,
+   "kaz": 69.4,
+   "istikrar": 0.389,
+   "islem_gunu": 49
+  },
+  "vwapsiz": {
+   "toplam": 563,
+   "test": 695,
+   "dusus": -501,
+   "istikrar": 0.079
+  },
+  "dusus": -297
+ },
+ {
+  "no": 46,
+  "taraf": "bear",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "MSTR",
+  "aday": 18,
+  "strateji": "Y2 · RSI 22 · Aday 50 · Onay 55 · 30 dk",
+  "filtre": "Yok + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2280,
+   "secim": 2055,
+   "test": 224,
+   "kaz": 54.8,
+   "istikrar": 0.726,
+   "islem_gunu": 42
+  },
+  "vwapsiz": {
+   "toplam": 2102,
+   "test": 128,
+   "dusus": -473,
+   "istikrar": 0.667
+  },
+  "dusus": -289
+ },
+ {
+  "no": 47,
+  "taraf": "bear",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "COIN",
+  "aday": 17,
+  "strateji": "Y2 · RSI 4 · Aday 60 · Onay 65 · 30 dk",
+  "filtre": "14:00'ten sonra girme + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1695,
+   "secim": 1246,
+   "test": 449,
+   "kaz": 37.7,
+   "istikrar": 0.945,
+   "islem_gunu": 106
+  },
+  "vwapsiz": {
+   "toplam": 1498,
+   "test": 253,
+   "dusus": -234,
+   "istikrar": 0.937
+  },
+  "dusus": -178
+ },
+ {
+  "no": 48,
+  "taraf": "bear",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "MSTR",
+  "aday": 16,
+  "strateji": "Y2 · RSI 25 · Aday 50 · Onay 55 · 30 dk",
+  "filtre": "VWAP uyumlu (Call üstte, Put altta)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1544,
+   "secim": 1450,
+   "test": 94,
+   "kaz": 63.8,
+   "istikrar": 0.855,
+   "islem_gunu": 47
+  },
+  "vwapsiz": {
+   "toplam": 1375,
+   "test": 83,
+   "dusus": -223,
+   "istikrar": 0.832
+  },
+  "dusus": -167
+ },
+ {
+  "no": 49,
+  "taraf": "bear",
+  "liste": "🧭 VWAP ile iyileşen (listemizden)",
+  "sembol": "MSTR",
+  "aday": 20,
+  "strateji": "Y2 · RSI 24 · Aday 50 · Onay 55 · 30 dk",
+  "filtre": "VWAP uyumlu (Call üstte, Put altta)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 593,
+   "secim": 737,
+   "test": -144,
+   "kaz": 54.9,
+   "istikrar": 0.622,
+   "islem_gunu": 51
+  },
+  "vwapsiz": {
+   "toplam": 451,
+   "test": -172,
+   "dusus": -551,
+   "istikrar": 0.464
+  },
+  "dusus": -399
+ },
+ {
+  "no": 50,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "COIN",
+  "aday": 18,
+  "strateji": "Y2 · RSI 2 · Aday 50 · Onay 62.5 · 30 dk",
+  "filtre": "VWAP uyumlu (Call üstte, Put altta)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 5362,
+   "secim": 4483,
+   "test": 879,
+   "kaz": 38.7,
+   "istikrar": 0.951,
+   "islem_gunu": 475
+  },
+  "vwapsiz": {
+   "toplam": 4759,
+   "test": 680,
+   "dusus": -1241,
+   "istikrar": 0.939
+  },
+  "dusus": -1052
+ },
+ {
+  "no": 51,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "COIN",
+  "aday": 18,
+  "strateji": "Y2 · RSI 2 · Aday 50 · Onay 62.5 · 30 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 5338,
+   "secim": 4129,
+   "test": 1210,
+   "kaz": 38.1,
+   "istikrar": 0.954,
+   "islem_gunu": 365
+  },
+  "vwapsiz": {
+   "toplam": 4738,
+   "test": 1011,
+   "dusus": -970,
+   "istikrar": 0.941
+  },
+  "dusus": -778
+ },
+ {
+  "no": 52,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "COIN",
+  "aday": 19,
+  "strateji": "Y2 · RSI 2 · Aday 50 · Onay 60 · 30 dk",
+  "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 4865,
+   "secim": 3744,
+   "test": 1121,
+   "kaz": 36.7,
+   "istikrar": 0.953,
+   "islem_gunu": 360
+  },
+  "vwapsiz": {
+   "toplam": 4590,
+   "test": 938,
+   "dusus": -1013,
+   "istikrar": 0.945
+  },
+  "dusus": -799
+ },
+ {
+  "no": 53,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "COIN",
+  "aday": 19,
+  "strateji": "Y2 · RSI 2 · Aday 50 · Onay 60 · 30 dk",
+  "filtre": "VWAP uyumlu (Call üstte, Put altta)",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 4712,
+   "secim": 3962,
+   "test": 751,
+   "kaz": 37.4,
+   "istikrar": 0.943,
+   "islem_gunu": 465
+  },
+  "vwapsiz": {
+   "toplam": 4436,
+   "test": 568,
+   "dusus": -1439,
+   "istikrar": 0.933
+  },
+  "dusus": -1225
+ },
+ {
+  "no": 54,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "NVDA",
+  "aday": 15,
+  "strateji": "Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP'a yapışık girme (ikisi) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 3619,
+   "secim": 1481,
+   "test": 2137,
+   "kaz": 29.6,
+   "istikrar": 0.819,
+   "islem_gunu": 196
+  },
+  "vwapsiz": {
+   "toplam": 3471,
+   "test": 2040,
+   "dusus": -607,
+   "istikrar": 0.81
+  },
+  "dusus": -589
+ },
+ {
+  "no": 55,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "TQQQ",
+  "aday": 17,
+  "strateji": "Y1 · Aday 5 · Radar 7 · Onay 9 · 45 dk",
+  "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge) + dünün VWAP'ına ≤1 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2756,
+   "secim": 1350,
+   "test": 1406,
+   "kaz": 33.9,
+   "istikrar": 0.751,
+   "islem_gunu": 56
+  },
+  "vwapsiz": {
+   "toplam": 2166,
+   "test": 1270,
+   "dusus": -498,
+   "istikrar": 0.624
+  },
+  "dusus": -178
+ },
+ {
+  "no": 56,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "NVDA",
+  "aday": 16,
+  "strateji": "Y2 · RSI 3 · Aday 55 · Onay 65 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP'a yapışık girme (ikisi) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2752,
+   "secim": 2024,
+   "test": 728,
+   "kaz": 34.1,
+   "istikrar": 0.823,
+   "islem_gunu": 182
+  },
+  "vwapsiz": {
+   "toplam": 2566,
+   "test": 553,
+   "dusus": -778,
+   "istikrar": 0.791
+  },
+  "dusus": -722
+ },
+ {
+  "no": 57,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "GLD",
+  "aday": 15,
+  "strateji": "Y2 · RSI 4 · Aday 62.5 · Onay 70 · 30 dk",
+  "filtre": "14:00 + VWAP 0,5–1σ + HY + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2369,
+   "secim": 1736,
+   "test": 633,
+   "kaz": 32.3,
+   "istikrar": 0.926,
+   "islem_gunu": 124
+  },
+  "vwapsiz": {
+   "toplam": 2049,
+   "test": 465,
+   "dusus": -724,
+   "istikrar": 0.915
+  },
+  "dusus": -679
+ },
+ {
+  "no": 58,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "NVDA",
+  "aday": 16,
+  "strateji": "Y2 · RSI 3 · Aday 55 · Onay 65 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2335,
+   "secim": 1321,
+   "test": 1014,
+   "kaz": 31.7,
+   "istikrar": 0.712,
+   "islem_gunu": 218
+  },
+  "vwapsiz": {
+   "toplam": 2149,
+   "test": 839,
+   "dusus": -1039,
+   "istikrar": 0.673
+  },
+  "dusus": -983
+ },
+ {
+  "no": 59,
+  "taraf": "bull",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "NVDA",
+  "aday": 18,
+  "strateji": "Y2 · RSI 3 · Aday 60 · Onay 65 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP'a yapışık girme (ikisi) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2147,
+   "secim": 1553,
+   "test": 594,
+   "kaz": 30.6,
+   "istikrar": 0.767,
+   "islem_gunu": 183
+  },
+  "vwapsiz": {
+   "toplam": 1854,
+   "test": 370,
+   "dusus": -802,
+   "istikrar": 0.691
+  },
+  "dusus": -752
+ },
+ {
+  "no": 60,
+  "taraf": "bear",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "NVDA",
+  "aday": 17,
+  "strateji": "Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP'a yapışık girme (ikisi) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2587,
+   "secim": 1318,
+   "test": 1269,
+   "kaz": 34.2,
+   "istikrar": 0.769,
+   "islem_gunu": 76
+  },
+  "vwapsiz": {
+   "toplam": 2468,
+   "test": 1182,
+   "dusus": -359,
+   "istikrar": 0.744
+  },
+  "dusus": -347
+ },
+ {
+  "no": 61,
+  "taraf": "bear",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "NVDA",
+  "aday": 17,
+  "strateji": "Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30 dk",
+  "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge) + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2296,
+   "secim": 1282,
+   "test": 1014,
+   "kaz": 32.5,
+   "istikrar": 0.762,
+   "islem_gunu": 83
+  },
+  "vwapsiz": {
+   "toplam": 2177,
+   "test": 927,
+   "dusus": -460,
+   "istikrar": 0.732
+  },
+  "dusus": -379
+ },
+ {
+  "no": 62,
+  "taraf": "bear",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "NVDA",
+  "aday": 17,
+  "strateji": "Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30 dk",
+  "filtre": "14:00'ten sonra girme + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 2055,
+   "secim": 1188,
+   "test": 867,
+   "kaz": 31.4,
+   "istikrar": 0.713,
+   "islem_gunu": 102
+  },
+  "vwapsiz": {
+   "toplam": 1936,
+   "test": 781,
+   "dusus": -507,
+   "istikrar": 0.673
+  },
+  "dusus": -425
+ },
+ {
+  "no": 63,
+  "taraf": "bear",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "GLD",
+  "aday": 16,
+  "strateji": "Y2 · RSI 3 · Aday 50 · Onay 60 · 30 dk",
+  "filtre": "14:00'ten sonra girme + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1579,
+   "secim": 1057,
+   "test": 522,
+   "kaz": 35.2,
+   "istikrar": 0.781,
+   "islem_gunu": 91
+  },
+  "vwapsiz": {
+   "toplam": 1308,
+   "test": 336,
+   "dusus": -382,
+   "istikrar": 0.741
+  },
+  "dusus": -379
+ },
+ {
+  "no": 64,
+  "taraf": "bear",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "GLD",
+  "aday": 17,
+  "strateji": "Y2 · RSI 3 · Aday 55 · Onay 60 · 30 dk",
+  "filtre": "14:00'ten sonra girme + yön uyumu",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1410,
+   "secim": 913,
+   "test": 497,
+   "kaz": 32.6,
+   "istikrar": 0.743,
+   "islem_gunu": 89
+  },
+  "vwapsiz": {
+   "toplam": 1032,
+   "test": 196,
+   "dusus": -440,
+   "istikrar": 0.68
+  },
+  "dusus": -362
+ },
+ {
+  "no": 65,
+  "taraf": "bear",
+  "liste": "🧭 VWAP'lı yeni adaylar",
+  "sembol": "GOOGL",
+  "aday": 19,
+  "strateji": "Y3 · 3@50 · 5@55 · 11@60 · 30 dk",
+  "filtre": "Yok + VWAP'tan ≥0,5 ATR",
+  "secim": "2026-12-17",
+  "bt": {
+   "toplam": 1214,
+   "secim": 804,
+   "test": 410,
+   "kaz": 38.6,
+   "istikrar": 0.839,
+   "islem_gunu": 44
+  },
+  "vwapsiz": {
+   "toplam": 1045,
+   "test": 321,
+   "dusus": -507,
+   "istikrar": 0.794
+  },
+  "dusus": -387
  }
 ]

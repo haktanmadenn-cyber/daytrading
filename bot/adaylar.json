@@ -590,6 +590,63 @@
    "bt_karli_donem": 6,
    "eklendi": "2026-12-10",
    "grup": "medyan listesi (10 günlük)"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    3,
+    62.5,
+    65,
+    70
+   ],
+   "tf": 30,
+   "ad": "NVDA Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30dk · 🧭 VWAP · 🟢 Bull",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🟢 Bull",
+   "taraf": "bull"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    3,
+    55,
+    60,
+    65
+   ],
+   "tf": 30,
+   "ad": "NVDA Y2 · RSI 3 · Aday 55 · Onay 65 · 30dk · 🧭 VWAP · 🟢 Bull",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🟢 Bull",
+   "taraf": "bull"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    3,
+    62.5,
+    65,
+    70
+   ],
+   "tf": 30,
+   "ad": "NVDA Y2 · RSI 3 · Aday 62.5 · Onay 70 · 30dk · 🧭 VWAP · 🔴 Bear · sadece ayı günleri",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🔴 Bear",
+   "taraf": "bear",
+   "rejim": "ayi"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    3,
+    60,
+    62.5,
+    65
+   ],
+   "tf": 30,
+   "ad": "NVDA Y2 · RSI 3 · Aday 60 · Onay 65 · 30dk · 🧭 VWAP · 🟢 Bull",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🟢 Bull",
+   "taraf": "bull"
   }
  ],
  "TSLA": [
@@ -1822,6 +1879,21 @@
    "eklendi": "2026-12-17",
    "grup": "🟢 Bull · ⚖️ Dengeli",
    "taraf": "bull"
+  },
+  {
+   "yontem": "m3",
+   "cfg": [
+    3,
+    5,
+    11,
+    2
+   ],
+   "tf": 30,
+   "ad": "GOOGL Y3 · 3@50 · 5@55 · 11@60 · 30dk · 🧭 VWAP · 🔴 Bear · sadece ayı günleri",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🔴 Bear",
+   "taraf": "bear",
+   "rejim": "ayi"
   }
  ],
  "AMD": [
@@ -2566,6 +2638,34 @@
    "grup": "🔴 Bear · 📈 En istikrarlı",
    "taraf": "bear",
    "rejim": "ayi"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    50,
+    55,
+    62.5
+   ],
+   "tf": 30,
+   "ad": "COIN Y2 · RSI 2 · Aday 50 · Onay 62.5 · 30dk · 🧭 VWAP · 🟢 Bull",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🟢 Bull",
+   "taraf": "bull"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    2,
+    50,
+    55,
+    60
+   ],
+   "tf": 30,
+   "ad": "COIN Y2 · RSI 2 · Aday 50 · Onay 60 · 30dk · 🧭 VWAP · 🟢 Bull",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🟢 Bull",
+   "taraf": "bull"
   }
  ],
  "MSTR": [
@@ -3676,6 +3776,50 @@
    "eklendi": "2026-12-17",
    "grup": "🟢 Bull · ⚖️ Dengeli",
    "taraf": "bull"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    4,
+    62.5,
+    65,
+    70
+   ],
+   "tf": 30,
+   "ad": "GLD Y2 · RSI 4 · Aday 62.5 · Onay 70 · 30dk · 🧭 VWAP · 🟢 Bull",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🟢 Bull",
+   "taraf": "bull"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    3,
+    50,
+    55,
+    60
+   ],
+   "tf": 30,
+   "ad": "GLD Y2 · RSI 3 · Aday 50 · Onay 60 · 30dk · 🧭 VWAP · 🔴 Bear · sadece ayı günleri",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🔴 Bear",
+   "taraf": "bear",
+   "rejim": "ayi"
+  },
+  {
+   "yontem": "m2",
+   "cfg": [
+    3,
+    55,
+    57.5,
+    60
+   ],
+   "tf": 30,
+   "ad": "GLD Y2 · RSI 3 · Aday 55 · Onay 60 · 30dk · 🧭 VWAP · 🔴 Bear · sadece ayı günleri",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🔴 Bear",
+   "taraf": "bear",
+   "rejim": "ayi"
   }
  ],
  "SLV": [
@@ -4766,6 +4910,19 @@
    "ad": "TQQQ Y2 · RSI 5 · Aday 60 · Onay 70 · 240dk · 🟢 Bull · 🎯 En başarılı",
    "eklendi": "2026-12-17",
    "grup": "🟢 Bull · 🎯 En başarılı",
+   "taraf": "bull"
+  },
+  {
+   "yontem": "m1",
+   "cfg": [
+    5,
+    7,
+    9
+   ],
+   "tf": 45,
+   "ad": "TQQQ Y1 · Aday 5 · Radar 7 · Onay 9 · 45dk · 🧭 VWAP · 🟢 Bull",
+   "eklendi": "2026-12-17",
+   "grup": "🧭 VWAP · 🟢 Bull",
    "taraf": "bull"
   }
  ],

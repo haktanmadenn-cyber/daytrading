@@ -112,6 +112,16 @@ def kesim_dk(tf, son_dk):
 
 EK_FILTRE = ["Düşük hacim / testere (HY)", "14:00 + VWAP 0,5–1σ + HY"]   # sona eklendi (eski bit sirasi bozulmasin)
 HACIM_ORAN = 0.5
+# VWAP profili eklenmis filtreler (taban filtre + VWAP kosulu). Sona eklendi, eski bitler bozulmaz.
+EK2_VAR = ["+ yön uyumu", "+ VWAP'tan ≥0,5 ATR", "+ dünün VWAP'ına ≤1 ATR"]
+EK2 = [ "14:00 + VWAP 0,5–1σ + HY + yön uyumu", "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge) + dünün VWAP'ına ≤1 ATR", "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge) + yön uyumu", "14:00 sonrası + VWAP'a yapışık girme (ikisi) + yön uyumu", "14:00'ten sonra girme + VWAP'tan ≥0,5 ATR", "14:00'ten sonra girme + yön uyumu", "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + VWAP'tan ≥0,5 ATR", "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok) + yön uyumu", "Yok + VWAP'tan ≥0,5 ATR" ]
+
+
+def vwap_ek_kapilari(W, D):
+    c, vw, at = D.c, W["vw"], W["atr30"]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        u = (c - vw) / at; dd = (c - W["dun"]) / at
+    return {EK2_VAR[0]: (c <= vw, c >= vw), EK2_VAR[1]: (u < 0.5, -u < 0.5), EK2_VAR[2]: (dd > 1, -dd > 1)}
 
 
 def dusuk_hacim(D):
@@ -175,7 +185,7 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
     M30r = T.Mumlar(Dr, 30)
     Rj = V4.rejim_hesapla(Dr, M30r, Dr.gun_no.get(gun, 0))
     KAPr = V4.dakika_kapilari(Dr, M30r, Rj)
-    filtreler = list(KAPr.keys()) + V4.FILTRELER_GUN + VW.VWAP_FILTRELER + EK_FILTRE
+    filtreler = list(KAPr.keys()) + V4.FILTRELER_GUN + VW.VWAP_FILTRELER + EK_FILTRE + EK2
     HYr = dusuk_hacim(Dr) | KAPr["Testere (3 oy)"]
     rejim = gunluk_rejim(df, gun)
     bilanco = Dr.gun_no.get(gun, -1) in Rj["bilanco"]
@@ -203,6 +213,7 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
         C = T.Cizgiler(M, A)
         W = VW.vwap_seti(D, M30)
         VK = VW.kapilar(W, D)
+        VEK = vwap_ek_kapilari(W, D)
         i0 = max(int(np.searchsorted(A.gun, g0)) - 1, 0)
         harita = np.searchsorted(Dr.t, D.t, side="right") - 1
         gecerli = harita >= 0
@@ -218,6 +229,19 @@ def sembol_isle(sym, adaylar, gun, t_son_ny, hist, bg=None):
                     kap = np.where(gecerli, KAPr[f][np.maximum(harita, 0)], False)
                     ac = []
                     isl = V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=kap[A.e], acik=ac)
+                elif f in EK2:                    # taban filtre + VWAP profili
+                    taban, var = next((b, v) for v in EK2_VAR for b in [f[:-len(v) - 1]] if f.endswith(" " + v))
+                    if taban == "Yok":
+                        bL = bS = np.zeros(len(D.c), bool)
+                    elif taban == EK_FILTRE[1]:
+                        dL, dS = VK["14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)"]
+                        bL, bS = dL | hyD, dS | hyD
+                    else:
+                        bL, bS = VK[taban]
+                    vL, vS = VEK[var]
+                    kL, kS = bL | vL, bS | vS
+                    ac = []
+                    isl = V4.simule4(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=(kL[A.e], kS[A.e]), acik=ac)
                 elif f in EK_FILTRE:              # HY: dusuk hacim / testere varken girme
                     if f == EK_FILTRE[0]:
                         kL = kS = hyD
