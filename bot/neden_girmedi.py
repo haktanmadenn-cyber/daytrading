@@ -59,7 +59,7 @@ def main():
         H = T.hisse_cek(sym, bit - timedelta(days=canli.GECMIS_GUN + 5), bit)
         hist = H[H.index.date < gun]; bg = H[H.index.date == gun]
         r = canli.sembol_isle(sym, ADAY[sym], gun, pd.Timestamp(f"{gun} 16:00", tz=NY), hist, bg=bg.copy())
-        S = {"rejim": r.get("rejim") if r else None, "acilis": float(bg["o"].iloc[0]), "kapanis": float(bg["c"].iloc[-1]),
+        S = {"rejim": canli.gunluk_rejim(pd.concat([hist, bg]), gun), "acilis": float(bg["o"].iloc[0]), "kapanis": float(bg["c"].iloc[-1]),
              "yuksek": float(bg["h"].max()), "dusuk": float(bg["l"].min()), "stratejiler": []}
         for b in rows:
             k = KAYIT.get((b["aday"], b["filtre"])); y = KAYIT.get((b["aday"], "Yok"))
