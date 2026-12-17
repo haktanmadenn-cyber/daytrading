@@ -168,7 +168,7 @@ function dHesap(x,N){const canliG=G.filter(g=>g.tarih>=CB()).map(g=>g.tarih);
  const bt=x.uy.map(u=>{const m={};if(BBG&&BBG.seri[u.no]){const T=BBG.tarih[u.sembol],r=BBG.seri[u.no];T.forEach((d,i)=>{if(r[i])m[d]=r[i]*u.olcek})}return m});
  const btG=[...new Set(x.uy.flatMap(u=>BBG&&BBG.tarih[u.sembol]?BBG.tarih[u.sembol]:[]))].sort();
  const cn=x.uy.map(u=>{const m={};const fi=O.filtreler.indexOf(u.filtre);if(fi<0)return m;sec(u.sembol,u.aday,fi).forEach(t=>{const d=G[t.d].tarih;if(d<CB())return;m[d]=(m[d]||0)+(u.lot?t.c[0]*O.lot_hedef/(t.p0*100):t.n)});return m});
- const BB_=blok(btG,bt,N),CB=blok(canliG,cn,N);return {BB_,CB,bs:bStat(BB_),cs:bStat(CB)}}
+ const BB_=blok(btG,bt,N),CBL=blok(canliG,cn,N);return {BB_,CBL,bs:bStat(BB_),cs:bStat(CBL)}}
 let DSE=null;
 function donemCiz(){if(!PF||!BB.length){$('dT').innerHTML='';return}const N=+$('dN').value,kk=+$('dK').value,grp=$('dG').value;$('dK').style.display=grp==='pf'?'':'none';
  let X=dUyeler().filter(x=>grp!=='pf'||!kk||x.k===kk).map(x=>({...x,...dHesap(x,N)}));
@@ -179,7 +179,7 @@ function donemCiz(){if(!PF||!BB.length){$('dT').innerHTML='';return}const N=+$('
  $('dT').querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>{DSE=tr.dataset.id;donemCiz()});
  const x=X.find(x=>x.id===DSE)||X[0];if(!x)return;DSE=x.id;
  $('dBas').textContent=`${pf?'💼 Portföy #':'#'}${x.sira} · ${N} günlük dönemler`;
- const tb=b=>b.v.reduce((a,v)=>a+v,0),ALL=[...x.BB_.map(b=>({...b,k:'BT'})),...x.CB.map(b=>({...b,k:'Canlı'}))];
+ const tb=b=>b.v.reduce((a,v)=>a+v,0),ALL=[...x.BB_.map(b=>({...b,k:'BT'})),...x.CBL.map(b=>({...b,k:'Canlı'}))];
  try{Plotly.react('dGr',['BT','Canlı'].map(k=>{const L=ALL.filter(b=>b.k===k);return {type:'bar',name:k,x:L.map(b=>`${b.bas}`),y:L.map(tb),marker:{color:L.map(b=>tb(b)>=0?(k==='BT'?'#2e9e5b':'#1f6fd1'):(k==='BT'?'#d9534f':'#f0a030')),opacity:L.map(b=>b.tam?1:0.45)},hovertemplate:'%{x}: %{y:.0f} $<extra>'+k+'</extra>'}}),{...PL(),barmode:'overlay',yaxis:{title:'$'},xaxis:{type:'category',showticklabels:false},showlegend:true},CF)}catch(e){}
  const uyAd=pf?PF.portfoyler.find(p=>'p'+p.sira===x.id).uyeler.map(k=>`${k[0]==='B'?'🟢':'🔴'} ${PF.uyeler[k].kisa}`):['Strateji'];
  let eq=0;$('dD').innerHTML=`<tr><th class="l">Kaynak</th><th class="l">Dönem</th>${uyAd.map(a=>`<th>${esc(a)}</th>`).join('')}<th>Toplam</th><th>Kümülatif</th><th></th></tr>`+
