@@ -21,17 +21,18 @@ def sarici(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=None, log=None, acik=None):
         lg = []
         out = ORJ(A, D, Ug, Lg, Uc, Lc, Ua, La, i0, kapali=kapali, log=lg, acik=acik)
         g0 = A.gun[-1]
-        tp = T.TAMPON * A.L["atr"]
+        L = {k: np.asarray(A.L[k]) for k in ("o", "c", "e", "atr")}
+        tp = T.TAMPON * L["atr"]
         sat = []
         for (i, ham, neden) in lg:
             if A.gun[i] != g0:
                 continue
-            sat.append([canli.ny_saat(D.t[A.L["e"][i]]), "Call" if ham > 0 else "Put", round(float(A.L["c"][i]), 2),
+            sat.append([canli.ny_saat(D.t[L["e"][i]]), "Call" if ham > 0 else "Put", round(float(L["c"][i]), 2),
                         round(float(Ug[i] + tp[i]), 2) if ham > 0 else round(float(Lg[i] - tp[i]), 2),
-                        round(float(A.L["o"][i]), 2), round(float(A.L["atr"][i]), 2), neden])
-        isl = [[canli.ny_saat(D.t[A.L["e"][o_[1]]]), "Call" if o_[0] > 0 else "Put", round(float(o_[5]), 2), canli.ny_saat(D.t[o_[4]])]
+                        round(float(L["o"][i]), 2), round(float(L["atr"][i]), 2), neden])
+        isl = [[canli.ny_saat(D.t[L["e"][o_[1]]]), "Call" if o_[0] > 0 else "Put", round(float(o_[5]), 2), canli.ny_saat(D.t[o_[4]])]
                for o_ in out if A.gun[o_[1]] == g0]
-        mum = [[canli.ny_saat(D.t[A.L["e"][i]]), round(float(A.L["o"][i]), 2), round(float(A.L["c"][i]), 2),
+        mum = [[canli.ny_saat(D.t[L["e"][i]]), round(float(L["o"][i]), 2), round(float(L["c"][i]), 2),
                 round(float(Ug[i] + tp[i]), 2) if Ug[i] == Ug[i] else None, round(float(Lg[i] - tp[i]), 2) if Lg[i] == Lg[i] else None]
                for i in range(len(A.gun)) if A.gun[i] == g0]
         KAYIT[(ai, filtreler[fi])] = {"sinyal": sat, "islem": isl, "mum": mum}
