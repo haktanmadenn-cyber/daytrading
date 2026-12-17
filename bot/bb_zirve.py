@@ -26,15 +26,18 @@ def main(klasor, gunluk, cikti):
     BB = json.load(open(os.path.join(os.path.dirname(cikti), "..", "veri", "bullbear.json"), encoding="utf-8"))
     dosya = {os.path.basename(f).split("_")[0]: f for f in glob.glob(os.path.join(klasor, "**", "*_uzun.npz"), recursive=True)}
     out = []
+    GS = {"tarih": {}, "seri": {}}
     for sym in sorted({b["sembol"] for b in BB}):
         z = np.load(dosya[sym]); gl = [str(x) for x in z["gunler"]]; R = z["R"]
         dj = json.load(open(os.path.join(gunluk, f"{sym}.json")))
         g = pd.DataFrame(dj["gun"], columns=dj["kolon"]).set_index("tarih")
         st = pd.Series(ma_durum(g.c.values, 30, 20, 3), index=g.index).reindex(gl).fillna(2).astype(int).values
+        GS["tarih"][sym] = gl
         for b in [b for b in BB if b["sembol"] == sym]:
             r = R[AD[b["strateji"]], FILTRE.index(CANLI[b["filtre"]]), :].astype(np.float64) * 100
             if b["taraf"] == "bear":
                 r = np.where(st == 1, r, 0)
+            GS["seri"][str(b["no"])] = [round(float(v), 1) for v in r]
             eq = np.cumsum(r)
             iz = int(np.argmax(eq)); tepe = np.maximum.accumulate(eq); dd = eq - tepe; idd = int(np.argmin(dd))
             idd0 = int(np.argmax(eq[:idd + 1])) if idd > 0 else 0
@@ -52,6 +55,7 @@ def main(klasor, gunluk, cikti):
         print(sym, flush=True)
     out.sort(key=lambda x: x["no"])
     json.dump(temiz(out), open(cikti, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(temiz(GS), open(os.path.join(os.path.dirname(cikti), "bb_gunluk.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":

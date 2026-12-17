@@ -31,7 +31,7 @@ jobs:
       - name: Kaydet
         run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
-          git add docs/uzun/bb_zirve.json
+          git add docs/uzun/bb_zirve.json docs/uzun/bb_gunluk.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Bull Bear zirveleri"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 15; done
