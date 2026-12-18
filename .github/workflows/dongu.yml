@@ -56,6 +56,7 @@ jobs:
               echo "== NY $HM: bot calisiyor"
               git pull -q --rebase origin main || true
               python bot/canli.py || echo "bot hata verdi, dongu devam"
+              python bot/alpaca_paper.py || echo "paper emir adimi hata verdi, dongu devam"
               git add docs/veri
               if ! git diff --cached --quiet; then
                 git commit -q -m "Canli veri $(TZ=America/New_York date +'%Y-%m-%d %H:%M') NY"

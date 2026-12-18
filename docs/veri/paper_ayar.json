@@ -1,0 +1,42 @@
+{
+ "aktif": true,
+ "portfoy_sira": 2,
+ "adet": 1,
+ "son_giris": "15:30",
+ "zorla_kapat": "15:40",
+ "aciklama": "Alpaca PAPER hesabında 100k portföy #2. aktif=false yaparsan bot yeni emir göndermez (açık pozisyonları yine kapatır).",
+ "uyeler": {
+  "B2": {
+   "kisa": "COIN Y3",
+   "taraf": "bull",
+   "sembol": "COIN",
+   "aday": 13,
+   "strateji": "Y3 · 3@52.5 · 5@55 · 9@60 · 30 dk",
+   "filtre": "14:00'ten sonra girme"
+  },
+  "B5": {
+   "kisa": "GLD",
+   "taraf": "bull",
+   "sembol": "GLD",
+   "aday": 13,
+   "strateji": "Y2 · RSI 26 · Aday 52.5 · Onay 60 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)"
+  },
+  "R4": {
+   "kisa": "AMD RSI 9",
+   "taraf": "bear",
+   "sembol": "AMD",
+   "aday": 19,
+   "strateji": "Y2 · RSI 9 · Aday 52.5 · Onay 57.5 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)"
+  },
+  "R10": {
+   "kisa": "MSTR RSI 25",
+   "taraf": "bear",
+   "sembol": "MSTR",
+   "aday": 16,
+   "strateji": "Y2 · RSI 25 · Aday 50 · Onay 55 · 30 dk",
+   "filtre": "Yok"
+  }
+ }
+}
