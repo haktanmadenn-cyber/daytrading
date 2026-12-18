@@ -35,8 +35,11 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <div class="kart" id="kartlar"></div>
  <div class="ctl" style="color:inherit;margin-top:12px">Veri: <select id="kaynak"><option value="ikisi">Geçmiş + canlı</option><option value="canli">Sadece canlı (ileri test)</option><option value="gecmis">Sadece geçmiş (90 gün)</option></select></div>
 </div></section>
-<nav><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
+<nav><a href="#paper">🧪 Alpaca paper</a><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
 
+<section class="band" id="paper"><h2>🧪 Alpaca paper hesabı · portföy #2</h2>
+ <p class="cap">Bot, portföy #2'nin 4 stratejisinde (🟢 COIN Y3 · 🟢 GLD · 🔴 AMD RSI 9 · 🔴 MSTR RSI 25) sinyal gelince Alpaca <b>paper</b> hesabında 1 kontrat alır; bot pozisyonu kapatınca ya da NY 15:40'ta satar. Bot 15 dakikada bir çalışır ve veri 16 dk gecikmeli, bu yüzden emirler sinyalden 15–30 dk sonra gider.</p>
+ <div class="cap" id="ppOz"></div><div class="scroll"><table id="ppT"></table></div></section>
 <section class="band" id="portfoy"><h2>💼 100.000 TL portföyleri (3'lü · 4'lü · 5'li)</h2>
  <p class="cap">Bull/Bear listesinden 3–5 stratejilik 125 kombinasyon (17.12'de eklendi). Her stratejiye <b>1 kontrat</b>. Kural: 2,8 yılda <b>hiçbir ayda hepsi birden zarar etmemiş</b> (2'si zarar ederse en az biri kârda). Sığma: açık pozisyon primleri + 1,5 × en büyük düşüş ≤ 1.953 $ (100.000 TL, kur 51,2). <b>Backtest</b> = Şubat 2024 – Aralık 2026, $ (1 kontrat, ortalama primle). <b>Canlı</b> = seçilen tarihten sonra, gerçek primle 1 kontrat. <b>Kurtarma</b> = 2+ strateji zarar ettiği aylarda portföyün yine de artıda kaldığı ay payı.</p>
  <span class="cap">📅 Canlı ne zamandan: <select id="cb1" class="cbs"><option value="2026-12-09" selected>9 Aralık · canlı testin başı</option><option value="2026-12-17">17 Aralık · eklendikleri gün</option><option value="0000-00-00">9 Eylül · geçmiş replay dahil</option></select></span><div id="pfGr" class="fig" style="height:300px"></div>
@@ -136,7 +139,7 @@ const fp=v=>v==null||isNaN(v)?'—':'%'+Math.round(v);
 const cl=v=>v==null?'':(v>=0?'up':'dn');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const YK={tek:'Tek',m1:'Y1',m2:'Y2',m3:'Y3'};
-let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[],PF=null,BBG=null,DSEC=null;
+let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[],PF=null,BBG=null,DSEC=null,PP=null;
 function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';if(c.startsWith('Zarar stop'))return'Zarar stop';return c}
 let KAYNAK='ikisi',CANLI=null;
 async function yukle(){
@@ -145,6 +148,7 @@ async function yukle(){
  BB=await fetch('veri/bullbear.json?'+Date.now()).then(r=>r.json()).catch(()=>[]);
  PF=await fetch('veri/portfoy.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  BBG=await fetch('uzun/bb_gunluk.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
+ PP=await fetch('veri/paper_durum.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  SYM=Object.keys(O.adaylar);NF=O.filtreler.length;NC=O.cikislar.length;
  const al=(u,k)=>fetch(u+'?'+Date.now()).then(r=>r.json()).then(j=>(j.kaynak=k,j)).catch(()=>null);
  const gc=await Promise.all((O.gecmis||[]).map(g=>al(`veri/gecmis/gun_${g}.json`,'geçmiş')));
@@ -156,6 +160,12 @@ async function yukle(){
  G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>{const c=r[9].slice();while(c.length<NC)c.push(r[8]);
   TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
+// ---- alpaca paper
+function ppCiz(){if(!PP){$('ppOz').textContent='Henüz emir yok: ilk sinyalde burada görünecek.';$('ppT').innerHTML='';return}
+ const h=PP.hesap||{},K=PP.kapali||[],top=K.reduce((a,p)=>a+(p.kar||0),0);
+ $('ppOz').innerHTML=`Son güncelleme ${esc(PP.guncel||'')} · Hesap değeri <b>${f$(+h.equity||0)}</b> · Nakit ${f$(+h.cash||0)} · Kapanan işlem ${K.length} · Toplam kâr <b class="${cl(top)}">${f$(top)}</b> · Açık pozisyon ${Object.keys(PP.acik||{}).length}`;
+ const sat=(p,ac)=>`<tr><td class="l">${esc(p.anahtar||'')}</td><td class="l">${esc(p.sembol)} · ${esc(p.yon)}</td><td class="l mut">${esc(p.occ)}</td><td>${p.al?.zaman||''} ${p.al?.fiyat!=null?'@'+p.al.fiyat:(p.al?.durum||'')}</td><td>${ac?'<b>açık</b>':(p.sat?.zaman||'')+' '+(p.sat?.fiyat!=null?'@'+p.sat.fiyat:(p.sat?.durum||''))}</td><td class="l mut">${esc(p.neden||'')}</td><td class="${cl(p.kar||0)}"><b>${p.kar!=null?f$(p.kar):'—'}</b></td></tr>`;
+ $('ppT').innerHTML='<tr><th class="l">Sinyal</th><th class="l">Hisse</th><th class="l">Kontrat</th><th>Alış</th><th>Satış</th><th class="l">Neden</th><th>Kâr (1 kontrat)</th></tr>'+Object.entries(PP.acik||{}).map(([k,p])=>sat({...p,anahtar:k},1)).join('')+[...K].reverse().map(p=>sat(p,0)).join('')}
 // ---- 3/5/10 gunluk donem testi
 function blok(gunler,deg,N){const B=[];for(let i=0;i<gunler.length;i+=N){const g=gunler.slice(i,i+N);B.push({bas:g[0],bit:g[g.length-1],tam:g.length===N,v:deg.map(m=>g.reduce((a,d)=>a+(m[d]||0),0)),n:deg.map(m=>g.filter(d=>m[d]).length)})}return B}
 function bStat(B){const T=B.filter(b=>b.tam),s=T.map(b=>b.v.reduce((a,x)=>a+x,0));return {n:T.length,kar:T.length?s.filter(x=>x>0).length/T.length:null,ort:T.length?s.reduce((a,x)=>a+x,0)/T.length:null,kotu:T.length?Math.min(...s):null,iyi:T.length?Math.max(...s):null,
@@ -329,7 +339,7 @@ function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
  hm('hVw','uyum',ol.indexOf('uyum'));hm('hVk','kesis',ol.indexOf('kesis'))}
 function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('vS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');['vC','vS'].forEach(i=>$(i).onchange=vwapBolum)}
 // ---- baslat
-function ciz(){pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
+function ciz(){ppCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
  bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
 yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>o.value=el.value);pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
  $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
