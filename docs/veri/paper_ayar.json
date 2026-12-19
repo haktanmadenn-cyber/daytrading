@@ -3,7 +3,7 @@
  "portfoy_sira": 2,
  "son_giris": "15:30",
  "zorla_kapat": "15:40",
- "aciklama": "Alpaca PAPER hesabında 100k portföy #2. Bileşik: kontrat = bakiyenin pay'ı ÷ prim, aşağı yuvarla, 0–1 arası çıkarsa 1 (işlem hiç atlanmaz). Bakiye = sanal başlangıç + paper'da kapanan işlemlerin kârı. aktif=false → yeni emir yok.",
+ "aciklama": "Alpaca PAPER hesabında 100k portföy #2, SABİT 1 kontrat (ilk kurulduğu gibi). 'bilesik' true yapılırsa kontrat = sanal bakiyenin pay'ı ÷ prim (en az 1). aktif=false → yeni emir yok.",
  "uyeler": {
   "B2": {
    "kisa": "COIN Y3",
@@ -38,8 +38,9 @@
    "filtre": "Yok"
   }
  },
- "bilesik": true,
+ "bilesik": false,
  "sanal_baslangic_tl": 100000,
  "kur": 51.2,
- "pay": 0.03
+ "pay": 0.03,
+ "adet": 1
 }
