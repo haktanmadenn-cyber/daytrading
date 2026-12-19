@@ -1,0 +1,583 @@
+{
+ "secim": "2026-12-19",
+ "kur": 51.2,
+ "ay": 35,
+ "uyeler": {
+  "B1": {
+   "kisa": "AMD RSI 2 · 60dk",
+   "taraf": "bull",
+   "no": 1,
+   "sembol": "AMD",
+   "aday": 12,
+   "strateji": "Y2 · RSI 2 · Aday 60 · Onay 65 · 60 dk",
+   "filtre": "Düşük hacim / testere (HY)",
+   "kontrat": 415
+  },
+  "B2": {
+   "kisa": "COIN Y3",
+   "taraf": "bull",
+   "no": 6,
+   "sembol": "COIN",
+   "aday": 13,
+   "strateji": "Y3 · 3@52.5 · 5@55 · 9@60 · 30 dk",
+   "filtre": "14:00'ten sonra girme",
+   "kontrat": 360
+  },
+  "B3": {
+   "kisa": "AMD 240dk",
+   "taraf": "bull",
+   "no": 10,
+   "sembol": "AMD",
+   "aday": 17,
+   "strateji": "Y2 · RSI 2 · Aday 62.5 · Onay 70 · 240 dk",
+   "filtre": "14:00 sonrası + VWAP 0,5–1σ arasında girme (dar ölü bölge)",
+   "kontrat": 415
+  },
+  "B4": {
+   "kisa": "GOOGL",
+   "taraf": "bull",
+   "no": 11,
+   "sembol": "GOOGL",
+   "aday": 17,
+   "strateji": "Y2 · RSI 4 · Aday 52.5 · Onay 57.5 · 240 dk",
+   "filtre": "Yok",
+   "kontrat": 147
+  },
+  "B5": {
+   "kisa": "GLD",
+   "taraf": "bull",
+   "no": 12,
+   "sembol": "GLD",
+   "aday": 13,
+   "strateji": "Y2 · RSI 26 · Aday 52.5 · Onay 60 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)",
+   "kontrat": 60
+  },
+  "B6": {
+   "kisa": "AVGO",
+   "taraf": "bull",
+   "no": 15,
+   "sembol": "AVGO",
+   "aday": 12,
+   "strateji": "Y2 · RSI 12 · Aday 55 · Onay 60 · 45 dk",
+   "filtre": "Yok",
+   "kontrat": 225
+  },
+  "B7": {
+   "kisa": "TQQQ",
+   "taraf": "bull",
+   "no": 17,
+   "sembol": "TQQQ",
+   "aday": 13,
+   "strateji": "Y2 · RSI 5 · Aday 52.5 · Onay 70 · 240 dk",
+   "filtre": "VWAP 0,5–1σ arasında girme (dar ölü bölge, saat sınırı yok)",
+   "kontrat": 75
+  },
+  "R1": {
+   "kisa": "MU RSI 2",
+   "taraf": "bear",
+   "no": 21,
+   "sembol": "MU",
+   "aday": 12,
+   "strateji": "Y2 · RSI 2 · Aday 55 · Onay 60 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 720
+  },
+  "R10": {
+   "kisa": "MSTR RSI 25",
+   "taraf": "bear",
+   "no": 36,
+   "sembol": "MSTR",
+   "aday": 16,
+   "strateji": "Y2 · RSI 25 · Aday 50 · Onay 55 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 327
+  },
+  "R2": {
+   "kisa": "AMD RSI 10",
+   "taraf": "bear",
+   "no": 24,
+   "sembol": "AMD",
+   "aday": 18,
+   "strateji": "Y2 · RSI 10 · Aday 52.5 · Onay 57.5 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 415
+  },
+  "R3": {
+   "kisa": "MSTR RSI 11",
+   "taraf": "bear",
+   "no": 26,
+   "sembol": "MSTR",
+   "aday": 12,
+   "strateji": "Y2 · RSI 11 · Aday 60 · Onay 65 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)",
+   "kontrat": 327
+  },
+  "R4": {
+   "kisa": "AMD RSI 9",
+   "taraf": "bear",
+   "no": 27,
+   "sembol": "AMD",
+   "aday": 19,
+   "strateji": "Y2 · RSI 9 · Aday 52.5 · Onay 57.5 · 30 dk",
+   "filtre": "Düşük hacim / testere (HY)",
+   "kontrat": 415
+  },
+  "R6": {
+   "kisa": "MSTR RSI 8",
+   "taraf": "bear",
+   "no": 31,
+   "sembol": "MSTR",
+   "aday": 14,
+   "strateji": "Y2 · RSI 8 · Aday 57.5 · Onay 70 · 30 dk",
+   "filtre": "14:00'ten sonra girme",
+   "kontrat": 327
+  },
+  "R7": {
+   "kisa": "MSTR RSI 23",
+   "taraf": "bear",
+   "no": 37,
+   "sembol": "MSTR",
+   "aday": 17,
+   "strateji": "Y2 · RSI 23 · Aday 50 · Onay 55 · 30 dk",
+   "filtre": "Yok",
+   "kontrat": 327
+  },
+  "R9": {
+   "kisa": "MSTR Y3",
+   "taraf": "bear",
+   "no": 39,
+   "sembol": "MSTR",
+   "aday": 19,
+   "strateji": "Y3 · 3@52.5 · 9@55 · 11@57.5 · 45 dk",
+   "filtre": "14:00'ten sonra girme",
+   "kontrat": 327
+  }
+ },
+ "portfoyler": [
+  {
+   "sira": 1,
+   "k": 2,
+   "uyeler": [
+    "B1",
+    "R1"
+   ],
+   "listeler": [
+    "💰 En kârlı"
+   ],
+   "bt": {
+    "kar": 51370,
+    "t26": 21080,
+    "zarar_ay": 17,
+    "ikisi_zarar_ay": 7,
+    "kotu_ay": -2087,
+    "dusus": -4047,
+    "istikrar": 0.84,
+    "gerek": 7205,
+    "gerek_tl": 369000.0
+   }
+  },
+  {
+   "sira": 2,
+   "k": 2,
+   "uyeler": [
+    "B2",
+    "R1"
+   ],
+   "listeler": [
+    "💰 En kârlı",
+    "🎯 En başarılı",
+    "⚖️ Dengeli"
+   ],
+   "bt": {
+    "kar": 41508,
+    "t26": 19026,
+    "zarar_ay": 8,
+    "ikisi_zarar_ay": 4,
+    "kotu_ay": -1696,
+    "dusus": -2495,
+    "istikrar": 0.96,
+    "gerek": 4822,
+    "gerek_tl": 247000.0
+   }
+  },
+  {
+   "sira": 3,
+   "k": 2,
+   "uyeler": [
+    "B1",
+    "R2"
+   ],
+   "listeler": [
+    "💰 En kârlı"
+   ],
+   "bt": {
+    "kar": 37964,
+    "t26": 13488,
+    "zarar_ay": 18,
+    "ikisi_zarar_ay": 8,
+    "kotu_ay": -1145,
+    "dusus": -3204,
+    "istikrar": 0.83,
+    "gerek": 5636,
+    "gerek_tl": 289000.0
+   }
+  },
+  {
+   "sira": 4,
+   "k": 2,
+   "uyeler": [
+    "B3",
+    "R1"
+   ],
+   "listeler": [
+    "💰 En kârlı"
+   ],
+   "bt": {
+    "kar": 36999,
+    "t26": 17598,
+    "zarar_ay": 15,
+    "ikisi_zarar_ay": 2,
+    "kotu_ay": -1854,
+    "dusus": -3286,
+    "istikrar": 0.94,
+    "gerek": 6064,
+    "gerek_tl": 310000.0
+   }
+  },
+  {
+   "sira": 5,
+   "k": 2,
+   "uyeler": [
+    "B1",
+    "R6"
+   ],
+   "listeler": [
+    "💰 En kârlı"
+   ],
+   "bt": {
+    "kar": 33996,
+    "t26": 9133,
+    "zarar_ay": 17,
+    "ikisi_zarar_ay": 7,
+    "kotu_ay": -1154,
+    "dusus": -2471,
+    "istikrar": 0.77,
+    "gerek": 4449,
+    "gerek_tl": 228000.0
+   }
+  },
+  {
+   "sira": 6,
+   "k": 2,
+   "uyeler": [
+    "B2",
+    "R2"
+   ],
+   "listeler": [
+    "⚖️ Dengeli"
+   ],
+   "bt": {
+    "kar": 28102,
+    "t26": 11433,
+    "zarar_ay": 12,
+    "ikisi_zarar_ay": 6,
+    "kotu_ay": -932,
+    "dusus": -1400,
+    "istikrar": 0.98,
+    "gerek": 2875,
+    "gerek_tl": 147000.0
+   }
+  },
+  {
+   "sira": 7,
+   "k": 2,
+   "uyeler": [
+    "B2",
+    "R6"
+   ],
+   "listeler": [
+    "📈 En istikrarlı",
+    "🎯 En başarılı",
+    "⚖️ Dengeli"
+   ],
+   "bt": {
+    "kar": 24134,
+    "t26": 7079,
+    "zarar_ay": 9,
+    "ikisi_zarar_ay": 5,
+    "kotu_ay": -660,
+    "dusus": -1432,
+    "istikrar": 0.98,
+    "gerek": 2834,
+    "gerek_tl": 145000.0
+   }
+  },
+  {
+   "sira": 8,
+   "k": 2,
+   "uyeler": [
+    "B2",
+    "R4"
+   ],
+   "listeler": [
+    "📈 En istikrarlı"
+   ],
+   "bt": {
+    "kar": 21562,
+    "t26": 6080,
+    "zarar_ay": 12,
+    "ikisi_zarar_ay": 3,
+    "kotu_ay": -778,
+    "dusus": -1108,
+    "istikrar": 0.99,
+    "gerek": 2437,
+    "gerek_tl": 125000.0
+   }
+  },
+  {
+   "sira": 9,
+   "k": 2,
+   "uyeler": [
+    "B2",
+    "R9"
+   ],
+   "listeler": [
+    "📈 En istikrarlı"
+   ],
+   "bt": {
+    "kar": 20763,
+    "t26": 5637,
+    "zarar_ay": 12,
+    "ikisi_zarar_ay": 4,
+    "kotu_ay": -737,
+    "dusus": -1078,
+    "istikrar": 0.98,
+    "gerek": 2305,
+    "gerek_tl": 118000.0
+   }
+  },
+  {
+   "sira": 10,
+   "k": 2,
+   "uyeler": [
+    "B2",
+    "R3"
+   ],
+   "listeler": [
+    "📈 En istikrarlı",
+    "⚖️ Dengeli"
+   ],
+   "bt": {
+    "kar": 19625,
+    "t26": 5535,
+    "zarar_ay": 10,
+    "ikisi_zarar_ay": 5,
+    "kotu_ay": -585,
+    "dusus": -1314,
+    "istikrar": 0.99,
+    "gerek": 2658,
+    "gerek_tl": 136000.0
+   }
+  },
+  {
+   "sira": 11,
+   "k": 2,
+   "uyeler": [
+    "B2",
+    "R10"
+   ],
+   "listeler": [
+    "🎯 En başarılı",
+    "⚖️ Dengeli"
+   ],
+   "bt": {
+    "kar": 19530,
+    "t26": 4656,
+    "zarar_ay": 8,
+    "ikisi_zarar_ay": 4,
+    "kotu_ay": -759,
+    "dusus": -1291,
+    "istikrar": 0.97,
+    "gerek": 2623,
+    "gerek_tl": 134000.0
+   }
+  },
+  {
+   "sira": 12,
+   "k": 2,
+   "uyeler": [
+    "B3",
+    "R3"
+   ],
+   "listeler": [
+    "📈 En istikrarlı"
+   ],
+   "bt": {
+    "kar": 15115,
+    "t26": 4108,
+    "zarar_ay": 12,
+    "ikisi_zarar_ay": 2,
+    "kotu_ay": -492,
+    "dusus": -1213,
+    "istikrar": 0.98,
+    "gerek": 2562,
+    "gerek_tl": 131000.0
+   }
+  },
+  {
+   "sira": 13,
+   "k": 2,
+   "uyeler": [
+    "B6",
+    "R7"
+   ],
+   "listeler": [
+    "🎯 En başarılı"
+   ],
+   "bt": {
+    "kar": 12379,
+    "t26": 3296,
+    "zarar_ay": 8,
+    "ikisi_zarar_ay": 5,
+    "kotu_ay": -877,
+    "dusus": -1132,
+    "istikrar": 0.87,
+    "gerek": 2249,
+    "gerek_tl": 115000.0
+   }
+  },
+  {
+   "sira": 14,
+   "k": 2,
+   "uyeler": [
+    "B6",
+    "R3"
+   ],
+   "listeler": [
+    "🎯 En başarılı"
+   ],
+   "bt": {
+    "kar": 9845,
+    "t26": 3672,
+    "zarar_ay": 8,
+    "ikisi_zarar_ay": 2,
+    "kotu_ay": -396,
+    "dusus": -794,
+    "istikrar": 0.98,
+    "gerek": 1743,
+    "gerek_tl": 89000.0
+   }
+  },
+  {
+   "sira": 15,
+   "k": 2,
+   "uyeler": [
+    "B4",
+    "R10"
+   ],
+   "listeler": [
+    "🪙 Küçük sermaye"
+   ],
+   "bt": {
+    "kar": 8339,
+    "t26": 2131,
+    "zarar_ay": 13,
+    "ikisi_zarar_ay": 3,
+    "kotu_ay": -577,
+    "dusus": -577,
+    "istikrar": 0.93,
+    "gerek": 1340,
+    "gerek_tl": 69000.0
+   }
+  },
+  {
+   "sira": 16,
+   "k": 2,
+   "uyeler": [
+    "B5",
+    "R9"
+   ],
+   "listeler": [
+    "🪙 Küçük sermaye"
+   ],
+   "bt": {
+    "kar": 7692,
+    "t26": 2415,
+    "zarar_ay": 10,
+    "ikisi_zarar_ay": 3,
+    "kotu_ay": -403,
+    "dusus": -554,
+    "istikrar": 0.94,
+    "gerek": 1217,
+    "gerek_tl": 62000.0
+   }
+  },
+  {
+   "sira": 17,
+   "k": 2,
+   "uyeler": [
+    "B5",
+    "R3"
+   ],
+   "listeler": [
+    "🪙 Küçük sermaye"
+   ],
+   "bt": {
+    "kar": 6554,
+    "t26": 2314,
+    "zarar_ay": 10,
+    "ikisi_zarar_ay": 5,
+    "kotu_ay": -360,
+    "dusus": -489,
+    "istikrar": 0.97,
+    "gerek": 1121,
+    "gerek_tl": 57000.0
+   }
+  },
+  {
+   "sira": 18,
+   "k": 2,
+   "uyeler": [
+    "B5",
+    "R10"
+   ],
+   "listeler": [
+    "🪙 Küçük sermaye"
+   ],
+   "bt": {
+    "kar": 6459,
+    "t26": 1434,
+    "zarar_ay": 11,
+    "ikisi_zarar_ay": 1,
+    "kotu_ay": -330,
+    "dusus": -586,
+    "istikrar": 0.9,
+    "gerek": 1265,
+    "gerek_tl": 65000.0
+   }
+  },
+  {
+   "sira": 19,
+   "k": 2,
+   "uyeler": [
+    "B7",
+    "R3"
+   ],
+   "listeler": [
+    "🪙 Küçük sermaye"
+   ],
+   "bt": {
+    "kar": 5054,
+    "t26": 1715,
+    "zarar_ay": 14,
+    "ikisi_zarar_ay": 2,
+    "kotu_ay": -347,
+    "dusus": -437,
+    "istikrar": 0.95,
+    "gerek": 1057,
+    "gerek_tl": 54000.0
+   }
+  }
+ ]
+}

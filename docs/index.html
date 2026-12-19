@@ -35,11 +35,16 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <div class="kart" id="kartlar"></div>
  <div class="ctl" style="color:inherit;margin-top:12px">Veri: <select id="kaynak"><option value="ikisi">Geçmiş + canlı</option><option value="canli">Sadece canlı (ileri test)</option><option value="gecmis">Sadece geçmiş (90 gün)</option></select></div>
 </div></section>
-<nav><a href="#paper">🧪 Alpaca paper</a><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
+<nav><a href="#paper">🧪 Alpaca paper</a><a href="#ikili">🎯 Bull+Bear ikili</a><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
 
 <section class="band" id="paper"><h2>🧪 Alpaca paper hesabı · portföy #2</h2>
  <p class="cap">Bot, portföy #2'nin 4 stratejisinde (🟢 COIN Y3 · 🟢 GLD · 🔴 AMD RSI 9 · 🔴 MSTR RSI 25) sinyal gelince Alpaca <b>paper</b> hesabında 1 kontrat alır; bot pozisyonu kapatınca ya da NY 15:40'ta satar. Bot 15 dakikada bir çalışır ve veri 16 dk gecikmeli, bu yüzden emirler sinyalden 15–30 dk sonra gider.</p>
  <div class="cap" id="ppOz"></div><div class="scroll"><table id="ppT"></table></div></section>
+<section class="band" id="ikili"><h2>🎯 1 Bull + 1 Bear ikilileri · küçük sermaye</h2>
+ <p class="cap">18 strateji grubundan 7 bull × 11 bear = 77 ikili tarandı; 5 listenin (💰 kârlı · 📈 istikrarlı · 🎯 başarılı · ⚖️ dengeli · 🪙 küçük sermaye) ilk 5'i, 19 ikili (19.12'de eklendi). Her stratejiye <b>1 kontrat</b>, $. <b>İkisi zararda ay</b> = iki stratejinin aynı ay birlikte zarar ettiği ay sayısı (35 ayda). <b>Gereken</b> = iki kontratın ortalama primi + haftalık en büyük düşüşün 1,5 katı.</p>
+ <span class="cap">📅 Canlı ne zamandan: <select id="cb4" class="cbs"><option value="2026-12-09" selected>9 Aralık · canlı testin başı</option><option value="2026-12-17">17 Aralık</option><option value="2026-12-19">19 Aralık · eklendikleri gün</option><option value="0000-00-00">9 Eylül · geçmiş replay dahil</option></select></span>
+ <div id="ikGr" class="fig" style="height:300px"></div>
+ <div class="scroll"><table id="ikT"></table></div></section>
 <section class="band" id="portfoy"><h2>💼 100.000 TL portföyleri (3'lü · 4'lü · 5'li)</h2>
  <p class="cap">Bull/Bear listesinden 3–5 stratejilik 125 kombinasyon (17.12'de eklendi). Her stratejiye <b>1 kontrat</b>. Kural: 2,8 yılda <b>hiçbir ayda hepsi birden zarar etmemiş</b> (2'si zarar ederse en az biri kârda). Sığma: açık pozisyon primleri + 1,5 × en büyük düşüş ≤ 1.953 $ (100.000 TL, kur 51,2). <b>Backtest</b> = Şubat 2024 – Aralık 2026, $ (1 kontrat, ortalama primle). <b>Canlı</b> = seçilen tarihten sonra, gerçek primle 1 kontrat. <b>Kurtarma</b> = 2+ strateji zarar ettiği aylarda portföyün yine de artıda kaldığı ay payı.</p>
  <span class="cap">📅 Canlı ne zamandan: <select id="cb1" class="cbs"><option value="2026-12-09" selected>9 Aralık · canlı testin başı</option><option value="2026-12-17">17 Aralık · eklendikleri gün</option><option value="0000-00-00">9 Eylül · geçmiş replay dahil</option></select></span><div id="pfGr" class="fig" style="height:300px"></div>
@@ -139,7 +144,7 @@ const fp=v=>v==null||isNaN(v)?'—':'%'+Math.round(v);
 const cl=v=>v==null?'':(v>=0?'up':'dn');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const YK={tek:'Tek',m1:'Y1',m2:'Y2',m3:'Y3'};
-let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[],PF=null,BBG=null,DSEC=null,PP=null;
+let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[],PF=null,BBG=null,DSEC=null,PP=null,IK=null;
 function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';if(c.startsWith('Zarar stop'))return'Zarar stop';return c}
 let KAYNAK='ikisi',CANLI=null;
 async function yukle(){
@@ -149,6 +154,7 @@ async function yukle(){
  PF=await fetch('veri/portfoy.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  BBG=await fetch('uzun/bb_gunluk.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  PP=await fetch('veri/paper_durum.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
+ IK=await fetch('veri/ikili.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  SYM=Object.keys(O.adaylar);NF=O.filtreler.length;NC=O.cikislar.length;
  const al=(u,k)=>fetch(u+'?'+Date.now()).then(r=>r.json()).then(j=>(j.kaynak=k,j)).catch(()=>null);
  const gc=await Promise.all((O.gecmis||[]).map(g=>al(`veri/gecmis/gun_${g}.json`,'geçmiş')));
@@ -160,6 +166,16 @@ async function yukle(){
  G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>{const c=r[9].slice();while(c.length<NC)c.push(r[8]);
   TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
+// ---- bull+bear ikilileri
+function ikCiz(){if(!IK){$('ikT').innerHTML='';return}const cb=$('cb4').value;
+ const U={};for(const [k,u] of Object.entries(IK.uyeler)){const fi=O.filtreler.indexOf(u.filtre);const L=fi<0?[]:sec(u.sembol,u.aday,fi).filter(t=>G[t.d].tarih>=cb);const g={};L.forEach(t=>{const d=G[t.d].tarih;g[d]=(g[d]||0)+t.n});U[k]={n:L.length,top:L.reduce((a,t)=>a+t.n,0),gun:g}}
+ const lab=k=>`${k[0]==='B'?'🟢':'🔴'} ${esc(IK.uyeler[k].kisa)}`;
+ const R=IK.portfoyler.map(p=>{const gun={};p.uyeler.forEach(k=>{for(const [d,v] of Object.entries(U[k].gun))(gun[d]=gun[d]||[]).push(v)});const gl=Object.values(gun);
+  return {...p,cn:p.uyeler.reduce((a,k)=>a+U[k].n,0),ct:p.uyeler.reduce((a,k)=>a+U[k].top,0),cz:gl.filter(a=>a.reduce((x,y)=>x+y,0)<0).length,ch:gl.filter(a=>a.length===2&&a.every(v=>v<0)).length,cg:gl.length}});
+ try{const gl=G.filter(g=>g.tarih>=cb).map(g=>g.tarih);Plotly.react('ikGr',[...R].sort((a,b)=>b.ct-a.ct).slice(0,8).map(p=>{let e=0;const gm={};p.uyeler.forEach(k=>{for(const [d,v] of Object.entries(U[k].gun))gm[d]=(gm[d]||0)+v});
+  return {type:'scatter',mode:'lines',name:'#'+p.sira+' '+p.uyeler.map(k=>IK.uyeler[k].kisa).join(' + '),x:gl,y:gl.map(d=>e+=gm[d]||0)}}),{...PL(),title:{text:'Canlı birikmiş kâr · en iyi 8 ikili (1 kontrat, $)',font:{size:13}},yaxis:{title:'$'},showlegend:true,legend:{orientation:'h',y:-0.25}},CF)}catch(e){}
+ $('ikT').innerHTML='<tr><th>#</th><th class="l">İkili</th><th class="l">Liste</th><th>BT kâr</th><th>BT 2026</th><th>Zararlı ay</th><th>İkisi zararda ay</th><th>En kötü ay</th><th>Düşüş</th><th>İstikrar</th><th>Gereken</th><th>Canlı işlem</th><th>Zararlı gün</th><th>İkisi zararda gün</th><th>Canlı toplam</th></tr>'+
+ R.map(p=>`<tr><td>${p.sira}</td><td class="l">${p.uyeler.map(lab).join(' + ')}</td><td class="l mut">${p.listeler.join(' ')}</td><td class="${cl(p.bt.kar)}"><b>${f$(p.bt.kar)}</b></td><td class="${cl(p.bt.t26)}">${f$(p.bt.t26)}</td><td>${p.bt.zarar_ay}/35</td><td>${p.bt.ikisi_zarar_ay}</td><td class="${cl(p.bt.kotu_ay)}">${f$(p.bt.kotu_ay)}</td><td class="${cl(p.bt.dusus)}">${f$(p.bt.dusus)}</td><td>${p.bt.istikrar.toFixed(2).replace('.',',')}</td><td>${p.bt.gerek.toLocaleString('tr-TR')} $<br><small>~${(p.bt.gerek_tl/1000).toFixed(0)}k TL</small></td><td><b>${p.cn}</b></td><td>${p.cz}</td><td>${p.ch}</td><td class="${cl(p.ct)}"><b>${f$(p.ct)}</b></td></tr>`).join('')}
 // ---- alpaca paper
 function ppCiz(){if(!PP){$('ppOz').textContent='Henüz emir yok: ilk sinyalde burada görünecek.';$('ppT').innerHTML='';return}
  const h=PP.hesap||{},K=PP.kapali||[],top=K.reduce((a,p)=>a+(p.kar||0),0);
@@ -339,9 +355,9 @@ function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
  hm('hVw','uyum',ol.indexOf('uyum'));hm('hVk','kesis',ol.indexOf('kesis'))}
 function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('vS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');['vC','vS'].forEach(i=>$(i).onchange=vwapBolum)}
 // ---- baslat
-function ciz(){ppCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
+function ciz(){ppCiz();ikCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
  bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
-yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>o.value=el.value);pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
+yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>{if([...o.options].some(x=>x.value===el.value))o.value=el.value});ikCiz();pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
  $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{haritalar();vwapBolum();btBolum();gezgin()});
 }).catch(e=>{$('durum').textContent='Veri henüz yok ya da okunamadı. Bot ilk çalıştığında burası dolacak.';console.error(e)});
