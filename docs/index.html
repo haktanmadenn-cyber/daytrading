@@ -36,11 +36,20 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <div class="kart" id="kartlar"></div>
  <div class="ctl" style="color:inherit;margin-top:12px">Veri: <select id="kaynak"><option value="ikisi">Geçmiş + canlı</option><option value="canli">Sadece canlı (ileri test)</option><option value="gecmis">Sadece geçmiş (90 gün)</option></select></div>
 </div></section>
-<nav><a href="#paper">🧪 Alpaca paper</a><a href="#hesapliste">🏁 Sabit vs bileşik listeler</a><a href="#bilesik">💹 Bileşik hesap</a><a href="#ikili">🎯 Bull+Bear ikili</a><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
+<nav><a href="#paper">🧪 Alpaca paper</a><a href="#bcanli">🧮 Bileşik canlı (sanal)</a><a href="#hesapliste">🏁 Sabit vs bileşik listeler</a><a href="#bilesik">💹 Bileşik hesap</a><a href="#ikili">🎯 Bull+Bear ikili</a><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
 
 <section class="band" id="paper"><h2>🧪 Alpaca paper hesabı · portföy #2</h2>
  <p class="cap">Bot, portföy #2'nin 4 stratejisinde (🟢 COIN Y3 · 🟢 GLD · 🔴 AMD RSI 9 · 🔴 MSTR RSI 25) sinyal gelince Alpaca <b>paper</b> hesabında <b>sabit 1 kontrat</b> alır; bot pozisyonu kapatınca ya da NY 15:40'ta satar. Bot 15 dakikada bir çalışır ve veri 16 dk gecikmeli, bu yüzden emirler sinyalden 15–30 dk sonra gider.</p>
  <div class="cap" id="ppOz"></div><div class="scroll"><table id="ppT"></table></div></section>
+<section class="band" id="bcanli"><h2>🧮 Bileşik hesap · canlı sanal takip</h2>
+ <p class="cap">Gerçek emir yok; diğer testlere dokunmaz. Canlı botun açtığı gerçek işlemler (gerçek prim, gerçek sonuç) sanal bir hesapta <b>bileşik</b> oynatılır: her işlemde <b>kontrat = bakiye × pay ÷ prim</b>, aşağı yuvarlanır; 0–1 arası çıkarsa <b>1 kontrat</b> (işlem hiç atlanmaz). Bakiye her işlem kapanınca güncellenir. Yanında aynı işlemlerin <b>sabit 1 kontrat</b> sonucu.</p>
+ <div class="ctl">Başlangıç <select id="bcC"><option value="50000">50.000 TL</option><option value="100000" selected>100.000 TL</option><option value="250000">250.000 TL</option></select>
+  Pay <select id="bcP"><option value="0.02">%2</option><option value="0.03" selected>%3</option><option value="0.05">%5</option></select>
+  Kur <input id="bcK" type="number" value="51.2" step="0.1" style="width:70px">
+  <select id="bcG"><option value="hepsi">Hepsi (2'li–5'li)</option><option value="2li">2'li</option><option value="3">3'lü</option><option value="4">4'lü</option><option value="5">5'li</option></select>
+  <select id="bcB" class="cbs"><option value="2026-12-09" selected>9 Aralık'tan</option><option value="2026-12-17">17 Aralık'tan</option><option value="2026-12-19">19 Aralık'tan</option><option value="0000-00-00">9 Eylül'den (replay dahil)</option></select></div>
+ <div id="bcGr" class="fig" style="height:300px"></div>
+ <div class="scroll" style="max-height:520px"><table id="bcT"></table></div></section>
 <section class="band" id="hesapliste"><h2>🏁 Sabit hesap vs bileşik hesap · en iyi listeler</h2>
  <p class="cap">144 kombinasyon (2'li–5'li), 2026'da zarar edenler hariç. <b>Sabit</b> = her işleme başlangıç parasının %pay'ı (hep aynı tutar). <b>Bileşik</b> = güncel bakiyenin %pay'ı. Listeler: 🛡 en az zararlı ay + en hafif kötü ay · 💰 son bakiye · 📈 eğrinin düzlüğü (R²) · 📉 en büyük tepe→dip düşüşü en küçük · ⚖️ kâr ÷ düşüş. "Son" = başlangıcın kaç katı.</p>
  <div class="ctl"><select id="hlF"><option value="0.02">%2 pay</option><option value="0.05">%5 pay</option></select></div>
@@ -179,6 +188,19 @@ async function yukle(){
  G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>{const c=r[9].slice();while(c.length<NC)c.push(r[8]);
   TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
+// ---- bilesik canli sanal
+function bcCiz(){if(!PF||!IK)return;const C0=+$('bcC').value,pay=+$('bcP').value,kur=+$('bcK').value||51.2,gr=$('bcG').value,bas=$('bcB').value;
+ const UY={...PF.uyeler,...IK.uyeler},TT={};
+ for(const [k,u] of Object.entries(UY)){const fi=O.filtreler.indexOf(u.filtre);TT[k]=fi<0?[]:sec(u.sembol,u.aday,fi).filter(t=>G[t.d].tarih>=bas&&t.p0)}
+ const K=[...IK.portfoyler.map(p=>({tip:'2li',ad:"2'li #"+p.sira,uy:p.uyeler})),...PF.portfoyler.map(p=>({tip:String(p.k),ad:p.k+"'"+(p.k===3?'lü':p.k===4?'lü':'li')+' #'+p.sira,uy:p.uyeler}))].filter(k=>gr==='hepsi'||k.tip===gr);
+ const R=K.map(k=>{const L=k.uy.flatMap(u=>TT[u].map(t=>({...t,u}))).sort((a,b)=>(G[a.d].tarih+a.t1).localeCompare(G[b.d].tarih+b.t1));
+  let E=C0/kur,S=0,tepe=E,dd=0,nk=0,maxn=1;const eg={};
+  L.forEach(t=>{const n=Math.max(1,Math.floor(pay*E/(t.p0*100)));maxn=Math.max(maxn,n);E+=n*t.n;S+=t.n;nk+=n;tepe=Math.max(tepe,E);dd=Math.min(dd,E/tepe-1);eg[G[t.d].tarih]=E});
+  return {...k,n:L.length,E,S,dd,maxn,eg}});
+ R.sort((a,b)=>b.E-a.E);const tl=v=>Math.round(v*kur).toLocaleString('tr-TR')+' TL';
+ try{const gl=G.filter(g=>g.tarih>=bas).map(g=>g.tarih);Plotly.react('bcGr',R.slice(0,8).map(r=>{let e=C0/kur;return {type:'scatter',mode:'lines',name:r.ad+' · '+r.uy.map(u=>UY[u].kisa).join('+'),x:gl,y:gl.map(d=>{if(r.eg[d]!=null)e=r.eg[d];return e*kur})}}),{...PL(),title:{text:'Bileşik sanal bakiye · en iyi 8 (TL)',font:{size:13}},yaxis:{title:'TL'},showlegend:true,legend:{orientation:'h',y:-0.25}},CF)}catch(e){}
+ $('bcT').innerHTML='<tr><th class="l">Kombinasyon</th><th class="l">Stratejiler</th><th>İşlem</th><th>En çok kontrat</th><th>Bileşik bakiye</th><th>Bileşik kâr</th><th>Bileşik düşüş</th><th>Sabit 1 kontrat kâr</th></tr>'+
+ R.map(r=>`<tr><td class="l">${r.ad}</td><td class="l">${r.uy.map(u=>(u[0]==='B'?'🟢 ':'🔴 ')+esc(UY[u].kisa)).join(' · ')}</td><td>${r.n}</td><td>${r.maxn}</td><td><b>${tl(r.E)}</b></td><td class="${cl(r.E-C0/kur)}"><b>${tl(r.E-C0/kur)}</b></td><td class="${cl(r.dd)}">${(r.dd*100).toFixed(1).replace('.',',')}%</td><td class="${cl(r.S)}">${tl(r.S)}</td></tr>`).join('')}
 // ---- sabit vs bilesik listeler
 function hlCiz(){if(!HL)return;const f=$('hlF').value,H=HL[f],tl={'2li':"2'li",'3li':"3'lü",'4li':"4'lü",'5li':"5'li"};
  const tb=L=>'<table><tr><th>#</th><th>Tür</th><th class="l">Kombinasyon</th><th>Son</th><th>Düşüş</th><th class="l">Tepe → dip</th><th>Dönüş</th><th>R²</th><th>Kötü ay</th><th>Zararlı ay</th><th>2026</th></tr>'+L.map((r,i)=>`<tr><td>${i+1}</td><td>${tl[r.tip]} #${r.sira}</td><td class="l">${esc(r.ad)}</td><td class="up"><b>×${r.son.toFixed(2).replace('.',',')}</b></td><td class="dn">−%${Math.abs(r.dd)}</td><td class="l mut">${r.dd_bas} → ${r.dd_dip}</td><td>${r.geri==null?'—':r.geri+' g'}</td><td>${r.r2.toFixed(3).replace('.',',')}</td><td class="dn">−%${Math.abs(r.kotu_ay)}</td><td>${r.zarar_ay}/35</td><td class="up">+%${r.y26}</td></tr>`).join('')+'</table>';
@@ -380,9 +402,9 @@ function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
  hm('hVw','uyum',ol.indexOf('uyum'));hm('hVk','kesis',ol.indexOf('kesis'))}
 function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('vS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');['vC','vS'].forEach(i=>$(i).onchange=vwapBolum)}
 // ---- baslat
-function ciz(){ppCiz();hlCiz();bkCiz();ikCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
+function ciz(){ppCiz();bcCiz();hlCiz();bkCiz();ikCiz();bcCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
  bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
-yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['bkF','bkT','bkS'].forEach(i=>$(i).onchange=bkCiz);$('hlF').onchange=hlCiz;['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>{if([...o.options].some(x=>x.value===el.value))o.value=el.value});ikCiz();pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
+yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['bkF','bkT','bkS'].forEach(i=>$(i).onchange=bkCiz);$('hlF').onchange=hlCiz;['bcC','bcP','bcK','bcG'].forEach(i=>$(i).onchange=bcCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>{if([...o.options].some(x=>x.value===el.value))o.value=el.value});ikCiz();bcCiz();pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
  $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{haritalar();vwapBolum();btBolum();gezgin()});
 }).catch(e=>{$('durum').textContent='Veri henüz yok ya da okunamadı. Bot ilk çalıştığında burası dolacak.';console.error(e)});
