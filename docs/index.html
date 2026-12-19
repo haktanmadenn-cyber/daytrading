@@ -42,9 +42,10 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <p class="cap">Bot, portföy #2'nin 4 stratejisinde (🟢 COIN Y3 · 🟢 GLD · 🔴 AMD RSI 9 · 🔴 MSTR RSI 25) sinyal gelince Alpaca <b>paper</b> hesabında <b>sabit 1 kontrat</b> alır; bot pozisyonu kapatınca ya da NY 15:40'ta satar. Bot 15 dakikada bir çalışır ve veri 16 dk gecikmeli, bu yüzden emirler sinyalden 15–30 dk sonra gider.</p>
  <div class="cap" id="ppOz"></div><div class="scroll"><table id="ppT"></table></div></section>
 <section class="band" id="bcanli"><h2>🧮 Bileşik hesap · canlı sanal takip</h2>
- <p class="cap">Gerçek emir yok; diğer testlere dokunmaz. Canlı botun açtığı gerçek işlemler (gerçek prim, gerçek sonuç) sanal bir hesapta <b>bileşik</b> oynatılır: her işlemde <b>kontrat = bakiye × pay ÷ prim</b>, aşağı yuvarlanır; 0–1 arası çıkarsa <b>1 kontrat</b> (işlem hiç atlanmaz). Bakiye her işlem kapanınca güncellenir. Yanında aynı işlemlerin <b>sabit 1 kontrat</b> sonucu.</p>
+ <p class="cap">Gerçek emir yok; diğer testlere dokunmaz. Canlı botun açtığı gerçek işlemler (gerçek prim, gerçek sonuç) sanal bir hesapta <b>bileşik</b> oynatılır: her işlemde <b>kontrat = bakiye × pay ÷ prim</b>, aşağı ya da yukarı yuvarlanır (seçilebilir); 0–1 arası çıkarsa <b>1 kontrat</b> (işlem hiç atlanmaz). Bakiye her işlem kapanınca güncellenir. Yanında aynı işlemlerin <b>sabit 1 kontrat</b> sonucu.</p>
  <div class="ctl">Başlangıç <select id="bcC"><option value="50000">50.000 TL</option><option value="100000" selected>100.000 TL</option><option value="250000">250.000 TL</option></select>
   Pay <select id="bcP"><option value="0.02">%2</option><option value="0.03" selected>%3</option><option value="0.05">%5</option></select>
+  <select id="bcY"><option value="asagi">Aşağı yuvarla (en az 1)</option><option value="yukari">Yukarı yuvarla</option></select>
   Kur <input id="bcK" type="number" value="51.2" step="0.1" style="width:70px">
   <select id="bcG"><option value="hepsi">Hepsi (2'li–5'li)</option><option value="2li">2'li</option><option value="3">3'lü</option><option value="4">4'lü</option><option value="5">5'li</option></select>
   <select id="bcB" class="cbs"><option value="2026-12-09" selected>9 Aralık'tan</option><option value="2026-12-17">17 Aralık'tan</option><option value="2026-12-19">19 Aralık'tan</option><option value="0000-00-00">9 Eylül'den (replay dahil)</option></select></div>
@@ -189,13 +190,13 @@ async function yukle(){
   TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
 // ---- bilesik canli sanal
-function bcCiz(){if(!PF||!IK)return;const C0=+$('bcC').value,pay=+$('bcP').value,kur=+$('bcK').value||51.2,gr=$('bcG').value,bas=$('bcB').value;
+function bcCiz(){if(!PF||!IK)return;const C0=+$('bcC').value,pay=+$('bcP').value,yuk=$('bcY').value==='yukari',kur=+$('bcK').value||51.2,gr=$('bcG').value,bas=$('bcB').value;
  const UY={...PF.uyeler,...IK.uyeler},TT={};
  for(const [k,u] of Object.entries(UY)){const fi=O.filtreler.indexOf(u.filtre);TT[k]=fi<0?[]:sec(u.sembol,u.aday,fi).filter(t=>G[t.d].tarih>=bas&&t.p0)}
  const K=[...IK.portfoyler.map(p=>({tip:'2li',ad:"2'li #"+p.sira,uy:p.uyeler})),...PF.portfoyler.map(p=>({tip:String(p.k),ad:p.k+"'"+(p.k===3?'lü':p.k===4?'lü':'li')+' #'+p.sira,uy:p.uyeler}))].filter(k=>gr==='hepsi'||k.tip===gr);
  const R=K.map(k=>{const L=k.uy.flatMap(u=>TT[u].map(t=>({...t,u}))).sort((a,b)=>(G[a.d].tarih+a.t1).localeCompare(G[b.d].tarih+b.t1));
   let E=C0/kur,S=0,tepe=E,dd=0,nk=0,maxn=1;const eg={};
-  L.forEach(t=>{const n=Math.max(1,Math.floor(pay*E/(t.p0*100)));maxn=Math.max(maxn,n);E+=n*t.n;S+=t.n;nk+=n;tepe=Math.max(tepe,E);dd=Math.min(dd,E/tepe-1);eg[G[t.d].tarih]=E});
+  L.forEach(t=>{const x=pay*E/(t.p0*100),n=Math.max(1,yuk?Math.ceil(x-1e-9):Math.floor(x));maxn=Math.max(maxn,n);E+=n*t.n;S+=t.n;nk+=n;tepe=Math.max(tepe,E);dd=Math.min(dd,E/tepe-1);eg[G[t.d].tarih]=E});
   return {...k,n:L.length,E,S,dd,maxn,eg}});
  R.sort((a,b)=>b.E-a.E);const tl=v=>Math.round(v*kur).toLocaleString('tr-TR')+' TL';
  try{const gl=G.filter(g=>g.tarih>=bas).map(g=>g.tarih);Plotly.react('bcGr',R.slice(0,8).map(r=>{let e=C0/kur;return {type:'scatter',mode:'lines',name:r.ad+' · '+r.uy.map(u=>UY[u].kisa).join('+'),x:gl,y:gl.map(d=>{if(r.eg[d]!=null)e=r.eg[d];return e*kur})}}),{...PL(),title:{text:'Bileşik sanal bakiye · en iyi 8 (TL)',font:{size:13}},yaxis:{title:'TL'},showlegend:true,legend:{orientation:'h',y:-0.25}},CF)}catch(e){}
@@ -404,7 +405,7 @@ function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i
 // ---- baslat
 function ciz(){ppCiz();bcCiz();hlCiz();bkCiz();ikCiz();bcCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
  bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
-yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['bkF','bkT','bkS'].forEach(i=>$(i).onchange=bkCiz);$('hlF').onchange=hlCiz;['bcC','bcP','bcK','bcG'].forEach(i=>$(i).onchange=bcCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>{if([...o.options].some(x=>x.value===el.value))o.value=el.value});ikCiz();bcCiz();pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
+yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['bkF','bkT','bkS'].forEach(i=>$(i).onchange=bkCiz);$('hlF').onchange=hlCiz;['bcC','bcP','bcK','bcG','bcY'].forEach(i=>$(i).onchange=bcCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>{if([...o.options].some(x=>x.value===el.value))o.value=el.value});ikCiz();bcCiz();pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
  $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{haritalar();vwapBolum();btBolum();gezgin()});
 }).catch(e=>{$('durum').textContent='Veri henüz yok ya da okunamadı. Bot ilk çalıştığında burası dolacak.';console.error(e)});
