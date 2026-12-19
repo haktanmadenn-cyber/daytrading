@@ -35,11 +35,17 @@ select,input{font:14px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5
  <div class="kart" id="kartlar"></div>
  <div class="ctl" style="color:inherit;margin-top:12px">Veri: <select id="kaynak"><option value="ikisi">Geçmiş + canlı</option><option value="canli">Sadece canlı (ileri test)</option><option value="gecmis">Sadece geçmiş (90 gün)</option></select></div>
 </div></section>
-<nav><a href="#paper">🧪 Alpaca paper</a><a href="#ikili">🎯 Bull+Bear ikili</a><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
+<nav><a href="#paper">🧪 Alpaca paper</a><a href="#bilesik">💹 Bileşik hesap</a><a href="#ikili">🎯 Bull+Bear ikili</a><a href="#portfoy">💼 100k portföy</a><a href="#bullbear">🟢🔴 Bull / Bear</a><a href="#yildiz">⭐ Yıldızlar</a><a href="#bugun">Bugün</a><a href="#enler">En'ler</a><a href="#harita">Isı haritaları</a><a href="#vwap">VWAP</a><a href="#bt">Backtest → ileri</a><a href="#gezgin">Kombinasyon</a><a href="#donem">📆 3/5/10 gün</a><a href="#tum">Tüm birleşimler</a><a href="#nasil">Nasıl çalışır</a><a href="tam/" style="background:var(--mint);color:var(--mintk)">17.776 tam tarama →</a><a href="uzun/" style="background:var(--mint);color:var(--mintk)">Uzun tarama (2024→) →</a></nav>
 
 <section class="band" id="paper"><h2>🧪 Alpaca paper hesabı · portföy #2</h2>
  <p class="cap">Bot, portföy #2'nin 4 stratejisinde (🟢 COIN Y3 · 🟢 GLD · 🔴 AMD RSI 9 · 🔴 MSTR RSI 25) sinyal gelince Alpaca <b>paper</b> hesabında 1 kontrat alır; bot pozisyonu kapatınca ya da NY 15:40'ta satar. Bot 15 dakikada bir çalışır ve veri 16 dk gecikmeli, bu yüzden emirler sinyalden 15–30 dk sonra gider.</p>
  <div class="cap" id="ppOz"></div><div class="scroll"><table id="ppT"></table></div></section>
+<section class="band" id="bilesik"><h2>💹 Bileşik hesap · 2'li, 3'lü, 4'lü, 5'li kombinasyonlarımız</h2>
+ <p class="cap">Her stratejiye işlem başına hesabın <b>%pay</b>'ı kadar prim konur, kazanç yeniden yatırılır (backtest, Şubat 2024 – Aralık 2026, sürekli bileşik, kontrat tam sayı değil). <b>Son</b> = başlangıcın kaç katı. <b>Düşüş</b> = tepeden dibe en büyük erime (tarihleriyle). <b>Tepeye dönüş</b> = dipten sonra eski tepeye kaç işlem gününde dönüldü. <b>Su altı</b> = yeni zirve yapılmadan geçen en uzun süre (işlem günü). <b>Dipten 3 ay</b> = en dipten sonraki 63 işlem gününde artış.</p>
+ <div class="ctl"><select id="bkF"><option value="0.01">%1 pay</option><option value="0.02" selected>%2 pay</option><option value="0.03">%3 pay</option><option value="0.05">%5 pay</option><option value="0.075">%7,5 pay</option><option value="0.1">%10 pay</option><option value="0.15">%15 pay</option><option value="0.2">%20 pay</option></select>
+ <select id="bkT"><option value="">Hepsi</option><option value="2li">2'li (bull+bear)</option><option value="3li">3'lü</option><option value="4li">4'lü</option><option value="5li">5'li</option></select>
+ <select id="bkS"><option value="oran">Sırala: kâr / düşüş</option><option value="son">Son bakiye</option><option value="dd">En az düşüş</option><option value="kotu_ay">En iyi "en kötü ay"</option><option value="su">En kısa su altı</option></select></div>
+ <div class="scroll" style="max-height:560px"><table id="bkTb"></table></div></section>
 <section class="band" id="ikili"><h2>🎯 1 Bull + 1 Bear ikilileri · küçük sermaye</h2>
  <p class="cap">18 strateji grubundan 7 bull × 11 bear = 77 ikili tarandı; 5 listenin (💰 kârlı · 📈 istikrarlı · 🎯 başarılı · ⚖️ dengeli · 🪙 küçük sermaye) ilk 5'i, 19 ikili (19.12'de eklendi). Her stratejiye <b>1 kontrat</b>, $. <b>İkisi zararda ay</b> = iki stratejinin aynı ay birlikte zarar ettiği ay sayısı (35 ayda). <b>Gereken</b> = iki kontratın ortalama primi + haftalık en büyük düşüşün 1,5 katı.</p>
  <span class="cap">📅 Canlı ne zamandan: <select id="cb4" class="cbs"><option value="2026-12-09" selected>9 Aralık · canlı testin başı</option><option value="2026-12-17">17 Aralık</option><option value="2026-12-19">19 Aralık · eklendikleri gün</option><option value="0000-00-00">9 Eylül · geçmiş replay dahil</option></select></span>
@@ -144,7 +150,7 @@ const fp=v=>v==null||isNaN(v)?'—':'%'+Math.round(v);
 const cl=v=>v==null?'':(v>=0?'up':'dn');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const YK={tek:'Tek',m1:'Y1',m2:'Y2',m3:'Y3'};
-let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[],PF=null,BBG=null,DSEC=null,PP=null,IK=null;
+let O,G=[],TR={},SYM=[],NF,NC,YZ=[],BB=[],PF=null,BBG=null,DSEC=null,PP=null,IK=null,BK=null;
 function aile(c){if(c.startsWith('Temel'))return'Temel';if(c.includes('kâr al'))return'Kâr al %X';if(c.includes('görünce stop'))return'X→Y stop';if(c.startsWith('Yarı'))return'Yarı kâr';if(c.startsWith('İz'))return'İz süren';if(c.toLowerCase().includes('geri çekilme'))return'Geri çekilme';if(c.startsWith('Erken'))return'Erken çıkış';if(c.startsWith('Zarar stop'))return'Zarar stop';return c}
 let KAYNAK='ikisi',CANLI=null;
 async function yukle(){
@@ -155,6 +161,7 @@ async function yukle(){
  BBG=await fetch('uzun/bb_gunluk.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  PP=await fetch('veri/paper_durum.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  IK=await fetch('veri/ikili.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
+ BK=await fetch('veri/bilesik.json?'+Date.now()).then(r=>r.json()).catch(()=>null);
  SYM=Object.keys(O.adaylar);NF=O.filtreler.length;NC=O.cikislar.length;
  const al=(u,k)=>fetch(u+'?'+Date.now()).then(r=>r.json()).then(j=>(j.kaynak=k,j)).catch(()=>null);
  const gc=await Promise.all((O.gecmis||[]).map(g=>al(`veri/gecmis/gun_${g}.json`,'geçmiş')));
@@ -166,6 +173,14 @@ async function yukle(){
  G.forEach((g,di)=>{for(const s of SYM){const S=g.S[s];if(!S)continue;S.I.forEach(r=>{const c=r[9].slice();while(c.length<NC)c.push(r[8]);
   TR[s].push({d:di,a:r[0],m:r[1],t0:r[2],t1:r[3],y:r[4],k:r[5],p0:r[6],p1:r[7],n:r[8],c,v:r[10]||null})})}});
 }
+// ---- bilesik hesap
+function bkCiz(){if(!BK)return;const f=$('bkF').value,t=$('bkT').value,sk=$('bkS').value;
+ const fx=v=>v>=1000?'×'+Math.round(v).toLocaleString('tr-TR'):'×'+v.toFixed(1).replace('.',',');
+ const R=BK.kombi.filter(k=>!t||k.tip===t).map(k=>({...k,m:k.f[f]})).map(k=>({...k,oran:Math.log(k.m.son)/(-k.m.dd/100||1e-9)}));
+ const key={oran:k=>-k.oran,son:k=>-k.m.son,dd:k=>-k.m.dd,kotu_ay:k=>-k.m.kotu_ay,su:k=>k.m.su}[sk];R.sort((a,b)=>key(a)-key(b));
+ const tl={'2li':"2'li",'3li':"3'lü",'4li':"4'lü",'5li':"5'li"};
+ $('bkTb').innerHTML='<tr><th>Tür</th><th>#</th><th class="l">Kombinasyon</th><th>Son</th><th>En büyük düşüş</th><th class="l">Tepe → dip</th><th>Tepeye dönüş</th><th>Su altı</th><th>En kötü ay</th><th>Zararlı ay</th><th>Dipten 3 ay</th></tr>'+
+ R.map(k=>`<tr><td>${tl[k.tip]}</td><td>${k.sira}</td><td class="l">${k.uyeler.map(u=>(u[0]==='B'?'🟢 ':'🔴 ')+esc(BK.uyeler[u].kisa)).join(' · ')}</td><td class="up"><b>${fx(k.m.son)}</b></td><td class="dn"><b>−%${Math.abs(k.m.dd)}</b></td><td class="l mut">${k.m.dd_bas} → ${k.m.dd_dip} (${k.m.dd_gun} gün)</td><td>${k.m.geri==null?'dönmedi':k.m.geri+' gün'}</td><td>${k.m.su} gün</td><td class="dn">−%${Math.abs(k.m.kotu_ay)}</td><td>${k.m.zarar_ay}/35</td><td class="up">+%${k.m.dip3}</td></tr>`).join('')}
 // ---- bull+bear ikilileri
 function ikCiz(){if(!IK){$('ikT').innerHTML='';return}const cb=$('cb4').value;
  const U={};for(const [k,u] of Object.entries(IK.uyeler)){const fi=O.filtreler.indexOf(u.filtre);const L=fi<0?[]:sec(u.sembol,u.aday,fi).filter(t=>G[t.d].tarih>=cb);const g={};L.forEach(t=>{const d=G[t.d].tarih;g[d]=(g[d]||0)+t.n});U[k]={n:L.length,top:L.reduce((a,t)=>a+t.n,0),gun:g}}
@@ -355,9 +370,9 @@ function vwapBolum(){const L=vTr();const ol=O.vwap_olcu||Object.keys(VB);
  hm('hVw','uyum',ol.indexOf('uyum'));hm('hVk','kesis',ol.indexOf('kesis'))}
 function vwapHazir(){$('vC').innerHTML=O.cikislar.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('vS').innerHTML='<option value="">Tüm semboller</option>'+SYM.map(s=>`<option>${s}</option>`).join('');['vC','vS'].forEach(i=>$(i).onchange=vwapBolum)}
 // ---- baslat
-function ciz(){ppCiz();ikCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
+function ciz(){ppCiz();bkCiz();ikCiz();pfCiz();bbCiz();donemCiz();yildizCiz();$('durum').innerHTML=`Son güncelleme: <b>${esc(O.son)}</b> (New York) · veri saati ${esc(O.veri_son)} · ${O.tamam?'bugün tamamlandı':'gün sürüyor'} · ${G.length} gün · ${SYM.length} sembol`;
  bugun();enler();haritalar();vwapBolum();btBolum();gezgin();tum()}
-yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>{if([...o.options].some(x=>x.value===el.value))o.value=el.value});ikCiz();pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
+yukle().then(()=>{['pfS','pfK'].forEach(i=>$(i).onchange=pfCiz);['bkF','bkT','bkS'].forEach(i=>$(i).onchange=bkCiz);['dG','dN','dK','dS'].forEach(i=>$(i).onchange=()=>{DSE=null;donemCiz()});document.querySelectorAll('.cbs').forEach(el=>el.onchange=()=>{document.querySelectorAll('.cbs').forEach(o=>{if([...o.options].some(x=>x.value===el.value))o.value=el.value});ikCiz();pfCiz();bbCiz();donemCiz()});btHazirla();gezginHazir();tumHazir();vwapHazir();$('minN').onchange=enler;ciz();
  $('kaynak').onchange=async()=>{KAYNAK=$('kaynak').value;await yukle();ciz()};
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{haritalar();vwapBolum();btBolum();gezgin()});
 }).catch(e=>{$('durum').textContent='Veri henüz yok ya da okunamadı. Bot ilk çalıştığında burası dolacak.';console.error(e)});
