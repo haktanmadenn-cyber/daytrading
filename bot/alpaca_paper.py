@@ -81,6 +81,13 @@ def main():
             if r[0] == u["aday"] and (r[1] >> fi) & 1:
                 kapanan.add(f"{gun}|{uk}|{r[2]}|{r[4]}")
     zorla = hm >= ayar["zorla_kapat"]
+    bakiye = ayar.get("sanal_baslangic_tl", 100000) / ayar.get("kur", 51.2) + sum(p.get("kar") or 0 for p in durum["kapali"])
+    durum["sanal_bakiye_usd"] = round(bakiye, 2)
+
+    def adet_hesapla(p0):
+        if not ayar.get("bilesik") or not p0:
+            return ayar.get("adet", 1)
+        return max(1, int(ayar["pay"] * bakiye // (p0 * 100)))     # 0-1 arasi -> 1, islem atlanmaz
     # 1) kapat: bot kapattiysa, artik acik degilse, ya da gun sonu
     for anah, p in list(durum["acik"].items()):
         dolum(p.get("al"))
@@ -95,8 +102,9 @@ def main():
         for anah, (uk, sym, occ, poz, p0) in istenen.items():
             if anah in durum["acik"] or anah in kapanan or any(x["anahtar"] == anah for x in durum["kapali"]):
                 continue
-            durum["acik"][anah] = {"uye": uk, "sembol": sym, "occ": occ, "yon": "Call" if poz > 0 else "Put", "adet": ayar["adet"],
-                                   "sinyal_prim": p0, "al": emir(occ, "buy", ayar["adet"], ayar["uyeler"][uk]["kisa"])}
+            n = adet_hesapla(p0)
+            durum["acik"][anah] = {"uye": uk, "sembol": sym, "occ": occ, "yon": "Call" if poz > 0 else "Put", "adet": n,
+                                   "sinyal_prim": p0, "bakiye_usd": round(bakiye, 2), "al": emir(occ, "buy", n, ayar["uyeler"][uk]["kisa"])}
     for p in durum["kapali"][-40:]:
         dolum(p.get("al")); dolum(p.get("sat"))
         if p.get("al", {}).get("fiyat") is not None and p.get("sat", {}).get("fiyat") is not None:

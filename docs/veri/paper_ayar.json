@@ -1,10 +1,9 @@
 {
  "aktif": true,
  "portfoy_sira": 2,
- "adet": 1,
  "son_giris": "15:30",
  "zorla_kapat": "15:40",
- "aciklama": "Alpaca PAPER hesabında 100k portföy #2. aktif=false yaparsan bot yeni emir göndermez (açık pozisyonları yine kapatır).",
+ "aciklama": "Alpaca PAPER hesabında 100k portföy #2. Bileşik: kontrat = bakiyenin pay'ı ÷ prim, aşağı yuvarla, 0–1 arası çıkarsa 1 (işlem hiç atlanmaz). Bakiye = sanal başlangıç + paper'da kapanan işlemlerin kârı. aktif=false → yeni emir yok.",
  "uyeler": {
   "B2": {
    "kisa": "COIN Y3",
@@ -38,5 +37,9 @@
    "strateji": "Y2 · RSI 25 · Aday 50 · Onay 55 · 30 dk",
    "filtre": "Yok"
   }
- }
+ },
+ "bilesik": true,
+ "sanal_baslangic_tl": 100000,
+ "kur": 51.2,
+ "pay": 0.03
 }
