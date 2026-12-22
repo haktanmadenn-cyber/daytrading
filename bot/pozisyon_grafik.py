@@ -48,8 +48,9 @@ def sembol(sym, gun, stler, bit_utc):
                 continue
             Ug, Lg, Uc, Lc = T.cizgi_seti(C, s["yontem"], tuple(s["cfg"]))[:4]
             p = s["cfg"][0]
-            R = T.rsi_durum(A.c if tf <= 180 else M.c, p)[3]
-            R = R if tf <= 180 else R[A.ebeveyn]
+            P, AG, AL = (x[A.ebeveyn] for x in T.rsi_durum(M.c, p)[:3])     # o adimdaki RSI (mum henuz bitmemisse o anki deger)
+            ag, al = (AG * (p - 1) + np.maximum(A.c - P, 0)) / p, (AL * (p - 1) + np.maximum(P - A.c, 0)) / p
+            R = 100 - 100 / (1 + ag / np.maximum(al, 1e-12))
             out["st"][str(no)] = {"tf": tf, "sv": list(seviyeler(s["yontem"], s["cfg"])), "c": [[f(Ug[i]), f(Uc[i]), f(Lc[i]), f(Lg[i]), f(R[i], 1)] for i in ix]}
     return out
 
