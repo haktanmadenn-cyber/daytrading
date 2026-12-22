@@ -4,6 +4,8 @@ Gecmis seanslarda her mum kapanisinda ayni durumu yeniden kurar ve dort yolu kar
   tam  : butun borsalar aninda bilinseydi (motorun kendisi, 1 dk gecikmeyle)
   islem: son fiyat = IEX'teki son islem        | kota: son fiyat = IEX alis-satis ortasi
   gec  : tam veri ama 17 dakika sonra (eski paper bot gibi)
+  ...1 : ustune duzeltme: kacan sinyale tam veri gelince (17 dk sonra) gec girilir, yanlis sinyal cikis cizgisine kadar tutulur
+  ...2 : ayni, ama yanlis sinyal tam veri gelince kapatilir
 Emir yok. Kullanim: python bot/deney/iex_sina.py --uye B2 --seans 90 --cikti KLASOR"""
 import os, sys, json, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -76,39 +78,48 @@ def main():
         # --- islemler
         lS, hS = dict(zip(dS, S["l"])), dict(zip(dS, S["h"])); lI, hI = dict(zip(dI, I["l"])), dict(zip(dI, I["h"])); cS = dict(zip(dS, S["c"])); gn = DD.gun_no[g]; ks = V4.OPSMETA.get((sym, gn), (None, []))[1]; t0g = pd.Timestamp(f"{g} 00:00", tz=NY).tz_convert("UTC").value
         fiyat = lambda s, m: T.ops_fiyat(s, t0g + m * 60_000_000_000)
-        for yol in ("tam", "islem", "kota", "gec"):
-            bos = 0
+        def cikis(yol, poz, m):
+            cik = 940
+            for j in range(m, 940):
+                c = ciz.get(570 + (j - 570) // 30 * 30)
+                if not c:
+                    continue
+                dS_ = (lS.get(j, 1e9) <= c[0]) if poz > 0 else (hS.get(j, -1) >= c[1]); dI_ = (lI.get(j, 1e9) <= c[0]) if poz > 0 else (hI.get(j, -1) >= c[1])
+                if yol == "tam" and dS_:
+                    return j + 1
+                if yol == "gec" and dS_:
+                    return min(j + 17, 940)
+                if yol not in ("tam", "gec"):               # canlida: IEX'te gorulurse hemen, yoksa tam veri gelince (16 dk)
+                    if dI_:
+                        return min(cik, j + 1, 940)
+                    if dS_:
+                        cik = min(cik, j + 16)
+                if cik <= j:
+                    break
+            return min(cik, 940)
+        for yol in ("tam", "islem", "kota", "gec", "islem1", "islem2", "kota1", "kota2"):
+            bos = 0; tb = yol.rstrip("12"); dz = yol[len(tb):]
             for m in range(600, 931, 30):
-                s = sin["tam" if yol == "gec" else yol][m]
+                s = sin["tam" if yol == "gec" else tb][m]; t = sin["tam"][m]; tur = "ayni"
+                if dz and (s is None or (t is not None and t[0] != s[0])) and t is not None:
+                    s, tur = t, "gec"                       # kacan sinyal: tam veri gelince gir
+                elif t is None or (s is not None and t[0] != s[0]):
+                    tur = "fazla"
                 if s is None or m < bos or not len(ks):
                     continue
-                poz, _, gf = s; gir = m + (17 if yol == "gec" else 0); cik = 940
-                for j in range(m, 940):
-                    c = ciz.get(570 + (j - 570) // 30 * 30)
-                    if not c:
-                        continue
-                    dS_ = (lS.get(j, 1e9) <= c[0]) if poz > 0 else (hS.get(j, -1) >= c[1]); dI_ = (lI.get(j, 1e9) <= c[0]) if poz > 0 else (hI.get(j, -1) >= c[1])
-                    if yol == "tam" and dS_:
-                        cik = j + 1; break
-                    if yol == "gec" and dS_:
-                        cik = j + 17; break
-                    if yol in ("islem", "kota"):
-                        if dI_:
-                            cik = min(cik, j + 1); break
-                        if dS_:
-                            cik = min(cik, j + 16)
-                    if cik <= j:
-                        break
-                cik = min(cik, 940); bos = cik
-                if yol == "gec" and cik <= gir:
+                poz, _, gf = s; ge = yol == "gec" or tur == "gec"; gir = m + (17 if ge else 0); cik = cikis("tam" if yol == "tam" else "gec" if yol == "gec" else "iex", poz, m)
+                if dz == "2" and tur == "fazla":
+                    cik = min(cik, m + 17)
+                if ge and cik <= gir:
                     continue                                # sinyal biz gorene kadar bitmis
-                k = float(ks[np.argmin(np.abs(np.array(ks) - (cS.get(gir - 1, gf) if yol == "gec" else gf)))]); se = ops.get(gn, {}).get(("C" if poz > 0 else "P", k)); p0, p1 = fiyat(se, gir), fiyat(se, cik)
-                out.append([str(g), yol, int(h.acik_mi), int(poz), m, gir, cik, k, None if not np.isfinite(p0) else round(p0, 3), None if not np.isfinite(p1) else round(p1, 3)])
+                bos = cik
+                k = float(ks[np.argmin(np.abs(np.array(ks) - (cS.get(gir - 1, gf) if ge else gf)))]); se = ops.get(gn, {}).get(("C" if poz > 0 else "P", k)); p0, p1 = fiyat(se, gir), fiyat(se, cik)
+                out.append([str(g), yol, int(h.acik_mi), int(poz), m, gir, cik, k, None if not np.isfinite(p0) else round(p0, 3), None if not np.isfinite(p1) else round(p1, 3), tur])
         print(g, h.rejim, {k: sum(x is not None for x in v.values()) for k, v in sin.items()}, flush=True)
     fi, fk = np.array(say.pop("fark_islem")), np.array(say.pop("fark_kota") or [[np.nan, np.nan]]); say["islem_hata_bp"] = [round(float(np.percentile(fi, p)), 1) for p in (50, 90, 99)]
     say["yakinda_kota_bp"] = [round(float(np.nanpercentile(fk[:, 0], p)), 1) for p in (50, 90, 99)]; say["yakinda_islem_bp"] = [round(float(np.nanpercentile(fk[:, 1], p)), 1) for p in (50, 90, 99)]
     print(json.dumps(say)); oz = {}
-    for yol in ("tam", "islem", "kota", "gec"):
+    for yol in ("tam", "islem", "kota", "gec", "islem1", "islem2", "kota1", "kota2"):
         q = [x for x in out if x[1] == yol and x[2] and x[8] and x[9] is not None and x[8] >= .05]; n = np.array([(max(x[9] - .02, 0) - (x[8] + .02)) * 100 - .1 for x in q]); y = np.array([v / x[8] for v, x in zip(n, q)])
         oz[yol] = {"n": len(q), "kontrat": round(float(n.sum()), 1), "yuzluk": round(float(y.sum()), 1), "kazanan": int((n > 0).sum())}
         print(yol, oz[yol], flush=True)
