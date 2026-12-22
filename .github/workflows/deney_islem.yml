@@ -4,6 +4,9 @@ on:
     inputs:
       liste:
         default: "mevcut"
+      semboller:
+        description: "bos: listedeki hepsi; ya da SNDK,AMD"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -14,14 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: l
-        run: python3 -c "import json;print('l='+json.dumps(sorted({x['sym'] for x in json.load(open('docs/deney/veri/liste_${{ inputs.liste }}.json'))})))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json;s='${{ inputs.semboller }}';print('l='+json.dumps(sorted({x['sym'] for x in json.load(open('docs/deney/veri/liste_${{ inputs.liste }}.json')) if not s or x['sym'] in s.split(',')})))" >> "$GITHUB_OUTPUT"
   g:
     needs: hazirla
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 2
       matrix:
         sembol: ${{ fromJSON(needs.hazirla.outputs.l) }}
     steps:
@@ -42,8 +45,11 @@ jobs:
       - env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
-          ISTEK_BEKLE: "0.5"
-        run: python bot/deney/islem.py --sembol ${{ matrix.sembol }} --liste docs/deney/veri/liste_${{ inputs.liste }}.json --cikti cik
+          ISTEK_BEKLE: "0.8"
+          KIBAR: "1"
+        run: |
+          python bot/deney/islem.py --sembol ${{ matrix.sembol }} --liste docs/deney/veri/liste_${{ inputs.liste }}.json --cikti cik
+          if [ "${{ matrix.sembol }}" = AMD ] && [ ! -f docs/deney/veri/ornek_bosluk.json ]; then python bot/deney/ornek.py && cp docs/deney/veri/ornek_bosluk.json cik/ || true; fi
       - uses: actions/upload-artifact@v4
         with:
           name: isl-${{ matrix.sembol }}
@@ -61,6 +67,7 @@ jobs:
           merge-multiple: true
       - run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          mv docs/deney/veri/isl_*/ornek_bosluk.json docs/deney/veri/ 2>/dev/null || true
           git add docs/deney/veri && git diff --cached --quiet && exit 0
           git commit -q -m "Deney: islem dokumu (${{ inputs.liste }})"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done

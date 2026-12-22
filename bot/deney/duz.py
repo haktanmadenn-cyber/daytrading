@@ -10,6 +10,16 @@ import tunel_v3 as T
 import tunel_v4 as V4
 import gunluk_cek
 
+if os.environ.get("KIBAR"):                       # canli dongu her ceyregin basinda calisir: o dakikalarda veri istegi atma
+    import time
+    _get = T.api_get
+
+    def _kibar(yol, params):
+        while datetime.now().minute % 15 < 4:
+            time.sleep(5)
+        return _get(yol, params)
+    T.api_get = _kibar
+
 KATSAYI = np.array([1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 25])
 _Dakika, _ops, _sim = T.Dakika, V4.opsiyon_gunleri, V4.simule4
 BOLUNME, GUNLUK = {}, {}
