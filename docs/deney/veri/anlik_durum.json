@@ -15,6 +15,12 @@
     "alis": 1.87,
     "satis": 1.99,
     "sanal": 1.99
+   },
+   "dogru": false,
+   "simdi": {
+    "zaman": "12:17",
+    "alis": 2.77,
+    "satis": 3.1
    }
   }
  },
@@ -26,6 +32,6 @@
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-22 12:12:43",
+ "guncel": "2026-12-22 12:17:06",
  "emir": false
 }
