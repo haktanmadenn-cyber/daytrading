@@ -7,12 +7,19 @@ Sadece paper-api.alpaca.markets adresine emir gonderir; gercek hesaba dokunamaz.
 Durum: docs/veri/paper_durum.json   Ayar: docs/veri/paper_ayar.json
 Kullanim: python bot/alpaca_paper.py [--kontrol]"""
 import os, sys, json, argparse
-from datetime import datetime, date
+from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as pd
 import canli
 
 T, V4, NY = canli.T, canli.V4, canli.NY
+
+
+def ny_simdi():
+    """New York saati. (NY bir metin; datetime.now(NY) hata veriyordu, pandas metni saat dilimi olarak kabul ediyor.)"""
+    return pd.Timestamp.now(tz=NY)
+
+
 PAPER = "https://paper-api.alpaca.markets"          # SADECE paper. Gercek hesap adresi bu dosyada yok.
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "veri")
 AYAR, DURUM = os.path.join(KOK, "paper_ayar.json"), os.path.join(KOK, "paper_durum.json")
@@ -38,7 +45,7 @@ def hesap_ozet():
 def emir(sembol, taraf, adet, not_):
     k, h = api("POST", "/v2/orders", json={"symbol": sembol, "qty": str(adet), "side": taraf, "type": "market", "time_in_force": "day"})
     canli.yaz(f"  PAPER {taraf} {adet} {sembol} ({not_}) -> {k} {h.get('status') or h}")
-    return {"id": h.get("id"), "durum": h.get("status"), "kod": k, "hata": None if k in (200, 201) else h, "zaman": datetime.now(NY).strftime("%H:%M")}
+    return {"id": h.get("id"), "durum": h.get("status"), "kod": k, "hata": None if k in (200, 201) else h, "zaman": ny_simdi().strftime("%H:%M")}
 
 
 def dolum(o):
@@ -61,7 +68,7 @@ def main():
         return
     ayar = json.load(open(AYAR, encoding="utf-8"))
     durum = json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {"acik": {}, "kapali": []}
-    simdi = datetime.now(NY); hm = simdi.strftime("%H:%M"); gun = simdi.date()
+    simdi = ny_simdi(); hm = simdi.strftime("%H:%M"); gun = simdi.date()
     dosya = os.path.join(KOK, f"gun_{gun}.json")
     if simdi.weekday() > 4 or not os.path.exists(dosya):
         canli.yaz("PAPER: bugun veri yok, emir yok"); return
@@ -110,10 +117,22 @@ def main():
         if p.get("al", {}).get("fiyat") is not None and p.get("sat", {}).get("fiyat") is not None:
             p["kar"] = round((p["sat"]["fiyat"] - p["al"]["fiyat"]) * 100 * p["adet"], 2)
     _, pozlar = api("GET", "/v2/positions")
+    durum.pop("hata", None)
     durum["hesap"] = hs; durum["guncel"] = simdi.strftime("%Y-%m-%d %H:%M")
     durum["pozisyonlar"] = [{a: x.get(a) for a in ("symbol", "qty", "avg_entry_price", "current_price", "unrealized_pl")} for x in pozlar] if isinstance(pozlar, list) else []
     json.dump(durum, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def hata_yaz(e):
+    """Hata sessiz kalmasin: durum dosyasina yaz, panel kirmizi uyari gostersin."""
+    d = json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {"acik": {}, "kapali": []}
+    d["hata"] = {"zaman": ny_simdi().strftime("%Y-%m-%d %H:%M"), "metin": f"{type(e).__name__}: {e}"[:300]}
+    json.dump(d, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        hata_yaz(e)
+        raise
