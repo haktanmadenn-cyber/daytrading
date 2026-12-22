@@ -7,13 +7,13 @@ let L, D = { ayar: { z: 0, acik: false, sec: [] }, acik: [], kapali: [] }, canli
 const para = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v)).toLocaleString('tr-TR')} $`, renk = v => `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : 'mut'}">${para(v)}</span>`;
 const prim = v => v == null ? '—' : v.toFixed(2).replace('.', ',') + ' $', trz = z => new Date(z).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const al = u => fetch(u + '?t=' + Math.floor(Date.now() / 3e4)).then(r => r.ok ? r.json() : null).catch(() => null);
-const gecerli = () => giden && giden.z > D.ayar.z ? giden : D.ayar, ayni = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const gecerli = () => D.ayar, ayni = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 const oge = k => L.hep.get(k), siraNo = k => +k.split('-')[1];
 
 function ciz() {
-  const g = gecerli(), bekle = giden && giden.z > D.ayar.z, n = sec.size, yas = D.guncel ? (Date.now() - Date.parse(D.guncel)) / 6e4 : 1e9;
+  const g = gecerli(), bekle = giden && giden.z > D.ayar.z && Date.now() - giden.z < 36e5, n = sec.size, yas = D.guncel ? (Date.now() - Date.parse(D.guncel)) / 6e4 : 1e9;
   $('ac').textContent = g.acik ? 'Durdur' : 'Başlat'; $('ac').disabled = !g.acik && !n;
-  $('dur').textContent = bekle ? `Ayar ${trz(giden.z)} gönderildi, botun alması bekleniyor. Alınca telefonuna onay bildirimi gelir.` : g.acik ? `Açık. ${g.sec.length} seçim izleniyor.` : n ? 'Kapalı.' : 'Kapalı. Önce aşağıdan en az bir strateji seç.';
+  $('dur').textContent = bekle ? 'GitHub sayfasında yeşil Create düğmesine bastıysan ayar birkaç dakikada bota ulaşır ve telefonuna onay gelir. Basmadıysan tekrar dene.' : g.acik ? `Açık. ${g.sec.length} seçim izleniyor.` : n ? 'Kapalı.' : 'Kapalı. Önce aşağıdan en az bir strateji seç.';
   $('son').textContent = !D.guncel ? 'Bot henüz bağlanmadı' : D.hata ? 'Bot hata bildirdi: ' + D.hata.metin : yas > 90 ? `Bot ${trz(D.guncel)}’ten beri ses vermiyor` : `Bot çalışıyor, son kayıt ${trz(D.guncel)}`;
   const deg = g.acik && !ayni([...sec], g.sec); $('alts').hidden = !deg; $('kay').disabled = !n; $('altY').textContent = n ? `${n} seçim. Bot henüz eski seçimi izliyor.` : 'En az bir strateji seç ya da botu durdur.';
   $('cip').innerHTML = n ? [...sec].filter(oge).map(k => `<button data-k="${k}" aria-label="${esc(oge(k).ad)} seçimini kaldır">${esc(oge(k).ad)} ✕</button>`).join('') : '<span class="mut">Henüz seçim yok.</span>';
@@ -28,10 +28,10 @@ function tablo() {
   const P = [...D.acik.map(p => ({ ...p, ac: 1 })), ...[...D.kapali].reverse()].slice(0, 60);
   $('tab').innerHTML = !P.length ? '<p class="bos">Henüz sinyal gelmedi.</p>' : `<div class="kay"><table><thead><tr><th class="l">Kontrat</th><th class="l">Seçim</th><th>Giriş–çıkış</th><th>Prim</th><th>Sonuç</th></tr></thead><tbody>${P.map(p => `<tr><td class="l"><b>${p.sym} ${p.yon > 0 ? 'Call' : 'Put'}${p.occ ? ' ' + String(+p.occ.slice(-8) / 1000).replace('.', ',') : ''}</b><br><span class="mut">${esc(p.gun.split('-').reverse().slice(0, 2).join('.'))} ${esc(p.kisa)}</span></td><td class="l">${esc(p.adlar.slice(0, 3).join(', '))}${p.adlar.length > 3 ? ' +' + (p.adlar.length - 3) : ''}</td><td>${p.saat0}–${p.ac ? 'açık' : p.saat1 || '?'}</td><td>${prim(p.p0)} → ${prim(p.p1)}</td><td>${p.p0 && p.p1 != null ? renk((p.p1 - p.p0) * 100) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
 }
-async function yolla(acik) {
-  const a = { z: Date.now(), acik, sec: [...sec] }; $('dur').textContent = 'Gönderiliyor…';
-  try { const r = await fetch(`https://ntfy.sh/${kanal}-ayar`, { method: 'POST', body: JSON.stringify(a) }); if (!r.ok) throw 0; giden = a; yaz('giden', a); ciz(); }
-  catch { ciz(); $('dur').textContent = 'Ayar gönderilemedi. İnternetini kontrol edip tekrar dene.'; }
+function yolla(acik) {
+  const a = { acik, sec: [...sec] }, ad = [...sec].filter(oge).map(k => oge(k).ad), u = new URL('https://github.com/haktanmadenn-cyber/daytrading/issues/new');
+  u.searchParams.set('title', `Sinyal ayarı: ${acik ? 'başlat' : 'durdur'}`); u.searchParams.set('body', `Create düğmesine bas, başka bir şey değiştirme.\n\n${acik ? ad.slice(0, 40).join(', ') + (ad.length > 40 ? ' …' : '') : 'Bot durdurulacak.'}\n\n${JSON.stringify(a)}`);
+  giden = { z: Date.now() }; yaz('giden', giden); window.open(u, '_blank', 'noopener'); ciz();
 }
 function kanalYaz() { $('kanal').textContent = kanal; $('elle').value = ''; }
 async function yenile() { const d = await al('veri/durum.json'); if (d) { const eski = ayni([...sec], gecerli().sec); D = d; if (eski) sec = new Set(gecerli().sec); } ciz(); tablo(); }
@@ -53,7 +53,6 @@ async function yenile() { const d = await al('veri/durum.json'); if (d) { const 
   $('cip').onclick = e => { const b = e.target.closest('button'); if (b) { sec.delete(b.dataset.k); degis(); liste(); } };
   $('ac').onclick = () => yolla(!gecerli().acik); $('kay').onclick = () => yolla(true);
   $('kop').onclick = async () => { try { await navigator.clipboard.writeText(kanal); $('kop').textContent = 'Kopyalandı'; } catch { getSelection().selectAllChildren($('kanal')); } };
-  $('dene').onclick = async () => { $('deneS').textContent = 'Gönderiliyor…'; try { const r = await fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: kanal, title: 'Deneme bildirimi', message: 'Telefonun bağlı. Sinyaller buraya gelecek.', tags: ['bell'], priority: 4 }) }); $('deneS').textContent = r.ok ? 'Gönderildi. Telefonuna gelmediyse uygulamadaki kanal adını kontrol et.' : 'Gönderilemedi, biraz sonra tekrar dene.'; } catch { $('deneS').textContent = 'Gönderilemedi. İnternetini kontrol edip tekrar dene.'; } };
   $('elleB').onclick = () => { const v = $('elle').value.trim(); if (/^[A-Za-z0-9_-]{12,58}$/.test(v)) { kanal = v; yaz('kanal', v); kanalYaz(); $('deneS').textContent = 'Kanal adı değişti.'; } else $('deneS').textContent = 'Kanal adı en az 12 harf ya da rakam olmalı, boşluk olmamalı.'; };
   setInterval(yenile, 6e4);
 })();

@@ -2,16 +2,20 @@ name: Sinyal botu (telefona bildirim)
 # Emir gondermez. NTFY_KONU girilene kadar beklemede kalir.
 on:
   workflow_dispatch:
+  issues:
+    types: [opened]
   schedule:
     - cron: "11,31,51 * * * *"
 permissions:
   contents: write
   actions: write
+  issues: write
 concurrency:
   group: sinyal-botu
   cancel-in-progress: false
 jobs:
   bot:
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Sinyal ayarı'))
     runs-on: ubuntu-latest
     timeout-minutes: 345
     env:
@@ -31,6 +35,7 @@ jobs:
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          GH_TOKEN: ${{ github.token }}
         run: python -u bot/sinyal.py --dakika 325
       - name: Sonraki isi baslat
         if: always() && env.NTFY_KONU != ''

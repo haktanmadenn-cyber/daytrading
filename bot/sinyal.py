@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """SINYAL BOTU: secilen tunel stratejilerinin giris ve cikislarini telefona bildirir (ntfy). EMIR GONDERMEZ, eski botlara ve panele dokunmaz.
-  - Secim docs/sinyal sayfasindan yapilir; sayfa ayari ntfy'daki gizli '<kanal>-ayar' konusuna yazar, bot her dakika okur. Kanal adi sadece GitHub Secret'ta (NTFY_KONU).
+  - Secim docs/sinyal sayfasindan yapilir; sayfa ayari depoda hazir doldurulmus bir GitHub kaydi (issue) olarak acar. Bot her dakika SADECE depo sahibinin actigi kayitlari okur ve kapatir.
+  - Telefon kanali (ntfy) adi sadece GitHub Secret'ta durur (NTFY_KONU).
   - Kurallar panelle ayni (aday + filtre + ayi gunu). Fiyat: 16 dakikadan eskisi butun borsalar, son 16 dakika ucretsiz anlik IEX.
   - Giris: mum kapaninca. Cikis: fiyat cikis cizgisine deginca (her dakika) ya da 15:40 NY. T mumu istisnasi canlida bilinemedigi icin yok.
   - Bot durdurulsa ya da secim degisse de acik sinyalin cikisi bildirilir.
-Kullanim: python bot/sinyal.py --dakika 325 | --sina 8 (gecmis seanslarda motorla karsilastir) | --ntfy (gecici kanalla gidis-donus denemesi)"""
+Kullanim: python bot/sinyal.py --dakika 325 | --sina 8 (gecmis seanslarda motorla karsilastir) | --duman 1027 (gecici kanal, bugunun o saati gibi)"""
 import os, sys, json, time, argparse, subprocess, traceback, secrets
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ProcessPoolExecutor
@@ -156,22 +157,31 @@ def gonder(baslik, metin, etiket, oncelik=4, konu=None):
     return False
 
 
-def ayar_oku(son, konu=None):
-    """'<kanal>-ayar' konusundaki en yeni ayar (yoksa None)"""
+def ayar_oku(son):
+    """depo sahibinin actigi en yeni ayar kaydi (yoksa None); okunanlar kapatilir"""
+    DEPO, tok = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", "")
+    if not (DEPO and tok):
+        return None
+    B_ = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}; U = f"https://api.github.com/repos/{DEPO}/issues"; sahip = DEPO.split("/")[0]
     try:
-        r = requests.get(f"https://ntfy.sh/{konu or KONU}-ayar/json", params={"poll": "1", "since": "12h"}, timeout=10)
-    except requests.RequestException as e:
+        r = requests.get(U, params={"state": "open", "creator": sahip, "per_page": 20}, headers=B_, timeout=10); r.raise_for_status(); K = r.json()
+    except (requests.RequestException, ValueError) as e:
         print("ayar okunamadi", type(e).__name__, flush=True); return None
-    if not r.ok:
-        print("ayar cevap", r.status_code, flush=True); return None
     iyi = None
-    for s in r.text.splitlines():
-        try:
-            x = json.loads(s); a = json.loads(x["message"]) if x.get("event") == "message" else None
-        except (ValueError, KeyError):
+    for x in K:
+        if (x.get("user") or {}).get("login") != sahip or x.get("pull_request") or not str(x.get("title", "")).startswith("Sinyal ayarı"):
             continue
-        if isinstance(a, dict) and isinstance(a.get("sec"), list) and float(a.get("z") or 0) > son and (iyi is None or a["z"] >= iyi["z"]):
-            iyi = {"z": float(a["z"]), "acik": bool(a.get("acik")), "sec": [str(q) for q in a["sec"]][:300]}
+        z = pd.Timestamp(x["created_at"]).timestamp() * 1000 + 999
+        try:
+            t = x.get("body") or ""; a = json.loads(t[t.index("{"):t.rindex("}") + 1]); assert isinstance(a["sec"], list)
+            if z > son and (iyi is None or z > iyi["z"]):
+                iyi = {"z": z, "acik": bool(a.get("acik")), "sec": [str(q)[:12] for q in a["sec"]][:300]}
+        except (ValueError, KeyError, AssertionError, TypeError):
+            print("anlasilmayan ayar kaydi", x["number"], flush=True)
+        try:
+            requests.patch(f"{U}/{x['number']}", json={"state": "closed"}, headers=B_, timeout=10)
+        except requests.RequestException:
+            pass
     return iyi
 
 
@@ -350,19 +360,11 @@ def sina(n):
     print("SONUC motor", T_[0], "bot ayni", T_[1], "| panel", T_[2], "bot ayni", T_[3], flush=True)
 
 
-def ntfy_dene():
-    """gecici rastgele kanalla: ayar yaz, oku, bildirim gonder, geri oku"""
-    k = "tunel-deneme-" + secrets.token_hex(8); z = time.time() * 1000
-    r = requests.post(f"https://ntfy.sh/{k}-ayar", data=json.dumps({"z": z, "acik": True, "sec": ["3-94", "4-2", "s-1"]}).encode(), timeout=10); print("ayar yaz", r.status_code, r.headers.get("access-control-allow-origin")); time.sleep(2)
-    a = ayar_oku(0, k); print("ayar oku", a, "tekrar", ayar_oku(z, k), ozet_ad(KOMBI, a["sec"])); print("bildirim", gonder("4’lü #2 · AL COIN Put 95", "COIN Y3\nPrim 1,99 $, vade 24 Ara", "red_circle", 4, k)); time.sleep(2)
-    print(requests.get(f"https://ntfy.sh/{k}/json", params={"poll": "1"}, timeout=10).text[-400:])
-
-
 def duman(hhmm):
     """butun dongu, gecici kanal, saat bugun hhmm (NY) gibi: gercek veriyle bastan sona deneme"""
-    global KONU, DURUM
+    global KONU, DURUM, ayar_oku
     KONU = "tunel-deneme-" + secrets.token_hex(8); DURUM = "/tmp/sinyal_durum.json"; os.environ.pop("GITHUB_ACTIONS", None); fark = pd.Timestamp.now(tz=NY) - pd.Timestamp(f"{pd.Timestamp.now(tz=NY).date()} {hhmm // 100:02d}:{hhmm % 100:02d}", tz=NY); B.ny = lambda: pd.Timestamp.now(tz=NY) - fark
-    requests.post(f"https://ntfy.sh/{KONU}-ayar", data=json.dumps({"z": time.time() * 1000, "acik": True, "sec": [x["kod"] for x in S]}).encode(), timeout=10); dongu(4)
+ayar_oku = lambda son: None if son else {"z": 1, "acik": True, "sec": [x["kod"] for x in S]}; dongu(4)
     d = json.load(open(DURUM)); print("durum", {k: v for k, v in d.items() if k not in ("ayar", "acik", "kapali")}, "acik", d["acik"], "kapali", d["kapali"])
     for x in requests.get(f"https://ntfy.sh/{KONU}/json", params={"poll": "1"}, timeout=10).text.splitlines():
         x = json.loads(x); print("GELEN", x.get("title"), "|", x.get("message", "")[:200].replace("\n", " / "))
@@ -371,11 +373,9 @@ def duman(hhmm):
 S, KOMBI = liste()
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--dakika", type=int, default=325); ap.add_argument("--sina", type=int); ap.add_argument("--duman", type=int); ap.add_argument("--ntfy", action="store_true"); ap.add_argument("--liste", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--dakika", type=int, default=325); ap.add_argument("--sina", type=int); ap.add_argument("--duman", type=int); ap.add_argument("--liste", action="store_true"); a = ap.parse_args()
     if a.liste:
         liste_yaz(S, KOMBI)
-    elif a.ntfy:
-        ntfy_dene()
     else:
         canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True)
         if a.duman is not None:
