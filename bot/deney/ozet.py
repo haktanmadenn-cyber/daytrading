@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""Ayri testler sayfasinin (docs/deney/index.html) ozet dosyasi. Sadece docs/deney/veri icine yazar; mevcut panel ve listelere dokunmaz.
+--sec: yeni kombinasyonlari bir kez secer ve dondurur (kombi_yeni.json). Normal calisma: butun sonuclari dunku seansa kadar gunceller."""
+import os, sys, json, glob, itertools, collections
+import numpy as np
+KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs"); V = os.path.join(KOK, "deney", "veri"); KUR = 51.2
+SECIM_SON, BOLUNME, YENI = "2026-12-10", "2026-11-20", "2026-12-11"
+KON = dict(MU=720, AMD=420, COIN=360, MSTR=335, AVGO=225, GOOGL=147, TQQQ=75, GLD=60)          # panelde kullanilan fiyatlar
+oku = lambda *p: json.load(open(os.path.join(KOK, *p), encoding="utf-8"))
+net = lambda a, b: (max(b - .02, 0) - (a + .02)) * 100 - .10
+
+
+def yukle(ad):
+    D = {}
+    for f in glob.glob(os.path.join(V, f"isl_{ad}", "*.json")):
+        d = json.load(open(f))
+        for s in d["strateji"]:
+            D[s["id"]] = {**s, "sym": d["sym"], "gl": d["gunler"], "rj": d["rejim"]}
+    return D
+
+
+M, Y = yukle("mevcut"), yukle("yeni"); HEP = {**M, **Y}
+gun = sorted({g for x in HEP.values() for g in x["gl"]}); gi = {g: i for i, g in enumerate(gun)}; gun = np.array(gun); N = len(gun)
+P = collections.defaultdict(list)
+for x in HEP.values():
+    for q in x["isl"]["baz"]:
+        if BOLUNME <= x["gl"][q[0]] <= "2026-12-21":
+            P[x["sym"]].append(q[5] * 100)
+for x in HEP.values():                                      # yeterli yeni islem yoksa 2026 ortancasi
+    if len(P[x["sym"]]) < 5:
+        P[x["sym"]] = [q[5] * 100 for q in x["isl"]["baz"] if x["gl"][q[0]] >= "2026"]
+FY = {**{k: int(round(float(np.median(v)))) for k, v in P.items()}, **KON}
+ay = np.array([g[:7] for g in gun]); AY = sorted(set(ay)); aix = np.array([AY.index(a) for a in ay]); CA = {}
+
+
+def islem(x, v="baz"):
+    for q in x["isl"]["baz" if v == "vwap" else v]:
+        if x["taraf"] == "bear" and x["rj"][q[0]] != 1:
+            continue
+        yield x["gl"][q[0]], q[1], q[2], q[5], (q[10] if v == "vwap" and q[10] is not None else q[6])
+
+
+def seri(k, v="baz", usd=False):
+    if (k, v, usd) not in CA:
+        x = HEP[k]; a = np.zeros(N); c = np.zeros(N)
+        for g, _, _, p0, p1 in islem(x, v):
+            a[gi[g]] += net(p0, p1) if usd else net(p0, p1) / p0; c[gi[g]] += 1
+        CA[(k, v, usd)] = (a if usd else a * FY[x["sym"]] / 100, c, a)
+    return CA[(k, v, usd)]
+
+
+def dus(v):
+    e = np.cumsum(v); return float((e - np.maximum.accumulate(np.maximum(e, 0))).min()) if len(e) else 0.0
+
+
+def olc(uy, bas="0", bit="9", usd=False):
+    m = (gun >= bas) & (gun <= bit); v = sum(seri(u, usd=usd)[0] for u in uy)[m]
+    a = np.bincount(aix[m], weights=v, minlength=len(AY))[np.unique(aix[m])]
+    return {"kar": round(float(v.sum())), "dusus": round(dus(v)), "zarar_ay": int((a < 0).sum()), "ay": int(len(a)), "islem": int(sum(seri(u)[1] for u in uy)[m].sum())}
+
+
+def gerek(uy, dd):
+    return round((sum(FY[HEP[u]["sym"]] for u in uy) + 1.5 * abs(dd)) * KUR / 1000)
+
+
+def sec():
+    S = oku("deney", "veri", "secim.json"); LY = oku("deney", "veri", "liste_yeni.json"); no = {(x["sym"], x["s"], x["f"], x["taraf"]): x["id"] for x in LY}; out = {}
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); from secim_testi import aile
+    for d, bit in (("A", SECIM_SON), ("B", "2025-12-31")):
+        U = []; gor = set()
+        for t in ("bull", "bear"):
+            for ol, L in S["liste"][f"{d}|{t}"].items():
+                if ol == "SNDK en iyileri":
+                    continue
+                for x in L:
+                    a = (x["sym"], aile(x["s"]), t)
+                    if a not in gor:
+                        gor.add(a); U.append(no[(x["sym"], x["s"], x["f"], t)])
+        m = gun <= bit; ax = np.unique(aix[m]); SR = np.stack([seri(u)[0] for u in U]); A = np.stack([np.bincount(aix[m], weights=s[m], minlength=len(AY))[ax] for s in SR]); T = np.array([HEP[u]["taraf"] == "bull" for u in U]); tp = SR[:, m].sum(1)
+        neg = A < 0; ad = []
+        for n in (3, 4, 5):
+            C = np.array(list(itertools.combinations(range(len(U)), n))); b = T[C].sum(1); C = C[(b > 0) & (b < n)]
+            C = C[~neg[C].all(1).any(1)]; k = tp[C].sum(1); ad += [(float(k[j]), tuple(int(q) for q in C[j])) for j in np.argsort(-k)[:4000]]
+            print(d, n, len(C), "kombinasyon kurala uyuyor", flush=True)
+        ad.sort(reverse=True); K = []
+        for k, c in ad[:4000]:
+            uy = [U[i] for i in c]; o = olc(uy, bit=bit); K.append({"uy": uy, "gerek": gerek(uy, o["dusus"]), **o})
+        ilk, sy = [], collections.Counter()
+        def ekle(L, n, etiket):                              # ayni hisse setinin kucuk varyasyonlari listeyi doldurmasin
+            s, g = 0, set()
+            for k in L:
+                z = tuple(sorted((HEP[u]["sym"], HEP[u]["taraf"]) for u in k["uy"]))
+                if z in g:
+                    continue
+                g.add(z); s += 1; ilk.append({"uy": k["uy"], "grup": etiket, "sira": s})
+                if s == n:
+                    break
+        ekle(K, 10, "kâr"); ekle(sorted(K, key=lambda k: -k["kar"] / max(-k["dusus"], 1)), 5, "kâr / düşüş")
+        ekle([k for k in sorted((k for k in K), key=lambda k: -k["kar"]) if k["gerek"] <= 100], 5, "100 bin TL")
+        out[d] = {"uye": U, "kombi": ilk, "tum_ilk1000_2026": round(float(np.mean([olc(k["uy"], "2026-01-01", SECIM_SON)["kar"] for k in K[:1000]]))) if d == "B" else None}
+    json.dump({"secim": "2026-12-22", "fiyat": FY, **out}, open(os.path.join(V, "kombi_yeni.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+
+
+def main():
+    S = oku("deney", "veri", "secim.json"); KY = oku("deney", "veri", "kombi_yeni.json"); LY = {x["id"]: x for x in oku("deney", "veri", "liste_yeni.json")}; BB = oku("veri", "bullbear.json")
+    FY.update(KY["fiyat"]); CA.clear(); ad = {(x["sym"], x["s"], x["f"], x["taraf"]): x for k in S["liste"].values() for L in k.values() for x in L}
+    out = {"son": str(gun[-1]), "seans": int((gun >= YENI).sum()), "fiyat": FY, "ozet5": S["ozet"], "sndk_sinav": S["sndk_sinav"], "siralama": S["siralama"], "uye": {}, "liste": {}}
+    def uye(i):
+        x = LY[i]; a = ad[(x["sym"], x["s"], x["f"], x["taraf"])]
+        out["uye"][i] = {"sym": x["sym"], "ad": a["ad"], "f": a["filtre"], "t": x["taraf"], "top": a["top"], "kaz": a["kaz"], "gun": a["gun"], "yeni": round(float(seri(i)[2][gun >= YENI].sum())), "yeni_n": int(seri(i)[1][gun >= YENI].sum()), "bol": round(float(seri(i)[2][gun >= BOLUNME].sum())), "t26": round(float(seri(i)[2][(gun >= "2026") & (gun <= SECIM_SON)].sum()))}
+    for i in LY:
+        uye(i)
+    no = {(x["sym"], x["s"], x["f"], x["taraf"]): x["id"] for x in LY.values()}
+    for k, L in S["liste"].items():
+        out["liste"][k] = {o: [no[(x["sym"], x["s"], x["f"], x["taraf"])] for x in l] for o, l in L.items()}
+    # mevcut kombinasyonlar: duzeltilmis veriyle ve bolunmeden beri
+    nb = {(x["sembol"], x["strateji"], x["filtre"], x["taraf"]): x["no"] for x in reversed(BB)}; E = []
+    for dos in ("portfoy.json", "ikili.json"):
+        d = oku("veri", dos)
+        for p in d["portfoyler"]:
+            uy = []
+            for u in p["uyeler"]:
+                z = d["uyeler"][u]; uy.append(f"E{nb[(z['sembol'], z['strateji'], z['filtre'], z['taraf'])]}")
+            o = olc(uy, bit=SECIM_SON); E.append({"ad": f"{len(uy)}'{ {2: 'li', 3: 'lü', 4: 'lü', 5: 'li'}[len(uy)]} #{p['sira']}", "uy": [d["uyeler"][u]["kisa"] for u in p["uyeler"]], "eski": p["bt"]["kar"], "gerek": gerek(uy, o["dusus"]), **o, "bol": olc(uy, BOLUNME, usd=True)["kar"], "yeni": olc(uy, YENI, usd=True)["kar"]})
+    out["mevcut"] = E
+    for d in ("A", "B"):
+        out[f"kombi{d}"] = [{"uy": k["uy"], "grup": k["grup"], "sira": k["sira"], **(o := olc(k["uy"], bit=SECIM_SON if d == "A" else "2025-12-31")), "gerek": gerek(k["uy"], o["dusus"]), "t26": olc(k["uy"], "2026-01-01", SECIM_SON)["kar"], "dd26": olc(k["uy"], "2026-01-01", SECIM_SON)["dusus"], "bol": olc(k["uy"], BOLUNME, usd=True)["kar"], "yeni": olc(k["uy"], YENI, usd=True)["kar"]} for k in KY[d]["kombi"]]
+    out["B_ilk1000"] = KY["B"]["tum_ilk1000_2026"]
+    # ayri kurallar (izledigimiz 64 strateji, 100 $ olcusu)
+    KR = {}; DN = {"y24": ("2024", "2024-12-31"), "y25": ("2025", "2025-12-31"), "y26": ("2026", "9"), "canli": ("2026-12-09", "9"), "yeni": ("2026-12-22", "9")}
+    for v in ("baz", "temas", "b25", "b50", "b100", "vwap"):
+        KR[v] = {}
+        for t in ("bull", "bear"):
+            I = [k for k, x in M.items() if x["taraf"] == t]; s = {k: seri(k, v)[2] for k in I}; b = {k: seri(k)[2] for k in I}
+            KR[v][t] = {"n": len(I), "top": round(sum(x.sum() for x in s.values())), "islem": int(sum(seri(k, v)[1].sum() for k in I)), "dusus": round(float(np.mean([dus(x) for x in s.values()]))), "iyi": int(sum(s[k].sum() > b[k].sum() + .5 for k in I)), "kotu": int(sum(s[k].sum() < b[k].sum() - .5 for k in I)),
+                        "iyi_dd": int(sum(dus(s[k]) > dus(b[k]) + .5 for k in I)), **{a: round(sum(float(x[(gun >= z[0]) & (gun <= z[1])].sum()) for x in s.values())) for a, z in DN.items()}}
+    out["kural"] = KR; BI = {}
+    for v in ("b25", "b50", "b100"):                         # sadece bosluk sabahi acilan islemler, hisse-gun basina tek sayi
+        G = collections.defaultdict(list)
+        for x in M.values():
+            tf = {}
+            for g, yon, d0, p0, p1 in islem(x, v):
+                G[(g, x["sym"], yon, d0, x["taraf"])].append((g, x["sym"], yon, d0, p0, net(p0, p1) / p0))
+        B0 = {(g, x["sym"], yon, d0) for x in M.values() for g, yon, d0, _, _ in islem(x)}
+        T = collections.defaultdict(list)
+        for (g, s, yon, d0, _), L in G.items():
+            if (g, s, yon, d0) not in B0 and d0 <= 660:
+                T[(g, s)] += [q[5] for q in L]
+        a = {k: float(np.mean(z)) for k, z in T.items()}; w = np.array(list(a.values())); yl = {y: [z for k, z in a.items() if k[0][:4] == y] for y in ("2024", "2025", "2026")}; srt = np.sort(w)[::-1]
+        BI[v] = {"gun": len(w), "ort": round(float(w.mean()), 1), "hata": round(float(w.std() / len(w) ** .5), 1), "kaz": round(100 * float((w > 0).mean())), "yil": {y: [round(float(np.mean(z)), 1), len(z)] for y, z in yl.items()}, "en_iyi5_pay": round(100 * float(srt[:5].sum() / w.sum())) if w.sum() > 0 else None}
+    out["bosluk"] = BI
+    json.dump(out, open(os.path.join(V, "ozet.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print("ozet yazildi", out["son"], out["seans"], "yeni seans")
+
+
+if __name__ == "__main__":
+    (sec if "--sec" in sys.argv else main)()

@@ -1,0 +1,73 @@
+name: Deney - ayri testleri her seans sonrasi guncelle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 21 * * 1-5"
+    - cron: "43 23 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: deney-gunluk
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        sembol: [AMD, AMZN, AVGO, COIN, GLD, GOOGL, META, MSFT, MSTR, MU, NVDA, SNDK, TQQQ, TSLA, TSM]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: bot/veri_onbellek
+          key: deney-${{ matrix.sembol }}-${{ github.run_id }}
+          restore-keys: |
+            deney-${{ matrix.sembol }}-
+            uzun-${{ matrix.sembol }}-
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          ISTEK_BEKLE: "0.8"
+        run: |
+          for l in mevcut yeni; do
+            if python3 -c "import json,sys;sys.exit(0 if any(x['sym']=='${{ matrix.sembol }}' for x in json.load(open('docs/deney/veri/liste_$l.json'))) else 1)"; then
+              python bot/deney/islem.py --sembol ${{ matrix.sembol }} --liste docs/deney/veri/liste_$l.json --cikti cik/isl_$l
+            fi
+          done
+          if [ "${{ matrix.sembol }}" = AMD ] && [ ! -f docs/deney/veri/ornek_bosluk.json ]; then python bot/deney/ornek.py && cp docs/deney/veri/ornek_bosluk.json cik/; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gun-${{ matrix.sembol }}
+          path: cik/
+          retention-days: 5
+  topla:
+    needs: g
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gun-*
+          path: docs/deney/veri
+          merge-multiple: true
+      - run: |
+          python bot/deney/ozet.py
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/deney/veri && git diff --cached --quiet && exit 0
+          git commit -q -m "Ayri testler: gunluk guncelleme"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
