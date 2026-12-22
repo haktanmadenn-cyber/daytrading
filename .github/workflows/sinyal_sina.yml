@@ -4,6 +4,9 @@ on:
     inputs:
       seans:
         default: "8"
+      geri:
+        description: "doluysa: saat bu kadar dakika geride, butun donguyu dene"
+        default: ""
 jobs:
   k:
     runs-on: ubuntu-latest
@@ -20,4 +23,4 @@ jobs:
       - env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
-        run: python -u bot/sinyal.py --sina ${{ inputs.seans }}
+        run: python -u bot/sinyal.py ${{ inputs.geri != '' && format('--duman {0}', inputs.geri) || format('--sina {0}', inputs.seans) }}

@@ -31,7 +31,7 @@ def liste():
     for s in S_:
         a = C[s["sym"]][s["aday"]]
         if s["no"]:
-            s["kod"] = f"s-{s['no'][0]}"; s["isim"] = f"Strateji #{s['no'][0]}"
+            s["kod"] = f"s-{s['no'][0]}"; s["isim"] = "Strateji #" + "/".join(map(str, s["no"]))
         else:
             yil += 1; s["kod"] = f"y-{yil}"; s["isim"] = f"Yıldız #{yil}"
         s.update(tf=a["tf"], yontem=a["yontem"], cfg=tuple(a["cfg"]), bear=a.get("rejim") == "ayi")
@@ -358,17 +358,29 @@ def ntfy_dene():
     print(requests.get(f"https://ntfy.sh/{k}/json", params={"poll": "1"}, timeout=10).text[-400:])
 
 
+def duman(geri):
+    """butun dongu, gecici kanal, saat 'geri' dakika geride: gercek veriyle bastan sona deneme"""
+    global KONU, DURUM
+    KONU = "tunel-deneme-" + secrets.token_hex(8); DURUM = "/tmp/sinyal_durum.json"; os.environ.pop("GITHUB_ACTIONS", None); B.ny = lambda: pd.Timestamp.now(tz=NY) - pd.Timedelta(minutes=geri)
+    requests.post(f"https://ntfy.sh/{KONU}-ayar", data=json.dumps({"z": time.time() * 1000, "acik": True, "sec": [x["kod"] for x in S]}).encode(), timeout=10); dongu(4)
+    d = json.load(open(DURUM)); print("durum", {k: v for k, v in d.items() if k not in ("ayar", "acik", "kapali")}, "acik", d["acik"], "kapali", d["kapali"])
+    for x in requests.get(f"https://ntfy.sh/{KONU}/json", params={"poll": "1"}, timeout=10).text.splitlines():
+        x = json.loads(x); print("GELEN", x.get("title"), "|", x.get("message", "")[:200].replace("\n", " / "))
+
+
 S, KOMBI = liste()
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--dakika", type=int, default=325); ap.add_argument("--sina", type=int); ap.add_argument("--ntfy", action="store_true"); ap.add_argument("--liste", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--dakika", type=int, default=325); ap.add_argument("--sina", type=int); ap.add_argument("--duman", type=int); ap.add_argument("--ntfy", action="store_true"); ap.add_argument("--liste", action="store_true"); a = ap.parse_args()
     if a.liste:
         liste_yaz(S, KOMBI)
     elif a.ntfy:
         ntfy_dene()
     else:
         canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True)
-        if a.sina:
+        if a.duman is not None:
+            duman(a.duman)
+        elif a.sina:
             sina(a.sina)
         elif not KONU:
             print("NTFY_KONU girilmemis, bot beklemede")

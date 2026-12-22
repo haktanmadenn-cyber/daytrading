@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Tünel: sinyal botu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0e0f0f);--ink:light-dark(#141615,#eceeed);--mut:light-dark(#5a605d,#9aa09d);--line:light-dark(#e3e6e4,#272b29);--axis:light-dark(#bfc5c1,#474d4a);
+ --soft:light-dark(#f4f6f5,#171a19);--mint:light-dark(#b8f5d0,#163a27);--mintk:light-dark(#0c3a22,#b8f5d0);
+ --up:light-dark(#0a7a3c,#5fe39a);--dn:light-dark(#c0262d,#ff7b7b);--upf:light-dark(#0aac23,#0aac23);--dnf:light-dark(#dc3c3d,#eb6263);--acc:light-dark(#257de0,#338ced);--uc:light-dark(#0b7a78,#4fc3bf);--dc:light-dark(#c2571a,#f2994a);--tun:light-dark(#e9eef2,#1c2226)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.ust{background:var(--mint);color:var(--mintk);padding-block:18px clamp(24px,4vw,40px)}
+.ust .bar{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.ust h1{font-size:clamp(28px,5vw,52px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin-top:clamp(20px,4vw,40px);text-wrap:balance;max-width:22ch}
+.ust .alt{font-size:clamp(16px,1.6vw,19px);margin-top:12px;max-width:70ch}
+.uyar{background:light-dark(#fff2d6,#3a2c0c);color:light-dark(#5b3c00,#ffdf9e);padding:12px 0;font-size:15px}
+.kont{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.kont .w{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--axis);border-radius:10px;overflow:hidden}
+.seg button{font:500 15px "IBM Plex Sans",sans-serif;border:0;background:none;color:inherit;padding:0 14px;min-height:42px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--axis)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{font:500 15px "IBM Plex Sans",sans-serif;min-height:42px;max-width:100%;padding:0 8px;border:1.5px solid var(--axis);border-radius:10px;background:var(--bg);color:var(--ink)}
+section{padding-block:clamp(24px,4vw,44px) 0}
+h2{font-size:clamp(20px,2.6vw,27px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.acikla{color:var(--mut);font-size:15px;max-width:76ch;margin-top:6px}
+.gunsec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.dgm{font:500 15px "IBM Plex Sans",sans-serif;min-height:42px;padding:0 14px;border:1.5px solid var(--axis);border-radius:10px;background:none;color:inherit;cursor:pointer}
+.dgm:disabled{opacity:.35;cursor:default}
+.ozet{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:12px;font-size:16px}
+.ozet b{font-weight:600;font-size:20px;margin-right:6px}
+.kay{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font:15px/1.35 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mut);font-size:14px}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.l{text-align:left}
+tr.gun td{font-weight:600;border-bottom:1.5px solid var(--axis);padding-top:18px}
+tr.sat{cursor:pointer}tr.sat:hover{background:var(--soft)}
+tr.det td{background:var(--soft);white-space:normal;text-align:left;padding:12px;font-size:15px}
+.det ul{margin:6px 0 0;padding-left:18px}
+.ay{white-space:normal;min-width:150px}.ay span{display:block;color:var(--mut);font-size:14px}.mb{display:none}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+td b{font-weight:600}
+.bos{padding:18px 0;color:var(--mut);max-width:70ch}
+svg text{font:14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+svg .m{fill:var(--mut)}svg .hl{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg [data-k]{cursor:pointer}
+.hg{margin-top:20px}.hg h3{font-size:18px;font-weight:600}.hg .alt2{color:var(--mut);font-size:15px;margin-top:2px}
+.hg .acl{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mut);margin-top:8px}.hg .acl i{display:inline-block;width:22px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:6px}
+.hg .cok{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hg .cok button{min-height:36px;font-size:14px}.hg .cok button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+tr.det .hg{margin-top:12px}tr.det .ic{position:sticky;left:12px;max-width:calc(min(100vw,1200px) - 2*clamp(16px,4vw,40px) - 24px)}
+#ip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.4;max-width:300px;opacity:0;transition:opacity .1s}
+.cip{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px}
+footer{padding-block:40px 60px;color:var(--mut);font-size:15px}footer p{max-width:76ch;margin-top:8px}
+@media (max-width:760px){.gz{display:none}.mb{display:block;color:var(--mut);font-size:14px}th,td{padding:9px 6px}.seg{width:100%}.seg button{flex:1;padding:0 6px;font-size:14px}.kont{position:static}.kont select{flex:1 1 44%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.menu{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.menu a{white-space:nowrap;text-decoration:none;font-weight:500;font-size:15px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--axis)}.menu a:hover{background:var(--soft)}
+section{scroll-margin-top:70px}h3{font-size:19px;font-weight:600;line-height:1.25;margin-top:clamp(26px,3vw,36px)}
+.sonuc{font-size:clamp(17px,1.9vw,20px);line-height:1.45;max-width:66ch;margin-top:10px}
+td.l.g{white-space:normal;min-width:180px}td .kc{display:block;color:var(--mut);font-size:14px;white-space:normal}
+.adim{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 28px;margin-top:16px;padding:0;list-style:none;counter-reset:a}.adim li{border-top:2px solid var(--ink);padding-top:10px;counter-increment:a}.adim li>b:first-child{display:block;margin-bottom:2px}.adim li>b:first-child::before{content:counter(a) ". "}
+.not{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:16px;max-width:76ch}
+.iki{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 40px;align-items:start}.lej{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:12px}.lej i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+tr.sec td{background:var(--soft)}tbody tr:last-child td{border-bottom:1.5px solid var(--axis)}
+.esit{table-layout:fixed}.esit th:first-child{width:40%}.svgk svg{display:block;margin-top:12px}
+@media (max-width:760px){.esit th:first-child{width:46%}.iki{grid-template-columns:1fr}td.l.g{min-width:112px}th{white-space:normal;vertical-align:bottom;line-height:1.2}
+ .dizi thead{display:none}.dizi tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.dizi td{display:block;padding:0;border:0!important}.dizi td:last-child{color:var(--mut)}
+ .pm{display:block}.uc td.l{white-space:normal;min-width:0}.uc td,.uc th{vertical-align:top}
+ .seg.cok{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:var(--axis)}.seg.cok button{background:var(--bg);border:0!important;padding:6px}.seg.cok button[aria-pressed=true]{background:var(--ink)}}
+
+.ana{font:600 17px "IBM Plex Sans",sans-serif;min-height:50px;padding:0 24px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer}.ana:disabled{opacity:.4;cursor:default}
+.dur{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:18px}.dur p{flex:1 1 280px;max-width:60ch}
+.arac{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+input[type=search],input[type=text]{font:500 16px "IBM Plex Sans",sans-serif;min-height:42px;padding:0 12px;border:1.5px solid var(--axis);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:420px}
+.lis{margin:12px 0 0;padding:0;list-style:none;max-height:min(62vh,620px);overflow:auto;border-block:1.5px solid var(--axis)}
+.lis label{display:grid;grid-template-columns:24px 118px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer}.lis label:hover{background:var(--soft)}.lis input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.lis b{font-weight:600}.lis label>span{color:var(--mut);font-size:15px}.lis em{order:1}.lis em{font-style:normal;font-variant-numeric:tabular-nums;font-size:15px;text-align:right}
+.cips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.cips button{font:500 15px "IBM Plex Sans",sans-serif;min-height:38px;padding:0 12px;border:0;border-radius:10px;background:var(--mint);color:var(--mintk);cursor:pointer}
+.alts{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--axis);padding-block:12px;margin-top:20px;z-index:3}.alts .w{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.alts span{flex:1 1 180px}
+code{font:500 15px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.kur{margin-top:14px;padding:0;list-style:none;counter-reset:k}.kur li{counter-increment:k;padding:16px 0 16px 40px;position:relative;border-bottom:1px solid var(--line)}.kur li::before{content:counter(k);position:absolute;left:0;top:15px;font-weight:700;font-size:20px}.kur b{display:block}.kur .arac{margin-top:10px}
+.kanal{background:var(--soft);padding:9px 12px;border-radius:8px}
+.tel{background:var(--soft);border-radius:14px;padding:14px 18px;margin-top:14px;max-width:440px}.tel b{display:block}.tel div{white-space:pre-line;font-size:15px}
+details summary{cursor:pointer;font-weight:600;font-size:clamp(20px,2.6vw,27px)}
+@media(max-width:620px){.lis label{grid-template-columns:24px minmax(0,1fr) auto}.lis em{order:0}.lis label>span{grid-column:2/4}.ana{flex:1 1 100%}}
+</style></head><body>
+<header class="ust"><div class="w"><div class="bar"><a href="../">← Tünel paneli</a><span id="son"></span></div>
+<h1>Sinyal botu</h1><p class="alt">Seçtiğin stratejiler giriş ya da çıkış yapınca telefonuna bildirim gelir. Emir göndermez, işlemi sen açarsın.</p>
+<div class="dur"><button class="ana" id="ac">Başlat</button><p id="dur" aria-live="polite">Yükleniyor…</p></div></div></header>
+<main>
+<section><div class="w"><details id="kurD"><summary>Telefonu bağla</summary><p class="acikla">Bir kez yapılır.</p>
+<ol class="kur">
+<li><b>ntfy uygulamasını indir</b>Ücretsiz, üyelik istemiyor. <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> veya <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a></li>
+<li><b>Uygulamada + işaretine bas, bu kanal adını yaz</b>Bu ad şifre gibidir, bilen herkes bildirimlerini görebilir. Kimseyle paylaşma.
+<div class="arac"><code class="kanal" id="kanal"></code><button class="dgm" id="kop">Kopyala</button><button class="dgm" id="dene">Deneme bildirimi gönder</button></div><p class="acikla" id="deneS" aria-live="polite"></p></li>
+<li><b>Aynı adı GitHub’a gir</b><a href="https://github.com/haktanmadenn-cyber/daytrading/settings/secrets/actions/new" target="_blank" rel="noopener">Bu sayfayı aç</a>. Name kutusuna <code>NTFY_KONU</code>, Secret kutusuna kanal adını yaz, Add secret’a bas.</li>
+</ol>
+<p class="acikla">Bu sayfayı başka bir cihazda da kullanacaksan, oradaki kanal adını buradakiyle aynı yap:</p><div class="arac"><input type="text" id="elle" autocomplete="off" spellcheck="false" aria-label="Kanal adı" placeholder="tunel-…"><button class="dgm" id="elleB">Bu adı kullan</button></div></details></div></section>
+<section><div class="w"><h2>Stratejiler</h2><p class="acikla">Adlar ve numaralar paneldekiyle aynı. Sağdaki rakam, 9 Aralık’tan beri canlı testteki sonuç (1’er kontrat).</p>
+<div class="cips" id="cip"></div>
+<div class="arac"><div class="seg" id="tur" role="group" aria-label="Tür"></div><input type="search" id="ara" placeholder="Ara: 94, COIN, GLD…" aria-label="Strateji ara"><select id="sira" aria-label="Sıralama"><option value="no">Numaraya göre</option><option value="canli">Canlı sonuca göre</option></select></div>
+<ul class="lis" id="lis"></ul></div></section>
+<section><div class="w"><h2>Bildirim böyle görünür</h2><div class="tel"><b>🔴 4'lü #2 · AL COIN Put 95</b><div>COIN Y3
+Prim 1,99 $, vade 24 Ara
+Hisse 95,06 $, saat 18:30</div></div>
+<p class="acikla">Çıkışta başlık SAT olur ve sonuç yazar. Aynı kontratı birden çok seçimin açarsa tek bildirim gelir. Son giriş 23:30, açık kalanlar 23:40’ta kapatılır. Ücretsiz anlık fiyat kullandığı için yaklaşık her 10 sinyalden 1’i tam veride oluşmayabilir.</p></div></section>
+<section><div class="w"><h2>Gelen sinyaller</h2><div id="tab"></div></div></section>
+</main>
+<div class="alts" id="alts" hidden><div class="w"><span id="altY"></span><button class="ana" id="kay">Değişikliği gönder</button></div></div>
+<footer><div class="w"><p>Bilgi amaçlıdır, yatırım tavsiyesi değildir.</p></div></footer>
+<script src="sayfa.js"></script></body></html>
