@@ -1,0 +1,53 @@
+name: Gecmis sayfasi - yildiz stratejilerinin 2,8 yillik islemleri
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        sembol: [GOOGL, COIN, TSM]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -r bot/requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: bot/veri_onbellek
+          key: deney-${{ matrix.sembol }}-yok
+          restore-keys: |
+            deney-${{ matrix.sembol }}-
+            uzun-${{ matrix.sembol }}-
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          ISTEK_BEKLE: "0.8"
+        run: python -u bot/gercekci.py --sembol ${{ matrix.sembol }} --bb docs/veri/yildizlar.json --cikti gercek
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yildiz-${{ matrix.sembol }}
+          path: gercek/
+  topla:
+    needs: g
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: yildiz-*
+          path: docs/uzun/gercek_yildiz
+          merge-multiple: true
+      - run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/uzun/gercek_yildiz && git diff --cached --quiet && exit 0
+          git commit -q -m "Gecmis: yildiz stratejilerinin islem dokumu"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
