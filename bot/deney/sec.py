@@ -75,6 +75,19 @@ def main(eski, yeni, cikti):
             if len(al) == 5:
                 break
         out["liste"][f"{d}|{rj}"]["SNDK en iyileri"] = al
+    # SNDK'nin kendi sinavi: ilk donemle sec, sonrasinda ne oldu; ayrica bolunmeden (20 Kas 2026) beri
+    z = np.load(Y["SNDK"]); gl = np.array([str(x) for x in z["gunler"]]); R = z["R"].astype(np.float32) * 100; NF = R.shape[1]; R = R.reshape(-1, len(gl)); sn = []
+    for kes in ("2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30", "2026-11-19"):
+        a, b = gl <= kes, gl > kes; n = (R[:, a] != 0).sum(1); ok = np.flatnonzero(n >= max(20, 60 * a.sum() / 718)); t, u = R[ok][:, a].sum(1), R[ok][:, b].sum(1); o = np.argsort(-t)
+        gor, ilk = set(), []
+        for j in o:
+            f = aile(int(ok[j] // NF))
+            if f not in gor:
+                gor.add(f); ilk.append(j)
+            if len(ilk) == 20:
+                break
+        sn.append({"kesim": kes, "gun_once": int(a.sum()), "gun_sonra": int(b.sum()), "aday": int(len(ok)), "ilk20_once": round(float(t[ilk].mean())), "ilk20_sonra": round(float(u[ilk].mean())), "ilk20_karli": int((u[ilk] > 0).sum()), "hepsi_sonra": round(float(u.mean())), "hepsi_karli": round(100 * float((u > 0).mean()), 1)})
+    out["sndk_sinav"] = sn; print(json.dumps(sn))
     json.dump(out, open(cikti, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(json.dumps(out["ozet"], ensure_ascii=False)); print(json.dumps(out["siralama"], ensure_ascii=False))
 
