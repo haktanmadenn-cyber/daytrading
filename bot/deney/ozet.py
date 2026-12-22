@@ -33,6 +33,9 @@ FY = {**{k: int(round(float(np.median(v)))) for k, v in P.items()}, **KON}
 ay = np.array([g[:7] for g in gun]); AY = sorted(set(ay)); aix = np.array([AY.index(a) for a in ay]); CA = {}
 
 
+HAF = [i for i in range(N) if i == N - 1 or np.datetime64(gun[i + 1]) - np.datetime64(gun[i]) > np.timedelta64(2, "D")]      # her haftanin son seansi
+
+
 def islem(x, v="baz"):
     for q in x["isl"]["baz" if v == "vwap" else v]:
         if x["taraf"] == "bear" and x["rj"][q[0]] != 1:
@@ -76,10 +79,11 @@ def sec():
                     a = (x["sym"], aile(x["s"]), t)
                     if a not in gor:
                         gor.add(a); U.append(no[(x["sym"], x["s"], x["f"], t)])
-        m = gun <= bit; ax = np.unique(aix[m]); SR = np.stack([seri(u)[0] for u in U]); A = np.stack([np.bincount(aix[m], weights=s[m], minlength=len(AY))[ax] for s in SR]); T = np.array([HEP[u]["taraf"] == "bull" for u in U]); tp = SR[:, m].sum(1)
+        m = gun <= bit; ax = np.unique(aix[m]); SR = np.stack([seri(u)[0] for u in U]); A = np.stack([np.bincount(aix[m], weights=s[m], minlength=len(AY))[ax] for s in SR]); T = np.array([HEP[u]["taraf"] == "bull" for u in U]); tp = SR[:, m].sum(1); SY = np.unique([HEP[u]["sym"] for u in U], return_inverse=True)[1]
         neg = A < 0; ad = []
         for n in (3, 4, 5):
             C = np.array(list(itertools.combinations(range(len(U)), n))); b = T[C].sum(1); C = C[(b > 0) & (b < n)]
+            z = np.sort(SY[C], 1); C = C[(z[:, 2:] != z[:, :-2]).all(1)]                     # ayni hisseden en cok 2 strateji (mevcut kombinasyonlardaki gibi)
             C = C[~neg[C].all(1).any(1)]; k = tp[C].sum(1); ad += [(float(k[j]), tuple(int(q) for q in C[j])) for j in np.argsort(-k)[:4000]]
             print(d, n, len(C), "kombinasyon kurala uyuyor", flush=True)
         ad.sort(reverse=True); K = []
@@ -125,7 +129,14 @@ def main():
     out["mevcut"] = E
     for d in ("A", "B"):
         out[f"kombi{d}"] = [{"uy": k["uy"], "grup": k["grup"], "sira": k["sira"], **(o := olc(k["uy"], bit=SECIM_SON if d == "A" else "2025-12-31")), "gerek": gerek(k["uy"], o["dusus"]), "t26": olc(k["uy"], "2026-01-01", SECIM_SON)["kar"], "dd26": olc(k["uy"], "2026-01-01", SECIM_SON)["dusus"], "bol": olc(k["uy"], BOLUNME, usd=True)["kar"], "yeni": olc(k["uy"], YENI, usd=True)["kar"]} for k in KY[d]["kombi"]]
+        for k in out[f"kombi{d}"]:                          # haftalik birikimli kar (1 kontrat olcusu)
+            e = np.cumsum(sum(seri(u)[0] for u in k["uy"])); k["egri"] = [round(float(e[i])) for i in HAF]
+    out["hafta"] = [str(gun[i]) for i in HAF]
     out["B_ilk1000"] = KY["B"]["tum_ilk1000_2026"]
+    for d, son_ in (("A", SECIM_SON), ("B", "2025-12-31")):  # listelerdeki stratejilerin toplu sonucu (SNDK en iyileri haric)
+        for t in ("bull", "bear"):
+            I = sorted({i for o, l in out["liste"][f"{d}|{t}"].items() if o != "SNDK en iyileri" for i in l}); on = [float(seri(i)[2][gun <= son_].sum()) for i in I]; so = [float(seri(i)[2][gun > son_].sum()) for i in I]; ge = int((gun > son_).sum()); og = int((gun <= son_).sum())
+            out.setdefault("liste_ozet", {})[f"{d}|{t}"] = {"n": len(I), "once": round(sum(on)), "sonra": round(sum(so)), "karli": sum(x > 0 for x in so), "gun_once": og, "gun_sonra": ge}
     # ayri kurallar (izledigimiz 64 strateji, 100 $ olcusu)
     KR = {}; DN = {"y24": ("2024", "2024-12-31"), "y25": ("2025", "2025-12-31"), "y26": ("2026", "9"), "canli": ("2026-12-09", "9"), "yeni": ("2026-12-22", "9")}
     for v in ("baz", "temas", "kapanis", "b25", "b50", "b100", "vwap"):

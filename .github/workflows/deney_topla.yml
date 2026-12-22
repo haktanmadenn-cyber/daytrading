@@ -1,0 +1,28 @@
+name: Deney - biten islem dokumlerini topla
+on:
+  workflow_dispatch:
+    inputs:
+      calisma:
+        required: true
+      liste:
+        default: "yeni"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.calisma }}
+          github-token: ${{ github.token }}
+          pattern: isl-*
+          path: docs/deney/veri/isl_${{ inputs.liste }}
+          merge-multiple: true
+      - run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          git add docs/deney/veri && git diff --cached --quiet && exit 0
+          git commit -q -m "Deney: islem dokumu (${{ inputs.liste }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
