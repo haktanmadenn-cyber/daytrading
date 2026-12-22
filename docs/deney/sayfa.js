@@ -25,7 +25,7 @@ function ipucu(el, f) { const g = (x, y) => { const i = $('ip'); i.innerHTML = f
 
 /* ---------- grafikler ---------- */
 function sutunlar(el, G, ad) { // G: [{ad, alt, v:[a,b], ip}] iki seri: seçilen (mavi), hepsi (gri)
-  const W = el.clientWidth || 900, h = 250, ust = 26, alt = 44, mx = Math.max(...G.flatMap(g => g.v)), mn = Math.min(0, ...G.flatMap(g => g.v)), Y = v => ust + (mx - v) / (mx - mn || 1) * (h - ust - alt), gw = W / G.length, bw = Math.min(34, gw / 3.2);
+  const W = el.clientWidth || 900, h = 250, ust = 26, alt = Math.min(0, ...G.flatMap(g => g.v)) < 0 ? 62 : 44, mx = Math.max(...G.flatMap(g => g.v)), mn = Math.min(0, ...G.flatMap(g => g.v)), Y = v => ust + (mx - v) / (mx - mn || 1) * (h - ust - alt), gw = W / G.length, bw = Math.min(34, gw / 3.2);
   let s = `<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(ad)}">`;
   G.forEach((g, i) => { const x = (i + .5) * gw; g.v.forEach((v, k) => { const a = Y(Math.max(v, 0)), b = Y(Math.min(v, 0)), hh = Math.max(1.5, b - a), X = x + (k ? 1 : -bw - 1), r = Math.min(4, hh / 2); s += `<path d="M${X} ${v >= 0 ? b : a}V${v >= 0 ? a + r : b - r}Q${X} ${v >= 0 ? a : b} ${X + r} ${v >= 0 ? a : b}H${X + bw - r}Q${X + bw} ${v >= 0 ? a : b} ${X + bw} ${v >= 0 ? a + r : b - r}V${v >= 0 ? b : a}Z" fill="${k ? 'var(--axis)' : 'var(--acc)'}"/><text x="${X + bw / 2}" y="${v >= 0 ? a - 6 : b + 15}" text-anchor="middle" ${k ? 'class="m"' : 'font-weight="600"'}>${eksi(v)}${sayi(v, 1)}</text>`; }); s += `<text x="${x}" y="${h - 24}" text-anchor="middle">${esc(g.ad)}</text><text class="m" x="${x}" y="${h - 6}" text-anchor="middle">${esc(g.alt)}</text>`; });
   s += `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.2"/>`; G.forEach((g, i) => s += `<rect data-i="${i}" x="${i * gw}" y="0" width="${gw}" height="${h}" fill="transparent"/>`);
@@ -60,63 +60,71 @@ function boslukGrafik(el) { // AMD 17 Aralık 2026: kuralın ne yaptığını g�
 }
 
 /* ---------- bölümler ---------- */
-const S = { grup: 'kâr', ac: null, sira: 'kar', hepsi: false, liste: 'A|bull', acB: null };
-const GRUP = { 'kâr': 'Kâra göre', 'kâr / düşüş': 'Kâr / düşüş dengesine göre', '100 bin TL': '100.000 TL’ye sığanlar' };
+const SON1 = { 1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u' }, SON10 = { 10: 'u', 20: 'si', 30: 'u', 40: 'ı', 50: 'si', 60: 'ı', 70: 'i', 80: 'i', 90: 'ı' };
+const si = n => { n = Math.round(Math.abs(n)); return '’' + (n === 0 ? 'ı' : n % 10 ? SON1[n % 10] : n % 100 ? SON10[n % 100] : n % 1000 ? 'ü' : 'i'); }; // 8’i, 32’si, 10’u
+const sonuc = q => q && q[1] ? renk(q[0]) : '<span class="mut">işlem yok</span>';
+const S = { grup: '100', ac: null, sira: 'kar', hepsi: false, liste: 'A|bull', sinav: 'C', acS: null };
+const GRUP = { '100': '100.000 TL’ye sığan', '150': '150.000 TL’ye sığan', 'kar': 'Para sınırı yok', 'oran': 'Kâr / düşüş dengesi' };
 const kombAd = k => k.uy.map(u => `<b>${esc(uKisa(u))}</b>`).join(', ');
-function kombiTablo(ad, b) { // b: A ya da B
-  const L = O[`kombi${b}`].filter(k => k.grup === S.grup || b === 'B' && k.grup === 'kâr'), ac = b === 'A' ? S.ac : S.acB;
-  const bas = b === 'A' ? [['Stratejiler', 'l'], ['Kâr, 2,8 yıl'], ['En büyük düşüş', 'gz'], ['Zararlı ay', 'gz'], ['Gereken'], ['20 Kas’tan beri', 'gz'], ['11 Ara’dan beri']] : [['Stratejiler', 'l'], ['2024–25 (seçildiği dönem)'], ['2026 (görmediği dönem)'], ['2026’da en büyük düşüş', 'gz'], ['Gereken', 'gz']];
-  const s = L.map((k, i) => { const id = b + k.grup + i, h = b === 'A' ? [td(kombAd(k), 'l g'), td(`<b>${para(k.kar)}</b>`), td(para(k.dusus), 'gz'), td(`${k.zarar_ay} / ${k.ay}`, 'gz'), td(`${k.gerek} bin TL`), td(renk(k.bol), 'gz'), td(renk(k.yeni))] : [td(kombAd(k), 'l g'), td(para(k.kar)), td(`<b>${renk(k.t26)}</b>`), td(para(k.dd26), 'gz'), td(`${k.gerek} bin TL`, 'gz')];
-    return sat(h, `class="sat${ac === id ? ' sec' : ''}" data-k="${id}" tabindex="0"`) + (ac === id ? `<tr class="det"><td colspan="${bas.length}"><div class="ic"><ul style="margin:0 0 6px;padding-left:18px">${k.uy.map(u => `<li>${U(u).t === 'bull' ? 'Bull' : 'Bear'} ${esc(uAd(u))}${FL[U(u).f] ? ', ' + esc(FL[U(u).f]) : ''}</li>`).join('')}</ul><p class="acikla" style="margin:0">Birikimli kâr, her stratejiye 1 kontrat. Kesikli çizginin sağı seçim sırasında görülmemiş dönem.</p><div class="svgk" data-eg="${b}|${L.indexOf(k)}"></div></div></td></tr>` : ''); });
-  return tablo(bas, s);
+const detayK = (b, k, ks) => `<tr class="det"><td colspan="${ks}"><div class="ic"><ul style="margin:0 0 6px;padding-left:18px">${k.uy.map(u => `<li>${U(u).t === 'bull' ? 'Bull' : 'Bear'} ${esc(uAd(u))}${FL[U(u).f] ? ', ' + esc(FL[U(u).f]) : ''}</li>`).join('')}</ul><p class="acikla" style="margin:0">Birikimli kâr, her stratejiye 1 kontrat. Kesikli çizginin sağı, seçerken bakılmamış dönem.</p><div class="svgk" data-eg="${b}|${O[`kombi${b}`].indexOf(k)}"></div></div></td></tr>`;
+function kombiTablo() { // butun donemle secilen, SNDK'li havuz
+  const L = O.kombiA.filter(k => k.grup === S.grup), bas = [['Stratejiler', 'l'], ['Kâr, 2,8 yıl'], ['En büyük düşüş'], ['Zararlı ay', 'gz'], ['Gereken'], ['20 Kas’tan beri', 'gz'], ['11 Ara’dan beri', 'gz']];
+  return tablo(bas, L.map(k => { const id = 'A' + O.kombiA.indexOf(k); return sat([td(kombAd(k), 'l g'), td(`<b>${para(k.kar)}</b>`), td(para(k.dusus)), td(`${k.zarar_ay} / ${k.ay}`, 'gz'), td(`${k.gerek} bin TL`), td(renk(k.bol), 'gz'), td(renk(k.yeni), 'gz')], `class="sat${S.ac === id ? ' sec' : ''}" data-k="${id}" tabindex="0"`) + (S.ac === id ? detayK('A', k, bas.length) : ''); }));
+}
+function sinavTablo() { // B ya da C: secilen donem -> sonrasi
+  const b = S.sinav, L = O[`kombi${b}`], bas = [['Stratejiler', 'l'], ['Seçildiği dönem'], ['Sonrası'], ['Sonrasında en büyük düşüş', 'gz'], ['Gereken', 'gz']];
+  return [['150', '150.000 TL’ye sığan en kârlı 10'], ['kar', 'Para sınırı olmadan en kârlı 10']].map(([g, a]) => { const Q = L.filter(k => k.grup === g), o = Q.reduce((x, k) => x + k.kar, 0) / Q.length, n = Q.reduce((x, k) => x + k.sonra, 0) / Q.length;
+    return `<h3 style="font-size:16px;margin-top:22px">${a}</h3>` + tablo(bas, Q.map(k => { const id = b + L.indexOf(k); return sat([td(kombAd(k), 'l g'), td(para(k.kar)), td(`<b>${renk(k.sonra)}</b>`), td(para(k.sonra_dd), 'gz'), td(`${k.gerek} bin TL`, 'gz')], `class="sat${S.acS === id ? ' sec' : ''}" data-k="${id}" tabindex="0"`) + (S.acS === id ? detayK(b, k, bas.length) : ''); }).concat(sat([td('<b>Ortalama</b>', 'l'), td(para(o)), td(`<b>${renk(n)}</b>`), td('', 'gz'), td('', 'gz')]))); }).join('');
 }
 function mevcutTablo() {
   const K = { kar: k => -k.kar, bol: k => -k.bol, yeni: k => -k.yeni }[S.sira], L = [...O.mevcut].sort((a, b) => K(a) - K(b)), n = S.hepsi ? L.length : 12;
   return tablo([['Kombinasyon', 'l'], ['Panelde yazan', 'gz'], ['Düzeltilmiş kâr'], ['En büyük düşüş', 'gz'], ['20 Kas’tan beri'], ['11 Ara’dan beri']], L.slice(0, n).map(k => sat([td(`<b>${esc(k.ad)}</b><span class="kc">${esc(k.uy.join(', '))}</span>`, 'l g'), td(para(k.eski), 'gz'), td(`<b>${para(k.kar)}</b>`), td(para(k.dusus), 'gz'), td(renk(k.bol)), td(renk(k.yeni))]))) + (S.hepsi ? '' : `<p style="margin-top:14px"><button class="dgm" id="mH">144 kombinasyonun hepsini göster</button></p>`);
 }
 function listeTablo(k) {
-  const L = O.liste[k], a = k[0] === 'A';
-  return Object.entries(L).filter(([o]) => a || o !== 'SNDK en iyileri').map(([o, l]) => l.length ? `<h3 style="font-size:16px;margin-top:22px">${esc(o)}</h3>` + tablo([['Strateji', 'l'], [a ? '2,8 yıl' : '2024–25'], ['Kazanma', 'gz'], [a ? '20 Kas’tan beri' : '2026'], ['11 Ara’dan beri', 'gz']], l.map(i => { const u = U(i); return sat([td(`<b>${esc(uAd(i))}</b>${FL[u.f] ? `<span class="kc">${esc(FL[u.f])}</span>` : ''}`, `l g`), td(para(u.top)), td(yz(100 * u.kaz), 'gz'), td(renk(a ? u.bol : u.t26)), td(renk(u.yeni), 'gz')]); })) : '').join('');
+  const L = O.liste[k], a = k[0] === 'A', al = { A: ['2,8 yıl', '20 Kas’tan beri', 'bol'], B: ['2024–25', '2026', 'tB'], C: ['Haz 2026’ya kadar', 'Sonrası', 'tC'] }[k[0]];
+  return Object.entries(L).map(([o, l]) => l.length ? `<h3 style="font-size:16px;margin-top:22px">${esc(o)}</h3>` + tablo([['Strateji', 'l'], [al[0]], ['Kazanma', 'gz'], [al[1]], ['11 Ara’dan beri', 'gz']], l.map(([i, top, kaz]) => { const u = U(i); return sat([td(`<b>${esc(uAd(i))}</b>${FL[u.f] ? `<span class="kc">${esc(FL[u.f])}</span>` : ''}`, `l g`), td(para(top)), td(yz(100 * kaz), 'gz'), td(sonuc(u[al[2]])), td(sonuc(u.yeni), 'gz')]); }), 'class="esit"') : '').join('');
 }
 function kural(v, a) { return O.kural[v].bull[a] + O.kural[v].bear[a]; }
 const kOrt = (v, a) => (O.kural[v].bull[a] * O.kural[v].bull.n + O.kural[v].bear[a] * O.kural[v].bear.n) / (O.kural[v].bull.n + O.kural[v].bear.n);
 const KN = () => O.kural.baz.bull.n + O.kural.baz.bear.n;
 
 function ciz() {
-  const y5 = O.ozet5, sn = O.sndk_sinav, la = O.liste_ozet, enA = O.kombiA.filter(k => k.grup === 'kâr')[0], enM = [...O.mevcut].filter(k => k.uy.length > 2).sort((a, b) => b.kar - a.kar)[0];
-  const kB = O.kombiB.filter(k => k.grup === 'kâr'), bT = la['B|bull'].sonra + la['B|bear'].sonra, bO = la['B|bull'].once + la['B|bear'].once, bN = la['B|bull'].n + la['B|bear'].n, bK = la['B|bull'].karli + la['B|bear'].karli;
-  const vp = 100 * kural('vwap', 'top') / kural('baz', 'top'), tp = 100 * (1 - kural('temas', 'top') / kural('baz', 'top')), kp = O.kural.kapanis ? 100 * (1 - kural('kapanis', 'top') / kural('baz', 'top')) : null;
-  const ilk5 = Object.entries(O.liste).filter(([k]) => k[0] === 'A').flatMap(([k, L]) => Object.entries(L).filter(([o]) => o !== 'SNDK en iyileri').map(([o, l]) => l.some(i => U(i).sym === 'SNDK'))), nIlk = ilk5.filter(Boolean).length;
-  const ayni = l => l.map(k => k.sym).join();
+  const y5 = O.ozet5, sn = O.sndk_sinav, lo = O.liste_ozet, PS = [['100', 100, '100.000 TL'], ['150', 150, '150.000 TL'], ['kar', 1e9, 'Para sınırı yok']];
+  const enM = m => O.mevcut.filter(k => k.gerek <= m).sort((a, b) => b.kar - a.kar)[0], enY = g => O.kombiA.find(k => k.grup === g && k.sira === 1);
+  const SV = {}; for (const b of ['B', 'C']) { const x = lo[`${b}|bull`], y = lo[`${b}|bear`]; SV[b] = { n: x.n + y.n, once: x.once + y.once, sonra: x.sonra + y.sonra, karli: x.karli + y.karli, go: x.gun_once, gs: x.gun_sonra, sn: x.sndk_n + y.sndk_n, sk: x.sndk_karli + y.sndk_karli, ss: x.sndk_sonra + y.sndk_sonra }; }
+  const kOrtS = (b, g) => { const Q = O[`kombi${b}`].filter(k => k.grup === g); return Q.reduce((x, k) => x + k.sonra, 0) / Q.length; }, kArt = (b, g) => O[`kombi${b}`].filter(k => k.grup === g && k.sonra > 0).length;
+  const vp = 100 * kural('vwap', 'top') / kural('baz', 'top'), tp = 100 * (1 - kural('temas', 'top') / kural('baz', 'top'));
   $('taze').textContent = `Son seans: ${trh(O.son, 1)}`;
   const d = A, em = d && d.emir, acik = d ? Object.values(d.acik) : [], kap = d ? d.kapali : [];
   $('ana').innerHTML = `
 <section id="ozet"><h2>Kısaca</h2>${tablo([['Test', 'l'], ['Ne çıktı', 'l'], ['Önerim', 'l']], [
-    [`<a href="#sndk">SNDK ve bölünmeler</a>`, `Haklıymışsın. SNDK, düzeltilmiş veriyle ${ilk5.length} listenin ${nIlk}’inde ilk beşte. SNDK’li en kârlı kombinasyon ${para(enA.kar)}, şu ankilerin en iyisi ${para(enM.kar)}.`, 'Yeni kombinasyonları ayrıca izle'],
-    [`<a href="#gor">Görülmemiş dönem</a>`, `2024–25’e bakarak seçilen ${bN} strateji 2026’da toplam ${renk(bT)} yaptı. ${bN} stratejinin ${bK}’i kârda.`, 'Geçmişin en iyisi, tek başına yeterli değil'],
+    [`<a href="#sndk">SNDK ve bölünmeler</a>`, `Haklıymışsın. 100.000 TL’ye sığan en kârlı kombinasyon SNDK’siz ${para(enM(100).kar)}, SNDK’li ${para(enY('100').kar)}.`, 'Yeni kombinasyonları ayrıca izle'],
+    [`<a href="#gor">Görülmemiş dönem</a>`, `Haziran 2026’ya kadar seçilen ${SV.C.n} stratejinin ${SV.C.karli}${si(SV.C.karli)} sonrasında kârda kaldı. SNDK’lilerde ${SV.C.sn} stratejinin ${SV.C.sk}${si(SV.C.sk)}.`, 'SNDK’yi canlıda ayrıca izle, diğerlerine temkinli bak'],
     [`<a href="#bos">Boşluklu günler</a>`, `Yeni kural 2026 kârını ${para(kural('baz', 'y26'))}’dan ${para(kural('b50', 'y26'))}’a çıkarıyor. 2025’te ise ${para(kural('baz', 'y25'))}’dan ${para(kural('b50', 'y25'))}’a düşürüyor.`, 'Ayrı izlemeye devam'],
-    [`<a href="#vwap">VWAP çıkışı</a>`, `Kârın ${yz(vp)}’i kalıyor, ortalama en büyük düşüş ${para(kOrt('baz', 'dusus'))}’dan ${para(kOrt('vwap', 'dusus'))}’a iniyor.`, 'Daha az düşüş istersen seçenek'],
+    [`<a href="#vwap">VWAP çıkışı</a>`, `Kârın ${yz(vp)}${si(vp)} kalıyor, ortalama en büyük düşüş ${para(kOrt('baz', 'dusus'))}’dan ${para(kOrt('vwap', 'dusus'))}’a iniyor.`, 'Daha az düşüş istersen seçenek'],
     [`<a href="#bot">Anlık bot</a>`, em ? 'Çalışıyor, ikinci paper hesabına emir gönderiyor.' : 'Çalışıyor. İkinci paper hesabının anahtarı girilene kadar emir göndermiyor, sanal kayıt tutuyor.', em ? 'Eski botla yan yana izle' : 'İkinci paper hesabını bağla'],
-    [`<a href="#cikis">T mumu</a>`, `Testteki kârın ${yz(tp)}’i, canlıda o anda bilinemeyecek bir ayrıntıya dayanıyor.`, 'Beklentiyi buna göre düşür']
+    [`<a href="#cikis">T mumu</a>`, `Testteki kârın ${yz(tp)}${si(tp)}, canlıda o anda bilinemeyecek bir ayrıntıya dayanıyor.`, 'Beklentiyi buna göre düşür']
   ].map(r => sat([td(`<b>${r[0]}</b>`, 'l'), td(r[1], 'l g'), td(r[2], 'l g')])))}</section>
 
 <section id="sndk"><h2>SNDK ve hisse bölünmeleri</h2><p class="sonuc">SNDK listede yoktu, çünkü kontratını 2.860 $ sanıp ben elemiştim. Hisse 20 Kasım’da 8’e bölündü, şimdi bir kontrat yaklaşık ${para(O.fiyat.SNDK)}.</p>
-<h3>Yeni listelerde SNDK’nin yeri</h3>${tablo([['Liste', 'l'], ['Bull’da en iyi sırası'], ['Bear’da en iyi sırası']], ['En kârlı', 'İstikrarlı artan', 'En çok kazanmış', 'Üçünde birden'].map(o => sat([td(`<b>${o}</b>`, 'l'), td(`${O.siralama[`A|bull|${o}`][0]}.`), td(`${O.siralama[`A|bear|${o}`][0]}.`)])))}
-<p class="acikla">Bull’da ${sayi(O.siralama['A|bull|En kârlı'][1])}, bear’da ${sayi(O.siralama['A|bear|En kârlı'][1])} kârlı aday arasında.</p>
-<h3>Bölünme düzeltmesi hisse hisse</h3>${tablo([['Hisse', 'l'], ['Kârlı strateji payı, önce'], ['Sonra'], ['Ortanca sonuç, önce', 'gz'], ['Sonra', 'gz'], ['En iyi strateji, önce', 'gz'], ['Sonra', 'gz']], ['SNDK', 'MSTR', 'AVGO', 'NVDA', 'TQQQ'].map(s => { const e = y5[s].eski, n = y5[s].son; return sat([td(`<b>${s}</b>`, 'l'), td(yz(e.karli)), td(yz(n.karli)), td(para(e.ortanca), 'gz'), td(para(n.ortanca), 'gz'), td(para(e.en_iyi), 'gz'), td(para(n.en_iyi), 'gz')]); }))}
-<p class="acikla">Düzeltme genel resmi değiştirmedi. SNDK’nin yokluğunun sebebi bölünme değil, benim fiyat elememdi.</p>
-<h3>SNDK’nin sınavı: seçilen 20 strateji, görmediği dönemde seans başına ne kazandırdı</h3>
-<div class="lej"><span><i style="background:var(--acc)"></i>O güne kadarki en iyi 20 SNDK stratejisi</span><span><i style="background:var(--axis)"></i>Bütün SNDK stratejilerinin ortalaması</span></div><div class="svgk" id="gSn"></div>
-<p class="acikla">Dolar, her işleme 100 $ prim. İlk dört tarihte 20 stratejinin 16–20’si sonrasında da kârda kaldı, bu başka hiçbir hissede olmadı. Ama kazanç giderek küçülüyor ve bölünmeden beri 20’de ${sn[4].ilk20_karli}. SNDK bu sürede 7 $’dan 284 $’a çıkıp 92 $ civarına indi. Böyle hareketli bir dönem tekrar gelmeyebilir.</p>
-<h3>SNDK’li yeni kombinasyonlar</h3><p class="acikla">Kural aynı: hiçbir ayda hepsi birden zarar etmesin, bir hisseden en çok iki strateji. 10 Aralık’a kadarki veriyle seçildi. Satıra dokununca eğrisi açılır.</p>
-<div class="seg" style="margin-top:12px;flex-wrap:wrap" id="gSeg">${Object.entries(GRUP).map(([k, v]) => `<button data-g="${k}" aria-pressed="${S.grup === k}">${v}</button>`).join('')}</div><div id="kA">${kombiTablo('', 'A')}</div>
+<h3>Aynı parayla SNDK ne katıyor?</h3>${tablo([['Gereken para en çok', 'l'], ['Şu anki en iyi'], ['Düşüşü', 'gz'], ['SNDK eklenince en iyi'], ['Düşüşü', 'gz'], ['Fark']], PS.map(([g, m, a]) => { const x = enM(m), y = enY(g); return sat([td(`<b>${a}</b>`, 'l'), td(para(x.kar)), td(para(x.dusus), 'gz'), td(`<b>${para(y.kar)}</b>`), td(para(y.dusus), 'gz'), td(renk(100 * (y.kar / x.kar - 1), v => isr(v) + yz(Math.abs(v))))]); }))}
+<p class="acikla">2,8 yıl, her stratejiye 1 kontrat. İki tarafta da kurallar aynı: hiçbir ayda hepsi birden zarar etmesin, bir hisseden en çok iki strateji.</p>
+<h3>SNDK’nin sınavı: o güne kadarki en iyi 20 strateji, sonrasında ne yaptı</h3>
+<div class="lej"><span><i style="background:var(--acc)"></i>Seçilen 20 SNDK stratejisi</span><span><i style="background:var(--axis)"></i>Bütün SNDK stratejileri</span></div><div class="svgk" id="gSn"></div>
+<p class="acikla">Seans başına ortalama kazanç, dolar, her işleme 100 $ prim. İlk dört tarihte 20 stratejinin 16 ile 20’si sonrasında da kârda kaldı. Ama kazanç giderek küçülüyor, bölünmeden beri 20 stratejinin ${sn[4].ilk20_karli}${si(sn[4].ilk20_karli)} kârda.</p>
+<p class="not">SNDK’nin geçmişi kısa: opsiyon verisi Mart 2025’te başlıyor. Hisse bu sürede 7 $’dan 284 $’a çıktı, sonra 92 $ civarına indi. Kazancın büyük kısmı bu hareketli dönemden geliyor.</p>
+<h3>SNDK’li yeni kombinasyonlar</h3><p class="acikla">Havuz: şu anki stratejiler ve yeni listeler. 10 Aralık’a kadarki veriyle seçildi. Satıra dokununca kâr eğrisi açılır.</p>
+<div class="seg" style="margin-top:12px;flex-wrap:wrap" id="gSeg">${Object.entries(GRUP).map(([k, v]) => `<button data-g="${k}" aria-pressed="${S.grup === k}">${v}</button>`).join('')}</div><div id="kA">${kombiTablo()}</div>
+<h3>Bölünme düzeltmesi hisse hisse</h3>${tablo([['Hisse', 'l'], ['Kârlı strateji payı, önce'], ['Sonra'], ['Ortanca sonuç, önce', 'gz'], ['Sonra', 'gz']], ['SNDK', 'MSTR', 'AVGO', 'NVDA', 'TQQQ'].map(s => { const e = y5[s].eski, n = y5[s].son; return sat([td(`<b>${s}</b>`, 'l'), td(yz(e.karli)), td(yz(n.karli)), td(para(e.ortanca), 'gz'), td(para(n.ortanca), 'gz')]); }))}
+<p class="acikla">Düzeltme genel resmi değiştirmedi. SNDK’nin yokluğu bölünmeden değil, benim fiyat elememden kaynaklanıyordu.</p>
 <h3>Şu anki 144 kombinasyon, düzeltilmiş veriyle</h3><p class="acikla">“20 Kas’tan beri” sütunu SNDK’nin bölünmesinden bu yana gerçek kontrat fiyatlarıyla sonuç.</p>
 <div class="seg" style="margin-top:12px" id="mSeg">${[['kar', 'Kâr'], ['bol', '20 Kas’tan beri'], ['yeni', '11 Ara’dan beri']].map(([k, v]) => `<button data-s="${k}" aria-pressed="${S.sira === k}">${v}</button>`).join('')}</div><div id="mT">${mevcutTablo()}</div></section>
 
-<section id="gor"><h2>2024–25’e bakarak seç, 2026’da dene</h2><p class="sonuc">Bu listeler seçilirken 2026’ya hiç bakılmadı. ${bN} strateji 2024–25’te toplam ${para(bO)} yapmıştı, 2026’da ${renk(bT)} yaptı. ${bK}’i kârda kaldı.</p>
-<h3>Bu listeden kurulan en kârlı 10 kombinasyon</h3><div id="kB">${kombiTablo('', 'B')}</div>
-<p class="acikla">SNDK bu sınava giremedi, 2026’dan önce yeterli opsiyon verisi yok. O yüzden yukarıda kendi sınavını yaptım.</p>
-<h3>Bütün ayrı listeler</h3><div class="seg" style="margin-top:12px;flex-wrap:wrap" id="lSeg">${[['A|bull', 'Bütün dönem, bull'], ['A|bear', 'Bütün dönem, bear'], ['B|bull', '2024–25, bull'], ['B|bear', '2024–25, bear']].map(([k, v]) => `<button data-l="${k}" aria-pressed="${S.liste === k}">${v}</button>`).join('')}</div><div id="lT">${listeTablo(S.liste)}</div></section>
+<section id="gor"><h2>Seçerken bakmadığımız dönemde ne oldu?</h2><p class="sonuc">Aynı yöntemle iki kez seçim yaptım, her seferinde veriyi bir tarihte kestim. Sonrası gerçek sınav.</p>
+${tablo([['Sınav', 'l'], ['Strateji'], ['Seçildiği dönemde, seans başına'], ['Sonrasında, seans başına'], ['Kârda kalan'], ['SNDK’lilerden kârda kalan']], [['C', '30 Haziran 2026’ya kadar seç'], ['B', '2025 sonuna kadar seç']].map(([b, a]) => { const x = SV[b]; return sat([td(`<b>${a}</b><span class="kc">sonrası ${x.gs} seans</span>`, 'l g'), td(x.n), td(para(x.once / x.go)), td(`<b>${renk(x.sonra / x.gs)}</b>`), td(`${x.karli} / ${x.n}`), td(x.sn ? `${x.sk} / ${x.sn}` : '<span class="mut">verisi yoktu</span>')]); }))}
+<p class="acikla">Her işleme 100 $ prim, listedeki bütün stratejilerin toplamı.</p>
+<h3>O tarihte seçilecek kombinasyonlar</h3><div class="seg" style="margin-top:12px;flex-wrap:wrap" id="sSeg">${[['C', 'Haziran 2026’ya kadar seç'], ['B', '2024–25’le seç, 2026’da dene']].map(([k, v]) => `<button data-v="${k}" aria-pressed="${S.sinav === k}">${v}</button>`).join('')}</div><div id="kS">${sinavTablo()}</div>
+<h3>Bütün ayrı listeler</h3><div class="seg" style="margin-top:12px;flex-wrap:wrap" id="lSeg">${[['A|bull', 'Bütün dönem, bull'], ['A|bear', 'Bütün dönem, bear'], ['C|bull', 'Haziran’a kadar, bull'], ['C|bear', 'Haziran’a kadar, bear'], ['B|bull', '2024–25, bull'], ['B|bear', '2024–25, bear']].map(([k, v]) => `<button data-l="${k}" aria-pressed="${S.liste === k}">${v}</button>`).join('')}</div><div id="lT">${listeTablo(S.liste)}</div></section>
 
 <section id="bos"><h2>Boşlukla açılıp giden günler</h2><p class="sonuc">Hisse bazen gece haber alıp sabah çok yukarıdan ya da aşağıdan açılır ve gün boyu aynı yöne gider. Bizim kuralımız ilk mumda girişi yasakladığı için bu günleri kaçırıyoruz.</p>
 <h3>Gerçek örnek: AMD, 17 Aralık 2026</h3><div class="svgk" id="gBos"></div><p class="acikla">Türkiye saati. Düz çizgi Call girişi, kesikli çizgi Call çıkışı. Şu anki kural bu gün AMD’de hiç işlem açmadı. Yeni kuralla 1 kontrat ${dol(1452)} yapardı.</p>
@@ -136,19 +144,20 @@ ${tablo([['Kural', 'l'], ['2,8 yıl'], ['2024–25', 'gz'], ['2026'], ['Ortalama
 ${tablo([['Çıkış biçimi', 'l'], ['2,8 yıl'], ['2026'], ['Ortalama en büyük düşüş', 'gz'], ['Teste göre']], [['baz', 'Testteki hesap', ''], ['temas', 'Çizgiye değince hemen çık', 'Anlık bot böyle çalışıyor'], ['kapanis', 'Mumun kapanmasını bekle, T değilse çık', '']].filter(([v]) => O.kural[v]).map(([v, a, n]) => sat([td(`<b>${a}</b>${n ? `<span class="kc">${n}</span>` : ''}`, 'l g'), td(para(kural(v, 'top'))), td(para(kural(v, 'y26'))), td(para(kOrt(v, 'dusus')), 'gz'), td(v === 'baz' ? '—' : renk(100 * (kural(v, 'top') / kural('baz', 'top') - 1), x => isr(x) + yz(Math.abs(x))))])))}
 <p class="acikla">Bu, listelerdeki sıralamayı değil beklenen kârı etkiliyor.</p></section>`;
   $('dip').innerHTML = 'Bütün sonuçlar gerçek dakikalık opsiyon primleriyle, hisse fiyatı bölünmeye göre düzeltilerek hesaplandı. Alışta ve satışta 2’şer sent fiyat farkı ve 5’er sent komisyon düşüldü. Kombinasyon kârları her stratejiye 1 kontrat, bugünkü kontrat fiyatıyla. Geçmiş sonuçlar gelecek için garanti değildir.';
-  sutunlar($('gSn'), sn.map(q => ({ ad: trh(q.kesim) + ' ' + q.kesim.slice(0, 4), alt: `sonraki ${q.gun_sonra} seans`, v: [q.ilk20_sonra / q.gun_sonra, q.hepsi_sonra / q.gun_sonra], ip: `<b>${trh(q.kesim, 1)}’e kadar seçildi</b><br>Seçilen 20: ortalama ${dol(q.ilk20_sonra)}, ${q.ilk20_karli}’si kârda<br>Bütün SNDK: ortalama ${dol(q.hepsi_sonra)}, ${yz(q.hepsi_karli)} kârda` })), 'SNDK stratejilerinin görmedikleri dönemde seans başına ortalama kazancı');
+  sutunlar($('gSn'), sn.map(q => ({ ad: trh(q.kesim) + ' ' + q.kesim.slice(0, 4), alt: `sonraki ${q.gun_sonra} seans`, v: [q.ilk20_sonra / q.gun_sonra, q.hepsi_sonra / q.gun_sonra], ip: `<b>${trh(q.kesim, 1)}’e kadar seçildi</b><br>Seçilen 20: ortalama ${dol(q.ilk20_sonra)}, ${q.ilk20_karli}${si(q.ilk20_karli)} kârda<br>Bütün SNDK: ortalama ${dol(q.hepsi_sonra)}, ${yz(q.hepsi_karli)} kârda` })), 'SNDK stratejilerinin görmedikleri dönemde seans başına ortalama kazancı');
   if (B) boslukGrafik($('gBos')); botCiz(); bagla();
 }
 function bagla() {
   const y = (sec, f) => document.querySelectorAll(sec).forEach(f);
-  y('#gSeg button', b => b.onclick = () => { S.grup = b.dataset.g; S.ac = null; y('#gSeg button', q => q.setAttribute('aria-pressed', q === b)); $('kA').innerHTML = kombiTablo('', 'A'); satirlar(); });
+  y('#gSeg button', b => b.onclick = () => { S.grup = b.dataset.g; S.ac = null; y('#gSeg button', q => q.setAttribute('aria-pressed', q === b)); $('kA').innerHTML = kombiTablo(); satirlar(); });
+  y('#sSeg button', b => b.onclick = () => { S.sinav = b.dataset.v; S.acS = null; y('#sSeg button', q => q.setAttribute('aria-pressed', q === b)); $('kS').innerHTML = sinavTablo(); satirlar(); });
   y('#mSeg button', b => b.onclick = () => { S.sira = b.dataset.s; y('#mSeg button', q => q.setAttribute('aria-pressed', q === b)); $('mT').innerHTML = mevcutTablo(); satirlar(); });
   y('#lSeg button', b => b.onclick = () => { S.liste = b.dataset.l; y('#lSeg button', q => q.setAttribute('aria-pressed', q === b)); $('lT').innerHTML = listeTablo(S.liste); }); satirlar();
 }
 function satirlar() {
   if ($('mH')) $('mH').onclick = () => { S.hepsi = true; $('mT').innerHTML = mevcutTablo(); };
-  document.querySelectorAll('#kA tr.sat,#kB tr.sat').forEach(t => { const b = t.closest('#kA') ? 'A' : 'B', f = () => { const k = t.dataset.k; if (b === 'A') S.ac = S.ac === k ? null : k; else S.acB = S.acB === k ? null : k; $('k' + b).innerHTML = kombiTablo('', b); satirlar(); }; t.onclick = f; t.onkeydown = e => { if (e.key === 'Enter') f(); }; });
-  document.querySelectorAll('[data-eg]').forEach(e => { const [b, i] = e.dataset.eg.split('|'), k = O[`kombi${b}`].filter(q => q.grup === (b === 'A' ? S.grup : 'kâr'))[+i]; egriCiz(e, k.egri, b === 'A' ? '2026-12-10' : '2025-12-31', 'Birikimli kâr'); });
+  document.querySelectorAll('#kA tr.sat,#kS tr.sat').forEach(t => { const A_ = !!t.closest('#kA'), f = () => { const k = t.dataset.k; if (A_) { S.ac = S.ac === k ? null : k; $('kA').innerHTML = kombiTablo(); } else { S.acS = S.acS === k ? null : k; $('kS').innerHTML = sinavTablo(); } satirlar(); }; t.onclick = f; t.onkeydown = e => { if (e.key === 'Enter') f(); }; });
+  document.querySelectorAll('[data-eg]').forEach(e => { const [b, i] = e.dataset.eg.split('|'); egriCiz(e, O[`kombi${b}`][+i].egri, O.kesim[b], 'Birikimli kâr'); });
 }
 function botCiz() {
   const el = $('botI'); if (!A) { el.innerHTML = '<p class="bos">Bot henüz ilk kaydını yazmadı.</p>'; return; }
