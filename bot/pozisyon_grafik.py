@@ -28,13 +28,18 @@ def seviyeler(y, cfg):
     return cfg[0], T.TEK_SEVIYE, cfg[0 if y == "tek" else 2], T.TEK_SEVIYE
 
 
-def sembol(sym, gun, stler, bit_utc):
+def sembol(sym, gun, stler, bit_utc, tum=None):
     bit_hist = datetime(gun.year, gun.month, gun.day, 13, 0, tzinfo=timezone.utc)
-    hist = T.hisse_cek(sym, bit_hist - timedelta(days=canli.GECMIS_GUN), bit_hist)
-    bg = canli.bugun_cek(sym, gun, bit_utc)
-    if bg is None or bg.empty:
-        return None
-    df = pd.concat([hist[hist.index.date < gun], bg]); df = df[~df.index.duplicated(keep="last")]
+    if tum is not None:                                     # gecmis doldurma: butun donem bir kez cekildi, ayni pencere kesiliyor
+        df = tum[(tum.index >= pd.Timestamp(bit_hist - timedelta(days=canli.GECMIS_GUN))) & (tum.index.date <= gun)]
+        if not len(df) or df.index[-1].date() != gun:
+            return None
+    else:
+        hist = T.hisse_cek(sym, bit_hist - timedelta(days=canli.GECMIS_GUN), bit_hist)
+        bg = canli.bugun_cek(sym, gun, bit_utc)
+        if bg is None or bg.empty:
+            return None
+        df = pd.concat([hist[hist.index.date < gun], bg]); df = df[~df.index.duplicated(keep="last")]
     D = T.Dakika(df); g0 = D.gun_no[gun]; M30 = T.Mumlar(D, 30)
     m = D.gun == g0
     out = {"dk": [int(D.dk[m][0]), [f(x) for x in D.c[m]]] if (np.diff(D.dk[m]) == 1).all() else [[int(a), f(b)] for a, b in zip(D.dk[m], D.c[m])], "tf": {}, "st": {}}
@@ -55,7 +60,7 @@ def sembol(sym, gun, stler, bit_utc):
     return out
 
 
-def gunu_yaz(gun, poz, S, bit_utc):
+def gunu_yaz(gun, poz, S, bit_utc, TUM=None):
     ADAY = json.load(open(canli.ADAY_DOSYA, encoding="utf-8")); G = {}
     for r in poz:
         if r[0] == str(gun) and r[10]:
@@ -63,7 +68,7 @@ def gunu_yaz(gun, poz, S, bit_utc):
     out = {}
     for sym, nolar in sorted(G.items()):
         try:
-            r = sembol(sym, gun, {n: ADAY[sym][S[n]["aday"]] for n in nolar}, bit_utc)
+            r = sembol(sym, gun, {n: ADAY[sym][S[n]["aday"]] for n in nolar}, bit_utc, None if TUM is None else TUM[sym])
             if r:
                 out[sym] = r
         except Exception as e:
@@ -78,14 +83,16 @@ def gunu_yaz(gun, poz, S, bit_utc):
 def main(gunler=None):
     S = PZ.izlenenler()[0]; poz = PZ.oku("pozisyonlar.json")["poz"]
     ny = pd.Timestamp.now(tz=NY)
-    if gunler in (["hepsi"], ["gecmis"]):
-        gunler = sorted({r[0] for r in poz if r[10] and (gunler == ["gecmis"] or not r[12])})
-    gunler = gunler or [str(ny.date())]
     T.OTURUM.headers.get("APCA-API-KEY-ID") or canli.anahtar()
-    son = datetime.now(timezone.utc) - timedelta(minutes=canli.GECIKME_DK)
+    son = datetime.now(timezone.utc) - timedelta(minutes=canli.GECIKME_DK); TUM = None
+    if gunler in (["hepsi"], ["gecmis"]):
+        gunler = sorted({r[0] for r in poz if r[10] and r[0] < str(ny.date()) and (gunler == ["gecmis"] or not r[12])})
+        bas = datetime.fromisoformat(gunler[0]).replace(tzinfo=timezone.utc) - timedelta(days=canli.GECMIS_GUN + 1); os.makedirs(T.ONBELLEK, exist_ok=True)
+        TUM = {x: T.hisse_cek(x, bas, son) for x in sorted({r[1] for r in poz if r[10] and r[0] in set(gunler)})}
+    gunler = gunler or [str(ny.date())]
     for g in gunler:
         d = date.fromisoformat(g)
-        gunu_yaz(d, poz, S, min(son, pd.Timestamp(f"{g} 16:00", tz=NY).tz_convert("UTC").to_pydatetime()))
+        gunu_yaz(d, poz, S, min(son, pd.Timestamp(f"{g} 16:00", tz=NY).tz_convert("UTC").to_pydatetime()), TUM)
 
 
 if __name__ == "__main__":
