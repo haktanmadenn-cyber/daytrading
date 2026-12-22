@@ -125,6 +125,7 @@ class Hisse:
             return None, None
         M = T.Mumlar(D, 30); A = T.Adimlar(D, 30, M, M); A.son_mum = A.son_mum.copy(); A.son_mum[-1] = False; A.L["son_mum"][-1] = False
         C = T.Cizgiler(M, A); L = T.cizgi_seti(C, self.y, self.cfg)[:6]; f = self.u["filtre"]; kap = None
+        self.giris = (float(L[0][-1]), float(L[1][-1]))        # son kapanan mumda giris cizgileri (sinav icin)
         if f == "14:00'ten sonra girme":
             k = (D.dk >= VW.SAAT_ESIK)[A.e]; kap = (k, k)
         elif f == "Düşük hacim / testere (HY)":
