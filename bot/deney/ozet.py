@@ -186,6 +186,10 @@ def main():
         a = {k: float(np.mean(z)) for k, z in T.items()}; w = np.array(list(a.values())); yl = {y: [z for k, z in a.items() if k[0][:4] == y] for y in ("2024", "2025", "2026")}; srt = np.sort(w)[::-1]
         BI[v] = {"gun": len(w), "ort": round(float(w.mean()), 1), "hata": round(float(w.std() / len(w) ** .5), 1), "kaz": round(100 * float((w > 0).mean())), "yil": {y: [round(float(np.mean(z)), 1), len(z)] for y, z in yl.items()}, "en_iyi5_pay": round(100 * float(srt[:5].sum() / w.sum())) if w.sum() > 0 else None}
     out["bosluk"] = BI
+    X = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(V, "iex", "*.json")))]   # anlik botun veri sinavi (deney_iex.yml)
+    if X:
+        out["iex"] = {"seans": X[0]["gunler"][2], "bas": X[0]["gunler"][0], "bit": X[0]["gunler"][1], **{k: sum(x["say"][v] for x in X) for k, v in (("tam", "tam"), ("ayni", "islem_ayni"), ("kacan", "islem_kacan"), ("fazla", "islem_fazla"))},
+                      "yol": {y: {k: round(sum(x["ozet"][y][k] for x in X)) for k in ("n", "kazanan", "kontrat", "yuzluk")} for y in ("tam", "islem", "gec")}}
     json.dump(out, open(os.path.join(V, "ozet.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print("ozet yazildi", out["son"], out["seans"], "yeni seans")
 
 
