@@ -3,6 +3,7 @@
 Ayni 4 strateji (4'lu #2), ayni kurallar, 1'er kontrat. Farki: sinyali gecikmeli veriyle degil, su anki fiyatla uretir.
   - 16 dakikadan eski kisim: butun borsalar (SIP). Son 16 dakika: ucretsiz anlik IEX. Son kismin hacmi, bugunku IEX/toplam oraniyla olceklenir.
   - Giris: 30 dakikalik mum kapaninca. Cikis: fiyat cikis cizgisine degince (her dakika bakilir) ya da gun sonu saati.
+  - 17 dakika sonra tam veri gelince sinyal yeniden hesaplanir: 'dogru' alani giris sinyalinin tam veriyle de olusup olusmadigini soyler (islemi degistirmez).
 Emir SADECE ikinci paper hesabina gider (ALPACA_KEY2 / ALPACA_SECRET2). Bu anahtarlar yoksa KURU calisir: emir yok, anlik alis-satis fiyatiyla sanal kayit.
 Kullanim: python bot/anlik_paper.py --dakika 320   |  --tek (bir kez calis, yaz)"""
 import os, sys, json, time, argparse, subprocess, traceback
@@ -60,6 +61,12 @@ def bugun(sym, gun, simdi):
     ort = iex.index.intersection(sip.index); oran = sip.loc[ort, "v"].sum() / max(iex.loc[ort, "v"].sum(), 1) if len(ort) else 1.0
     ek = iex[iex.index > sip.index[-1]].copy(); ek["v"] *= oran; ek["n"] *= oran
     return pd.concat([sip, ek]), len(ek)
+
+
+def son_islem(semboller):
+    """IEX'teki son islem: mum kapanirken son dakikanin mumu henuz gelmemisse kapanis olarak kullanilir"""
+    j = T.api_get("/v2/stocks/trades/latest", {"symbols": ",".join(semboller), "feed": "iex"}).get("trades") or {}
+    return {s: (pd.Timestamp(x["t"]).tz_convert(NY).floor("min"), float(x["p"])) for s, x in j.items() if x.get("p")}
 
 
 def teklif(sym, vade, tip, fiyat):
@@ -136,14 +143,15 @@ class Hisse:
             raise ValueError("filtre desteklenmiyor: " + f)
         ac = []; eski, T.TMUM = T.TMUM, False                 # cikis cizgisine degince hemen cikiyoruz: T mumu istisnasi canlida bilinemez
         try:
-            V4.simule4(A, D, *L, max(int(np.searchsorted(A.gun, g0)) - 1, 0), kapali=kap, acik=ac)
+            isl = V4.simule4(A, D, *L, max(int(np.searchsorted(A.gun, g0)) - 1, 0), kapali=kap, acik=ac)
         finally:
             T.TMUM = eski
+        self.kapanan = [int(D.dk[int(q[3])]) + 1 for q in (isl or []) if D.gun[int(q[3])] == g0]   # bugun girip cikmis sinyallerin giris dakikasi
         sin = None
         if ac:
             poz, gi, gdk, gf = ac[0]
             if D.gun[gdk] == g0 and gi == A.N - 1:
-                sin = (int(poz), int(D.dk[gdk]) + 1, float(gf))
+                sin = (int(poz), kd, float(gf))
         # su an olusmakta olan mumun cizgileri: bir sahte adim ekle
         ek = df[(df.index.date == self.gun) & (dk >= kd)]
         if ek.empty:
@@ -169,20 +177,33 @@ def yaz(d, mesaj=None):
 
 def adim(H, d, ayar):
     s = ny(); m = s.hour * 60 + s.minute; gun = s.date(); degisti = False
-    zorla = s.strftime("%H:%M") >= ayar["zorla_kapat"]
+    zorla = s.strftime("%H:%M") >= ayar["zorla_kapat"]; son = son_islem([h.sym for h in H if h.acik_mi]) if m % 30 == 0 and any(h.acik_mi for h in H) else {}
     for h in H:
         if not h.acik_mi:
             continue
         bg, niex = bugun(h.sym, gun, s)
         if bg is None or bg.empty:
             continue
-        sin, cik = h.hesap(bg, m); ak = next((k for k, p in d["acik"].items() if p["uye"] == h.uk), None)
+        if h.sym in son:                                     # mum yeni kapandi: son dakikanin mumu gelmediyse son islem fiyatini kullan
+            t, f = son[h.sym]; t = min(t, s.floor("min") - pd.Timedelta(minutes=1))
+            if t > bg.index[-1]:
+                bg.loc[t, ["o", "h", "l", "c", "vw"]] = f; bg.loc[t, ["v", "n"]] = 0.0
+        sin, cik = h.hesap(bg, m); kapanan = h.kapanan; ak = next((k for k, p in d["acik"].items() if p["uye"] == h.uk), None)
+        if (m - 570) % 30 == 17 and m >= 617:                # 17 dk once kapanan mum: artik tam veri var, sinyal ayni mi?
+            m0 = m - 17; dk = bg.index.hour * 60 + bg.index.minute; tam = h.hesap(bg[dk < m0], m0)[0]; tum = list(d["acik"].items()) + [(k["anahtar"], k) for k in d["kapali"]]
+            bu = next((p for k, p in tum if k.startswith(f"{gun}|{h.uk}|") and abs(p["mum_son"] - m0) <= 2), None)
+            if bu is not None:
+                bu["dogru"] = bool(tam and tam[0] == bu["poz"]); degisti = True
+            elif tam and not zorla and m0 <= 930 and not any(p["uye"] == h.uk for p in d["acik"].values()) and not any(k["anahtar"] == f"{gun}|{h.uk}|{m0}" for k in d["kacan"]):
+                d["kacan"].append({"anahtar": f"{gun}|{h.uk}|{m0}", "uye": h.uk, "sembol": h.sym, "poz": tam[0], "zaman": f"{m0 // 60:02d}:{m0 % 60:02d}", "neden": "ücretsiz fiyatta sinyal oluşmadı"}); degisti = True
         if ak:
             p = d["acik"][ak]; dolum(p["al"]); neden = None
             if zorla:
                 neden = "gün sonu"
             elif cik and cik[4] >= p["mum_son"] and ((p["poz"] > 0 and cik[2] <= cik[0]) or (p["poz"] < 0 and cik[3] >= cik[1])):
                 neden = "çıkış çizgisi"
+            elif any(abs(k - p["mum_son"]) <= 2 for k in kapanan):
+                neden = "çıkış çizgisi (tam veriyle görüldü)"
             if neden:
                 p["sat"] = emir(p["occ"], "sell"); p["neden"] = neden; p["hisse_cikis"] = float(bg["c"].iloc[-1]); d["kapali"].append({"anahtar": ak, **p}); del d["acik"][ak]; degisti = True
             continue
@@ -196,6 +217,9 @@ def adim(H, d, ayar):
             if not q or q[2] < 0.05:
                 print("kontrat bulunamadi", h.sym, h.vade, q, flush=True); continue
             d["acik"][ak] = {"uye": h.uk, "sembol": h.sym, "kisa": h.u["kisa"], "poz": poz, "occ": q[0], "mum_son": bitis, "hisse_giris": gf, "iex_dk": niex, "gecikme_sn": round((s - pd.Timestamp(f"{gun} {bitis // 60:02d}:{bitis % 60:02d}", tz=NY)).total_seconds()), "al": emir(q[0], "buy")}; degisti = True
+    if m % 15 == 2:                                          # acik pozisyonun su anki fiyati (sayfada gosterilir)
+        for p in d["acik"].values():
+            b, a = kontrat_teklif(p["occ"]); p["simdi"] = {"zaman": s.strftime("%H:%M"), "alis": b, "satis": a}
     for p in d["kapali"][-20:]:
         dolum(p.get("al")); dolum(p.get("sat")); a, b = p.get("al") or {}, p.get("sat") or {}
         x, y = (a.get("fiyat"), b.get("fiyat")) if a.get("id") else (a.get("sanal"), b.get("sanal"))
@@ -221,7 +245,7 @@ def main():
             else:
                 ilk = False
             deg = adim(H, d, ayar)
-            if deg or ilk or m % 30 == 2:
+            if deg or ilk or m % 15 == 2:
                 d.pop("hata", None)
                 if GERCEK_EMIR:
                     k, h = api("GET", "/v2/account"); d["hesap"] = {x: h.get(x) for x in ("equity", "cash", "options_trading_level")} if k == 200 else {"hata": h}

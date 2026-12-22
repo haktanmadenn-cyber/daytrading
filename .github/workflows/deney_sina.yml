@@ -17,4 +17,6 @@ jobs:
       - env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          KIBAR: "1"
+          KIBAR_ARA: "0.7"
         run: python bot/deney/anlik_sina.py
