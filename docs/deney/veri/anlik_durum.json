@@ -1,6 +1,8 @@
 {
- "acik": {
-  "2026-12-22|B2|629": {
+ "acik": {},
+ "kapali": [
+  {
+   "anahtar": "2026-12-22|B2|629",
    "uye": "B2",
    "sembol": "COIN",
    "kisa": "COIN Y3",
@@ -21,10 +23,18 @@
     "zaman": "13:32",
     "alis": 2.67,
     "satis": 3.2
-   }
+   },
+   "sat": {
+    "zaman": "13:44:05",
+    "alis": 2.51,
+    "satis": 2.92,
+    "sanal": 2.51
+   },
+   "neden": "çıkış çizgisi",
+   "hisse_cikis": 93.71,
+   "kar": 51.9
   }
- },
- "kapali": [],
+ ],
  "kacan": [],
  "rejim": {
   "COIN": "ayi",
@@ -32,6 +42,6 @@
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-22 13:32:06",
+ "guncel": "2026-12-22 13:44:07",
  "emir": false
 }
