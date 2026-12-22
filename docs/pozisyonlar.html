@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tünel pozisyonları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0e0f0f);--ink:light-dark(#141615,#eceeed);--mut:light-dark(#5a605d,#9aa09d);--line:light-dark(#e3e6e4,#272b29);--axis:light-dark(#bfc5c1,#474d4a);
+ --soft:light-dark(#f4f6f5,#171a19);--mint:light-dark(#b8f5d0,#163a27);--mintk:light-dark(#0c3a22,#b8f5d0);
+ --up:light-dark(#0a7a3c,#5fe39a);--dn:light-dark(#c0262d,#ff7b7b);--upf:light-dark(#0aac23,#0aac23);--dnf:light-dark(#dc3c3d,#eb6263);--acc:light-dark(#257de0,#338ced)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.ust{background:var(--mint);color:var(--mintk);padding-block:18px clamp(24px,4vw,40px)}
+.ust .bar{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.ust h1{font-size:clamp(28px,5vw,52px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin-top:clamp(20px,4vw,40px);text-wrap:balance;max-width:22ch}
+.ust .alt{font-size:clamp(16px,1.6vw,19px);margin-top:12px;max-width:70ch}
+.uyar{background:light-dark(#fff2d6,#3a2c0c);color:light-dark(#5b3c00,#ffdf9e);padding:12px 0;font-size:15px}
+.kont{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.kont .w{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--axis);border-radius:10px;overflow:hidden}
+.seg button{font:500 15px "IBM Plex Sans",sans-serif;border:0;background:none;color:inherit;padding:0 14px;min-height:42px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--axis)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{font:500 15px "IBM Plex Sans",sans-serif;min-height:42px;max-width:100%;padding:0 8px;border:1.5px solid var(--axis);border-radius:10px;background:var(--bg);color:var(--ink)}
+section{padding-block:clamp(24px,4vw,44px) 0}
+h2{font-size:clamp(20px,2.6vw,27px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.acikla{color:var(--mut);font-size:15px;max-width:76ch;margin-top:6px}
+.gunsec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.dgm{font:500 15px "IBM Plex Sans",sans-serif;min-height:42px;padding:0 14px;border:1.5px solid var(--axis);border-radius:10px;background:none;color:inherit;cursor:pointer}
+.dgm:disabled{opacity:.35;cursor:default}
+.ozet{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:12px;font-size:16px}
+.ozet b{font-weight:600;font-size:20px;margin-right:6px}
+.kay{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font:15px/1.35 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mut);font-size:14px}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.l{text-align:left}
+tr.gun td{font-weight:600;border-bottom:1.5px solid var(--axis);padding-top:18px}
+tr.sat{cursor:pointer}tr.sat:hover{background:var(--soft)}
+tr.det td{background:var(--soft);white-space:normal;text-align:left;padding:12px;font-size:15px}
+.det ul{margin:6px 0 0;padding-left:18px}
+.ay{white-space:normal;min-width:150px}.ay span{display:block;color:var(--mut);font-size:14px}.mb{display:none}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+td b{font-weight:600}
+.bos{padding:18px 0;color:var(--mut);max-width:70ch}
+svg text{font:14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+svg .m{fill:var(--mut)}
+svg [data-k]{cursor:pointer}
+#ip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.4;max-width:300px;opacity:0;transition:opacity .1s}
+.cip{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px}
+footer{padding-block:40px 60px;color:var(--mut);font-size:15px}footer p{max-width:76ch;margin-top:8px}
+@media (max-width:760px){.gz{display:none}.mb{display:block;color:var(--mut);font-size:14px}th,td{padding:9px 6px}.seg{width:100%}.seg button{flex:1;padding:0 6px;font-size:14px}.kont{position:static}.kont select{flex:1 1 44%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="ust"><div class="w">
+ <div class="bar"><a href="./">Tünel paneline dön</a><span id="taze"></span></div>
+ <h1 id="cumle">Pozisyonlar yükleniyor</h1><p class="alt" id="alt"></p>
+</div></div>
+<div class="uyar" id="uyar" hidden><div class="w" id="uyarM"></div></div>
+<div class="kont"><div class="w">
+ <div class="seg" id="kaynak" role="group" aria-label="Hangi pozisyonlar">
+  <button data-v="izlenen">İzlediğimiz stratejiler</button><button data-v="paper">Alpaca paper</button><button data-v="tum">Botun tüm adayları</button></div>
+ <select id="donem" aria-label="Dönem"></select><select id="kombi" aria-label="Kombinasyon"></select><select id="taraf" aria-label="Bull ya da bear"><option value="">Bull ve bear</option><option value="bull">Sadece bull</option><option value="bear">Sadece bear</option><option value="yildiz">Yıldız tablosu</option></select>
+ <select id="hisse" aria-label="Hisse"></select><select id="yon" aria-label="Yön"><option value="">Call ve Put</option><option value="1">Sadece Call</option><option value="-1">Sadece Put</option></select>
+ <select id="kom" aria-label="Komisyon"><option value="0.05">Komisyon 0,05 $ (testteki)</option><option value="0.5">Komisyon 0,50 $</option><option value="0.65">Komisyon 0,65 $</option><option value="1">Komisyon 1,00 $</option></select>
+ <select id="saat" aria-label="Saat dilimi"><option value="tr">Türkiye saati</option><option value="ny">New York saati</option></select>
+ <span id="stCip"></span>
+</div></div>
+<main class="w">
+<section aria-labelledby="hA"><h2 id="hA">Açık pozisyonlar</h2><div id="acik"></div></section>
+<section aria-labelledby="hS"><div class="gunsec"><h2 id="hS">Seans</h2><div><button class="dgm" id="gOnce">Önceki gün</button> <button class="dgm" id="gSonra">Sonraki gün</button></div></div>
+ <p class="acikla">Her satır bir pozisyonun gün içindeki ömrü: çizgi, primin girişe göre yüzde kaç yukarıda ya da aşağıda olduğunu gösterir (satırın ortası giriş primi, alt kenarı −%100). Satıra dokununca ayrıntısı çıkar.</p>
+ <div id="seans"></div></section>
+<section aria-labelledby="hK"><div class="gunsec"><h2 id="hK">Kapanmış pozisyonlar</h2><button class="dgm" id="csv">Listeyi indir (CSV)</button></div>
+ <div class="ozet" id="ozet"></div><div id="gunluk"></div><div class="kay" id="kapali"></div><div id="daha"></div></section>
+<section aria-labelledby="hO" id="bOzet"><h2 id="hO">Strateji strateji</h2><p class="acikla">Seçili dönemde kapanan pozisyonlar. Bir stratejiye dokununca yukarıdaki listeler sadece onu gösterir.</p><div class="kay" id="ozetT"></div></section>
+</main>
+<footer class="w"><p id="dip"></p></footer>
+<div id="ip" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let J=null,Y={}; const D={kaynak:'izlenen',donem:'canli',kombi:'',taraf:'',hisse:'',yon:'',kom:'0.05',saat:'tr',strateji:null,gun:null,ac:null,limit:120};
+try{Object.assign(D,JSON.parse(localStorage.getItem('tunelPoz')||'{}'))}catch(e){}
+const sakla=()=>{try{localStorage.setItem('tunelPoz',JSON.stringify({kaynak:D.kaynak,kom:D.kom,saat:D.saat,donem:D.donem}))}catch(e){}};
+const sayi=(v,b=0)=>Math.abs(v).toLocaleString('tr-TR',{minimumFractionDigits:b,maximumFractionDigits:b});
+const isr=v=>v>0?'+':v<0?'−':'',dol=(v,b=0)=>v==null?'—':`${isr(Math.round(v*10**b))}${sayi(v,b)} $`,yuz=v=>v==null?'—':`${isr(Math.round(v))}%${sayi(v)}`,rk=v=>v==null?'':v>0?'up':v<0?'dn':'';
+const prim=v=>v==null?'—':v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],AYU=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],GN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],GNU=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const trh=(g,uzun)=>{const [y,m,d]=g.split('-').map(Number),w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return uzun?`${d} ${AYU[m-1]} ${GNU[w]}`:`${d} ${AY[m-1]} ${GN[w]}`};
+// New York yaz saati: mart 2. pazar - kasim 1. pazar. Turkiye hep UTC+3.
+function fark(g){const [y,m,d]=g.split('-').map(Number),pz=(a,n)=>{const w=new Date(Date.UTC(y,a,1)).getUTCDay();return 1+(7-w)%7+7*(n-1)};const x=m*100+d;return x>=300+pz(2,2)&&x<1100+pz(10,1)?7:8}
+const dk=h=>{const [a,b]=h.split(':').map(Number);return a*60+b},hm=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const st=(g,h)=>h==null?'—':D.saat==='ny'?h:hm(dk(h)+60*fark(g));
+const sure=m=>m<60?`${m} dk`:`${Math.floor(m/60)} sa ${m%60} dk`;
+const anahtar=r=>`${r.gun}|${r.sym}|${r.yon}|${Number.isInteger(r.strike)?r.strike+'.0':r.strike}|${r.paper?r.paper.bg:r.giris}`;
+const kont=r=>`${r.sym} ${r.yon>0?'Call':'Put'} ${String(r.strike).replace('.',',')}`;
+function nySimdi(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'}).formatToParts(new Date()).map(q=>[q.type,q.value]));return {g:`${p.year}-${p.month}-${p.day}`,m:(+p.hour%24)*60+ +p.minute,hs:p.weekday==='Sat'||p.weekday==='Sun'}}
+const TATIL=['2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26'],ERKEN={'2026-12-24':780};
+const acikMi=()=>{const n=nySimdi();return !n.hs&&!TATIL.includes(n.g)&&n.m>=570&&n.m<(ERKEN[n.g]||960)};
+
+function paperSatir(){const P=J.paper;if(!P)return [];const Q=Object.fromEntries((P.pozisyonlar||[]).map(q=>[q.symbol,q]));
+ const cev=(k,p,ac)=>{const m=/^([A-Z]+)(\d{2})(\d{2})(\d{2})([CP])(\d{8})$/.exec(p.occ||'')||[],[gun,uk,bg]=k.split('|');const q=Q[p.occ];const p0=p.al?.fiyat??null,p1=ac?(q?+q.current_price:null):p.sat?.fiyat??null;
+  const net=p0!=null&&p1!=null?((p1-p0)*100-0.1):null;
+  return {gun,sym:p.sembol,yon:p.yon==='Call'?1:-1,strike:+m[6]/1000,vade:m[2]?`20${m[2]}-${m[3]}-${m[4]}`:null,giris:p.al?.zaman||bg,cikis:ac?null:(p.sat?.zaman||null),p0,p1,net,adet:p.adet||1,st:J.strateji.map((s,i)=>i).filter(i=>J.kombi.find(z=>z.paper)?.u.includes(i)&&J.strateji[i].sym===p.sembol),paper:{bg,sp:p.sinyal_prim,neden:p.neden,al:p.al?.durum,hata:p.al?.hata},kapandi:!ac}};
+ return [...Object.entries(P.acik||{}).map(([k,p])=>cev(k,p,1)),...(P.kapali||[]).map(p=>cev(p.anahtar,p,0))]}
+function hepsi(){let R;
+ if(D.kaynak==='paper')R=paperSatir();
+ else{const K=D.kaynak==='izlenen'&&D.kombi!==''?J.kombi[+D.kombi]:null;
+  R=J.poz.filter(a=>D.kaynak==='tum'?!a[12]:a[10].length).map(a=>({gun:a[0],sym:a[1],yon:a[2],strike:a[3],vade:a[4],giris:a[5],cikis:a[6],p0:a[7],p1:a[8],net:a[9],st:a[10],n:a[11],rp:a[12],adet:1,kapandi:a[6]!=null}));
+  if(D.kaynak==='izlenen'){R=R.map(r=>({...r,st:r.st.filter(i=>(!K||K.u.includes(i))&&(!D.taraf||J.strateji[i].t===D.taraf)&&(D.strateji==null||i===D.strateji))})).filter(r=>r.st.length);if(K)R.forEach(r=>r.adet=r.st.length)}}
+ const kom=+D.kom;
+ return R.filter(r=>(!D.hisse||r.sym===D.hisse)&&(!D.yon||r.yon===+D.yon)).map(r=>{const net=r.net==null?null:(r.net-2*(kom-0.05))*r.adet;return {...r,net,yz:net==null||!r.p0?null:net/(r.p0*r.adet),k:anahtar(r)}})}
+function donemde(R){const g=[...new Set(J.poz.filter(a=>!a[12]).map(a=>a[0]))].sort();if(!g.includes(J.gun))g.push(J.gun);
+ if(D.donem==='son')return R.filter(r=>r.gun===g[g.length-1]);if(D.donem==='son5'){const b=g[Math.max(0,g.length-5)];return R.filter(r=>r.gun>=b)}
+ if(D.donem==='canli')return R.filter(r=>!r.rp);return R}
+const yol=r=>J.iz[r.k]||[];
+function uc(r){const y=yol(r).map(q=>q[1]).concat(r.p1!=null?[r.p1]:[]);if(!y.length||!r.p0)return null;return {mx:Math.max(...y),mn:Math.min(...y)}}
+function ozetle(R){const K=R.filter(r=>r.net!=null&&r.kapandi),kz=K.filter(r=>r.net>0),kb=K.filter(r=>r.net<=0),t=a=>a.reduce((x,r)=>x+r.net,0);
+ return {n:K.length,kz:kz.length,top:t(K),okz:kz.length?t(kz)/kz.length:null,okb:kb.length?t(kb)/kb.length:null,yz:K.length?K.reduce((a,r)=>a+(r.yz||0),0)/K.length:null}}
+const stAd=i=>{const s=J.strateji[i];return `${s.t==='bull'?'Bull':s.t==='bear'?'Bear':'Yıldız'} ${s.kisa}`};
+function detay(r,ks){const u=uc(r),P=r.paper;let h=`<b>${esc(kont(r))}</b>, vadesi ${r.vade?trh(r.vade,1):'bilinmiyor'}. ${st(r.gun,r.giris)} açıldı${r.cikis?`, ${st(r.gun,r.cikis)} kapandı`:''}. Giriş primi ${prim(r.p0)}, ${r.cikis?'çıkış':'son'} prim ${prim(r.p1)}. ${sayi(r.p0*100*r.adet)} $ ödendi${r.adet>1?` (${r.adet} kontrat)`:''}.`;
+ if(u)h+=` 15 dakikalık ölçümlerde prim en yüksek ${prim(u.mx)} (${yuz(100*(u.mx/r.p0-1))}), en düşük ${prim(u.mn)} (${yuz(100*(u.mn/r.p0-1))}).`;
+ if(P)h+=` Botun sinyal primi ${prim(P.sp)}, paper dolumu ${prim(r.p0)}. ${P.neden?`Satış nedeni: ${esc(P.neden)}.`:''} ${P.hata?`Emir hatası: ${esc(JSON.stringify(P.hata))}`:''}`;
+ if(r.st&&r.st.length)h+=`<ul>${r.st.map(i=>{const s=J.strateji[i];return `<li>${esc(stAd(i))}: ${esc(s.ad)}. Filtre: ${esc(s.f==='Yok'?'yok':s.f)}. ${s.l.length?'Listeler: '+esc(s.l.join(', ')):''}</li>`}).join('')}</ul>`;
+ else if(r.n)h+=`<br>Bu kontratı aynı dakikada açıp kapatan aday sayısı: ${r.n}. İzlediğimiz listede yok.`;
+ return `<tr class="det"><td colspan="${ks}">${h}</td></tr>`}
+const stS=r=>r.st&&r.st.length?(r.st.length===1?esc(J.strateji[r.st[0]].kisa):`${r.st.length} strateji`):`${r.n} aday`;
+
+function ciz(){if(!J)return;const H=hepsi(),A=H.filter(r=>!r.kapandi),R=donemde(H).filter(r=>r.kapandi),pap=D.kaynak==='paper';
+ document.querySelectorAll('#kaynak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===D.kaynak));
+ $('kombi').hidden=$('taraf').hidden=D.kaynak!=='izlenen';$('bOzet').hidden=D.kaynak!=='izlenen';
+ $('stCip').innerHTML=D.strateji!=null&&D.kaynak==='izlenen'?`<span class="cip">${esc(J.strateji[D.strateji].kisa)} <button class="dgm" style="min-height:34px" id="stSil">Kaldır</button></span>`:'';if($('stSil'))$('stSil').onclick=()=>{D.strateji=null;ciz()};
+ // basta tek cumle
+ const at=A.reduce((a,r)=>a+(r.net||0),0),sg=J.gun,bug=H.filter(r=>r.gun===sg&&r.kapandi),bt=bug.reduce((a,r)=>a+(r.net||0),0),n=nySimdi(),piy=acikMi(),bugunMu=sg===n.g;
+ const ad={izlenen:D.kombi!==''?`${J.kombi[+D.kombi].ad} kombinasyonunda`:'İzlediğimiz stratejilerde',paper:'Paper hesabında',tum:'Botun bütün adaylarında'}[D.kaynak];
+ $('cumle').textContent=A.length?`${A.length} pozisyon açık, şu an ${dol(at)}`:piy?'Şu an açık pozisyon yok':'Piyasa kapalı, açık pozisyon yok';
+ const gd=bugunMu?'bugün':`son seansta (${trh(sg,1)})`;
+ $('alt').textContent=`${ad} ${gd} ${bug.length?`${bug.length} pozisyon kapandı: ${dol(bt)}.`:'kapanan pozisyon yok.'} ${pap&&J.paper?.hesap?`Hesap değeri ${sayi(+J.paper.hesap.equity)} $.`:'Tutarlar 1 kontrat içindir, masraflar düşülmüştür.'}`;
+ const e=dk(J.guncel.slice(11)),gc=bugunMu?n.m-e:null;$('taze').textContent=`Son veri ${trh(sg)} ${st(sg,J.veri_son)}`+(gc!=null&&piy?`, ${gc} dakika önce işlendi`:'')+(piy?'':'. Seans '+(D.saat==='tr'?hm(570+60*fark(n.g)):'09:30')+"'da başlıyor");
+ // uyari
+ const U=[];if(J.paper?.hata)U.push(`Paper botu ${esc(J.paper.hata.zaman)} (New York) saatinde hata verdi: ${esc(J.paper.hata.metin)}`);
+ if(piy&&bugunMu&&n.m>620&&gc>45)U.push(`Veri ${gc} dakikadır yenilenmedi. Bot durmuş olabilir.`);
+ $('uyar').hidden=!U.length;$('uyarM').innerHTML=U.join('<br>');
+ // acik
+ $('acik').innerHTML=A.length?`<div class="kay"><table><thead><tr><th class="l">Kontrat</th><th class="gz">Açılış</th><th class="gz">Süre</th><th>Giriş</th><th>Şimdi</th><th>Kâr / zarar</th><th>%</th><th class="gz">Gördüğü en yüksek</th><th class="gz">En düşük</th><th class="l gz">Strateji</th></tr></thead><tbody>`+
+  A.sort((a,b)=>(b.net||0)-(a.net||0)).map(r=>{const u=uc(r);return `<tr class="sat" data-k="A${r.k}${r.st}"><td class="l"><b>${esc(kont(r))}</b><span class="mb">${st(r.gun,r.giris)} açıldı</span></td><td class="gz">${st(r.gun,r.giris)}</td><td class="gz">${sure(Math.max(0,dk(J.veri_son)-dk(r.giris)))}</td><td>${prim(r.p0)}</td><td>${prim(r.p1)}</td><td class="${rk(r.net)}"><b>${dol(r.net)}</b></td><td class="${rk(r.net)}">${yuz(r.yz)}</td><td class="gz">${u?yuz(100*(u.mx/r.p0-1)):'—'}</td><td class="gz">${u?yuz(100*(u.mn/r.p0-1)):'—'}</td><td class="l gz">${stS(r)}</td></tr>`+(D.ac==='A'+r.k+r.st?detay(r,10):'')}).join('')+'</tbody></table></div>'
+  :`<p class="bos">${pap&&!(J.paper&&(J.paper.kapali||[]).length)?'Paper botu kurulduğu 18 Aralık\'tan 21 Aralık\'a kadar bir kod hatası yüzünden hiç emir göndermedi. Hata 22 Aralık\'ta düzeltildi; ilk emir gittiğinde burada görünecek.':piy?'Yeni sinyal gelince burada görünecek. Bot 15 dakikada bir bakıyor.':`Pozisyonlar gün içinde açılıp kapanıyor, gece taşınmıyor. Seans ${D.saat==='tr'?hm(570+60*fark(n.g)):'09:30'}'da başlıyor, bot ilk kez ${D.saat==='tr'?hm(600+60*fark(n.g)):'10:00'}'da bakıyor.`}</p>`;
+ seansCiz(H);kapaliCiz(R,pap);if(D.kaynak==='izlenen')stratejiCiz(R);
+ document.querySelectorAll('tr.sat').forEach(t=>{t.tabIndex=0;t.onclick=()=>{D.ac=D.ac===t.dataset.k?null:t.dataset.k;ciz()};t.onkeydown=e=>{if(e.key==='Enter'){t.onclick()}}});
+ $('dip').innerHTML=pap?'Paper hesabı Alpaca\'nın sanal parayla çalışan hesabıdır. Emirler, botun sinyalinden 15–30 dakika sonra gider; çünkü ücretsiz veri 16 dakika gecikmeli ve bot 15 dakikada bir çalışır.':`Bu defter sanaldır: gerçek opsiyon fiyatlarıyla tutulur ama emir gitmez. Giriş ve çıkışta kontrat başına 2'şer sent fiyat farkı ve seçtiğin komisyon düşülür. Aynı kontratı aynı dakikada açıp kapatan stratejiler tek satırda toplanır ve bir kez sayılır${D.kombi!==''?'; kombinasyon seçiliyken her stratejinin kontratı ayrı sayılır':''}. Veri ${J.gecikme_dk} dakika gecikmelidir. 8 Eylül – 8 Aralık arası, botun aynı kodla geçmişte oynatılmış halidir.`}
+
+function kapaliCiz(R,pap){const o=ozetle(R);
+ $('ozet').innerHTML=o.n?`<span><b>${o.n}</b>pozisyon kapandı</span><span><b>${o.kz}</b>kazandı (%${Math.round(100*o.kz/o.n)})</span><span><b class="${rk(o.top)}">${dol(o.top)}</b>toplam</span><span><b>${dol(o.okz)}</b>ortalama kazanç</span><span><b>${dol(o.okb)}</b>ortalama kayıp</span><span><b>${yuz(o.yz)}</b>her pozisyona eşit para konsaydı ortalama</span>`:'';
+ gunlukCiz(R);
+ if(!R.length){$('kapali').innerHTML='<p class="bos">Bu seçimde kapanmış pozisyon yok. Dönemi genişletmeyi dene.</p>';$('daha').innerHTML='';return}
+ const L=[...R].sort((a,b)=>b.gun.localeCompare(a.gun)||(b.cikis||'').localeCompare(a.cikis||'')||b.giris.localeCompare(a.giris)),G={};L.forEach(r=>(G[r.gun]=G[r.gun]||[]).push(r));
+ let y=0,s='';for(const g of Object.keys(G)){if(y>=D.limit)break;const t=ozetle(G[g]);s+=`<tr class="gun"><td class="l" colspan="2">${trh(g,1)}${G[g][0].rp?' <span class="mut">(geçmişte oynatıldı)</span>':''}</td><td class="gz" colspan="3"></td><td class="${rk(t.top)}">${dol(t.top)}</td><td></td><td class="l gz">${t.kz}/${t.n} kazandı</td></tr>`;
+  for(const r of G[g]){if(y++>=D.limit)break;const k='K'+r.k+r.cikis+r.st+r.n;s+=`<tr class="sat" data-k="${k}"><td class="l"><b>${esc(kont(r))}</b></td><td>${st(r.gun,r.giris)}–${st(r.gun,r.cikis)}</td><td class="gz">${r.cikis?sure(dk(r.cikis)-dk(r.giris)):'—'}</td><td class="gz">${prim(r.p0)}</td><td class="gz">${prim(r.p1)}</td><td class="${rk(r.net)}"><b>${dol(r.net)}</b></td><td class="${rk(r.net)}">${yuz(r.yz)}</td><td class="l gz">${stS(r)}</td></tr>`+(D.ac===k?detay(r,8):'')}}
+ $('kapali').innerHTML=`<table><thead><tr><th class="l">Kontrat</th><th>Açılış–kapanış</th><th class="gz">Süre</th><th class="gz">Giriş primi</th><th class="gz">Çıkış primi</th><th>Kâr / zarar</th><th>%</th><th class="l gz">Strateji</th></tr></thead><tbody>${s}</tbody></table>`;
+ $('daha').innerHTML=R.length>D.limit?`<p style="margin-top:14px"><button class="dgm" id="dahaB">${R.length-D.limit} pozisyon daha göster</button></p>`:'';if($('dahaB'))$('dahaB').onclick=()=>{D.limit+=300;ciz()}}
+
+function stratejiCiz(R){const T=J.strateji.map((s,i)=>{const L=R.filter(r=>r.st.includes(i)).map(r=>({...r,net:r.net/r.adet})),o=ozetle(L);return {i,s,...o,yt:L.reduce((a,r)=>a+(r.yz||0),0),son:L.map(r=>r.gun).sort().pop()}}).filter(t=>t.n).sort((a,b)=>b.yt-a.yt);
+ $('ozetT').innerHTML=T.length?`<table><thead><tr><th class="l">Strateji, ayar ve filtre</th><th>İşlem</th><th>Kazanan</th><th class="gz">Backtest kazanma</th><th>1 kontrat</th><th>100 $ ile</th><th class="gz">Son işlem</th></tr></thead><tbody>${T.map(t=>`<tr class="sat" data-s="${t.i}" data-k="S${t.i}"><td class="l ay"><b>${esc(stAd(t.i))}</b><span>${esc(t.s.ad)}${t.s.f!=='Yok'?'. '+esc(t.s.f):''}</span></td><td>${t.n}</td><td>%${Math.round(100*t.kz/t.n)}</td><td class="gz">${t.s.bt?'%'+Math.round(t.s.bt[1]):'—'}</td><td class="${rk(t.top)}">${dol(t.top)}</td><td class="${rk(t.yt)}"><b>${dol(t.yt)}</b></td><td class="gz">${trh(t.son)}</td></tr>`).join('')}</tbody></table>`:'<p class="bos">Bu dönemde kapanan işlem yok.</p>';
+ setTimeout(()=>document.querySelectorAll('tr[data-s]').forEach(t=>t.onclick=()=>{D.strateji=+t.dataset.s;ciz();$('hA').scrollIntoView({block:'start'})}),0)}
+
+function ipucu(el,f){const g=(x,y)=>{const i=$('ip');i.innerHTML=f();i.style.opacity=1;const b=i.getBoundingClientRect();i.style.left=Math.min(innerWidth-b.width-8,Math.max(8,x+12))+'px';i.style.top=(y+18+b.height>innerHeight?y-b.height-12:y+18)+'px'};
+ el.onpointermove=e=>g(e.clientX,e.clientY);el.onpointerleave=()=>$('ip').style.opacity=0}
+function seansCiz(H){const gl=[...new Set(H.map(r=>r.gun).concat(J.gun))].sort();if(!gl.includes(D.gun))D.gun=null;const g=D.gun||gl[gl.length-1],ix=gl.indexOf(g);
+ $('gOnce').disabled=ix<=0;$('gSonra').disabled=ix>=gl.length-1;$('gOnce').onclick=()=>{D.gun=gl[ix-1];ciz()};$('gSonra').onclick=()=>{D.gun=gl[ix+1];ciz()};
+ let L=H.filter(r=>r.gun===g);const t=L.reduce((a,r)=>a+(r.net||0),0);$('hS').textContent=`${trh(g,1)} seansı${L.length?`: ${L.length} pozisyon, ${dol(t)}`:''}`;
+ if(!L.length){$('seans').innerHTML='<p class="bos">Bu seansta pozisyon açılmadı.</p>';return}
+ const top_=L.length;L=[...L].sort((a,b)=>Math.abs(b.net||0)-Math.abs(a.net||0)).slice(0,24).sort((a,b)=>a.giris.localeCompare(b.giris));
+ const W=$('seans').clientWidth||900,dar=W<620,sl=dar?92:150,sg=dar?64:118,rh=40,y0=30,H_=y0+L.length*rh+8,B=570,E=960,X=m=>sl+(Math.max(B,Math.min(E,m))-B)/(E-B)*(W-sl-sg);
+ let s=`<svg width="${W}" height="${H_}" viewBox="0 0 ${W} ${H_}" role="img" aria-label="${esc($('hS').textContent)}">`;
+ for(let m=570;m<=960;m+=dar?120:60){const mm=m===570?570:m-30+(dar?0:0);const x=X(mm);s+=`<line x1="${x}" x2="${x}" y1="${y0-6}" y2="${H_-6}" stroke="var(--line)"/><text class="m" x="${x}" y="16" text-anchor="middle">${st(g,hm(mm))}</text>`}
+ L.forEach((r,i)=>{const y=y0+i*rh+rh/2,h=rh/2-5,Yy=v=>y-Math.max(-1,Math.min(1,v))*h;const a=dk(r.giris),b=r.cikis?dk(r.cikis):dk(J.veri_son);
+  let P=[[a,0],...yol(r).filter(q=>dk(q[0])>a&&dk(q[0])<b).map(q=>[dk(q[0]),q[1]/r.p0-1])];if(r.p1!=null&&r.p0)P.push([Math.max(b,a+1),r.p1/r.p0-1]);
+  const d=P.map((q,j)=>`${j?'L':'M'}${X(q[0]).toFixed(1)} ${Yy(q[1]).toFixed(1)}`).join(''),c=(r.net||0)>0?'var(--upf)':'var(--dnf)',z=P[P.length-1];
+  s+=`<g data-k="${i}"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/><line x1="${sl}" x2="${W-sg}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="0" y="${y+5}" font-weight="600">${esc(dar?`${r.sym} ${r.yon>0?'C':'P'}${r.strike}`:kont(r))}</text>
+   <path d="${d}L${X(z[0]).toFixed(1)} ${y}L${X(a).toFixed(1)} ${y}Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(a)}" cy="${y}" r="4" fill="var(--bg)" stroke="${c}" stroke-width="2"/><circle cx="${X(z[0])}" cy="${Yy(z[1])}" r="4.5" fill="${c}" stroke="var(--bg)" stroke-width="2"/>
+   <text x="${W}" y="${y+5}" text-anchor="end" font-weight="600" style="fill:var(--${(r.net||0)>0?'up':'dn'})">${dol(r.net)}${dar?'':` <tspan font-weight="400" dx="6">${yuz(r.yz)}</tspan>`}</text></g>`});
+ s+='</svg>'+(top_>L.length?`<p class="acikla">En büyük ${L.length} sonuç gösteriliyor, toplam ${top_} pozisyon var. Hepsi aşağıdaki listede.</p>`:'');$('seans').innerHTML=s;
+ $('seans').querySelectorAll('g[data-k]').forEach(e=>{const r=L[+e.dataset.k],u=uc(r);ipucu(e,()=>`<b>${esc(kont(r))}</b> ${st(g,r.giris)}–${r.cikis?st(g,r.cikis):'açık'}<br>Prim ${prim(r.p0)} → ${prim(r.p1)}, ${dol(r.net)} (${yuz(r.yz)})${u?`<br>En yüksek ${yuz(100*(u.mx/r.p0-1))}, en düşük ${yuz(100*(u.mn/r.p0-1))}`:''}<br>${esc(r.st&&r.st.length?r.st.slice(0,4).map(stAd).join(', ')+(r.st.length>4?` ve ${r.st.length-4} strateji daha`:''):r.n+' aday')}`)})}
+
+function gunlukCiz(R){const G={};R.forEach(r=>G[r.gun]=(G[r.gun]||0)+(r.net||0));const gl=Object.keys(G).sort();if(gl.length<2){$('gunluk').innerHTML='';return}
+ const W=$('gunluk').clientWidth||900,h=190,ust=26,alt=46,mx=Math.max(0,...Object.values(G)),mn=Math.min(0,...Object.values(G)),Y=v=>ust+(mx-v)/((mx-mn)||1)*(h-ust-alt),bw=Math.min(24,W/gl.length-2),x=i=>(i+.5)*W/gl.length,az=gl.length<=Math.floor(W/70);
+ const uc_=[gl.reduce((a,g)=>G[g]>G[a]?g:a),gl.reduce((a,g)=>G[g]<G[a]?g:a)];let kum=0;
+ let s=`<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" role="img" aria-label="Günlük toplam kâr ve zarar" style="margin-top:14px"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+ gl.forEach((g,i)=>{const v=G[g],a=Y(Math.max(v,0)),b=Y(Math.min(v,0)),hh=Math.max(1,b-a),r=Math.min(4,hh/2,bw/2),X0=x(i)-bw/2,X1=x(i)+bw/2;kum+=v;
+  const p=v>=0?`M${X0} ${b}V${a+r}Q${X0} ${a} ${X0+r} ${a}H${X1-r}Q${X1} ${a} ${X1} ${a+r}V${b}Z`:`M${X0} ${a}V${b-r}Q${X0} ${b} ${X0+r} ${b}H${X1-r}Q${X1} ${b} ${X1} ${b-r}V${a}Z`;
+  s+=`<g data-g="${g}" data-v="${v}" data-t="${kum}"><rect x="${x(i)-W/gl.length/2}" y="0" width="${W/gl.length}" height="${h}" fill="transparent"/><path d="${p}" fill="${v>=0?'var(--upf)':'var(--dnf)'}"/>${az||uc_.includes(g)?`<text x="${Math.max(24,Math.min(W-24,x(i)))}" y="${v>=0?a-6:b+16}" text-anchor="middle">${dol(v)}</text>`:''}</g>`;
+  if(az||i===0||i===gl.length-1)s+=`<text class="m" x="${i===0&&!az?0:i===gl.length-1&&!az?W:x(i)}" y="${h-2}" text-anchor="${az?'middle':i===0?'start':'end'}">${trh(g)}</text>`});
+ $('gunluk').innerHTML=s+'</svg>';$('gunluk').querySelectorAll('g[data-g]').forEach(e=>ipucu(e,()=>`<b>${trh(e.dataset.g,1)}</b><br>O gün ${dol(+e.dataset.v)}<br>O güne kadar toplam ${dol(+e.dataset.t)}`))}
+
+function csvIndir(){const R=donemde(hepsi()),c=v=>v==null?'':String(v).replace('.',','),b=['Tarih','Hisse','Yön','Kullanım fiyatı','Vade','Açılış (New York)','Kapanış (New York)','Giriş primi','Çıkış primi','Kontrat','Kâr/zarar $','Kâr/zarar %','Strateji'];
+ const s=R.map(r=>[r.gun,r.sym,r.yon>0?'Call':'Put',c(r.strike),r.vade||'',r.giris,r.cikis||'açık',c(r.p0),c(r.p1),r.adet,c(r.net==null?null:r.net.toFixed(1)),c(r.yz==null?null:r.yz.toFixed(1)),(r.st||[]).map(i=>stAd(i)+' '+J.strateji[i].ad).join(' + ')||`${r.n||''} aday`].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(';'));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[b.join(';'),...s].join('\n')],{type:'text/csv'}));a.download=`tunel_pozisyonlar_${J.gun}.csv`;a.click()}
+
+function kontroller(){const g=[...new Set(J.poz.filter(a=>!a[12]).map(a=>a[0]))].sort();
+ $('donem').innerHTML=`<option value="son">Son seans</option><option value="son5">Son 5 seans</option><option value="canli">Canlı testin başından (${trh(J.canli_bas)})</option><option value="replay">Geçmiş dahil (${trh(J.poz[0][0])})</option>`;
+ const gr=[2,3,4,5].map(n=>`<optgroup label="${n}'${{2:'li',3:'lü',4:'lü',5:'li'}[n]} kombinasyonlar">${J.kombi.map((k,i)=>k.n===n?`<option value="${i}">${esc(k.ad)}${k.paper?' (paper hesabındaki)':''}: ${esc(k.u.map(q=>J.strateji[q].kisa).join(' + '))}</option>`:'').join('')}</optgroup>`).join('');
+ $('kombi').innerHTML=`<option value="">Bütün izlenenler</option>${gr}`;
+ $('hisse').innerHTML='<option value="">Bütün hisseler</option>'+[...new Set(J.poz.map(a=>a[1]))].sort().map(s=>`<option>${s}</option>`).join('');
+ for(const i of ['donem','kombi','taraf','hisse','yon','kom','saat']){$(i).value=D[i];if($(i).selectedIndex<0){$(i).selectedIndex=0;D[i]=$(i).value}$(i).onchange=()=>{D[i]=$(i).value;D.limit=120;D.ac=null;if(i==='kombi')D.strateji=null;sakla();ciz()}}
+ document.querySelectorAll('#kaynak button').forEach(b=>b.onclick=()=>{D.kaynak=b.dataset.v;D.ac=null;D.gun=null;D.limit=120;sakla();ciz()});$('csv').onclick=csvIndir}
+async function yukle(ilk){try{const r=await fetch('veri/pozisyonlar.json?'+Date.now());if(!r.ok)throw new Error(r.status);const y=await r.json();const yeni=!J||y.guncel!==J.guncel||JSON.stringify(y.paper)!==JSON.stringify(J.paper);J=y;if(ilk)kontroller();if(yeni||ilk)ciz()}
+ catch(e){if(!J){$('cumle').textContent='Pozisyon verisi açılamadı';$('alt').textContent='Bağlantını kontrol edip sayfayı yenile. Sorun sürerse bot dosyayı henüz yazmamış olabilir.'}}}
+yukle(1);setInterval(()=>yukle(0),60000);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(ciz,150)});
+</script></body></html>
