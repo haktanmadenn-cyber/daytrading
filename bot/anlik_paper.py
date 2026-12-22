@@ -124,6 +124,7 @@ class Hisse:
 
     def hesap(self, bg, simdi_dk):
         """tamamlanmis mumlarla acik pozisyon sinyali + su an gecerli cikis cizgisi"""
+        self.kapanan, self.giris = [], (np.nan, np.nan)
         df = pd.concat([self.hist, bg]); df = df[~df.index.duplicated(keep="last")]
         dk = df.index.hour * 60 + df.index.minute; kd = min(570 + (simdi_dk - 570) // 30 * 30, 960)
         tam = df[(df.index.date < self.gun) | (dk < kd)]
@@ -189,13 +190,17 @@ def adim(H, d, ayar):
             if t > bg.index[-1]:
                 bg.loc[t, ["o", "h", "l", "c", "vw"]] = f; bg.loc[t, ["v", "n"]] = 0.0
         sin, cik = h.hesap(bg, m); kapanan = h.kapanan; ak = next((k for k, p in d["acik"].items() if p["uye"] == h.uk), None)
-        if (m - 570) % 30 == 17 and m >= 617:                # 17 dk once kapanan mum: artik tam veri var, sinyal ayni mi?
-            m0 = m - 17; dk = bg.index.hour * 60 + bg.index.minute; tam = h.hesap(bg[dk < m0], m0)[0]; tum = list(d["acik"].items()) + [(k["anahtar"], k) for k in d["kapali"]]
-            bu = next((p for k, p in tum if k.startswith(f"{gun}|{h.uk}|") and abs(p["mum_son"] - m0) <= 2), None)
-            if bu is not None:
-                bu["dogru"] = bool(tam and tam[0] == bu["poz"]); degisti = True
-            elif tam and not zorla and m0 <= 930 and not any(p["uye"] == h.uk for p in d["acik"].values()) and not any(k["anahtar"] == f"{gun}|{h.uk}|{m0}" for k in d["kacan"]):
-                d["kacan"].append({"anahtar": f"{gun}|{h.uk}|{m0}", "uye": h.uk, "sembol": h.sym, "poz": tam[0], "zaman": f"{m0 // 60:02d}:{m0 % 60:02d}", "neden": "ücretsiz fiyatta sinyal oluşmadı"}); degisti = True
+        if (m - 570) % 30 == 17 and m >= 617:                # mum kapanali 17 dk oldu: artik tam veri var, sinyal ayni mi?
+            dk = bg.index.hour * 60 + bg.index.minute; on = f"{gun}|{h.uk}|"
+            bugunku = [p for k, p in d["acik"].items() if k.startswith(on)] + [k for k in d["kapali"] if k["anahtar"].startswith(on)]; mum = lambda p: 570 - (570 - p["mum_son"]) // 30 * 30
+            for p in bugunku:
+                if "dogru" not in p and m >= mum(p) + 17:
+                    tam = h.hesap(bg[dk < mum(p)], mum(p))[0]; p["dogru"] = bool(tam and tam[0] == p["poz"]); degisti = True
+            m0 = m - 17
+            if m0 <= 930 and not zorla and not ak and not any(mum(p) == m0 for p in bugunku) and not any(k["anahtar"] == f"{on}{m0}" for k in d["kacan"]):
+                tam = h.hesap(bg[dk < m0], m0)[0]
+                if tam:
+                    d["kacan"].append({"anahtar": f"{on}{m0}", "uye": h.uk, "sembol": h.sym, "poz": tam[0], "zaman": f"{m0 // 60:02d}:{m0 % 60:02d}", "neden": "ücretsiz fiyatta sinyal oluşmadı"}); degisti = True
         if ak:
             p = d["acik"][ak]; dolum(p["al"]); neden = None
             if zorla:
