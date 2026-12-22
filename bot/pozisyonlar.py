@@ -110,6 +110,11 @@ def main():
            "rejim": {s: d.get("rejim") for s, d in son["S"].items()}}
     json.dump(cik, open(CIKTI, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"pozisyonlar.json: {len(satir)} pozisyon, {sum(1 for z in satir if z[6] is None)} acik, {len(S)} izlenen strateji, {len(K)} kombinasyon, {os.path.getsize(CIKTI) // 1024} KB")
+    try:                                                # hisse grafigi verisi (sayfa icin). Hata olsa da pozisyon dosyasi yazilmis olur.
+        import pozisyon_grafik
+        pozisyon_grafik.main()
+    except BaseException as e:
+        print("hisse grafigi yazilamadi:", type(e).__name__, e)
 
 
 if __name__ == "__main__":
