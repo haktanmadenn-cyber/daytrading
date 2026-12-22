@@ -364,7 +364,7 @@ def duman(hhmm):
     """butun dongu, gecici kanal, saat bugun hhmm (NY) gibi: gercek veriyle bastan sona deneme"""
     global KONU, DURUM, ayar_oku
     KONU = "tunel-deneme-" + secrets.token_hex(8); DURUM = "/tmp/sinyal_durum.json"; os.environ.pop("GITHUB_ACTIONS", None); fark = pd.Timestamp.now(tz=NY) - pd.Timestamp(f"{pd.Timestamp.now(tz=NY).date()} {hhmm // 100:02d}:{hhmm % 100:02d}", tz=NY); B.ny = lambda: pd.Timestamp.now(tz=NY) - fark
-ayar_oku = lambda son: None if son else {"z": 1, "acik": True, "sec": [x["kod"] for x in S]}; dongu(4)
+    ayar_oku = lambda son: None if son else {"z": 1, "acik": True, "sec": [x["kod"] for x in S]}; dongu(4)
     d = json.load(open(DURUM)); print("durum", {k: v for k, v in d.items() if k not in ("ayar", "acik", "kapali")}, "acik", d["acik"], "kapali", d["kapali"])
     for x in requests.get(f"https://ntfy.sh/{KONU}/json", params={"poll": "1"}, timeout=10).text.splitlines():
         x = json.loads(x); print("GELEN", x.get("title"), "|", x.get("message", "")[:200].replace("\n", " / "))
@@ -373,9 +373,11 @@ ayar_oku = lambda son: None if son else {"z": 1, "acik": True, "sec": [x["kod"] 
 S, KOMBI = liste()
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--dakika", type=int, default=325); ap.add_argument("--sina", type=int); ap.add_argument("--duman", type=int); ap.add_argument("--liste", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--dakika", type=int, default=325); ap.add_argument("--sina", type=int); ap.add_argument("--duman", type=int); ap.add_argument("--liste", action="store_true"); ap.add_argument("--ayar", action="store_true"); a = ap.parse_args()
     if a.liste:
         liste_yaz(S, KOMBI)
+    elif a.ayar:
+        x = ayar_oku(0); print("AYAR", x, ozet_ad(KOMBI, x["sec"]) if x else None)
     else:
         canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True)
         if a.duman is not None:
