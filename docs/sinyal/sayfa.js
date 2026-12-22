@@ -22,7 +22,7 @@ function ciz() {
 function liste() {
   const q = $('ara').value.trim().toLocaleLowerCase('tr').replace('#', ''), v = [...L.hep.values()].filter(x => q ? (/^\d+$/.test(q) ? x.no.includes(+q) : x.metin.includes(q)) : x.t === tur);
   if ($('sira').value === 'canli') v.sort((a, b) => (canli[b.k] ?? 0) - (canli[a.k] ?? 0));
-  $('lis').innerHTML = v.map(x => `<li><label><input type="checkbox" data-k="${x.k}" ${sec.has(x.k) ? 'checked' : ''}><b>${esc(x.ad)}</b><em>${canli[x.k] == null ? '<span class="mut">işlem yok</span>' : renk(canli[x.k])}</em><span>${esc(x.acik)}</span></label></li>`).join('') || '<li class="bos">Bu aramaya uyan strateji yok.</li>';
+  $('lis').innerHTML = v.map(x => `<li><label><input type="checkbox" data-k="${x.k}" ${sec.has(x.k) ? 'checked' : ''}><b>${esc(x.ad)}</b><em>${canli[x.k] == null ? '<span class="mut">işlem yok</span>' : renk(canli[x.k])}</em><span>${esc(x.acik)} <a href="../gecmis/#${x.k}" aria-label="${esc(x.ad)} geçmişi">geçmişi</a></span></label></li>`).join('') || '<li class="bos">Bu aramaya uyan strateji yok.</li>';
 }
 function tablo() {
   const P = [...D.acik.map(p => ({ ...p, ac: 1 })), ...[...D.kapali].reverse()].slice(0, 60);
@@ -42,7 +42,7 @@ async function yenile() { const d = await al('veri/durum.json'); if (d) { const 
   L.kombi.forEach(k => { const u = k.u.map(i => L.strateji[i]); L.hep.set(k.kod, { k: k.kod, ad: k.ad, t: k.kod[0], no: [siraNo(k.kod)], acik: u.map(s => s.kisa).join(' · '), i: k.u }); });
   L.strateji.forEach((s, i) => L.hep.set(s.kod, { k: s.kod, ad: s.isim, t: 't', no: s.isim.split('#')[1].split('/').map(Number), acik: `${kisa(s)} · ${s.ad} · ${s.f === 'Yok' ? 'filtresiz' : s.f}`, i: [i] }));
   L.hep.forEach(x => x.metin = (x.ad + ' ' + x.acik).toLocaleLowerCase('tr'));
-  if (p) { const t = {}, ix = {}; p.strateji.forEach((s, j) => { ix[s.sym + s.ad + s.f] = j; }); p.poz.forEach(r => { if (r[0] >= '2026-12-09' && r[9] != null && !r[12] && r[6] != null) r[10].forEach(j => t[j] = (t[j] || 0) + r[9]); }); L.hep.forEach(x => { const v = x.i.map(i => { const s = L.strateji[i]; return t[ix[s.sym + s.ad + s.f]]; }).filter(z => z != null); if (v.length) canli[x.k] = v.reduce((a, b) => a + b, 0); }); }
+  if (p) { const t = {}, ix = {}; p.strateji.forEach((s, j) => { ix[s.sym + s.ad + s.f + s.t] = j; }); p.poz.forEach(r => { if (r[0] >= '2026-12-09' && r[9] != null && !r[12] && r[6] != null) r[10].forEach(j => t[j] = (t[j] || 0) + r[9]); }); L.hep.forEach(x => { const v = x.i.map(i => { const s = L.strateji[i]; return t[ix[s.sym + s.ad + s.f + s.t]]; }).filter(z => z != null); if (v.length) canli[x.k] = v.reduce((a, b) => a + b, 0); }); }
   sec = new Set((oku('secim', null) || gecerli().sec).filter(oge));
   $('tur').innerHTML = [['2', "2'li"], ['3', "3'lü"], ['4', "4'lü"], ['5', "5'li"], ['t', 'Tek']].map(([t, a]) => `<button data-t="${t}">${a}</button>`).join('');
   $('kurD').open = !D.guncel; kanalYaz(); ciz(); liste(); tablo();

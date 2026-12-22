@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tünel: geçmiş</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0e0f0f);--ink:light-dark(#141615,#eceeed);--mut:light-dark(#5a605d,#9aa09d);--line:light-dark(#e3e6e4,#272b29);--axis:light-dark(#bfc5c1,#474d4a);
+ --soft:light-dark(#f4f6f5,#171a19);--mint:light-dark(#b8f5d0,#163a27);--mintk:light-dark(#0c3a22,#b8f5d0);
+ --up:light-dark(#0a7a3c,#5fe39a);--dn:light-dark(#c0262d,#ff7b7b);--acc:light-dark(#257de0,#338ced);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.ust{background:var(--mint);color:var(--mintk);padding-block:18px clamp(20px,3vw,32px)}
+.bar{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.04;font-weight:700;letter-spacing:-.025em;margin-top:clamp(18px,3vw,32px)}
+.uye{font-size:clamp(16px,1.6vw,19px);margin-top:10px;max-width:70ch}
+.gez{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.dgm{font:500 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 14px;border:1.5px solid currentColor;border-radius:10px;background:none;color:inherit;cursor:pointer}
+.dgm.dolu{background:var(--mintk);color:var(--mint);border-color:var(--mintk)}.dgm:disabled{opacity:.35;cursor:default}
+main .dgm{border-color:var(--axis)}
+section{padding-block:clamp(26px,4vw,44px) 0}
+h2{font-size:clamp(20px,2.6vw,27px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600}
+.acikla{color:var(--mut);font-size:15px;max-width:76ch;margin-top:6px}
+.kont{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.kont .w{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--axis);border-radius:10px;overflow:hidden}
+.seg button{font:500 15px "IBM Plex Sans",sans-serif;border:0;background:none;color:inherit;padding:0 13px;min-height:42px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1.5px solid var(--axis)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search]{font:500 16px "IBM Plex Sans",sans-serif;min-height:42px;max-width:100%;padding:0 8px;border:1.5px solid var(--axis);border-radius:10px;background:var(--bg);color:var(--ink)}
+.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,64px)}
+.ana{border-top:4px solid var(--c);padding-top:12px}.ana .ad{font-weight:600}.ana .bu{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.ana ul{list-style:none;margin:8px 0 0;padding:0;font-size:15px}.ana li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.ana li span:last-child{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.not{margin-top:16px;font-size:15px;color:var(--mut);max-width:76ch}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+.bas{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg text{font:14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}svg .m{fill:var(--mut)}svg .h{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.acl{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:8px}.acl i{display:inline-block;width:20px;border-top:3px solid var(--c);vertical-align:middle;margin-right:7px}
+.aylar{display:grid;grid-template-columns:auto repeat(12,minmax(0,1fr)) minmax(72px,auto);gap:3px;margin-top:14px;font:15px/1.2 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.aylar>*{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:5px;padding:0 3px}
+.aylar .k{min-height:26px;color:var(--mut)}.aylar .y{font-weight:600;padding-right:10px}.aylar .t{font-weight:600;justify-content:flex-end}
+.aylar button{font:inherit;border:0;color:var(--ink);cursor:pointer;background:var(--soft)}.aylar button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:-1px}.aylar button:disabled{cursor:default;color:var(--mut);background:none}
+.kay{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font:15px/1.35 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mut);font-size:14px;vertical-align:bottom}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}.l{text-align:left}td.g{white-space:normal}
+td b{font-weight:600}td small{display:block;font-size:14px;color:var(--mut)}
+.ett{font-size:13px;font-weight:600;color:var(--s2);margin-left:6px}
+.cips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.cips a{font-weight:500;font-size:15px;padding:9px 12px;border-radius:10px;background:var(--soft);text-decoration:none}.cips a:hover{text-decoration:underline}
+.arac{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}.arac input{flex:1 1 200px;max-width:360px;padding:0 12px}
+#secici{background:var(--soft);padding-block:20px 24px;border-bottom:1px solid var(--line)}
+.lis{margin:12px 0 0;padding:0;list-style:none;max-height:min(58vh,560px);overflow:auto;border-block:1.5px solid var(--axis);background:var(--bg)}
+.lis a{display:grid;grid-template-columns:124px minmax(0,1fr) 104px 92px;gap:2px 12px;align-items:center;padding:11px 10px;border-bottom:1px solid var(--line);text-decoration:none}.lis a:hover,.lis a[aria-current]{background:var(--soft)}
+.lis b{font-weight:600}.lis span{color:var(--mut);font-size:15px}.lis em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.lisb{display:grid;grid-template-columns:124px minmax(0,1fr) 104px 92px;gap:12px;padding:10px 10px 0;font-size:14px;color:var(--mut);margin-top:8px}.lisb span:nth-child(n+3){text-align:right}
+.bos{padding:18px 0;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600;font-size:clamp(20px,2.6vw,27px)}details ul{margin:10px 0 0;padding-left:20px;max-width:76ch;font-size:15px}details li{margin-top:6px}
+#ip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.4;max-width:280px;opacity:0;transition:opacity .1s}
+footer{padding-block:40px 60px;color:var(--mut);font-size:15px}
+.mb{display:none}
+@media(max-width:760px){.gz{display:none}.mb{display:block}th,td{padding:9px 5px}.kont{position:static}
+ .iki{grid-template-columns:1fr;gap:26px 0}.seg.tam{display:flex;width:100%}.seg.tam button{flex:1;padding:0 4px;font-size:15px}
+ .aylar{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:auto repeat(12,42px) auto;grid-auto-columns:minmax(0,1fr)}.aylar>:nth-child(-n+14){justify-content:flex-start}.aylar .y{padding:0}.aylar .t{justify-content:center}
+ .lis a{grid-template-columns:minmax(0,1fr) auto auto}.lis a span{grid-column:1/-1;grid-row:2}.lisb{grid-template-columns:minmax(0,1fr) auto auto}.lisb span:nth-child(2){display:none}.gez .dgm{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="ust"><div class="w"><div class="bar"><a href="../" id="geri">← Tünel paneli</a><span id="taze"></span></div>
+<h1 id="ad">Geçmiş</h1><p class="uye" id="uye">Yükleniyor…</p>
+<div class="gez"><button class="dgm dolu" id="degis" aria-expanded="false" aria-controls="secici">Başka strateji seç</button><button class="dgm" id="once">‹ Önceki</button><button class="dgm" id="sonra">Sonraki ›</button></div></div></header>
+<div id="secici" hidden><div class="w"><div class="arac" style="margin-top:0"><div class="seg tam" id="tur" role="group" aria-label="Tür"></div><input type="search" id="ara" placeholder="Ara: 94, COIN, GLD…" aria-label="Strateji ara"><select id="sira" aria-label="Sıralama"><option value="no">Numaraya göre</option><option value="kar">Geçmiş kâra göre</option><option value="oran">Kâr ÷ düşüşe göre</option><option value="canli">Canlı sonuca göre</option></select></div>
+<div class="lisb"><span>Ad</span><span>Stratejiler</span><span>Geçmiş</span><span>Canlı</span></div><ul class="lis" id="lis"></ul></div></div>
+<main id="govde" hidden>
+<div class="kont"><div class="w"><div class="seg tam" id="donem" role="group" aria-label="Dönem"></div><select id="olcu" aria-label="Ölçü"><option value="k">1 kontrat ile</option><option value="y">Her işleme 100 $</option></select><button class="dgm" id="ozelAy" hidden aria-label="Ay seçimini kaldır"></button></div></div>
+<section><div class="w"><div class="iki" id="ozet"></div><p class="not" id="ozetN"></p></div></section>
+<section><div class="w"><div class="bas"><h2 id="eB">Birikmiş kâr</h2><div class="seg" id="mod" role="group" aria-label="Grafik"><button data-m="t">Toplam</button><button data-m="s">Tek tek</button></div></div><div class="acl" id="eA"></div><div id="egri" style="margin-top:10px"></div></div></section>
+<section><div class="w"><h2>Ay ay</h2><p class="acikla">Bir aya dokun, sayfanın tamamı o ayı göstersin.</p><div class="aylar" id="aylar"></div><p class="acikla" id="ayN"></p></div></section>
+<section><div class="w"><div class="iki"><div><h2>En iyi 5 gün</h2><div class="kay"><table id="iyi"></table></div></div><div id="kotuK"><h2>En kötü 5 gün</h2><div class="kay"><table id="kotu"></table></div></div></div></div></section>
+<section><div class="w"><h2 id="uB"></h2><div id="uT"></div></div></section>
+<section id="isl"><div class="w"><div class="bas"><h2 id="iB">İşlemler</h2><button class="dgm" id="csv">Listeyi indir</button></div><div class="arac"><select id="iU" aria-label="Strateji"></select><select id="iS" aria-label="Sıralama"><option value="yeni">En yeni üstte</option><option value="eski">En eski üstte</option><option value="iyi">En çok kazandıran</option><option value="kotu">En çok kaybettiren</option></select></div><div class="kay"><table id="iT"></table></div><button class="dgm" id="daha" style="margin-top:14px">Daha fazla göster</button></div></section>
+<section><div class="w"><details><summary>Rakamlar nasıl hesaplandı</summary><ul id="nasil"></ul></details></div></section>
+</main>
+<footer><div class="w"><p>Geçmiş sonuç geleceği garanti etmez. Yatırım tavsiyesi değildir.</p></div></footer>
+<div id="ip" role="status"></div>
+<script src="sayfa.js"></script></body></html>

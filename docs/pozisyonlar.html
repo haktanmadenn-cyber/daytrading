@@ -62,7 +62,7 @@ footer{padding-block:40px 60px;color:var(--mut);font-size:15px}footer p{max-widt
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="ust"><div class="w">
- <div class="bar"><a href="./">Tünel paneline dön</a><span id="taze"></span></div>
+ <div class="bar"><span><a href="./">Tünel paneline dön</a> &nbsp; <a href="gecmis/">Geçmiş</a></span><span id="taze"></span></div>
  <h1 id="cumle">Pozisyonlar yükleniyor</h1><p class="alt" id="alt"></p>
 </div></div>
 <div class="uyar" id="uyar" hidden><div class="w" id="uyarM"></div></div>
@@ -135,10 +135,11 @@ function detay(r,ks){const u=uc(r),P=r.paper;let h=`<b>${esc(kont(r))}</b>, vade
  return `<tr class="det"><td colspan="${ks}"><div class="ic">${h}<div class="hgd"></div></div></td></tr>`}
 const stS=r=>r.st&&r.st.length?(r.st.length===1?esc(J.strateji[r.st[0]].kisa):`${r.st.length} strateji`):`${r.n} aday`;
 
+const gecKod=()=>{if(D.kaynak!=='izlenen')return '';if(D.strateji!=null){const s=J.strateji[D.strateji];return s.no.length?'s-'+s.no[0]:'y-'+(J.strateji.filter(z=>z.t==='yildiz').indexOf(s)+1)}if(D.kombi!==''){const k=J.kombi[+D.kombi];return k.n+'-'+k.ad.split('#')[1]}return ''};
 function ciz(){if(!J)return;const H=hepsi(),A=H.filter(r=>!r.kapandi),R=donemde(H).filter(r=>r.kapandi),pap=D.kaynak==='paper';
  document.querySelectorAll('#kaynak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===D.kaynak));
  $('kombi').hidden=$('taraf').hidden=D.kaynak!=='izlenen';$('bOzet').hidden=D.kaynak!=='izlenen';
- $('stCip').innerHTML=D.strateji!=null&&D.kaynak==='izlenen'?`<span class="cip">${esc(J.strateji[D.strateji].kisa)} <button class="dgm" style="min-height:34px" id="stSil">Kaldır</button></span>`:'';if($('stSil'))$('stSil').onclick=()=>{D.strateji=null;ciz()};
+ $('stCip').innerHTML=D.strateji!=null&&D.kaynak==='izlenen'?`<span class="cip">${esc(J.strateji[D.strateji].kisa)} <button class="dgm" style="min-height:34px" id="stSil">Kaldır</button></span>`:'';{const k=gecKod();if(k)$('stCip').innerHTML+=` <a class="dgm" style="display:inline-flex;align-items:center;text-decoration:none" href="gecmis/#${k}">2,8 yıllık geçmişi</a>`}if($('stSil'))$('stSil').onclick=()=>{D.strateji=null;ciz()};
  // basta tek cumle
  const at=A.reduce((a,r)=>a+(r.net||0),0),sg=J.gun,bug=H.filter(r=>r.gun===sg&&r.kapandi),bt=bug.reduce((a,r)=>a+(r.net||0),0),n=nySimdi(),piy=acikMi(),bugunMu=sg===n.g;
  const ad={izlenen:D.kombi!==''?`${J.kombi[+D.kombi].ad} kombinasyonunda`:'İzlediğimiz stratejilerde',paper:'Paper hesabında',tum:'Botun bütün adaylarında'}[D.kaynak];
