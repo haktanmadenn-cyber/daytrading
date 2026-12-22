@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Verilen stratejilerin islem islem dokumu, bolunmesi duzeltilmis fiyatla, dunku seansa kadar. Ayrica AYRI kural denemeleri:
-  baz: bugunku kurallar | temas: T mumu istisnasi yok | b25/b50/b100: boslukla acilan gunde ilk mum kapanisinda giris (bosluk >= gunluk ATR'nin %25/50/100'u)
+  baz: bugunku kurallar | temas: T mumu istisnasi yok, degince cik | kapanis: degen mumun kapanisini bekle (T mumu ise cikma) | b25/b50/b100: boslukla acilan gunde ilk mum kapanisinda giris (bosluk >= gunluk ATR'nin %25/50/100'u)
   baz islemlerinin sonunda VWAP ters kesiste cikis (dk, prim).
 Kullanim: python bot/deney/islem.py --sembol MSTR --liste liste.json --cikti KLASOR"""
 import argparse, json, inspect
@@ -29,6 +29,13 @@ _k = _k.replace("def simule4(", "def simule_bos(").replace(_a, """        b = BO
 _ns = dict(vars(V4)); _ns["BOS"] = BOS
 exec(_k, _ns)
 simule_bos = _ns["simule_bos"]
+# kapanis: cikis cizgisine degen mumun KAPANISINI bekle (T mumu ise cikma), kapanis fiyatindan cik
+_c = inspect.getsource(V4.__dict__["simule4"].__globals__["_sim"])
+_b = "                px = min(Do[j], sev) if poz > 0 else max(Do[j], sev)\n"
+assert _c.count(_b) == 1
+_c = _c.replace("def simule4(", "def simule_kap(").replace(_b, "                j, px = b_, ci\n")
+exec(_c, _ns)
+simule_kap = _ns["simule_kap"]
 
 
 def bosluklar(sym, D, esik):
@@ -67,9 +74,11 @@ def main():
                 kL, kS = kL | vk[0], kS | vk[1]
             kap = (kL[A.e], kS[A.e])
         r = {}
-        for v in ("baz", "temas", "b25", "b50", "b100"):
+        for v in ("baz", "temas", "kapanis", "b25", "b50", "b100"):
             if v in BO:
                 BOS.clear(); BOS.update(BO[v]); isl = duz.hamla(simule_bos(A, D, *L, i0, kapali=kap), D)
+            elif v == "kapanis":
+                isl = duz.hamla(simule_kap(A, D, *L, i0, kapali=kap), D)
             else:
                 T.TMUM, eski = (T.TMUM if v == "baz" else False), T.TMUM; isl = V4.simule4(A, D, *L, i0, kapali=kap); T.TMUM = eski
             X = V4.degerlendir4(isl, D, ops, gun0, ngun); sat = []

@@ -128,7 +128,9 @@ def main():
     out["B_ilk1000"] = KY["B"]["tum_ilk1000_2026"]
     # ayri kurallar (izledigimiz 64 strateji, 100 $ olcusu)
     KR = {}; DN = {"y24": ("2024", "2024-12-31"), "y25": ("2025", "2025-12-31"), "y26": ("2026", "9"), "canli": ("2026-12-09", "9"), "yeni": ("2026-12-22", "9")}
-    for v in ("baz", "temas", "b25", "b50", "b100", "vwap"):
+    for v in ("baz", "temas", "kapanis", "b25", "b50", "b100", "vwap"):
+        if v == "kapanis" and not all("kapanis" in x["isl"] for x in M.values()):
+            continue
         KR[v] = {}
         for t in ("bull", "bear"):
             I = [k for k, x in M.items() if x["taraf"] == t]; s = {k: seri(k, v)[2] for k in I}; b = {k: seri(k)[2] for k in I}
