@@ -121,6 +121,7 @@ function nasilCiz() {
     + li('“Her işleme 100 $” ölçüsünde her işleme 100 $ prim konmuş sayılır. Bull / Bear tablosu bu ölçüyü kullanır.')
     + (ayi ? li(`Bear stratejileri sadece hissenin ayı günlerinde işlem açar. ${ayi.sym} için bu dönemde ${ayi.ayiGun} ayı günü vardı.`) : '')
     + (ek.length ? li(`Opsiyon fiyatı eksik günler sayılmadı: ${ek.map(q => `${q.s.sym} ${q.s.eksikGun} gün`).join(', ')}.`) : '')
+    + (X.u.some(i => L.strateji[i].ucuz) ? li(`Giriş primi 0,05 $’ın altında olan işlemler sayılmadı: ${X.u.filter(i => L.strateji[i].ucuz).map(i => `${L.strateji[i].kisa} ${L.strateji[i].ucuz} işlem`).join(', ')}.`) : '')
     + (bol.length ? li(`Hisse bölünmesi: ${bol.map(q => q.s.bol.map(([g, r]) => `${q.s.sym} ${trh(g)} (1’e ${r})`).join(', ')).join(', ')}. Önceki işlemlerde o günkü fiyatlar yazıyor.`) : '');
 }
 function hepsiCiz() {
