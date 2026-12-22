@@ -358,10 +358,10 @@ def ntfy_dene():
     print(requests.get(f"https://ntfy.sh/{k}/json", params={"poll": "1"}, timeout=10).text[-400:])
 
 
-def duman(geri):
-    """butun dongu, gecici kanal, saat 'geri' dakika geride: gercek veriyle bastan sona deneme"""
+def duman(hhmm):
+    """butun dongu, gecici kanal, saat bugun hhmm (NY) gibi: gercek veriyle bastan sona deneme"""
     global KONU, DURUM
-    KONU = "tunel-deneme-" + secrets.token_hex(8); DURUM = "/tmp/sinyal_durum.json"; os.environ.pop("GITHUB_ACTIONS", None); B.ny = lambda: pd.Timestamp.now(tz=NY) - pd.Timedelta(minutes=geri)
+    KONU = "tunel-deneme-" + secrets.token_hex(8); DURUM = "/tmp/sinyal_durum.json"; os.environ.pop("GITHUB_ACTIONS", None); fark = pd.Timestamp.now(tz=NY) - pd.Timestamp(f"{pd.Timestamp.now(tz=NY).date()} {hhmm // 100:02d}:{hhmm % 100:02d}", tz=NY); B.ny = lambda: pd.Timestamp.now(tz=NY) - fark
     requests.post(f"https://ntfy.sh/{KONU}-ayar", data=json.dumps({"z": time.time() * 1000, "acik": True, "sec": [x["kod"] for x in S]}).encode(), timeout=10); dongu(4)
     d = json.load(open(DURUM)); print("durum", {k: v for k, v in d.items() if k not in ("ayar", "acik", "kapali")}, "acik", d["acik"], "kapali", d["kapali"])
     for x in requests.get(f"https://ntfy.sh/{KONU}/json", params={"poll": "1"}, timeout=10).text.splitlines():

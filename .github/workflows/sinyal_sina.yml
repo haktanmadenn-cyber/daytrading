@@ -5,7 +5,7 @@ on:
       seans:
         default: "8"
       geri:
-        description: "doluysa: saat bu kadar dakika geride, butun donguyu dene"
+        description: "doluysa bugun bu saatte (NY, or. 1027) butun donguyu dene"
         default: ""
 jobs:
   k:
