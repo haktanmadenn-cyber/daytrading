@@ -67,41 +67,52 @@ def gerek(uy, dd):
 
 
 def sec():
+    """Kombinasyonlari bir kez secer ve dondurur. A: su anki kombinasyonlarin stratejileri + butun donem listeleri (SNDK dahil), 10 Ara'ya kadar.
+    B: sadece 2024-25'e bakan listeler, 2025 sonuna kadar. Kural ikisinde de ayni: hicbir ay hepsi birden zararda degil, en az bir bull bir bear, ayni hisseden en cok 2."""
     S = oku("deney", "veri", "secim.json"); LY = oku("deney", "veri", "liste_yeni.json"); no = {(x["sym"], x["s"], x["f"], x["taraf"]): x["id"] for x in LY}; out = {}
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); from secim_testi import aile
+    nb = {(x["sembol"], x["strateji"], x["filtre"], x["taraf"]): x["no"] for x in reversed(oku("veri", "bullbear.json"))}; mev = []
+    for dos in ("portfoy.json", "ikili.json"):
+        for z in oku("veri", dos)["uyeler"].values():
+            i = f"E{nb[(z['sembol'], z['strateji'], z['filtre'], z['taraf'])]}"
+            if i not in mev:
+                mev.append(i)
     for d, bit in (("A", SECIM_SON), ("B", "2025-12-31")):
-        U = []; gor = set()
-        for t in ("bull", "bear"):
-            for ol, L in S["liste"][f"{d}|{t}"].items():
-                if ol == "SNDK en iyileri":
-                    continue
-                for x in L:
-                    a = (x["sym"], aile(x["s"]), t)
-                    if a not in gor:
-                        gor.add(a); U.append(no[(x["sym"], x["s"], x["f"], t)])
-        m = gun <= bit; ax = np.unique(aix[m]); SR = np.stack([seri(u)[0] for u in U]); A = np.stack([np.bincount(aix[m], weights=s[m], minlength=len(AY))[ax] for s in SR]); T = np.array([HEP[u]["taraf"] == "bull" for u in U]); tp = SR[:, m].sum(1); SY = np.unique([HEP[u]["sym"] for u in U], return_inverse=True)[1]
-        neg = A < 0; ad = []
+        U, gor = [], set()
+        for i in (mev if d == "A" else []) + [no[(x["sym"], x["s"], x["f"], t)] for t in ("bull", "bear") for ol, L in S["liste"][f"{d}|{t}"].items() if ol != "SNDK en iyileri" for x in L]:
+            if i not in HEP:
+                print("DOKUM YOK", i); continue
+            x = HEP[i]; a = (x["sym"], aile(x["s"]), x["f"], x["taraf"]) if d == "A" else (x["sym"], aile(x["s"]), x["taraf"])
+            if a not in gor:
+                gor.add(a); U.append(i)
+        m = gun <= bit; ax = np.unique(aix[m]); SR = np.stack([seri(u)[0][m] for u in U]).astype(np.float32); neg = np.stack([np.bincount(aix[m], weights=s, minlength=len(AY))[ax] for s in SR]) < 0
+        T = np.array([HEP[u]["taraf"] == "bull" for u in U]); SY = np.unique([HEP[u]["sym"] for u in U], return_inverse=True)[1]; FI = np.array([FY[HEP[u]["sym"]] for u in U]); tp = SR.sum(1); H = []
         for n in (3, 4, 5):
-            C = np.array(list(itertools.combinations(range(len(U)), n))); b = T[C].sum(1); C = C[(b > 0) & (b < n)]
-            z = np.sort(SY[C], 1); C = C[(z[:, 2:] != z[:, :-2]).all(1)]                     # ayni hisseden en cok 2 strateji (mevcut kombinasyonlardaki gibi)
-            C = C[~neg[C].all(1).any(1)]; k = tp[C].sum(1); ad += [(float(k[j]), tuple(int(q) for q in C[j])) for j in np.argsort(-k)[:4000]]
-            print(d, n, len(C), "kombinasyon kurala uyuyor", flush=True)
-        ad.sort(reverse=True); K = []
-        for k, c in ad[:4000]:
-            uy = [U[i] for i in c]; o = olc(uy, bit=bit); K.append({"uy": uy, "gerek": gerek(uy, o["dusus"]), **o})
-        ilk, sy = [], collections.Counter()
-        def ekle(L, n, etiket):                              # ayni hisse setinin kucuk varyasyonlari listeyi doldurmasin
+            C = np.array(list(itertools.combinations(range(len(U)), n)), np.int16); b = T[C].sum(1); C = C[(b > 0) & (b < n)]; z = np.sort(SY[C], 1); C = C[(z[:, 2:] != z[:, :-2]).all(1)]; top = 0
+            for k in range(0, len(C), 20000):
+                c = C[k:k + 20000]; c = c[~neg[c].all(1).any(1)]; top += len(c)
+                if not len(c):
+                    continue
+                e = np.cumsum(SR[c].sum(1), 1); dd = (e - np.maximum(np.maximum.accumulate(e, 1), 0)).min(1); ka = tp[c].sum(1); g = (FI[c].sum(1) + 1.5 * -dd) * KUR / 1000
+                r = np.c_[ka, dd, g, np.pad(c, ((0, 0), (0, 5 - n)), constant_values=-1)]
+                H.append(r[np.unique(np.r_[np.argsort(-ka)[:400], np.argsort(ka / np.minimum(dd, -1))[:200], *[np.flatnonzero(g <= s)[np.argsort(-ka[g <= s])[:400]] for s in (100, 150)]])])
+            print(d, n, "havuz", len(U), top, "kombinasyon kurala uyuyor", flush=True)
+        H = np.concatenate(H); ilk = []
+        def ekle(R, n, etiket):                              # ayni hisse-yon setinin kucuk varyasyonlari listeyi doldurmasin
             s, g = 0, set()
-            for k in L:
-                z = tuple(sorted((HEP[u]["sym"], HEP[u]["taraf"]) for u in k["uy"]))
+            for r in R:
+                uy = [U[int(i)] for i in r[3:] if i >= 0]; z = tuple(sorted((HEP[u]["sym"], HEP[u]["taraf"]) for u in uy))
                 if z in g:
                     continue
-                g.add(z); s += 1; ilk.append({"uy": k["uy"], "grup": etiket, "sira": s})
+                g.add(z); s += 1; ilk.append({"uy": uy, "grup": etiket, "sira": s})
                 if s == n:
                     break
-        ekle(K, 10, "kâr"); ekle(sorted(K, key=lambda k: -k["kar"] / max(-k["dusus"], 1)), 5, "kâr / düşüş")
-        ekle([k for k in sorted((k for k in K), key=lambda k: -k["kar"]) if k["gerek"] <= 100], 5, "100 bin TL")
-        out[d] = {"uye": U, "kombi": ilk, "tum_ilk1000_2026": round(float(np.mean([olc(k["uy"], "2026-01-01", SECIM_SON)["kar"] for k in K[:1000]]))) if d == "B" else None}
+        kr = H[np.argsort(-H[:, 0])]
+        if d == "A":
+            ekle(kr[kr[:, 2] <= 100], 10, "100"); ekle(kr[kr[:, 2] <= 150], 10, "150"); ekle(kr, 10, "kar"); ekle(H[np.argsort(H[:, 0] / np.minimum(H[:, 1], -1))], 10, "oran")
+        else:
+            ekle(kr, 10, "kar")
+        out[d] = {"uye": U, "kombi": ilk, "tum_ilk1000_2026": round(float(np.mean([olc([U[int(i)] for i in r[3:] if i >= 0], "2026-01-01", SECIM_SON)["kar"] for r in kr[:1000]]))) if d == "B" else None}
     json.dump({"secim": "2026-12-22", "fiyat": FY, **out}, open(os.path.join(V, "kombi_yeni.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
 
@@ -113,10 +124,15 @@ def main():
         x = LY[i]; a = ad[(x["sym"], x["s"], x["f"], x["taraf"])]
         out["uye"][i] = {"sym": x["sym"], "ad": a["ad"], "f": a["filtre"], "t": x["taraf"], "top": a["top"], "kaz": a["kaz"], "gun": a["gun"], "yeni": round(float(seri(i)[2][gun >= YENI].sum())), "yeni_n": int(seri(i)[1][gun >= YENI].sum()), "bol": round(float(seri(i)[2][gun >= BOLUNME].sum())), "t26": round(float(seri(i)[2][(gun >= "2026") & (gun <= SECIM_SON)].sum()))}
     for i in LY:
-        uye(i)
+        if i in HEP:
+            uye(i)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); from secim_testi import AD, FILTRE
+    for i in {u for d in ("A", "B") for k in KY[d]["kombi"] for u in k["uy"]}:
+        if i not in out["uye"]:
+            x = HEP[i]; out["uye"][i] = {"sym": x["sym"], "ad": AD[x["s"]], "f": FILTRE[x["f"]], "t": x["taraf"], "mevcut": 1}
     no = {(x["sym"], x["s"], x["f"], x["taraf"]): x["id"] for x in LY.values()}
     for k, L in S["liste"].items():
-        out["liste"][k] = {o: [no[(x["sym"], x["s"], x["f"], x["taraf"])] for x in l] for o, l in L.items()}
+        out["liste"][k] = {o: [i for i in (no[(x["sym"], x["s"], x["f"], x["taraf"])] for x in l) if i in HEP] for o, l in L.items()}
     # mevcut kombinasyonlar: duzeltilmis veriyle ve bolunmeden beri
     nb = {(x["sembol"], x["strateji"], x["filtre"], x["taraf"]): x["no"] for x in reversed(BB)}; E = []
     for dos in ("portfoy.json", "ikili.json"):

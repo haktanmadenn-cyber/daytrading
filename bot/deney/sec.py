@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """AYRI LISTELER (mevcut listelere dokunmaz). 18 hisse eski tarama + 5 hisse bolunmesi duzeltilmis yeni tarama.
-A: butun donem (1 Sub 2024 - 10 Ara 2026), eskisiyle ayni yontem.  B: sadece 2024-25 ile sec, 2026'da sina.
+A: butun donem (1 Sub 2024 - 10 Ara 2026), eskisiyle ayni yontem.  B: sadece 2024-25 ile sec, 2026'da sina.  C: Haziran 2026 sonuna kadar sec, sonrasinda sina (SNDK de katilabiliyor).
 Kullanim: python bot/deney/sec.py ESKI_KLASOR YENI_KLASOR CIKTI.json"""
 import os, sys, json, glob
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from secim_testi import AD, FILTRE, aile, rank_az, ma_durum, OLCUT
 SON = "2026-12-10"
-DON = {"A": ("2024-01-01", SON), "B": ("2024-01-01", "2025-12-31")}
+DON = {"A": ("2024-01-01", SON), "B": ("2024-01-01", "2025-12-31"), "C": ("2024-01-01", "2026-06-30")}
 G_KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "uzun", "gunluk")
 
 
@@ -31,13 +31,13 @@ def main(eski, yeni, cikti):
                                                  "ortanca": round(float(np.median(t0[ok]))) if ok.any() else None, "en_iyi": round(float(t0[ok].max())) if ok.any() else None}
             if kay == "eski":
                 continue
-            G = len(gl); ge = gl > "2025-12-31"
+            G = len(gl)
             for fi in range(R.shape[1]):
                 r = R[:, fi].astype(np.float32) * 100
                 for rj in ("bull", "bear"):
                     rm = r if rj == "bull" else np.where(st[None] == 1, r, 0)
                     for d, (_, b) in DON.items():
-                        k = gl <= b; q = rm[:, k]; Gk = int(k.sum()); n = (q != 0).sum(1)
+                        k = gl <= b; ge = gl > (b if d != "A" else "2025-12-31"); q = rm[:, k]; Gk = int(k.sum()); n = (q != 0).sum(1)
                         if Gk < 120:
                             continue
                         tut = np.flatnonzero(n >= max(20, 60 * Gk / 718))
