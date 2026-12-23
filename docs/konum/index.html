@@ -43,15 +43,17 @@ svg text{font:14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif
 table{border-collapse:collapse;width:100%;font:15px/1.35 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mut);font-size:14px;vertical-align:bottom}
 th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}.l{text-align:left}td.g{white-space:normal}
-td b{font-weight:600}td small{display:block;font-size:14px;color:var(--mut)}
-tr[data-k]{cursor:pointer}tr[data-k]:hover td,tr[aria-selected=true] td{background:var(--soft)}
+td b{font-weight:600}td small,th small{display:block;font-size:14px;font-weight:400;color:var(--mut)}td small.mb,td small .mb{display:none}
+.sb{font:600 15px "IBM Plex Sans",sans-serif;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--axis);background:none;color:var(--ink);cursor:pointer;padding:0;line-height:1}.sb[aria-pressed=true]{background:var(--sec);border-color:var(--sec);color:var(--secy)}
+#secili{position:fixed;inset:auto 0 0 0;z-index:8;background:var(--ink);color:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}#secili .w{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;justify-content:space-between}#secili p{flex:1 1 260px;font-size:15px;line-height:1.35;max-height:4.1em;overflow:auto}#secili .dgm{border-color:currentColor}#secili .dgm.dolu{background:var(--bg);color:var(--ink)}body.secim footer{padding-bottom:190px}
+tr[data-s]{cursor:pointer}tr[data-s]:hover td{background:var(--soft)}tr[data-k]{cursor:pointer}tr[data-k]:hover td,tr[aria-selected=true] td{background:var(--soft)}
 #kisa td{white-space:normal;vertical-align:top}#kisa td:nth-child(2){white-space:nowrap}
 .up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
 details summary{cursor:pointer;font-weight:600;font-size:clamp(20px,2.6vw,27px)}details ul{margin:10px 0 0;padding-left:20px;max-width:76ch;font-size:15px}details li{margin-top:6px}
 #ip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.4;max-width:290px;opacity:0;transition:opacity .1s}
 footer{padding-block:40px 60px;color:var(--mut);font-size:15px}.mb{display:none}
 @media(max-width:820px){.iki{grid-template-columns:1fr;gap:36px 0}.iki .cumle{min-height:0}}
-@media(max-width:760px){.gz{display:none}.mb{display:block}th,td{padding:9px 5px}.seg.tam{display:flex;width:100%}.seg.tam button{flex:1;padding:0 4px}#kisa td:nth-child(2){white-space:normal}}
+@media(max-width:760px){.gz{display:none}.mb,td small.mb,td small .mb{display:block}td small .mb.ic{display:inline}th,td{padding:9px 5px}.seg.tam{display:flex;width:100%}.seg.tam button{flex:1;padding:0 4px}#kisa td:nth-child(2){white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="ust"><div class="w"><div class="bar"><a href="../">← Tünel paneli</a><a href="../gecmis/">Geçmiş sayfası</a></div>
@@ -60,12 +62,16 @@ footer{padding-block:40px 60px;color:var(--mut);font-size:15px}.mb{display:none}
 <section><div class="w"><h2>Kısa sonuç</h2><div class="kay" style="margin-top:8px"><table id="kisa"></table></div></div></section>
 <section id="str"><div class="w"><h2>Tek stratejiler</h2><div class="arac"><div class="seg" id="taraf" role="group" aria-label="Bull ya da bear"><button data-v="bull">Bull</button><button data-v="bear">Bear</button></div><select id="hisse" aria-label="Hisse"></select><select id="so" aria-label="Ölçü"></select></div>
 <p class="cumle" id="sC"></p><div class="acl" id="sA"></div><div class="gr" id="sG"></div><div class="secb" id="sS"></div><div class="kay"><table id="sT"></table></div><button class="dgm" id="sD" style="margin-top:14px">Hepsini göster</button></div></section>
+<section id="aday"><div class="w"><h2>Bizde olmayan ilk 30 strateji</h2><p class="acikla">Bizdekilere ve birbirine çok benzeyenler çıkarıldı, yoksa listenin yarısı aynı AMD ayarı oluyordu. Bir satıra dokununca seçtiklerine sırayla eklenir.</p><div class="arac"><div class="seg" id="aT" role="group" aria-label="Bull ya da bear"><button data-v="bull">Bull</button><button data-v="bear">Bear</button></div><select id="aO" aria-label="Neye göre ilk 30"><option value="kar">Kâra göre ilk 30</option><option value="oran">Kâr ÷ düşüşe göre ilk 30</option></select></div><p class="cumle" id="aS"></p><div class="kay"><table id="aL"></table></div></div></section>
+<section id="sinav"><div class="w"><h2>Bu listeler de yalan çıkar mı?</h2><p class="cumle">Aynı ilk 30’u geçmişte, o güne kadarki kâra bakıp seçseydik sonrasında ne olurdu?</p><div class="kay"><table id="nT"></table></div><p class="acikla" id="nS"></p></div></section>
 <section id="kom"><div class="w"><h2>Kombinasyonlar</h2><div class="arac"><div class="seg" id="boy" role="group" aria-label="Kaçlı"></div><select id="ko" aria-label="Ölçü"></select></div>
 <div class="acl" id="kA"></div><div class="iki"><div><h3 id="aB"></h3><p class="cumle" id="aC"></p><div class="gr" id="aG"></div></div><div><h3 id="bB"></h3><p class="cumle" id="bC"></p><div class="gr" id="bG"></div></div></div>
 <div class="secb" id="kS"></div><p class="acikla" id="kN" style="margin-top:14px"></p><div class="kay"><table id="kT"></table></div><button class="dgm" id="kD" style="margin-top:14px">Hepsini göster</button></div></section>
+<section id="ilk30"><div class="w"><h2 id="iB"></h2><p class="cumle" id="iS"></p><div class="arac"><div class="seg" id="iN" role="group" aria-label="Kaçlı"></div><select id="iO" aria-label="Neye göre"><option value="kar">Kâra göre</option><option value="getiri">Kâr ÷ gereken paraya göre</option><option value="oran">Kâr ÷ düşüşe göre</option></select></div><div class="kay"><table id="iL"></table></div></div></section>
 <section><div class="w"><h2>Her hissenin zirvesi bizde mi?</h2><p class="acikla">Her hissede en çok kazandıran ayar, yanında bizim o hissedeki en iyi stratejimiz. En az 60 gün işlem açan ayarlara bakıldı.</p><div class="kay"><table id="hT"></table></div><button class="dgm" id="hD" style="margin-top:14px">Hepsini göster</button></div></section>
 <section><div class="w"><details><summary>Nasıl hesaplandı</summary><ul id="nasil"></ul></details></div></section>
 </main>
 <footer><div class="w"><p>Geçmiş sonuç geleceği garanti etmez. Yatırım tavsiyesi değildir.</p></div></footer>
+<div id="secili" hidden><div class="w"><p id="seT"></p><span><button class="dgm dolu" id="seK">Listeyi kopyala</button> <button class="dgm" id="seX">Temizle</button></span></div></div>
 <div id="ip" role="status"></div>
 <script src="sayfa.js"></script></body></html>
