@@ -141,7 +141,7 @@ const secAc = a => { $('secici').hidden = !a; $('degis').setAttribute('aria-expa
 const komsu = y => { const V = [...HEP.values()].filter(x => x.t === X.t), i = V.findIndex(x => x.kod === X.kod) + y; return V[i]; };
 async function ac(kod) {
   const x = HEP.get(kod) || HEP.get((L.strateji.find(s => s.no.some(n => 's-' + n === kod)) || {}).kod); if (!x) { X = null; $('govde').hidden = true; $('ad').textContent = 'Geçmiş'; $('uye').textContent = 'Bir kombinasyon ya da strateji seç. 2,8 yıllık geçmişi ve canlı sonucu burada açılır.'; $('once').hidden = $('sonra').hidden = true; document.title = 'Tünel: geçmiş'; secAc(true); return; }
-  X = x; D.tur = x.t; D.donem = 'hepsi'; D.u = ''; D.n = 60; D.s = 'yeni'; $('iS').value = 'yeni'; $('ad').textContent = x.ad; $('uye').textContent = x.acik; document.title = `${x.ad} geçmişi`; $('once').hidden = $('sonra').hidden = false; $('once').disabled = !komsu(-1); $('sonra').disabled = !komsu(1);
+  X = x; $('konum').href = '../konum/#' + x.kod; D.tur = x.t; D.donem = 'hepsi'; D.u = ''; D.n = 60; D.s = 'yeni'; $('iS').value = 'yeni'; $('ad').textContent = x.ad; $('uye').textContent = x.acik; document.title = `${x.ad} geçmişi`; $('once').hidden = $('sonra').hidden = false; $('once').disabled = !komsu(-1); $('sonra').disabled = !komsu(1);
   secAc(false); T = await yukle(x); if (X !== x) return;
   if (!x.u.every(i => DOS[L.strateji[i].kod])) { $('govde').hidden = true; $('uye').textContent = 'Bu stratejinin geçmişi yüklenemedi. Sayfayı yenile.'; return; }
   $('iU').innerHTML = `<option value="">Bütün stratejiler</option>` + x.u.map((i, j) => `<option value="${j}">${esc(L.strateji[i].kisa)}</option>`).join(''); $('govde').hidden = false; hepsiCiz(); scrollTo(0, 0);
