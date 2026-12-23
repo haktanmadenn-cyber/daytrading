@@ -1,6 +1,8 @@
 {
- "acik": {
-  "2026-12-23|B2|10:59|1": {
+ "acik": {},
+ "kapali": [
+  {
+   "anahtar": "2026-12-23|B2|10:59|1",
    "uye": "B2",
    "sembol": "COIN",
    "occ": "COIN261224C00097000",
@@ -15,14 +17,21 @@
     "hata": null,
     "zaman": "11:30",
     "fiyat": 1.41
-   }
+   },
+   "sat": {
+    "id": "9622f7a0-54af-4698-8801-005ce2b933c3",
+    "durum": "new",
+    "kod": 200,
+    "hata": null,
+    "zaman": "15:45"
+   },
+   "neden": "gün sonu"
   }
- },
- "kapali": [],
+ ],
  "sanal_bakiye_usd": 1953.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100034.97",
+  "equity": "100051.97",
   "cash": "99858.97",
   "buying_power": "399435.88",
   "options_buying_power": "99858.97",
@@ -30,14 +39,14 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-23 15:30",
+ "guncel": "2026-12-23 15:45",
  "pozisyonlar": [
   {
    "symbol": "COIN261224C00097000",
    "qty": "1",
    "avg_entry_price": "1.41",
-   "current_price": "1.76",
-   "unrealized_pl": "35"
+   "current_price": "1.93",
+   "unrealized_pl": "52"
   }
  ]
 }
