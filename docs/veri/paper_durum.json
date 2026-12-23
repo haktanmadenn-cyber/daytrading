@@ -30,7 +30,7 @@
    "kar": 52.0
   }
  ],
- "sanal_bakiye_usd": 1953.12,
+ "sanal_bakiye_usd": 2005.12,
  "hesap": {
   "status": "ACTIVE",
   "equity": "100051.95",
@@ -41,6 +41,6 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-23 16:00",
+ "guncel": "2026-12-23 16:15",
  "pozisyonlar": []
 }
