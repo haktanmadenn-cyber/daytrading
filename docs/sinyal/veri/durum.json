@@ -8,5 +8,17 @@
  },
  "acik": [],
  "kapali": [],
- "guncel": "2026-12-23T14:02:05Z"
+ "guncel": "2026-12-23T14:32:04Z",
+ "rejim": {
+  "AMD": "boga",
+  "AVGO": "boga",
+  "COIN": "ayi",
+  "GLD": "kararsiz",
+  "GOOGL": "boga",
+  "MSTR": "ayi",
+  "MU": "boga",
+  "NVDA": "ayi",
+  "TQQQ": "boga",
+  "TSM": "kararsiz"
+ }
 }
