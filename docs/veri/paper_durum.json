@@ -22,7 +22,7 @@
  "sanal_bakiye_usd": 1953.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100001.97",
+  "equity": "100016.97",
   "cash": "99858.97",
   "buying_power": "399435.88",
   "options_buying_power": "99858.97",
@@ -30,14 +30,14 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-23 14:00",
+ "guncel": "2026-12-23 14:15",
  "pozisyonlar": [
   {
    "symbol": "COIN261224C00097000",
    "qty": "1",
    "avg_entry_price": "1.41",
-   "current_price": "1.43",
-   "unrealized_pl": "2"
+   "current_price": "1.58",
+   "unrealized_pl": "17"
   }
  ]
 }
