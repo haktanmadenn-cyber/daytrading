@@ -6,7 +6,8 @@
    "4-2"
   ]
  },
- "acik": [
+ "acik": [],
+ "kapali": [
   {
    "an": "2026-12-23|s-6|660",
    "i": 5,
@@ -22,11 +23,16 @@
    "p0": 1.35,
    "gun": "2026-12-23",
    "saat0": "19:00",
-   "gitti_gir": true
+   "gitti_gir": true,
+   "neden": "Gün sonu, kapat",
+   "saat1": "23:40",
+   "dk1": 940,
+   "h1": 98.04,
+   "p1": 1.79,
+   "gitti_cik": true
   }
  ],
- "kapali": [],
- "guncel": "2026-12-23T20:31:05Z",
+ "guncel": "2026-12-23T20:40:05Z",
  "rejim": {
   "AMD": "boga",
   "AVGO": "boga",
