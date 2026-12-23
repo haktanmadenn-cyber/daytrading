@@ -178,6 +178,7 @@ def yaz(d, mesaj=None):
 
 def adim(H, d, ayar):
     s = ny(); m = s.hour * 60 + s.minute; gun = s.date(); degisti = False
+    ayar = {**ayar, **(ayar.get("ozel_gun") or {}).get(str(gun), {})}   # yarim gun: sadece o gunun saatleri degisir
     zorla = s.strftime("%H:%M") >= ayar["zorla_kapat"]; son = son_islem([h.sym for h in H if h.acik_mi]) if m % 30 == 0 and any(h.acik_mi for h in H) else {}
     for h in H:
         if not h.acik_mi:

@@ -3,6 +3,13 @@
  "portfoy_sira": 2,
  "son_giris": "15:30",
  "zorla_kapat": "15:40",
+ "ozel_gun": {
+  "2026-12-24": {
+   "son_giris": "12:30",
+   "zorla_kapat": "12:40",
+   "neden": "yarım gün: borsa 13:00 New York (21:00 Türkiye) kapanıyor"
+  }
+ },
  "aciklama": "Alpaca PAPER hesabında 100k portföy #2, SABİT 1 kontrat (ilk kurulduğu gibi). 'bilesik' true yapılırsa kontrat = sanal bakiyenin pay'ı ÷ prim (en az 1). aktif=false → yeni emir yok.",
  "uyeler": {
   "B2": {

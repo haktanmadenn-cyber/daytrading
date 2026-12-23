@@ -69,6 +69,7 @@ def main():
     ayar = json.load(open(AYAR, encoding="utf-8"))
     durum = json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {"acik": {}, "kapali": []}
     simdi = ny_simdi(); hm = simdi.strftime("%H:%M"); gun = simdi.date()
+    ayar |= (ayar.get("ozel_gun") or {}).get(str(gun), {})     # yarim gun: sadece o gunun saatleri degisir
     dosya = os.path.join(KOK, f"gun_{gun}.json")
     if simdi.weekday() > 4 or not os.path.exists(dosya):
         canli.yaz("PAPER: bugun veri yok, emir yok"); return
