@@ -1,5 +1,23 @@
 {
- "acik": {},
+ "acik": {
+  "2026-12-23|B2|660": {
+   "uye": "B2",
+   "sembol": "COIN",
+   "kisa": "COIN Y3",
+   "poz": 1,
+   "occ": "COIN261224C00097000",
+   "mum_son": 660,
+   "hisse_giris": 96.8,
+   "iex_dk": 9,
+   "gecikme_sn": 5,
+   "al": {
+    "zaman": "11:00:07",
+    "alis": 1.2,
+    "satis": 1.35,
+    "sanal": 1.35
+   }
+  }
+ },
  "kapali": [
   {
    "anahtar": "2026-12-22|B2|629",
@@ -42,6 +60,6 @@
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-23 10:47:06",
+ "guncel": "2026-12-23 11:00:09",
  "emir": false
 }
