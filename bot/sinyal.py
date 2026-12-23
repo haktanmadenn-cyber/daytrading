@@ -22,6 +22,7 @@ DURUM = os.path.join(KOK, "docs", "sinyal", "veri", "durum.json"); LISTE = os.pa
 SAYFA = "https://haktanmadenn-cyber.github.io/daytrading/sinyal/"
 KONU = os.environ.get("NTFY_KONU", "").strip()
 SON_GIRIS, ZORLA, GEC = 930, 940, 4
+YARIM = {"2026-12-24", "2027-11-26", "2028-07-03", "2028-11-24"}   # NYSE yarim gunleri: kapanis 13:00 NY
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 HIST, S = {}, []                                             # sembol -> gecmis dakikalar; strateji listesi (cocuk surecler fork ile gorur)
 
@@ -218,8 +219,17 @@ def bildir(P, tur):
 
 
 # ---------- dongu
+def saatler(gun):
+    """(son giris mumu, zorunlu kapanis, dongu sonu) - NY dakikasi; yarim gunde kapanisa gore ayni pay (30 ve 20 dk once)"""
+    return (750, 760, 765) if str(gun) in YARIM else (SON_GIRIS, ZORLA, 945)
+
+
+def ny_tr(gun, dk):
+    return tr_saat(pd.Timestamp(str(gun), tz=NY) + pd.Timedelta(minutes=dk))
+
+
 def adim(d, K, sec, acik_mi, gun, rejim, bg, s, H, vade, onb):
-    m = s.hour * 60 + s.minute; saat = tr_saat(s); zorla = m >= ZORLA; izle = sorted({i for k in K if k["kod"] in sec for i in k["u"]} | {i for i, x in enumerate(S) if x["kod"] in sec}) if acik_mi else []
+    m = s.hour * 60 + s.minute; saat = tr_saat(s); son_giris, zorla_dk, _ = saatler(gun); zorla = m >= zorla_dk; izle = sorted({i for k in K if k["kod"] in sec for i in k["u"]} | {i for i, x in enumerate(S) if x["kod"] in sec}) if acik_mi else []
     izle = [i for i in izle if not S[i]["bear"] or rejim.get(S[i]["sym"]) == "ayi"]; ack = {p["i"]: p for p in d["acik"]}; is_, yeni = {}, set()
     for i in sorted(set(izle) | set(ack)):
         x = S[i]; kd = canli.kesim_dk(x["tf"], m)
@@ -254,7 +264,7 @@ def adim(d, K, sec, acik_mi, gun, rejim, bg, s, H, vade, onb):
     tek = {}
     for i in izle:                                            # girisler
         r = R.get(i)
-        if i not in yeni or i in ack or not r or not r["giris"] or zorla or r["giris"][1] > SON_GIRIS or m - r["giris"][1] > GEC:
+        if i not in yeni or i in ack or not r or not r["giris"] or zorla or r["giris"][1] > son_giris or m - r["giris"][1] > GEC:
             continue
         yon, mum, h0 = r["giris"]; sy = S[i]["sym"]; an = f"{gun}|{S[i]['kod']}|{mum}"
         if any(p["an"] == an for p in d["kapali"]):
@@ -307,11 +317,13 @@ def dongu(dakika):
                 for p in eski:
                     p["neden"] = "gün değişti, çıkış bildirimi gidemedi"
                 d["kapali"] = (d["kapali"] + eski)[-200:]; d["acik"] = [p for p in d["acik"] if p["gun"] == str(gun)]; degis = True
-            if s.weekday() < 5 and 570 <= m < 945 and ((d["ayar"]["acik"] and d["ayar"]["sec"]) or d["acik"]):
+            if s.weekday() < 5 and 570 <= m < saatler(gun)[2] and ((d["ayar"]["acik"] and d["ayar"]["sec"]) or d["acik"]):
                 if hgun != gun:
                     if H:
                         H.shutdown()
                     rejim = hist_yukle(sorted({x["sym"] for x in S}), gun); H = ProcessPoolExecutor(4, mp_context=mp.get_context("fork")); hgun, vade, onb = gun, {}, {"son": {}, "cizgi": {}}; d["rejim"] = rejim; s = B.ny(); degis = True
+                    if str(gun) in YARIM and d.get("yarim") != str(gun) and gonder("Bugün yarım gün", f"Amerika borsası {ny_tr(gun, 780)}’de kapanıyor. Yeni giriş {ny_tr(gun, 750)}’a kadar, açık kalanların kapat bildirimi {ny_tr(gun, 760)}’ta gelir.", "alarm_clock", 4):
+                        d["yarim"] = str(gun)
                 sy = sorted({S[i]["sym"] for k in K if k["kod"] in d["ayar"]["sec"] for i in k["u"]} | {x["sym"] for x in S if x["kod"] in d["ayar"]["sec"]} | {p["sym"] for p in d["acik"]}); bg = bugun_veri(sy, gun, s)
                 if bg:
                     degis |= adim(d, K, set(d["ayar"]["sec"]), d["ayar"]["acik"], gun, rejim, bg, s, H.submit, vade, onb)
