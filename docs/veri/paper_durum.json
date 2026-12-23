@@ -1,5 +1,22 @@
 {
- "acik": {},
+ "acik": {
+  "2026-12-23|B2|10:59|1": {
+   "uye": "B2",
+   "sembol": "COIN",
+   "occ": "COIN261224C00097000",
+   "yon": "Call",
+   "adet": 1,
+   "sinyal_prim": 1.35,
+   "bakiye_usd": 1953.12,
+   "al": {
+    "id": "7cbecf63-8784-4038-a90d-18b9f06af924",
+    "durum": "pending_new",
+    "kod": 200,
+    "hata": null,
+    "zaman": "11:30"
+   }
+  }
+ },
  "kapali": [],
  "sanal_bakiye_usd": 1953.12,
  "hesap": {
@@ -12,6 +29,6 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-23 11:15",
+ "guncel": "2026-12-23 11:30",
  "pozisyonlar": []
 }
