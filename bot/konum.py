@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """KONUM: 2,8 yillik testteki BUTUN ayarlarin (23 hisse x 17.776 strateji x 7 filtre) tek tek ozeti; siralamada yer bulmak icin.
 Her ayar iki kez sayilir: bull (her gun) ve bear (sadece ayi gunleri, MA 30/20/3, panelle ayni). Olcu: her isleme 100 $ prim, gunluk.
-Ayrica butun ayarlardan rastgele cekilen 2'li-5'li kombinasyonlar (100 $ ve 1 kontrat olcusuyle).
+Ayrica butun ayarlardan rastgele cekilen 2'li-5'li kombinasyonlar (1 kontrat olcusu): kar icin en az 1 islem yapmis ayarlardan,
+kar/dusus ve kar/gereken para icin en az 60 gun islem yapmis ayarlardan (listelerimizin sarti).
 Yeni test yapmaz; uzun taramanin gun gun sonuclarini okur. Kurallara dokunmaz.
 Kullanim: python bot/konum.py NPZ_KLASOR GUNLUK_KLASOR CIKTI_KLASOR"""
 import os, sys, json, glob, time
@@ -34,25 +35,28 @@ def sembol(a):
             O["gun"][ti, :, fi] = (rm != 0).sum(1); O["art"][ti, :, fi] = (rm > 0).sum(1); A = np.add.reduceat(rm, bas, axis=1)
             O["zay"][ti, :, fi] = (A < 0).sum(1); O["kay"][ti, :, fi] = A.min(1); O["t26"][ti, :, fi] = rm[:, m26].sum(1)
     np.savez_compressed(os.path.join(cikti, f"{sym}.npz"), g=np.array([G, int((st == 1).sum())]), **O)
-    # rastgele kombinasyonlar icin ornek seriler (en az 1 islem yapmis ayarlardan esit olasilikla)
-    rng = np.random.default_rng(int.from_bytes(sym.encode(), "little") % 2 ** 32); ix = {d: i for i, d in enumerate(tum)}; yer = np.array([ix[d] for d in gl]); S = np.zeros((2, ORNEK, len(tum)), np.float32)
-    for ti in (0, 1):
-        c = np.argwhere(O["gun"][ti] > 0); c = c[rng.integers(0, len(c), ORNEK)]; r = R[c[:, 0], c[:, 1], :].astype(np.float32) * 100
-        S[ti][:, yer] = r if ti == 0 else np.where(st[None, :] == 1, r, 0)
-    np.save(f"/tmp/ornek_{sym}.npy", S.reshape(-1, len(tum)))
+    # rastgele kombinasyonlar icin ornek seriler: iki havuz (en az 1 / en az 60 gun islem yapmis ayarlar)
+    rng = np.random.default_rng(int.from_bytes(sym.encode(), "little") % 2 ** 32); ix = {d: i for i, d in enumerate(tum)}; yer = np.array([ix[d] for d in gl]); S = np.zeros((2, 2, ORNEK, len(tum)), np.float32); say = np.zeros((2, 2), np.int64)
+    for hi, en_az in enumerate((1, 60)):
+        for ti in (0, 1):
+            c = np.argwhere(O["gun"][ti] >= en_az); say[hi, ti] = len(c)
+            if len(c):
+                c = c[rng.integers(0, len(c), ORNEK)]; r = R[c[:, 0], c[:, 1], :].astype(np.float32) * 100; S[hi, ti][:, yer] = r if ti == 0 else np.where(st[None, :] == 1, r, 0)
+    np.save(f"/tmp/ornek_{sym}.npy", S); np.save(f"/tmp/sayi_{sym}.npy", say)
     print(sym, NS, NF, G, "ayi gunu", int((st == 1).sum()), f"{time.time() - t0:.0f} sn", flush=True)
     return sym
 
 
 def cek(a):
-    k, syms = a; S = np.concatenate([np.load(f"/tmp/ornek_{s}.npy", mmap_mode="r") for s in syms]); kon = np.repeat([FIYAT[s] / 100 for s in syms], 2 * ORNEK).astype(np.float32); rng = np.random.default_rng(k)
-    T = {o: np.zeros((2, CEKIM), np.float32) for o in ("y", "k")}
-    for b in range(0, CEKIM, PARCA):
-        i = rng.integers(0, len(S), (PARCA, k)); X = S[i]
-        for o, V in (("y", X.sum(1)), ("k", (X * kon[i][:, :, None]).sum(1))):
-            eq = np.cumsum(V, 1); T[o][0, b:b + PARCA] = eq[:, -1]; T[o][1, b:b + PARCA] = (eq - np.maximum.accumulate(np.maximum(eq, 0), 1)).min(1)
-    print(k, "li rastgele tamam", {o: [round(float(v)) for v in np.percentile(T[o][0], [1, 50, 99, 99.99, 100])] for o in T}, flush=True)
-    return k, {o + a: v for o in T for a, v in zip(("top", "dd"), T[o])}
+    k, syms = a; rng = np.random.default_rng(k); N = np.stack([np.load(f"/tmp/sayi_{s}.npy") for s in syms]); fy = np.array([FIYAT[s] for s in syms], np.float32); out = {}
+    for hi in (0, 1):
+        S = np.stack([np.load(f"/tmp/ornek_{s}.npy", mmap_mode="r")[hi] for s in syms]); p = N[:, hi].ravel() / N[:, hi].sum(); T = np.zeros((3, CEKIM), np.float32)   # kar, dusus, gereken
+        for b in range(0, CEKIM, PARCA):
+            q = rng.choice(len(p), (PARCA, k), p=p); si, ti = q // 2, q % 2; w = fy[si]; X = (S[si, ti, rng.integers(0, ORNEK, (PARCA, k))] * (w / 100)[:, :, None]).sum(1)
+            eq = np.cumsum(X, 1); dd = (eq - np.maximum.accumulate(np.maximum(eq, 0), 1)).min(1); T[:, b:b + PARCA] = eq[:, -1], dd, w.sum(1) - 1.5 * dd
+        ad = ("a", "b")[hi]; out[ad + "kar"] = T[0]; out[ad + "oran"] = T[0] / np.maximum(-T[1], 1); out[ad + "getiri"] = T[0] / T[2]
+    print(k, "li rastgele tamam", {o: [round(float(v), 2) for v in np.percentile(x, [1, 50, 99, 99.99, 100])] for o, x in out.items()}, flush=True)
+    return k, out
 
 
 def main(klasor, gunluk, cikti):
@@ -62,8 +66,7 @@ def main(klasor, gunluk, cikti):
         syms = sorted(p.map(sembol, [(f, gunluk, cikti, tum) for f in D], chunksize=1))
     with Pool(2) as p:
         for k, o in p.imap(cek, [(k, syms) for k in (2, 3, 4, 5)]):
-            np.savez_compressed(os.path.join(cikti, f"_rastgele_{k}.npz"), **{a: np.sort(v)[::50] if a.endswith("top") else v[:20000] for a, v in o.items()}, **{a + "_ust": np.sort(v)[::-1][:20000] for a, v in o.items() if a.endswith("top")},
-                                **{q + "oran_ust": np.sort(o[q + "top"] / np.maximum(-o[q + "dd"], 1))[::-1][:20000] for q in ("y", "k")}, **{q + "oran": np.sort(o[q + "top"] / np.maximum(-o[q + "dd"], 1))[::50] for q in ("y", "k")})
+            np.savez_compressed(os.path.join(cikti, f"_rastgele_{k}.npz"), **{a: np.sort(v)[::50] for a, v in o.items()}, **{a + "_ust": np.sort(v)[::-1][:20000] for a, v in o.items()})
     json.dump({"sembol": syms, "gun": [tum[0], tum[-1], len(tum)], "fiyat": FIYAT, "ornek": ORNEK, "cekim": CEKIM}, open(os.path.join(cikti, "bilgi.json"), "w"))
 
 
