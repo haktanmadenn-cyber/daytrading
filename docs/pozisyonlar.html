@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tünel pozisyonları</title>
+<title>Samurai pozisyonları</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,7 @@ footer{padding-block:40px 60px;color:var(--mut);font-size:15px}footer p{max-widt
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="ust"><div class="w">
- <div class="bar"><span><a href="./">Tünel paneline dön</a> &nbsp; <a href="gecmis/">Geçmiş</a></span><span id="taze"></span></div>
+ <div class="bar"><span><a href="./">Samurai paneline dön</a> &nbsp; <a href="gecmis/">Geçmiş</a></span><span id="taze"></span></div>
  <h1 id="cumle">Pozisyonlar yükleniyor</h1><p class="alt" id="alt"></p>
 </div></div>
 <div class="uyar" id="uyar" hidden><div class="w" id="uyarM"></div></div>
@@ -254,7 +254,7 @@ function gunlukCiz(R){const G={};R.forEach(r=>G[r.gun]=(G[r.gun]||0)+(r.net||0))
 
 function csvIndir(){const R=donemde(hepsi()),c=v=>v==null?'':String(v).replace('.',','),b=['Tarih','Hisse','Yön','Kullanım fiyatı','Vade','Açılış (New York)','Kapanış (New York)','Giriş primi','Çıkış primi','Kontrat','Kâr/zarar $','Kâr/zarar %','Strateji'];
  const s=R.map(r=>[r.gun,r.sym,r.yon>0?'Call':'Put',c(r.strike),r.vade||'',r.giris,r.cikis||'açık',c(r.p0),c(r.p1),r.adet,c(r.net==null?null:r.net.toFixed(1)),c(r.yz==null?null:r.yz.toFixed(1)),(r.st||[]).map(i=>stAd(i)+' '+J.strateji[i].ad).join(' + ')||`${r.n||''} aday`].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(';'));
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[b.join(';'),...s].join('\n')],{type:'text/csv'}));a.download=`tunel_pozisyonlar_${J.gun}.csv`;a.click()}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[b.join(';'),...s].join('\n')],{type:'text/csv'}));a.download=`samurai_pozisyonlar_${J.gun}.csv`;a.click()}
 
 function kontroller(){const g=[...new Set(J.poz.filter(a=>!a[12]).map(a=>a[0]))].sort();
  $('donem').innerHTML=`<option value="son">Son seans</option><option value="son5">Son 5 seans</option><option value="canli">Canlı testin başından (${trh(J.canli_bas)})</option><option value="replay">Geçmiş dahil (${trh(J.poz[0][0])})</option>`;

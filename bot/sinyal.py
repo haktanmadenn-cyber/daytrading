@@ -207,7 +207,7 @@ def bildir(P, tur):
     for p in P:
         G.setdefault((p["sym"], p["yon"], p.get("occ"), p.get("neden")), []).append(p)
     for (_, yon, occ, neden), L in G.items():
-        ad = list(dict.fromkeys(a for p in L for a in p["adlar"])); p = L[0]; st = ", ".join(dict.fromkeys(q["kisa"] for q in L)); hep = f"\n{', '.join(ad)}" if len(ad) > 2 else ""
+        ad = list(dict.fromkeys(a for p in L for a in p["adlar"])); p = L[0]; st = "Samurai · " + ", ".join(dict.fromkeys(q["kisa"] for q in L)); hep = f"\n{', '.join(ad)}" if len(ad) > 2 else ""
         if tur == "gir":
             v = datetime.strptime(occ[-15:-9], "%y%m%d") if occ else None
             ok = gonder(f"{baslik_ad(ad)} · AL {kontrat(p)}", f"{st}\nPrim {sayi(p['p0'])} $, vade {v.day} {AYLAR[v.month - 1]}\nHisse {sayi(p['h0'])} $, saat {p['saat0']}{hep}" if occ else f"{st}\nKontrat fiyatı alınamadı, en yakın vade ve fiyata en yakın kullanım fiyatını seç\nHisse {sayi(p['h0'])} $, saat {p['saat0']}{hep}", "green_circle" if yon > 0 else "red_circle")
@@ -311,7 +311,7 @@ def dongu(dakika):
             degis = False; a = ayar_oku(d["ayar"]["z"])
             if a:
                 d["ayar"] = a; L = ozet_ad(K, a["sec"]); degis = True
-                gonder("Sinyal botu açık" if a["acik"] and L else "Sinyal botu kapalı", (f"{len(L)} seçim izleniyor: {', '.join(L[:12])}{' …' if len(L) > 12 else ''}" if a["acik"] and L else "Yeni giriş bildirimi gelmeyecek." + (" Açık sinyallerin çıkışını yine haber vereceğim." if d["acik"] else "")), "bell" if a["acik"] and L else "no_bell", 3)
+                gonder("Samurai sinyal botu açık" if a["acik"] and L else "Samurai sinyal botu kapalı", (f"{len(L)} seçim izleniyor: {', '.join(L[:12])}{' …' if len(L) > 12 else ''}" if a["acik"] and L else "Yeni giriş bildirimi gelmeyecek." + (" Açık sinyallerin çıkışını yine haber vereceğim." if d["acik"] else "")), "bell" if a["acik"] and L else "no_bell", 3)
             s = B.ny(); m = s.hour * 60 + s.minute; gun = s.date(); eski = [p for p in d["acik"] if p["gun"] != str(gun)]
             if eski:
                 for p in eski:
@@ -322,7 +322,7 @@ def dongu(dakika):
                     if H:
                         H.shutdown()
                     rejim = hist_yukle(sorted({x["sym"] for x in S}), gun); H = ProcessPoolExecutor(4, mp_context=mp.get_context("fork")); hgun, vade, onb = gun, {}, {"son": {}, "cizgi": {}}; d["rejim"] = rejim; s = B.ny(); degis = True
-                    if str(gun) in YARIM and d.get("yarim") != str(gun) and gonder("Bugün yarım gün", f"Amerika borsası {ny_tr(gun, 780)}’de kapanıyor. Yeni giriş {ny_tr(gun, 750)}’a kadar, açık kalanların kapat bildirimi {ny_tr(gun, 760)}’ta gelir.", "alarm_clock", 4):
+                    if str(gun) in YARIM and d.get("yarim") != str(gun) and gonder("Samurai: bugün yarım gün", f"Amerika borsası {ny_tr(gun, 780)}’de kapanıyor. Yeni giriş {ny_tr(gun, 750)}’a kadar, açık kalanların kapat bildirimi {ny_tr(gun, 760)}’ta gelir.", "alarm_clock", 4):
                         d["yarim"] = str(gun)
                 sy = sorted({S[i]["sym"] for k in K if k["kod"] in d["ayar"]["sec"] for i in k["u"]} | {x["sym"] for x in S if x["kod"] in d["ayar"]["sec"]} | {p["sym"] for p in d["acik"]}); bg = bugun_veri(sy, gun, s)
                 if bg:

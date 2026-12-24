@@ -1,6 +1,6 @@
-# Tünel · canlı gözlem botu (kâğıt defter)
+# Samurai v1.0 · canlı gözlem botu (kâğıt defter)
 
-RSI-ABAH tünel stratejisinin v4 kartezyen birleşimlerini **gerçek zamanlı ama sanal** olarak izler. Hiçbir gerçek emir gönderilmez.
+Samurai, RSI-ABAH tünel stratejisinin adı (24 Aralık 2026’ya kadar “Tünel” diye geçiyordu). Bu bot stratejinin v4 kartezyen birleşimlerini **gerçek zamanlı ama sanal** olarak izler. Hiçbir gerçek emir gönderilmez.
 
 - **Ne izler:** 19 sembol × 12 aday strateji × 9 giriş filtresi × 65 çıkış kuralı × gün-stop (var/yok) × lot (1 kontrat / prime göre)
 - **Ne sıklıkla:** piyasa açıkken her 15 dakikada bir (GitHub Actions)

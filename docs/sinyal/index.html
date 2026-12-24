@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Tünel: sinyal botu</title>
+<title>Samurai: sinyal botu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -91,8 +91,8 @@ code{font:500 15px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 details summary{cursor:pointer;font-weight:600;font-size:clamp(20px,2.6vw,27px)}
 @media(max-width:620px){.lis label{grid-template-columns:24px minmax(0,1fr) auto}.lis em{order:0}.lis label>span{grid-column:2/4}.ana{flex:1 1 100%}}
 </style></head><body>
-<header class="ust"><div class="w"><div class="bar"><a href="../">← Tünel paneli</a><span id="son"></span></div>
-<h1>Sinyal botu</h1><p class="alt">Seçtiğin stratejiler giriş ya da çıkış yapınca telefonuna bildirim gelir. Emir göndermez, işlemi sen açarsın.</p>
+<header class="ust"><div class="w"><div class="bar"><a href="../">← Samurai paneli</a><span id="son"></span></div>
+<h1>Samurai sinyal botu</h1><p class="alt">Seçtiğin stratejiler giriş ya da çıkış yapınca telefonuna bildirim gelir. Emir göndermez, işlemi sen açarsın.</p>
 <div class="dur"><button class="ana" id="ac">Başlat</button><p id="dur" aria-live="polite">Yükleniyor…</p></div></div></header>
 <main>
 <section><div class="w"><details id="kurD"><summary>Telefonu bağla</summary><p class="acikla">Bir kez yapılır.</p>
@@ -101,14 +101,14 @@ details summary{cursor:pointer;font-weight:600;font-size:clamp(20px,2.6vw,27px)}
 <li><b>Uygulamada + işaretine bas, bu kanal adını yaz</b>Bu ad şifre gibidir, bilen herkes bildirimlerini görebilir. Kimseyle paylaşma.
 <div class="arac"><code class="kanal" id="kanal"></code><button class="dgm" id="kop">Kopyala</button></div><p class="acikla" id="deneS" aria-live="polite"></p></li>
 <li><b>Aynı adı GitHub’a gir</b><a href="https://github.com/haktanmadenn-cyber/daytrading/settings/secrets/actions/new" target="_blank" rel="noopener">Bu sayfayı aç</a>. Name kutusuna <code>NTFY_KONU</code>, Secret kutusuna kanal adını yaz, Add secret’a bas.</li>
-<li><b>Aşağıdan stratejilerini seç, yukarıdaki Başlat’a bas</b>GitHub sayfası hazır doldurulmuş açılır, orada yeşil <b style="display:inline">Create</b> düğmesine bas. Birkaç dakika içinde telefonuna “Sinyal botu açık” bildirimi gelir.</li>
+<li><b>Aşağıdan stratejilerini seç, yukarıdaki Başlat’a bas</b>GitHub sayfası hazır doldurulmuş açılır, orada yeşil <b style="display:inline">Create</b> düğmesine bas. Birkaç dakika içinde telefonuna “Samurai sinyal botu açık” bildirimi gelir.</li>
 </ol>
 <p class="acikla">Bu sayfayı başka bir cihazda da kullanacaksan, oradaki kanal adını buradakiyle aynı yap:</p><div class="arac"><input type="text" id="elle" autocomplete="off" spellcheck="false" aria-label="Kanal adı" placeholder="tunel-…"><button class="dgm" id="elleB">Bu adı kullan</button></div></details></div></section>
 <section><div class="w"><h2>Stratejiler</h2><p class="acikla">Adlar ve numaralar paneldekiyle aynı. Sağdaki rakam, 9 Aralık’tan beri canlı testteki sonuç (1’er kontrat).</p>
 <div class="cips" id="cip"></div>
 <div class="arac"><div class="seg" id="tur" role="group" aria-label="Tür"></div><input type="search" id="ara" placeholder="Ara: 94, COIN, GLD…" aria-label="Strateji ara"><select id="sira" aria-label="Sıralama"><option value="no">Numaraya göre</option><option value="canli">Canlı sonuca göre</option></select></div>
 <ul class="lis" id="lis"></ul></div></section>
-<section><div class="w"><h2>Bildirim böyle görünür</h2><div class="tel"><b>🔴 4'lü #2 · AL COIN Put 95</b><div>COIN Y3
+<section><div class="w"><h2>Bildirim böyle görünür</h2><div class="tel"><b>🔴 4'lü #2 · AL COIN Put 95</b><div>Samurai · COIN Y3
 Prim 1,99 $, vade 24 Ara
 Hisse 95,06 $, saat 18:30</div></div>
 <p class="acikla">Çıkışta başlık SAT olur ve sonuç yazar. Aynı kontratı birden çok seçimin açarsa tek bildirim gelir. Son giriş 23:30, açık kalanlar 23:40’ta kapatılır. Ücretsiz anlık fiyat kullandığı için yaklaşık her 10 sinyalden 1’i tam veride oluşmayabilir.</p></div></section>
