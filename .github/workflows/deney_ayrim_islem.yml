@@ -37,6 +37,7 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           ISTEK_BEKLE: "1.5"
           KIBAR: "1"
+          EN_COK_ISTEK: "40"
         run: python -u bot/deney/ayrim_islem.py --sembol ${{ matrix.sembol }} --cikti cik
       - uses: actions/upload-artifact@v4
         with:

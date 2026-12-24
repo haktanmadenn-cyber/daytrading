@@ -21,7 +21,7 @@ _get, SAY = T.api_get, [0]
 def sayan(yol, params):
     if "option" in yol:
         SAY[0] += 1
-        if SAY[0] > 600:
+        if SAY[0] > int(os.environ.get("EN_COK_ISTEK", "600")):
             raise SystemExit("onbellek eksik, durduruldu")
     return _get(yol, params)
 
