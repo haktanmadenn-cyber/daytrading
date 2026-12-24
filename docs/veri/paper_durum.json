@@ -33,14 +33,14 @@
  "sanal_bakiye_usd": 2005.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100051.95",
-  "cash": "100051.95",
-  "buying_power": "400207.8",
-  "options_buying_power": "100025.97",
+  "equity": "100051.88",
+  "cash": "100051.88",
+  "buying_power": "400207.52",
+  "options_buying_power": "100051.88",
   "options_approved_level": 3,
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-23 18:00",
+ "guncel": "2026-12-24 10:34",
  "pozisyonlar": []
 }
