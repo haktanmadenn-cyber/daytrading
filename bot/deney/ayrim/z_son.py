@@ -1,0 +1,13 @@
+import pandas as pd,numpy as np
+D=pd.read_pickle('/tmp/ay/islem.pkl'); D['kg']=pd.cut(D.kont,[0,50,100,200,400,1e9],labels=['5-50','50-100','100-200','200-400','400+']); D['u']=np.where(D.kont<100,'ucuz','diger')
+D['q']=D.tarih.str[:4]+'-Ç'+((D.tarih.str[5:7].astype(int)-1)//3+1).astype(str)
+print('islem',len(D),'hisse',D.sym.nunique())
+a=D.groupby('kg',observed=True).agg(n=('r','size'),net=('r','mean'),brut=('brut','mean'),mal=('mal','mean'),kaz=('net',lambda x:100*(x>0).mean()),buyuk=('r',lambda x:100*(x>=100).mean())); a['pay']=a.n/len(D); print(a.round(2).to_string())
+H=D.groupby(['sym','kg'],observed=True).r.mean().unstack(); print(H.round(1).to_string()); print('hisse esit',H.mean().round(1).to_dict())
+P=D.groupby(['q','u']).r.mean().unstack(); print(P.round(1).T.to_string(),'\nucuz daha kotu ceyrek',(P.ucuz<P.diger).sum(),'/',len(P))
+Y=D.groupby(['yy','u']).r.mean().unstack(); print(Y.round(1).T.to_string())
+s=D.groupby(['sym','u']).r.mean().unstack(); print('ucuz<diger hisse',(s.ucuz<s.diger).sum(),'/',len(s)); print(s.round(1).T.to_string())
+for u,x in D.groupby('u'): print(u,'pay',round(len(x)/len(D),3),'net',round(x.r.mean(),2),'kazanma',round(100*(x.net>0).mean()),'buyuk',round(100*(x.r>=100).mean(),1),'ort kazanc',round(x.r[x.net>0].mean()),'ort kayip',round(x.r[x.net<=0].mean()),'maliyet',round(x.mal.mean(),1))
+print('hepsi',round(D.r.mean(),2),'ucuz atilinca',round(D[D.u=='diger'].r.mean(),2))
+g=D.groupby(['tarih','u']).r.mean().unstack(); f=(g.diger-g.ucuz).dropna(); print('gun bazli fark',round(f.mean(),1),'t',round(f.mean()/(f.std()/np.sqrt(len(f))),1),'gun',len(f))
+v=D.assign(v=np.where(D.vade<=0,'son gun','1+ gun')).groupby(['v','u']).r.agg(['mean','size']); print(v.round(1).to_string())
