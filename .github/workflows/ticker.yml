@@ -3,6 +3,8 @@ name: Ticker taramasi (en iyi bull ve bear stratejisi)
 on:
   issues:
     types: [opened]
+  schedule:
+    - cron: "17 4 * * 6"        # cumartesi 07:17 TR: taranmis butun degerler yeni haftayla yenilenir (piyasa kapali)
   workflow_dispatch:
     inputs:
       semboller:
@@ -22,7 +24,7 @@ permissions:
   issues: write
   actions: write
 concurrency:
-  group: ticker-tara-${{ inputs.kuyruk || 'istek' }}
+  group: ticker-tara-${{ github.event_name == 'schedule' && 'toplu' || inputs.kuyruk || 'istek' }}
   cancel-in-progress: false
 jobs:
   sira:
@@ -50,7 +52,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(inputs.paralel || '1') }}
+      max-parallel: ${{ fromJSON(inputs.paralel || (github.event_name == 'schedule' && '2') || '1') }}
       matrix:
         sembol: ${{ fromJSON(needs.sira.outputs.liste) }}
     steps:
@@ -78,7 +80,7 @@ jobs:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           SEMBOL: ${{ matrix.sembol }}
-          HIZ_BOL: ${{ inputs.hiz || '1' }}
+          HIZ_BOL: ${{ inputs.hiz || (github.event_name == 'schedule' && '2') || '1' }}
         run: |
           mkdir -p bot/veri_onbellek; A=$(ls bot/veri_onbellek | grep -c "ops_\|yok_" || true)
           KOD=0; python -u bot/ticker/tara.py --sembol "$SEMBOL" --cikti /tmp/sonuc || KOD=$?

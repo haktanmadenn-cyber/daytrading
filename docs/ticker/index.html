@@ -23,12 +23,13 @@ h1,h2,h3,p{margin:0}a{color:inherit}
 #oner{position:absolute;z-index:8;top:58px;left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--bg);color:var(--ink);border:1.5px solid var(--axis);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:min(60vh,430px);overflow:auto}
 #oner li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:7px;cursor:pointer}#oner li[aria-selected=true],#oner li:hover{background:var(--soft)}
 #oner b{font-weight:600}#oner span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#oner em{font-style:normal;color:var(--mut);font-size:14px}
-#dur{margin-top:14px;max-width:66ch}#dur:empty{display:none}
+#dur{margin-top:14px;max-width:66ch}#dur:empty{display:none}#dur span{display:block}#dur span+span{margin-top:8px}#dur button,#dur a{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 section{padding-block:clamp(26px,4vw,44px) 0}
 h2{font-size:clamp(20px,2.6vw,27px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
 .acikla{color:var(--mut);font-size:15px;max-width:76ch;margin-top:6px}
 .kim{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.kim h2{font-size:clamp(30px,4.4vw,44px);font-weight:700;letter-spacing:-.02em}.kim span{font-size:18px}
 .bilgi{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px;color:var(--mut);font-size:15px}.bilgi b{color:var(--ink);font-weight:600}
+.not{background:light-dark(#fff2d6,#3a2c0c);color:light-dark(#5b3c00,#ffdf9e);padding:9px 13px;border-radius:10px;font-size:15px;margin-top:14px}
 .uy{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.uy li{background:light-dark(#fff2d6,#3a2c0c);color:light-dark(#5b3c00,#ffdf9e);padding:10px 14px;border-radius:10px;font-size:15px;max-width:90ch}
 .iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:24px}
 .kart{border-top:4px solid var(--c);padding-top:14px}.kart h3{font-size:19px;font-weight:600}
@@ -37,11 +38,11 @@ h2{font-size:clamp(20px,2.6vw,27px);line-height:1.15;font-weight:600;letter-spac
 .ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:16px 0 0}.ol div{border-top:1px solid var(--line);padding-top:8px}.ol dt{color:var(--mut);font-size:14px}.ol dd{margin:0;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
 .seg{display:inline-flex;border:1.5px solid var(--axis);border-radius:10px;overflow:hidden}.seg button{font:500 15px "IBM Plex Sans",sans-serif;border:0;background:none;color:inherit;padding:0 18px;min-height:42px;cursor:pointer}.seg button+button{border-left:1.5px solid var(--axis)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bas{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
-.kay{overflow-x:auto;margin-top:12px}
+.kay{overflow-x:auto;margin:12px -10px 0;padding:0 10px}.tek{white-space:nowrap}
 table{border-collapse:collapse;width:100%;font:15px/1.35 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 th,td{padding:10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mut);font-size:14px;vertical-align:bottom}
 th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}.l{text-align:left}td.l{white-space:normal}td b{font-weight:600}td small{display:block;color:var(--mut);font-size:14px}
-tr.sat{cursor:pointer}tr.sat:hover{background:var(--soft)}tr.sat td:first-child{padding-left:8px}tr.sat td:last-child{padding-right:8px}
+tr.sat{cursor:pointer}tr.sat:hover{background:var(--soft);box-shadow:-10px 0 0 var(--soft),10px 0 0 var(--soft)}
 tr.det>td{background:var(--soft);white-space:normal;text-align:left;padding:16px}tr.det .iki{margin-top:0}
 .ac{font:inherit;font-weight:600;border:0;background:none;color:inherit;padding:0;text-align:left;cursor:pointer}
 .dgm{display:inline-flex;align-items:center;font:500 15px "IBM Plex Sans",sans-serif;min-height:42px;padding:0 14px;border:1.5px solid var(--axis);border-radius:10px;background:none;color:inherit;cursor:pointer;text-decoration:none}
@@ -60,10 +61,11 @@ details summary{cursor:pointer;font-weight:600;font-size:clamp(18px,2.2vw,22px)}
 <header class="ust"><div class="w"><div class="bar"><a href="../">← Samurai paneli</a><span id="taze"></span></div>
 <h1>Ticker tara</h1><p class="alt">Bir değer gir. Kümedeki bütün unsurlar onun Şubat 2024’ten bugüne gerçek opsiyon fiyatlarında denenir, bull ve bear için her kategorinin en iyisi çıkar.</p>
 <div class="kutu"><input type="search" id="ara" role="combobox" aria-expanded="false" aria-controls="oner" aria-autocomplete="list" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SOFI, Toyota, altın, DAX…" aria-label="Değer ara"><button class="ana" id="tara">Tara</button><ul id="oner" role="listbox" hidden></ul></div>
-<p id="dur" aria-live="polite"></p></div></header>
+<div id="dur" aria-live="polite"></div></div></header>
 <main>
 <div id="sonuc"></div>
 <section><div class="w"><div class="bas"><h2>Taranan değerler</h2><select id="sira" aria-label="Sıralama"><option value="bull">En iyi Bull kârına göre</option><option value="bear">En iyi Bear kârına göre</option><option value="sinav">Sınavı geçme sayısına göre</option><option value="ad">Alfabetik</option></select></div><p class="acikla" id="lisA"></p><div class="kay" id="lis"></div></div></section>
+<section id="krB" hidden><div class="w"><h2>Hangi kategori sınavda daha iyi tuttu</h2><p class="acikla" id="krA"></p><div class="kay" id="kr" style="max-width:760px"></div></div></section>
 <section><div class="w"><h2>Dünya piyasaları</h2><p class="acikla">Bir borsayı, emtiayı ya da yabancı şirketi seç. Hepsinin ABD’de opsiyonu olan karşılığı taranır, çünkü ücretsiz geçmiş dakikalık opsiyon fiyatını sadece orada bulabildik.</p><div id="dunya"></div></div></section>
 <section><div class="w"><details><summary>Nasıl çalışıyor</summary><ul>
 <li><b>Ne deneniyor:</b> Tek, Y1, Y2 ve Y3 yöntemlerinin bütün RSI, giriş ve çıkış çizgileri, 30 dakikadan güne kadar 8 mum boyu, bunların her biri 68 filtre birleşimiyle. Toplam yaklaşık 1,2 milyon ayar.</li>
@@ -71,7 +73,7 @@ details summary{cursor:pointer;font-weight:600;font-size:clamp(18px,2.2vw,22px)}
 <li><b>Kurallar panelle aynı:</b> En yakın vade, fiyata en yakın kullanım fiyatı, giriş mum kapanınca, çıkış fiyat çıkış çizgisine değince ya da gün sonu. Kâr al ve zarar durdur yok. Her işleme 100 $, masraf düşülmüş.</li>
 <li><b>En az işlem:</b> 2,8 yılda bull için 60, bear için 30 işlem günü olmayan ayar listeye girmez. Geçmişi kısa olanda bu sayı aynı oranda azalır.</li>
 <li><b>Sınav:</b> 30 Haziran 2025, 31 Aralık 2025 ve 30 Haziran 2026’da, sadece o güne kadarki veriyle aynı kategorinin en iyisi seçilir, sonraki yarı yılda ne yaptığına bakılır. Dolu yeşil nokta kâr, içi boş kırmızı nokta zarar demek. Kategorinin güvenilirliğini gösterir, bugünkü stratejinin kendi geçmişini değil.</li>
-<li><b>Süre:</b> Yeni bir değer genelde 10–25 dakika sürer, çünkü opsiyon fiyatlarının inmesi gerekir. Aynı değeri yeniden taramak birkaç dakikadır.</li></ul></details></div></section>
+<li><b>Süre:</b> Yeni bir değer genelde 10–25 dakika sürer, çünkü opsiyon fiyatlarının inmesi gerekir. Aynı değeri yeniden taramak birkaç dakikadır. Taranan değerler her cumartesi kendiliğinden yenilenir.</li></ul></details></div></section>
 </main>
 <footer><div class="w"><p>Geçmiş sonuç geleceği garanti etmez. Emir göndermez, yatırım tavsiyesi değildir.</p></div></footer>
 <div id="ip" role="status"></div>

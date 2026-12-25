@@ -26,4 +26,5 @@ Panel adresi: `https://haktanmadenn-cyber.github.io/daytrading/`
 | `bot/adaylar.json` | v4 giriş yarışından seçilen 12 aday / sembol |
 | `bot/bt_referans.json` | v4 backtest sonuçları (karşılaştırma için) |
 | `docs/veri/gun_*.json` | Her günün işlemleri ve 65 çıkış sonucu |
+| `bot/ticker/`, `docs/ticker/`, `.github/workflows/ticker.yml` | Ticker tara: girilen değer için bütün unsurları dener, en iyi bull ve bear stratejisini çıkarır (panelden ve botlardan bağımsız, emir göndermez) |
 | `.github/workflows/canli.yml` | Zamanlayıcı |

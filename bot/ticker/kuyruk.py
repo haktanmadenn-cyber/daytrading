@@ -27,6 +27,8 @@ def acik():
 
 def al():
     gecerli = {a[0] for a in json.load(open(os.path.join(K, "semboller.json"), encoding="utf-8"))}; liste, kayit = [], []; el = os.environ.get("EL", "").upper()
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":        # haftalik yenileme: taranmis butun degerler
+        el = " ".join(x["sym"] for x in json.load(open(os.path.join(K, "veri", "liste.json"), encoding="utf-8"))["degerler"] if not x.get("hata")) or "AMD"
     if el:                                                       # elle baslatma: acik istekler ayri iste
         liste = [x for x in dict.fromkeys(re.findall(r"[A-Z]{1,5}(?:\.[A-Z])?", el)) if x in gecerli]
     for x in [] if el else acik():
