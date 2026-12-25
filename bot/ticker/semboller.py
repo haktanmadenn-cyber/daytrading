@@ -18,6 +18,7 @@ def main():
         out.append([a["symbol"], ad[:60].strip(" ,"), a.get("exchange") or ""])
     out.sort(); print(len(out), "opsiyonlu", out[:3])
     if len(out) > 1000:
+        os.makedirs(os.path.dirname(K), exist_ok=True)
         json.dump(out, open(K, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
