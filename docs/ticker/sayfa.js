@@ -99,7 +99,7 @@ const baglanti = s => { const u = new URL(`https://github.com/${DEPO}/issues/new
 function durum(ek) {
   const s = $('ara').value.trim().toUpperCase(), v = L.find(d => d.sym === s), P = [];
   if (bek && Date.now() - bek.z < 5 * 36e5) P.push(ek ? `${ek} <button id="vaz">Beklemeyi bırak</button>` : `${bek.sym}: açılan GitHub sayfasında yeşil Create düğmesine bas. Tarama kendiliğinden başlar, sonuç burada açılır. <a href="${esc(baglanti(bek.sym))}" target="_blank" rel="noopener">GitHub sayfasını aç</a> ya da <button id="vaz">vazgeç</button>.`);
-  if (!bek || bek.sym !== s) { if (v) P.push(dolay(s)); else if (S && s && S.some(a => a[0] === s)) P.push(`${dolay(s)}${s} henüz taranmadı. Tara’ya bas, açılan GitHub sayfasında yeşil Create düğmesine bas. Sonuç genelde 10–25 dakikada burada açılır.`); }
+  if (!bek || bek.sym !== s) { if (v) P.push(dolay(s)); else if (S && s && S.some(a => a[0] === s)) P.push(`${dolay(s)}${s} henüz taranmadı. Tara’ya bas, açılan GitHub sayfasında yeşil Create düğmesine bas. Sonuç genelde 10–25 dakikada burada açılır.`); else if (S && s && location.hash.slice(1).toUpperCase() === s) P.push(`${esc(s)} için ABD’de opsiyon bulunamadı. Aşağıdaki dünya piyasalarından karşılığını seçebilirsin.`); }
   $('dur').innerHTML = P.filter(Boolean).map(p => `<span>${p}</span>`).join(''); $('tara').textContent = v ? 'Yeniden tara' : 'Tara';
 }
 function ac(s) { window.open(baglanti(s), '_blank', 'noopener'); bek = { sym: s, z: Date.now() }; sakla('bekleyen', bek); durum(); izle(); }
