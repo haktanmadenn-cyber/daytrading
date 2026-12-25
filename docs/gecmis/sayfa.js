@@ -8,7 +8,7 @@ const OF = {}, trs = (g, m) => { if (OF[g] == null) { const s = +new Intl.DateTi
 const trgun = (g, m) => { trs(g, m); if (m + OF[g] < 1440) return g; const t = new Date(g + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); };
 const oku = (k, y) => { try { return localStorage.getItem('gecmis-' + k) ?? y; } catch { return y; } }, sakla = (k, v) => { try { localStorage.setItem('gecmis-' + k, v); } catch { } };
 const al = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), taraf = { bull: 'Bull', bear: 'Bear', yildiz: 'Yıldız' };
-let L, P, HEP, X = null, T = [], CN = {}; const D = { donem: 'hepsi', olcu: oku('olcu', 'k'), mod: 't', u: '', s: 'yeni', n: 60, tur: '4' }, DOS = {};
+let L, P, HEP, X = null, T = [], CN = {}; const D = { donem: 'hepsi', olcu: oku('olcu', 'k'), dus: oku('dus', 'y'), mod: 't', u: '', s: 'yeni', n: 60, tur: '4' }, DOS = {};
 const net = (a, b) => (Math.max(b - .02, 0) - (a + .02)) * 100 - .1;
 
 // ---------- veri
@@ -40,6 +40,9 @@ function istat(A) {
   const w = A.filter(t => deg(t) > 0).length; return { kar: c, dd, dg, n: A.length, w, ay: Object.values(ay), gun: G.size, gk: [...G.values()].filter(v => v > 0).length };
 }
 
+// zirveden dusus yuzdesi icin hesabin baslangic parasi = gereken para: kontratlarin primi + gecmis testteki en buyuk dususun 1,5 kati
+const kasa = () => D.olcu === 'k' ? X.gerek ?? X.k.reduce((a, b) => a + b, 0) + 1.5 * Math.abs(X.o.dd) : 100 * X.u.length + 1.5 * Math.abs(istat(T.filter(BTm)).dd);
+
 // ---------- cizim
 function ozetCiz() {
   const B = T.filter(t => BTm(t) && ic(t.g)), C = T.filter(t => CNm(t) && ic(t.g)), b = istat(B), c = istat(C), ac = T.filter(t => t.ac).length, li = (a, v) => `<li><span>${a}</span><span>${v}</span></li>`;
@@ -53,7 +56,7 @@ function ozetCiz() {
 const olc = document.createElement('canvas').getContext('2d'), gen = a => { olc.font = '14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif'; return olc.measureText(a).width; };
 const adimBul = (a, b, n) => { const h = (b - a) / n, u = 10 ** Math.floor(Math.log10(h || 1)); return [1, 2, 2.5, 5, 10].map(k => k * u).find(k => k >= h) || 10 * u; };
 function egriCiz() {
-  const w = Math.max(320, Math.round($('egri').clientWidth)), dar = w < 620, sag = 10, h1 = dar ? 270 : 340, ara = 58, h2 = dar ? 70 : 84, h = h1 + ara + h2 + 28, ust = 18;
+  const w = Math.max(320, Math.round($('egri').clientWidth)), dar = w < 620, sag = 10, h1 = dar ? 270 : 340, ara = 78, h2 = dar ? 96 : 120, h = h1 + ara + h2 + 28, ust = 18;
   const tumG = [...new Set([...L.gun, ...T.filter(t => t.c).map(t => t.g), ...(P ? P.poz.filter(r => !r[12]).map(r => r[0]) : [])])].sort().filter(ic); if (tumG.length < 1) { $('egri').innerHTML = '<p class="bos">Bu dönemde veri yok.</p>'; return; }
   const tek = X.u.length > 1 && D.mod === 's', ix = new Map(tumG.map((g, i) => [g, i])), n = tumG.length, KL = `${D.donem}`;
   const cum = (A) => { const G = gunluk(A), o = []; let c = 0; tumG.forEach(g => { c += G.get(g) || 0; o.push(c); }); return o; };
@@ -64,25 +67,32 @@ function egriCiz() {
     if (cb >= 0) { const t0 = D.donem === 'canli' || oncesi < 0 ? 0 : b[oncesi]; S.push({ ad: 'Canlı', c: '--s2', v: c.map(v => v + t0), a: Math.max(oncesi, 0), b: n - 1, t0 }); }
   }
   const hep = S.flatMap(s => s.v.slice(s.a, s.b + 1)); let mn = Math.min(0, ...hep), mx = Math.max(0, ...hep); if (mx === mn) mx = mn + 1; const ad = adimBul(mn, mx, dar ? 4 : 5), y1 = Math.ceil(mx / ad) * ad, y0 = mn < 0 ? Math.max(Math.floor(mn / ad) * ad, mn - (y1 - mn) * .05) : 0;
+  // zirveden dusus: gecmis test + canli tek seri. dT dolar, dY zirvedeki hesabin (baslangic parasi + o ana kadarki en yuksek kâr) yuzdesi; yillikta hesap her yil basinda yeniden baslar
+  const t = cum(T.filter(TEK)), K0 = kasa(), yil = D.dus === 'p' && D.donem === 'hepsi', yuz = D.dus !== 't', dT = [], dY = [], yb_ = []; { let m = 0, v0 = 0; t.forEach((v, i) => { if (yil && i && tumG[i].slice(0, 4) !== tumG[i - 1].slice(0, 4)) { v0 = t[i - 1]; m = 0; yb_.push(i); } m = Math.max(m, v - v0); dT.push(v - v0 - m); dY.push((v - v0 - m) / (K0 + m) * 100); }); }
+  const dd = yuz ? dY : dT, di = dd.reduce((a, v, i) => v < dd[a] ? i : a, 0), dm = dd[di], dyaz = v => yuz ? yz(v) : dol(v), dizg = []; if (dm < 0) { const a = adimBul(0, -dm, 3); for (let v = a; v <= -dm; v += a) dizg.push(-v); }
   const yaz = v => dol(v).replace('+', ''), izg = []; for (let v = Math.ceil(y0 / ad - 1e-9) * ad; v <= y1 + ad / 9; v += ad) izg.push(v);
-  const sol = Math.ceil(Math.max(...izg.map(v => gen(yaz(v))))) + 12, etW = tek && !dar ? Math.ceil(Math.max(...S.map(q => gen(q.ad)))) + 14 : 0, x = i => n === 1 ? (sol + w) / 2 : sol + i / (n - 1) * (w - sol - sag - etW), Y = v => ust + (y1 - v) / (y1 - y0) * (h1 - ust); let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Birikmiş kâr grafiği, ${esc(donemAd())}">`, et = '';
+  const sol = Math.ceil(Math.max(...izg.map(v => gen(yaz(v))), ...dizg.map(v => gen(dyaz(v))))) + 12, etW = tek && !dar ? Math.ceil(Math.max(...S.map(q => gen(q.ad)))) + 14 : 0, x = i => n === 1 ? (sol + w) / 2 : sol + i / (n - 1) * (w - sol - sag - etW), Y = v => ust + (y1 - v) / (y1 - y0) * (h1 - ust); let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Birikmiş kâr grafiği, ${esc(donemAd())}">`, et = '';
   for (const v of izg) { s += `<line x1="${sol}" x2="${w - etW}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(${Math.abs(v) < ad / 9 ? '--axis' : '--line'})"/>`; et += `<text class="m" x="${sol - 8}" y="${Y(v) + 5}" text-anchor="end">${yaz(v)}</text>`; }
   // tarih ekseni
   const ty = h1 + 20; let sonX = -99; tumG.forEach((g, i) => { const o = i ? tumG[i - 1] : null, yb = !o || o.slice(0, 7) !== g.slice(0, 7); let e = null; if (n > 400) { if (yb && (+g.slice(5, 7) - 1) % 6 === 0) e = `${AY[+g.slice(5, 7) - 1]} ${g.slice(dar ? 2 : 0, 4)}`; } else if (n > 45) { if (yb) e = AY[+g.slice(5, 7) - 1]; } else if (i % Math.ceil(n / (dar ? 4 : 8)) === 0) e = trh(g, 0); if (e && x(i) - sonX > (dar ? 58 : 66) && x(i) < w - (n > 400 && !dar ? 66 : 46)) { s += `<text class="m" x="${x(i)}" y="${ty}">${e}</text>`; sonX = x(i); } });
   S.forEach(q => { let p = q.a === 0 && !q.t0 ? `M${x(0).toFixed(1)} ${Y(0).toFixed(1)}` : ''; for (let i = q.a; i <= q.b; i++) p += `${p ? 'L' : 'M'}${x(i).toFixed(1)} ${Y(q.v[i]).toFixed(1)}`; s += `<path d="${p}" fill="none" stroke="var(${q.c})" stroke-width="${tek ? 2 : 2.4}" stroke-linejoin="round"/>`; if (q.a === q.b) s += `<circle cx="${x(q.a)}" cy="${Y(q.v[q.a])}" r="4" fill="var(${q.c})"/>`; });
   if (etW) { const E = S.map(q => ({ ad: q.ad, y: Y(q.v[q.b]) })).sort((a, b) => a.y - b.y); for (let i = 1; i < E.length; i++) E[i].y = Math.max(E[i].y, E[i - 1].y + 16); const tas = Math.max(0, E.at(-1).y - h1); E.forEach(e => s += `<text x="${w - etW - sag + 8}" y="${e.y - tas + 4}">${esc(e.ad)}</text>`); }
-  // zirveden dusus: gecmis test + canli tek seri
-  const t = cum(T.filter(TEK)); let m = 0, dm = 0, di = 0; const d = t.map((v, i) => { m = Math.max(m, v); if (v - m < dm) { dm = v - m; di = i; } return v - m; }), u2 = h1 + ara + 4, Y2 = v => u2 + (dm ? v / dm : 0) * h2;
-  s += `<line x1="${sol}" x2="${w - etW}" y1="${u2}" y2="${u2}" stroke="var(--axis)"/><path d="M${x(0)} ${u2}${d.map((v, i) => `L${x(i).toFixed(1)} ${Y2(v).toFixed(1)}`).join('')}L${x(n - 1)} ${u2}Z" fill="var(--dn)" fill-opacity=".28" stroke="var(--dn)" stroke-width="1"/>`;
-  et += `<text class="h" x="${sol}" y="${u2 - 7}">Zirveden düşüş</text>`; if (dm < 0) { const sl = x(di) > sol + 190; et += `<circle cx="${x(di)}" cy="${Y2(dm)}" r="3.5" fill="var(--dn)"/><text class="h" x="${x(di) + (sl ? -8 : 8)}" y="${Y2(dm) + 12}" text-anchor="${sl ? 'end' : 'start'}">en derin ${dol(dm)}, ${trh(tumG[di])}</text>`; }
+  const u2 = h1 + ara + 4, Y2 = v => u2 + (dm ? v / dm : 0) * h2; for (const v of dizg) { s += `<line x1="${sol}" x2="${w - etW}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="var(--line)"/>`; et += `<text class="m" x="${sol - 8}" y="${Y2(v) + 5}" text-anchor="end">${dyaz(v)}</text>`; }
+  for (const i of yb_) s += `<line x1="${x(i)}" x2="${x(i)}" y1="${u2}" y2="${u2 + h2}" stroke="var(--axis)" stroke-dasharray="3 4"/>`;
+  s += `<line x1="${sol}" x2="${w - etW}" y1="${u2}" y2="${u2}" stroke="var(--axis)"/><path d="M${x(0)} ${u2}${dd.map((v, i) => `L${x(i).toFixed(1)} ${Y2(v).toFixed(1)}`).join('')}L${x(n - 1)} ${u2}Z" fill="var(--dn)" fill-opacity=".28" stroke="var(--dn)" stroke-width="1"/>`;
+  et += `<text class="h" x="${sol}" y="${u2 - 14}">Zirveden düşüş${dar ? '' : yil ? ', her yıl baştan' : yuz ? ', hesabın yüzdesi' : ', dolar'}</text>`; if (dm < 0) { const e = `en derin ${yuz ? `${yz(dY[di])} (${dol(dT[di])})` : `${dol(dT[di])} (${yz(dY[di])})`}, ${trh(tumG[di])}`, g = gen(e); et += `<circle cx="${x(di)}" cy="${Y2(dm)}" r="3.5" fill="var(--dn)"/><text class="h" x="${Math.max(0, Math.min(w - g - 2, x(di) - g / 2))}" y="${u2 + h2 + 19}">${e}</text>`; }
   s += et + `<g id="im" visibility="hidden"><line id="iL" y1="${ust}" y2="${u2 + h2}" stroke="var(--ink)" stroke-width="1"/>${S.map((q, j) => `<circle id="iC${j}" r="4.5" fill="var(${q.c})" stroke="var(--bg)" stroke-width="2"/>`).join('')}</g></svg>`;
-  $('egri').innerHTML = s; $('eA').innerHTML = S.map(q => `<span><i style="--c:var(${q.c})"></i>${esc(q.ad)}${tek ? ` ${renk(q.v[q.b])}` : ''}</span>`).join(''); $('eB').textContent = D.donem === 'hepsi' ? 'Birikmiş kâr' : `Birikmiş kâr, ${donemAd()}`;
+  const dug = [['y', '%', 'Hesabın yüzdesi']]; if (D.donem === 'hepsi') dug.push(['p', 'Yıllık', 'Her yıl baştan, yüzde']); dug.push(['t', '$', 'Dolar']); const sec_ = yil ? 'p' : yuz ? 'y' : 't';
+  $('egri').innerHTML = s + `<div class="seg kuc" id="dus" role="group" aria-label="Düşüş nasıl gösterilsin" style="top:${u2 - 45}px">${dug.map(([k, a, l]) => `<button data-b="${k}" aria-pressed="${k === sec_}" aria-label="${l}">${a}</button>`).join('')}</div>`;
+  const kon = D.olcu === 'k' ? 'Kontrat sayısı hep 1' : 'İşlem tutarı hep 100 $', bas = `${say(K0)}${NB}$`;
+  $('eN').textContent = yil ? `Hesap her yıl başında ${bas} ile (gereken para) yeniden başlıyor. Yılları birbiriyle karşılaştırmak için bu uygun.` : yuz ? `Yüzde, düşüşten önceki en yüksek hesaba göre. Hesap ${D.donem === 'hepsi' ? '' : donemAd() + ' başında '}${bas} ile (gereken para) başlıyor. ${kon} kaldığı için hesap büyüdükçe yüzde küçülür.` : 'Dolar olarak. Hesap büyüdükçe aynı dolarlık düşüş yüzdede küçülür.';
+  $('eA').innerHTML = S.map(q => `<span><i style="--c:var(${q.c})"></i>${esc(q.ad)}${tek ? ` ${renk(q.v[q.b])}` : ''}</span>`).join(''); $('eB').textContent = D.donem === 'hepsi' ? 'Birikmiş kâr' : `Birikmiş kâr, ${donemAd()}`;
   $('mod').hidden = X.u.length < 2; $('mod').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === D.mod));
   const svg = $('egri').firstChild, gz = () => { $('ip').style.opacity = 0; $('im')?.setAttribute('visibility', 'hidden'); }, gG = new Map(); T.filter(t => TEK(t) && ic(t.g)).forEach(z => { if (!gG.has(z.g)) gG.set(z.g, []); gG.get(z.g).push(z); });
   svg.onpointermove = svg.onpointerdown = e => {
     const R = svg.getBoundingClientRect(), px = (e.clientX - R.left) * w / R.width, i = Math.max(0, Math.min(n - 1, Math.round((px - sol) / (w - sol - sag - etW) * (n - 1)))), g = tumG[i], I = gG.get(g) || [], dv = I.reduce((a, z) => a + deg(z), 0);
     $('im').setAttribute('visibility', 'visible'); $('iL').setAttribute('x1', x(i)); $('iL').setAttribute('x2', x(i)); S.forEach((q, j) => { const v = i >= q.a && i <= q.b, c = $('iC' + j); c.setAttribute('visibility', v ? 'visible' : 'hidden'); if (v) { c.setAttribute('cx', x(i)); c.setAttribute('cy', Y(q.v[i])); } });
-    const ip = $('ip'); ip.innerHTML = `<b>${trh(g)}</b><br>Toplam ${dol(t[i])}<br>${I.length ? `O gün ${dol(dv)}<br>` + I.slice(0, 5).map(z => `${z.sym} ${z.y > 0 ? 'Call' : 'Put'} ${dol(deg(z))}`).join('<br>') + (I.length > 5 ? `<br>+${I.length - 5} işlem` : '') : 'O gün işlem yok'}`;
+    const ip = $('ip'); ip.innerHTML = `<b>${trh(g)}</b><br>Toplam ${dol(t[i])}<br>${dT[i] < -.5 ? `${yil ? 'Yılın zirvesinden' : 'Zirveden'} ${yz(dY[i])} (${dol(dT[i])})` : yil ? 'Yılın zirvesinde' : 'Zirvede'}<br>${I.length ? `O gün ${dol(dv)}<br>` + I.slice(0, 5).map(z => `${z.sym} ${z.y > 0 ? 'Call' : 'Put'} ${dol(deg(z))}`).join('<br>') + (I.length > 5 ? `<br>+${I.length - 5} işlem` : '') : 'O gün işlem yok'}`;
     ip.style.opacity = 1; const q = ip.getBoundingClientRect(); ip.style.left = Math.max(8, Math.min(innerWidth - q.width - 8, e.clientX + (e.clientX > innerWidth / 2 ? -q.width - 14 : 14))) + 'px'; ip.style.top = Math.max(8, e.clientY - q.height - 14) + 'px';
   };
   svg.onpointerleave = svg.onpointercancel = gz; onscroll = gz;
@@ -116,6 +126,7 @@ function nasilCiz() {
   const S = [...new Map(X.u.map((i, j) => [L.strateji[i].sym, { s: L.strateji[i], k: X.k[j] }])).values()], ek = S.filter(q => q.s.eksikGun), bol = S.filter(q => q.s.bol.length), ayi = X.u.map(i => L.strateji[i]).find(s => s.ayiGun), li = a => `<li>${a}</li>`;
   $('nasil').innerHTML = li(`Geçmiş test ${trh(L.test.bas)} – ${trh(L.test.bit)} arasındaki ${L.test.gun} işlem günü. Opsiyonların o günkü gerçek fiyatları kullanıldı. ±0,02 $ kayma ve 0,05 $ komisyon düşüldü.`)
     + li(`“1 kontrat ile” ölçüsünde her işlemin yüzde getirisi bugünkü kontrat fiyatına çevrildi: ${S.map(q => `${q.s.sym} ${q.k} $`).join(', ')}. Paneldeki BT rakamlarıyla aynı hesap. Canlı işlemler gerçek 1 kontrattır.`)
+    + li('Zirveden düşüş yüzdesi = düşüş ÷ (başlangıç parası + o ana kadarki en yüksek kâr). Başlangıç parası paneldeki gereken para: kontratların primi + en büyük düşüşün 1,5 katı. Yıllıkta hesap her ocakta bu parayla baştan başlar.')
     + (X.t === '2' ? li('2’li tablosunda düşüş ve aylar haftalık hesaplanmıştı, burada günlük ve takvim ayı. Kâr aynı, düşüş biraz daha derin görünebilir.') : '')
     + (!X.kombi && L.strateji[X.u[0]].bt != null && Math.abs(L.strateji[X.u[0]].bt - L.strateji[X.u[0]].y) > 3 ? li(`Bull / Bear tablosunda BT kâr ${dol(L.strateji[X.u[0]].bt)}, burada ${dol(L.strateji[X.u[0]].y)} (işleme 100 $). Fark VWAP’ın iki hesapta çok az farklı çıkmasından.`) : '')
     + li('“Her işleme 100 $” ölçüsünde her işleme 100 $ prim konmuş sayılır. Bull / Bear tablosu bu ölçüyü kullanır.')
@@ -154,7 +165,7 @@ function csv() {
 (async () => {
   [L, P] = await Promise.all([al('veri/liste.json'), al('../veri/pozisyonlar.json?' + Math.floor(Date.now() / 3e5))]); if (!L) { $('uye').textContent = 'Veri yüklenemedi. Sayfayı yenile.'; return; }
   canliHazirla(); HEP = new Map(); const pg = P && P.guncel.slice(0, 10), pm = P && dk(P.guncel.slice(11)) - 1; $('taze').textContent = P ? `Canlı bölüm ${trh(trgun(pg, pm), 0)} ${trs(pg, pm)} itibarıyla` : 'Canlı sonuçlar yüklenemedi';
-  L.kombi.forEach(k => HEP.set(k.kod, { kod: k.kod, kombi: 1, ad: k.ad, t: k.kod[0], no: [+k.kod.split('-')[1]], u: k.u, k: k.k, o: k.o, acik: k.u.map(i => L.strateji[i].kisa).join(' · '), canli: cTop(k.u), cb: L.canli }));
+  L.kombi.forEach(k => HEP.set(k.kod, { kod: k.kod, kombi: 1, gerek: k.gerek, ad: k.ad, t: k.kod[0], no: [+k.kod.split('-')[1]], u: k.u, k: k.k, o: k.o, acik: k.u.map(i => L.strateji[i].kisa).join(' · '), canli: cTop(k.u), cb: L.canli }));
   L.strateji.forEach((s, i) => HEP.set(s.kod, { kod: s.kod, ad: s.isim, t: s.t, no: s.no.length ? s.no : [+s.kod.split('-')[1]], u: [i], k: [s.k], o: s.o, kisa: s.kisa, acik: `${s.t === 'yildiz' ? '' : taraf[s.t] + ' · '}${s.sym} · ${s.ad} · ${s.f === 'Yok' ? 'filtresiz' : s.f}`, canli: cTop([i]), cb: cbas(i) }));
   HEP.forEach(x => x.metin = (x.ad + ' ' + (x.kisa || '') + ' ' + x.acik).toLocaleLowerCase('tr'));
   $('tur').innerHTML = [['2', "2'li"], ['3', "3'lü"], ['4', "4'lü"], ['5', "5'li"], ['bull', 'Bull'], ['bear', 'Bear'], ['yildiz', 'Yıldız']].map(([t, a]) => `<button data-t="${t}">${a}</button>`).join('');
@@ -165,6 +176,7 @@ function csv() {
   const git = k => location.replace('#' + k); $('once').onclick = () => { const k = komsu(-1); if (k) git(k.kod); }; $('sonra').onclick = () => { const k = komsu(1); if (k) git(k.kod); };
   $('donem').onclick = e => { const b = e.target.closest('button'); if (b) { D.donem = b.dataset.d; D.n = 60; hepsiCiz(); } }; $('ozelAy').onclick = () => { D.donem = 'hepsi'; D.n = 60; hepsiCiz(); };
   $('aylar').onclick = e => { const b = e.target.closest('button[data-a]'); if (b) { D.donem = D.donem === b.dataset.a ? 'hepsi' : b.dataset.a; D.n = 60; hepsiCiz(); $('donem').scrollIntoView({ block: 'nearest' }); scrollTo({ top: $('govde').offsetTop, behavior: 'smooth' }); } };
+  $('egri').addEventListener('click', e => { const b = e.target.closest('#dus button'); if (b) { D.dus = b.dataset.b; sakla('dus', D.dus); egriCiz(); $('dus').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
   $('mod').onclick = e => { const b = e.target.closest('button'); if (b) { D.mod = b.dataset.m; egriCiz(); } }; $('iU').onchange = () => { D.u = $('iU').value; D.n = 60; islCiz(); }; $('iS').onchange = () => { D.s = $('iS').value; D.n = 60; islCiz(); };
   $('daha').onclick = () => { D.n += 120; islCiz(); }; $('csv').onclick = csv; let gw = innerWidth; addEventListener('resize', () => { if (innerWidth !== gw && X) { gw = innerWidth; egriCiz(); } });
   document.fonts?.ready.then(() => { if (X && !$('govde').hidden) egriCiz(); }); addEventListener('hashchange', () => ac(location.hash.slice(1))); ac(location.hash.slice(1));
