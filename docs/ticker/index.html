@@ -23,7 +23,8 @@ h1,h2,h3,p{margin:0}a{color:inherit}
 #oner{position:absolute;z-index:8;top:58px;left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--bg);color:var(--ink);border:1.5px solid var(--axis);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:min(60vh,430px);overflow:auto}
 #oner li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:7px;cursor:pointer}#oner li[aria-selected=true],#oner li:hover{background:var(--soft)}
 #oner b{font-weight:600}#oner span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#oner em{font-style:normal;color:var(--mut);font-size:14px}
-#dur{margin-top:14px;max-width:66ch}#dur:empty{display:none}#dur span{display:block}#dur span+span{margin-top:8px}#dur button,#dur a{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#git{display:block;margin-top:12px;font:500 15px "IBM Plex Sans",sans-serif;color:inherit;background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer;text-align:left}
+#dur{margin-top:10px;max-width:66ch}#dur:empty{display:none}#dur span{display:block}#dur span+span{margin-top:8px}#dur button,#dur a{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 section{padding-block:clamp(26px,4vw,44px) 0}
 h2{font-size:clamp(20px,2.6vw,27px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
 .acikla{color:var(--mut);font-size:15px;max-width:76ch;margin-top:6px}
@@ -62,7 +63,7 @@ details summary{cursor:pointer;font-weight:600;font-size:clamp(18px,2.2vw,22px)}
 <header class="ust"><div class="w"><div class="bar"><a href="../">← Samurai paneli</a><span id="taze"></span></div>
 <h1>Ticker tara</h1><p class="alt">Bir değer gir. Kümedeki bütün unsurlar onun Şubat 2024’ten bugüne gerçek opsiyon fiyatlarında denenir, bull ve bear için her kategorinin en iyisi çıkar.</p>
 <div class="kutu"><input type="search" id="ara" role="combobox" aria-expanded="false" aria-controls="oner" aria-autocomplete="list" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SOFI, Toyota, altın, DAX…" aria-label="Değer ara"><button class="ana" id="tara">Tara</button><ul id="oner" role="listbox" hidden></ul></div>
-<div id="dur" aria-live="polite"></div></div></header>
+<button id="git">Dünya borsaları, emtia, kripto ve yabancı şirketler listesi</button><div id="dur" aria-live="polite"></div></div></header>
 <main>
 <div id="sonuc"></div>
 <section><div class="w"><div class="bas"><h2>Taranan değerler</h2><div class="sec"><select id="kat" aria-label="Kategori"></select><select id="sira" aria-label="Sıralama"><option value="bull">Bull’a göre sırala</option><option value="bear">Bear’e göre sırala</option><option value="sinav">Sınava göre sırala</option><option value="ad">Alfabetik</option></select></div></div><p class="acikla" id="lisA"></p><div class="kay" id="lis"></div></div></section>
