@@ -103,6 +103,26 @@ jobs:
             if [ -f bot/ticker/kombi.py ]; then python bot/ticker/kombi.py --sembol "$SEMBOL" || true; fi
             git add docs/ticker && git commit -q -m "Ticker taramasi: $SEMBOL" && git push -q && break; sleep $((RANDOM % 12 + 4))
           done
+  kombi:                         # toplu yenilemenin sonunda butun kombinasyonlar tek seferde ve "gecmiste yapsaydik" sinavi
+    needs: [sira, tara]
+    if: always() && needs.sira.result == 'success' && (github.event_name == 'schedule' || inputs.kuyruk == 'toplu')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && python bot/ticker/kombi.py --hepsi --sinav
+            git add docs/ticker/kombi; git diff --cached --quiet && break
+            git commit -q -m "Ticker eklenince: butun kombinasyonlar yenilendi" && git push -q && break; sleep $((RANDOM % 12 + 4))
+          done
   bitir:
     needs: [sira, tara]
     if: always() && needs.sira.result == 'success'
