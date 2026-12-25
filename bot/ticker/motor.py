@@ -4,7 +4,7 @@ Kurallar panel motoruyla ayni (dogrula.py). Panele, listelere, botlara dokunmaz.
 import os, sys, ctypes as C, subprocess, itertools
 from multiprocessing import get_context
 KLASOR = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(KLASOR, "..", "deney"), os.path.join(KLASOR, "..")]
+sys.path += [os.path.join(KLASOR, "..", "deney"), os.path.join(KLASOR, "..")]
 import numpy as np
 import duz
 duz.kur()                                       # sinyaller bolunmeye gore duzeltilmis fiyattan, kontrat gercek fiyattan

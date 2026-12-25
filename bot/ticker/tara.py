@@ -6,7 +6,7 @@ import argparse, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import pandas as pd
-import motor as M, sec as SC
+import motor as M, tk_sec as SC
 from motor import KI, T
 
 SEMBOL = re.compile(r"^[A-Z]{1,5}(\.[A-Z])?$")
