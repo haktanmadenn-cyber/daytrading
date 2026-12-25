@@ -81,11 +81,12 @@ jobs:
           HIZ_BOL: ${{ inputs.hiz || '1' }}
         run: |
           mkdir -p bot/veri_onbellek; A=$(ls bot/veri_onbellek | grep -c "ops_\|yok_" || true)
-          python -u bot/ticker/tara.py --sembol "$SEMBOL" --cikti /tmp/sonuc
+          KOD=0; python -u bot/ticker/tara.py --sembol "$SEMBOL" --cikti /tmp/sonuc || KOD=$?
           B=$(ls bot/veri_onbellek | grep -c "ops_\|yok_" || true); rm -f bot/veri_onbellek/v3_hisse_* bot/veri_onbellek/gercek_*; du -sh bot/veri_onbellek
           [ $((B - A)) -ge 40 ] && echo "yeni=1" >> "$GITHUB_OUTPUT" || true
+          exit $KOD
       - uses: actions/cache/save@v4
-        if: steps.t.outputs.yeni == '1'
+        if: always() && steps.t.outputs.yeni == '1'
         with:
           path: bot/veri_onbellek
           key: ticker-${{ matrix.sembol }}-${{ github.run_id }}
