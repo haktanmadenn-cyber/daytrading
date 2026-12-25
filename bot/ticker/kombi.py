@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """YENI TICKER'LI KOMBINASYONLAR: bizim 18 temel stratejiye (7 bull, 11 bear) taranan ticker'in kategori birincileri eklenince 2'li-5'li "en"ler nasil degisiyor.
-Kural: 3'lu-5'lide hicbir ay stratejilerin hepsi birden zarar etmez; 2'lide en cok 2 ay. Her stratejiye 1 kontrat, panelle ayni donem ve ayni olcu.
+Kural (22 Aralik'taki yeni kombinasyonlarla ayni): 3'lu-5'lide hicbir ay stratejilerin hepsi birden zarar etmez (2'lide en cok 2 ay), en az 1 bull 1 bear, ayni hisseden en cok 2.
+Her stratejiye 1 kontrat, panelle ayni donem ve ayni olcu.
 Mevcut listelere, panele ve botlara dokunmaz. Kullanim: python bot/ticker/kombi.py [--sembol NVDA | --hepsi]   (docs/ticker/seri -> docs/ticker/kombi)"""
 import argparse, ctypes, glob, itertools, json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -21,6 +22,16 @@ def lib():
     L = ctypes.CDLL(so); p = np.ctypeslib.ndpointer; L.kombi.restype = None
     L.kombi.argtypes = [p(np.float64, flags="C"), p(np.float64, flags="C"), p(np.uint8, flags="C"), p(np.float64, flags="C"), ctypes.c_int, ctypes.c_int, ctypes.c_int, p(np.int32, flags="C"), p(np.int32, flags="C"), ctypes.c_int64, p(np.float64, flags="C")]
     return L
+
+
+def suz(C, bull, sem):
+    """en az 1 bull 1 bear, ayni hisseden en cok 2"""
+    bull = np.asarray(bull, bool); sm = np.unique(sem, return_inverse=True)[1]; out = []
+    for k in BOY:
+        L = [c for c in C if len(c) == k]
+        if not L: continue
+        a = np.array(L); b = bull[a].sum(1); z = np.sort(sm[a], 1); m = (b > 0) & (b < k) & ((z[:, 2:] != z[:, :-2]).all(1) if k > 2 else True); out += [c for c, t in zip(L, m) if t]
+    return out
 
 
 net = lambda a, b: (max(b - .02, 0) - (a + .02)) * 100 - .1               # 1 kontratin masraf sonrasi sonucu (panelle ayni)
@@ -44,7 +55,7 @@ class Havuz:
         # panelde 2'lilerle 3'lu-5'lilerin kontrat fiyati ayri gunlerde alinmisti (AMD 415 / 420 gibi); ikisi de panelle birebir tutsun
         k_ = lambda A, B: np.array([float((A.get(k) or B.get(k))["kontrat"]) for k in self.ad]); self.kon = {2: k_(I, P), 3: k_(P, I)}; self.sem = {U[k]["sembol"]: {q: v[i] for q, v in self.kon.items()} for i, k in enumerate(self.ad)}
         self.liste = {frozenset(p["uyeler"]): f"{p.get('k', 2)}-{p['sira']}" for d in ("ikili", "portfoy") for p in oku("veri", d + ".json")["portfoyler"]}
-        n = len(self.ad); self.komb = {k: [c for c in itertools.combinations(range(n), k) if k > 2 or self.bull[c[0]] != self.bull[c[1]]] for k in BOY}
+        self.hisse = [U[k]["sembol"] for k in self.ad]; self.komb = suz([c for k in BOY for c in itertools.combinations(range(len(self.ad)), k)], self.bull, self.hisse)
 
     def aylik(self, D):
         return np.stack([np.bincount(self.ay, d, len(self.aylar)) for d in D])
@@ -110,7 +121,7 @@ def uygun(Z, kk, k, b):
 
 def temel_yaz(H, LB):
     """yeni ticker olmadan "en"ler + 18 temel stratejinin aylik ve haftalik cizgileri"""
-    C = [c for k in BOY for c in H.komb[k]]; M = H.aylik(H.D); Z, kk = olc(LB, H.D, M, np.zeros(M.shape, np.uint8), H.kon, H.g26, C); e = np.cumsum(H.D, 1); hf = H.hafta(); en, tab, say = {}, {}, {}
+    C = H.komb; M = H.aylik(H.D); Z, kk = olc(LB, H.D, M, np.zeros(M.shape, np.uint8), H.kon, H.g26, C); e = np.cumsum(H.D, 1); hf = H.hafta(); en, tab, say = {}, {}, {}
     for k in BOY:
         for b in BUTCE:
             j = np.flatnonzero(uygun(Z, kk, k, b)); say[f"{k}|{b}"] = len(j)
@@ -148,7 +159,7 @@ def ticker(H, LB, T, sym):
             q = k - len(yeni)
             if k == 2 and q: C += [(i, yeni[0]) for i in izin if H.bull[i] != (yeni[0] in B)]
             elif q >= 0: C += [c + yeni for c in itertools.combinations(izin, q)]
-    Z, kk = olc(LB, A, M, yok, konA, H.g26, C); en, deg, sira = {}, {}, {}
+    C = suz(C, [*H.bull, *(i[0] == "u" for i in ids)], H.hisse + [sym] * len(ids)); Z, kk = olc(LB, A, M, yok, konA, H.g26, C); en, deg, sira = {}, {}, {}
     for k in BOY:
         for b in BUTCE:
             a = f"{k}|{b}"; j = np.flatnonzero(uygun(Z, kk, k, b)); j0 = np.flatnonzero(uygun(Z0, k0, k, b))
@@ -188,7 +199,7 @@ def sinav(H, LB):
             return D, kon, M, yok
         def puanla(L, C):
             D, kon, M, yok = kur(L); Z, kk = olc(LB, D[:, :n0], M, yok, {2: kon, 3: kon}, 1, C); return Z, kk, (D[:, n0:n1].sum(1) * kon / 100)
-        n = len(T); bul = [x[1] for x in T]; C0 = [c for k in BOY for c in itertools.combinations(range(n), k) if k > 2 or bul[c[0]] != bul[c[1]]]; Z0, k0, s0 = puanla(T, C0)
+        n = len(T); bul = [x[1] for x in T]; C0 = suz([c for k in BOY for c in itertools.combinations(range(n), k)], bul, [x[0] for x in T]); Z0, k0, s0 = puanla(T, C0)
         for sym in S:
             Y = [(sym, *x) for x in al(sym, kes)] if sym not in H.sem else []
             if not Y: continue
@@ -198,7 +209,7 @@ def sinav(H, LB):
                     q = k - len(yeni)
                     if k == 2 and q: C += [(i, yeni[0]) for i in range(n) if bul[i] != (yeni[0] in B)]
                     elif q >= 0: C += [c + yeni for c in itertools.combinations(range(n), q)]
-            Z, kk, s1 = puanla(L, C); son_ = lambda c, z: 100 * sum(s1[i] for i in c) / z[O_["gerek"]]
+            C = suz(C, [x[1] for x in L], [x[0] for x in L]); Z, kk, s1 = puanla(L, C); son_ = lambda c, z: 100 * sum(s1[i] for i in c) / z[O_["gerek"]]
             for k in BOY:
                 for b in BUTCE:
                     j, j0 = np.flatnonzero(uygun(Z, kk, k, b)), np.flatnonzero(uygun(Z0, k0, k, b))
