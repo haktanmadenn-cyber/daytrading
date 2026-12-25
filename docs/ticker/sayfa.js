@@ -71,8 +71,9 @@ const ayir = j => { L = (j && j.degerler) || []; KR = j && j.karne; };
 const sade = s => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function oner(q) {
   const k = sade(q.trim()), Q = q.trim().toLocaleUpperCase('en').replace(/İ/g, 'I'), out = [], gor = new Set(), ek = (sym, ad, not) => { if (!gor.has(sym) && out.length < 9) { gor.add(sym); out.push({ sym, ad, not }); } }; if (!k) return out;
-  S.filter(a => a[0] === Q).forEach(a => ek(a[0], a[1], ''));
-  W.filter(d => sade(d[1]).includes(k) || sade(d[2]).split(' ').some(x => x.startsWith(k)) || sade(d[2]).includes(k)).forEach(d => ek(d[3], d[1], d[4] === 1 ? 'karşılığı' : ''));
+  const w = d => { const x = sade(d[2] + ' ' + (d[5] || '')); return [x, x.split(' ')]; }, ekw = d => ek(d[3], d[1], d[4] === 1 ? 'karşılığı' : '');
+  if (k.length > 2) W.filter(d => w(d)[1].includes(k)).forEach(ekw);   // dax, wti, btc: once piyasanin kendisi, sonra ayni adli ABD sembolu
+  S.filter(a => a[0] === Q).forEach(a => ek(a[0], a[1], '')); W.filter(d => sade(d[1]).includes(k) || w(d)[0].includes(k) && (k.length > 2 || w(d)[1].some(x => x.startsWith(k)))).forEach(ekw);
   if (Q.length > 1) S.filter(a => a[0].startsWith(Q)).slice(0, 5).forEach(a => ek(a[0], a[1], ''));
   if (k.length > 2) S.filter(a => sade(a[1]).split(' ').some(x => x.startsWith(k.split(' ')[0])) && sade(a[1]).includes(k)).sort((a, b) => a[1].length - b[1].length).slice(0, 9).forEach(a => ek(a[0], a[1], ''));
   return out;
@@ -82,12 +83,13 @@ async function oneri() {
   o.innerHTML = ONR.map((x, i) => `<li role="option" id="o${i}" data-i="${i}" aria-selected="false"><b>${x.sym}</b><span>${esc(x.ad)}</span><em>${L.some(d => d.sym === x.sym) ? 'tarandı' : x.not}</em></li>`).join('');
 }
 function kapat() { $('oner').hidden = true; $('ara').setAttribute('aria-expanded', 'false'); $('ara').removeAttribute('aria-activedescendant'); }
-async function sembol() { const Q = $('ara').value.trim().toLocaleUpperCase('en').replace(/İ/g, 'I'); S ??= (await al('semboller.json')) || []; return S.some(a => a[0] === Q) ? Q : (oner($('ara').value)[0] || {}).sym; }
+async function sembol() { S ??= (await al('semboller.json')) || []; return (oner($('ara').value)[0] || {}).sym; }
 
 // ---------- secim ve tarama istegi
-const dolay = s => { const d = W.find(d => d[3] === s && d[4] === 1); return d ? `${d[1]} için ABD’deki karşılığı ${s} kullanılıyor. ` : ''; };
+let gelen = '';   // aramaya yazilan metin (THYAO, altin...)
+const dolay = s => { const d = W.find(d => d[3] === s && d[4] === 1), q = sade(gelen); if (!d) return ''; if (q.length > 2 && sade(d[5] || '').split(' ').includes(q)) return `${esc(gelen.toLocaleUpperCase('tr'))} için opsiyon geçmişi bulamadık, yerine en yakını geldi: ${d[1]}, ${s}. Sonuç tek hissenin değil, borsanın. `; return `${d[1]} için ABD’deki karşılığı ${s} kullanılıyor. `; };
 async function goster(s, kaydir) {
-  kapat(); $('ara').value = s; acik = sec = null; if (location.hash.slice(1) !== s) history.replaceState(null, '', '#' + s); const v = L.some(d => d.sym === s) ? await al(`veri/${s}.json`) : null; X = v; ciz(); durum();
+  const y = $('ara').value.trim(); gelen = y.toUpperCase() === s ? '' : y; kapat(); $('ara').value = s; acik = sec = null; if (location.hash.slice(1) !== s) history.replaceState(null, '', '#' + s); const v = L.some(d => d.sym === s) ? await al(`veri/${s}.json`) : null; X = v; ciz(); durum();
   if (kaydir && X) $('sonuc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 const baglanti = s => { const u = new URL(`https://github.com/${DEPO}/issues/new`); u.searchParams.set('title', `Samurai tara: ${s}`); u.searchParams.set('body', `Yeşil Create düğmesine bas, başka bir şey değiştirme.\n\n${s} için en iyi bull ve bear stratejisi aranacak. Bitince sonuç buraya ve sayfaya yazılır.`); return u; };
@@ -119,7 +121,7 @@ async function izle() {
   liste(); const h = location.hash.slice(1).toUpperCase(); S = null; if (h) { S = await al('semboller.json'); await goster(h); } else if (L.length) { const e = L.filter(d => d.bull).sort((a, b) => b.bull.top - a.bull.top)[0]; if (e) { X = await al(`veri/${e.sym}.json`); ciz(); } }
   if (L.length) $('taze').textContent = `${L.length} değer tarandı`;
   $('ara').oninput = async () => { await oneri(); durum(); }; $('ara').onfocus = () => { if ($('ara').value) oneri(); };
-  $('ara').onkeydown = e => { const n = ONR.length; if (e.key === 'Escape') kapat(); else if (e.key === 'Enter') { e.preventDefault(); if (sIx >= 0) goster(ONR[sIx].sym, true); else sembol().then(s => s && goster(s, true)); } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && n) { e.preventDefault(); sIx = (sIx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; document.querySelectorAll('#oner li').forEach((l, i) => l.setAttribute('aria-selected', i === sIx)); $('ara').setAttribute('aria-activedescendant', 'o' + sIx); } };
+  $('ara').onkeydown = e => { const n = ONR.length; if (e.key === 'Escape') { if (!$('oner').hidden) e.preventDefault(); kapat(); } else if (e.key === 'Enter') { e.preventDefault(); if (sIx >= 0) goster(ONR[sIx].sym, true); else sembol().then(s => s && goster(s, true)); } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && n) { e.preventDefault(); sIx = (sIx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; document.querySelectorAll('#oner li').forEach((l, i) => l.setAttribute('aria-selected', i === sIx)); $('ara').setAttribute('aria-activedescendant', 'o' + sIx); } };
   $('oner').onmousedown = e => { e.preventDefault(); const l = e.target.closest('li'); if (l) goster(ONR[+l.dataset.i].sym, true); };
   document.addEventListener('click', e => { if (!e.target.closest('.kutu')) kapat(); });
   $('tara').onclick = iste; $('dur').onclick = e => { if (e.target.id === 'vaz') { bek = null; sakla('bekleyen', null); clearTimeout(zam); durum(); } }; $('sira').onchange = liste;
