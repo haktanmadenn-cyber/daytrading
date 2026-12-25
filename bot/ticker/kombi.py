@@ -9,7 +9,7 @@ import numpy as np
 BU = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(BU, "..", "..", "docs"); CIK = os.path.join(DOCS, "ticker", "kombi")
 KUR, BUTCE = 51.2, {"100": 100_000, "250": 250_000, "0": None}          # TL; 0 = sinirsiz
 EN = ["kar", "istikrar", "zay", "guven", "denge"]; BOY = (2, 3, 4, 5); KURAL = {2: 2, 3: 0, 4: 0, 5: 0}      # hepsinin birden zarar ettigi ay en cok
-OL = ["kar", "k26", "dd", "ddy", "r2", "zay", "kotu", "hz", "gerek", "iki", "kurt"]; O_ = {k: i for i, k in enumerate(OL)}
+OL = ["kar", "k26", "dd", "ddy", "r2", "zay", "kotu", "hz", "gerek", "iki", "kurt", "kyok"]; O_ = {k: i for i, k in enumerate(OL)}
 IKIZ, AYNI = 0.85, 0.98                                                   # yeni strateji bizdeki ikiziyle ayni kombinasyona girmez; birebir aynisiysa hic girmez
 oku = lambda *p: json.load(open(os.path.join(DOCS, *p), encoding="utf-8"))
 
@@ -101,7 +101,7 @@ def ilkler(p, C, n=5):
 
 def satir(C, Z, i, ad):
     z = Z[i]; f = lambda k, b=0: round(float(z[O_[k]]), b) if b else int(round(float(z[O_[k]])))
-    return [[ad[j] for j in C[i]], f("kar"), f("k26"), f("dd"), f("ddy", 1), f("r2", 3), f("zay"), f("kotu"), f("hz"), f("gerek")]
+    return [[ad[j] for j in C[i]], f("kar"), f("k26"), f("dd"), f("ddy", 1), f("r2", 3), f("zay"), f("kotu"), f("hz"), f("gerek"), f("kyok")]
 
 
 def uygun(Z, kk, k, b):
@@ -148,7 +148,7 @@ def ticker(H, LB, T, sym):
             q = k - len(yeni)
             if k == 2 and q: C += [(i, yeni[0]) for i in izin if H.bull[i] != (yeni[0] in B)]
             elif q >= 0: C += [c + yeni for c in itertools.combinations(izin, q)]
-    Z, kk = olc(LB, A, M, yok, konA, H.g26, C); en, deg = {}, {}
+    Z, kk = olc(LB, A, M, yok, konA, H.g26, C); en, deg, sira = {}, {}, {}
     for k in BOY:
         for b in BUTCE:
             a = f"{k}|{b}"; j = np.flatnonzero(uygun(Z, kk, k, b)); j0 = np.flatnonzero(uygun(Z0, k0, k, b))
@@ -158,13 +158,62 @@ def ticker(H, LB, T, sym):
                 p = puan(x, ZU, t); L = ilkler(p[:len(j)], CU[:len(j)])
                 if not L: continue
                 en[f"{a}|{x}"] = [satir(CU, ZU, i, ad) for i in L]; deg[f"{a}|{x}"] = int(not len(j0) or p[L[0]] > p[len(j):].max() + 1e-9)
-    gec = {i for L in en.values() for c in L for i in c[0]} & set(ids); hf = H.hafta(); e = np.cumsum(A, 1); uye = {}
+                sira[f"{a}|{x}"] = [L.index(i) if i in L else satir(CU, ZU, i, ad) for i in ilkler(p, CU)]        # eklenince ilk 5: sayi = en listesindeki sirasi, satir = bizim eski kombinasyon
+    gec = {i for S_ in (en, sira) for L in S_.values() for c in L if not isinstance(c, int) for i in c[0]} & set(ids); hf = H.hafta(); e = np.cumsum(A, 1); uye = {}
     for j, i in enumerate(ids):
         if i in gec:
             s = V["strateji"][i]; t = "bull" if i[0] == "u" else "bear"; q = kat[i][0]
             uye[i] = {"sym": sym, "kisa": kisa(sym, s["u"]), "u": s["u"], "t": int(i[0] == "e"), "kat": kat[i], "kon": [int(round(kon[2])), int(round(kon[3]))], "top": int(round(e[n + j, -1])), "t26": int(round(e[n + j, -1] - e[n + j, H.g26 - 1])), "kaz": s["kaz"],
                       "sinav": [x[t][q][1] for x in V.get("sinav", []) if q in x[t]], "ay": np.round(M[n + j], 1).tolist(), "hf": np.round(e[n + j, hf], 1).tolist()}
-    return {"sym": sym, "ad": V["ad"], "tarih": V["tarih"], "kon": int(round(kon[3])), "bizde": sym in H.sem, "var": int(var.sum()), "denenen": len(C), "uye": uye, "en": en, "deg": deg}
+    return {"sym": sym, "ad": V["ad"], "tarih": V["tarih"], "kon": int(round(kon[3])), "bizde": sym in H.sem, "var": int(var.sum()), "denenen": len(C), "uye": uye, "en": en, "deg": deg, "sira": sira}
+
+
+def sinav(H, LB):
+    """"degisti" denince sonraki yarim yilda tuttu mu? Her kesimde yalniz o gune kadarki veriyle secilmis stratejiler: bizim 8 ticker'in birincileri (once), ustune yeni ticker'inkiler (sonra)"""
+    S = {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(DOCS, "ticker", "seri", "*.json")))}; S = {k: v for k, v in S.items() if v.get("kontrat")}
+    gun = sorted(set().union(*[v["gun"] for v in S.values()])); ix = {g: i for i, g in enumerate(gun)}; KES = sorted({k for v in S.values() for k in v["sinav"]}); top = {}
+    def al(sym, kes):
+        v = S[sym]; q = v["sinav"].get(kes); out = []
+        if not q: return out
+        for t in ("bull", "bear"):
+            for i in dict.fromkeys(q[t][x] for x in ("kar", "denge") if x in q[t]):
+                d = np.zeros(len(gun)); np.add.at(d, [ix[v["gun"][g]] for g in v["s"][i][0]], v["s"][i][1]); out.append((t == "bull", d))
+        return out
+    for kes, son in zip(KES, KES[1:] + [gun[-1]]):
+        n0 = sum(g <= kes for g in gun); n1 = sum(g <= son for g in gun); ayl = sorted({g[:7] for g in gun[:n0]}); m = np.array([ayl.index(g[:7]) for g in gun[:n0]]); T = [(s, *x) for s in H.sem if s in S for x in al(s, kes)]
+        def kur(L):
+            D = np.array([x[2] for x in L]); kon = np.array([float(S[x[0]]["kontrat"]) for x in L]); M = np.stack([np.bincount(m, d[:n0], len(ayl)) for d in D]); yok = np.zeros(M.shape, np.uint8)
+            for s in {x[0] for x in L}:
+                a = np.ones(len(ayl), bool); a[[ayl.index(g[:7]) for g in S[s]["gun"] if g <= kes]] = False; yok[np.ix_([i for i, x in enumerate(L) if x[0] == s], np.flatnonzero(a))] = 1
+            return D, kon, M, yok
+        def puanla(L, C):
+            D, kon, M, yok = kur(L); Z, kk = olc(LB, D[:, :n0], M, yok, {2: kon, 3: kon}, 1, C); return Z, kk, (D[:, n0:n1].sum(1) * kon / 100)
+        n = len(T); bul = [x[1] for x in T]; C0 = [c for k in BOY for c in itertools.combinations(range(n), k) if k > 2 or bul[c[0]] != bul[c[1]]]; Z0, k0, s0 = puanla(T, C0)
+        for sym in S:
+            Y = [(sym, *x) for x in al(sym, kes)] if sym not in H.sem else []
+            if not Y: continue
+            L = T + Y; B = [n + i for i, x in enumerate(Y) if x[1]]; E = [n + i for i, x in enumerate(Y) if not x[1]]; C = []
+            for yeni in [(b,) for b in B] + [(e,) for e in E] + [(b, e) for b in B for e in E]:
+                for k in BOY:
+                    q = k - len(yeni)
+                    if k == 2 and q: C += [(i, yeni[0]) for i in range(n) if bul[i] != (yeni[0] in B)]
+                    elif q >= 0: C += [c + yeni for c in itertools.combinations(range(n), q)]
+            Z, kk, s1 = puanla(L, C); son_ = lambda c, z: 100 * sum(s1[i] for i in c) / z[O_["gerek"]]
+            for k in BOY:
+                for b in BUTCE:
+                    j, j0 = np.flatnonzero(uygun(Z, kk, k, b)), np.flatnonzero(uygun(Z0, k0, k, b))
+                    if not len(j) or not len(j0): continue
+                    ZU = np.r_[Z[j], Z0[j0]]; t = float(np.median(Z0[j0, 0]))
+                    for x in EN:
+                        p = puan(x, ZU, t); a, c = int(np.argmax(p[:len(j)])), int(np.argmax(p[len(j):]))
+                        if p[a] > p[len(j) + c] + 1e-9: top.setdefault(f"{k}|{b}", {}).setdefault(x, []).append((kes, sym, son_(C0[j0[c]], Z0[j0[c]]), son_(C[j[a]], Z[j[a]])))
+        print("sinav", kes, son, "bizim", n, "strateji", flush=True)
+    return top, KES
+
+
+def sinav_yaz(H, LB):
+    top, KES = sinav(H, LB); o = {a: {x: [round(float(np.mean([q[2] for q in v])), 1), round(float(np.mean([q[3] for q in v])), 1), int(round(100 * np.mean([q[3] > q[2] for q in v]))), len(v)] for x, v in z.items()} for a, z in top.items()}
+    o["kes"] = KES; o["n"] = len({q[1] for z in top.values() for v in z.values() for q in v}); return o
 
 
 def liste(T0):
@@ -179,12 +228,13 @@ def liste(T0):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--sembol"); ap.add_argument("--hepsi", action="store_true"); a = ap.parse_args(); os.makedirs(CIK, exist_ok=True); LB = lib(); H = Havuz(); T0, T = temel_yaz(H, LB)
+    ap = argparse.ArgumentParser(); ap.add_argument("--sembol"); ap.add_argument("--hepsi", action="store_true"); ap.add_argument("--sinav", action="store_true"); a = ap.parse_args(); os.makedirs(CIK, exist_ok=True); LB = lib(); H = Havuz(); T0, T = temel_yaz(H, LB)
     yaz = lambda ad, x: json.dump(x, open(os.path.join(CIK, ad + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); yaz("temel", T0)
     for s in ([os.path.basename(f)[:-5] for f in sorted(glob.glob(os.path.join(DOCS, "ticker", "seri", "*.json")))] if a.hepsi else [a.sembol] if a.sembol else []):
         if not os.path.exists(os.path.join(DOCS, "ticker", "seri", f"{s}.json")): print(s, "seri yok"); continue
         t = time.time(); x = ticker(H, LB, T, s); yaz(s, x); print(s, x.get("hata") or f"{x['denenen']} kombinasyon, {sum(x['deg'].values())}/{len(x['deg'])} en degisti, {round(time.time() - t, 1)} sn", flush=True)
     liste(T0)
+    if a.sinav: yaz("sinav", sinav_yaz(H, LB))
 
 
 if __name__ == "__main__":
