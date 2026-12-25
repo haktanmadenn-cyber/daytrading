@@ -208,12 +208,14 @@ def sinav(H, LB):
                         p = puan(x, ZU, t); a, c = int(np.argmax(p[:len(j)])), int(np.argmax(p[len(j):]))
                         if p[a] > p[len(j) + c] + 1e-9: top.setdefault(f"{k}|{b}", {}).setdefault(x, []).append((kes, sym, son_(C0[j0[c]], Z0[j0[c]]), son_(C[j[a]], Z[j[a]])))
         print("sinav", kes, son, "bizim", n, "strateji", flush=True)
-    return top, KES
+    return top, KES, gun[-1]
 
 
 def sinav_yaz(H, LB):
-    top, KES = sinav(H, LB); o = {a: {x: [round(float(np.mean([q[2] for q in v])), 1), round(float(np.mean([q[3] for q in v])), 1), int(round(100 * np.mean([q[3] > q[2] for q in v]))), len(v)] for x, v in z.items()} for a, z in top.items()}
-    o["kes"] = KES; o["n"] = len({q[1] for z in top.values() for v in z.values() for q in v}); return o
+    """sayfadaki ozet: [kesim, son, deneme, onceki en karda %, yeni en karda %, yeni en daha iyi %]; ayni kombinasyon cifti farkli sermayelerde tekrar sayilmaz"""
+    top, KES, son = sinav(H, LB); g = {(a[0], x, q[0], q[1], round(q[2], 3), round(q[3], 3)) for a, z in top.items() for x, v in z.items() for q in v}
+    oz = lambda L: [len(L)] + [int(round(100 * float(np.mean(f)))) for f in ([q[4] > 0 for q in L], [q[5] > 0 for q in L], [q[5] > q[4] for q in L])]
+    return {"kes": [[k, b, *oz([q for q in g if q[2] == k])] for k, b in zip(KES, KES[1:] + [son]) if any(q[2] == k for q in g)], "top": oz(g), "ticker": len({q[3] for q in g})}
 
 
 def liste(T0):
