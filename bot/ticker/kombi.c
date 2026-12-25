@@ -2,6 +2,7 @@
 #include <math.h>
 #include <stdint.h>
 #define NO 12
+#define SIFIR 1e-6          /* toplami sifir olan ay, ondalik artigi yuzunden zarar sayilmasin */
 void kombi(const double *D, const double *M, const uint8_t *yok, const double *kon, int ng, int nay, int g26, const int32_t *ix, const int32_t *kk, int64_t n, double *out)
 {
     double xm = (ng - 1) / 2.0, sxx = 0, eq[4096];
@@ -21,8 +22,8 @@ void kombi(const double *D, const double *M, const uint8_t *yok, const double *k
         int zay = 0, hz = 0, iki = 0, kurt = 0, kyok = 0; double kotu = 0;
         for (int m = 0; m < nay; m++) {
             double s = 0; int los = 0, bos = 0, kaz = 0;
-            for (int j = 0; j < k; j++) { double x = M[(int64_t)c[j] * nay + m]; s += x; if (x > 0) kaz++; if (yok[(int64_t)c[j] * nay + m]) bos++; else if (x < 0) los++; }
-            if (s < 0) zay++;
+            for (int j = 0; j < k; j++) { double x = M[(int64_t)c[j] * nay + m]; s += x; if (x > SIFIR) kaz++; if (yok[(int64_t)c[j] * nay + m]) bos++; else if (x < -SIFIR) los++; }
+            if (s < -SIFIR) zay++;
             if (s < kotu) kotu = s;
             if (los && los + bos == k) hz++;                             /* o ay islem gorebilen butun stratejiler zararda (henuz borsada olmayan kurtarici sayilmaz) */
             if (los && !kaz) kyok++;                                     /* zarar var, kazanan hic yok (oburleri islem acmamis olabilir) */

@@ -119,7 +119,7 @@ jobs:
       - run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
           for i in 1 2 3 4 5; do
-            git fetch -q origin main && git reset -q --hard origin/main && python bot/ticker/kombi.py --hepsi --sinav
+            git fetch -q origin main && git reset -q --hard origin/main && python bot/ticker/kombi.py --hepsi && node bot/ticker/kombi_sinav.js
             git add docs/ticker/kombi; git diff --cached --quiet && break
             git commit -q -m "Ticker eklenince: butun kombinasyonlar yenilendi" && git push -q && break; sleep $((RANDOM % 12 + 4))
           done
