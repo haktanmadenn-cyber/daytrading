@@ -236,7 +236,8 @@ def liste(T0):
         b = os.path.basename(f)
         if b in ("temel.json", "liste.json", "sinav.json"): continue
         d = json.load(open(f, encoding="utf-8")); z = {k: d.get(k) for k in ("sym", "ad", "tarih", "kon", "bizde", "hata") if d.get(k) is not None}
-        z["en"] = {k: [d["deg"][k], *L[0][1:7], L[0][9]] for k, L in d.get("en", {}).items()}; out.append(z)
+        U = d.get("uye", {}); kend = lambda k, c: round(sum(U[i]["top"] * U[i]["kon"][k[0] != "2"] / 100 for i in c[0] if i in U))      # yeni ticker'in o kombinasyondaki kendi kari
+        z["en"] = {k: [d["deg"][k], *L[0][1:7], L[0][9], kend(k, L[0])] for k, L in d.get("en", {}).items()}; out.append(z)
     json.dump(out, open(os.path.join(CIK, "liste.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); return out
 
 
