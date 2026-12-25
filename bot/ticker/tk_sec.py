@@ -28,13 +28,18 @@ def puanla(R, t, G):
     return u, P, z, say
 
 
-def ilkler(u, p, n=5):
-    """en iyi n; ayni ailenin (yontem, mum, RSI) kopyalari atlanir"""
-    out, gor = [], set()
+def ilkler(u, p, n=5, seri=None):
+    """en iyi n; ayni ailenin (yontem, mum, RSI) ve gun gun neredeyse ayni sonucu verenlerin kopyalari atlanir"""
+    out, gor, eski = [], set(), []
     for i in np.argsort(-p, kind="stable")[:20000]:
         s = int(u[i]) // NF; a = aile(s)
         if a in gor:
             continue
+        if seri is not None:
+            v = seri(int(u[i]))
+            if any(np.corrcoef(v, x)[0, 1] > 0.9 for x in eski):
+                gor.add(a); continue
+            eski.append(v)
         gor.add(a); out.append(int(u[i]))
         if len(out) >= n:
             break
@@ -99,7 +104,7 @@ def sec(dg, isci=4):
     for t, ad in enumerate(("bull", "bear")):
         u, P, z, say = puanla(R, t, dg.G); out["genel"][ad] = {"uygun": int(say.sum()), "karli": r_(100 * len(u) / max(int(say.sum()), 1)), "ort": r_(z[say][:, KI["top"]].mean()) if say.any() else None}
         for kt in KAT:
-            L = ilkler(u, P[kt]) if len(u) else []; out["kategori"][ad][kt] = [f"{ad[1]}{i}" for i in L]
+            L = ilkler(u, P[kt], seri=lambda i: dg.seri(*divmod(i, NF), t)) if len(u) else []; out["kategori"][ad][kt] = [f"{ad[1]}{i}" for i in L]
             for i in L:
                 k = f"{ad[1]}{i}"
                 if k not in out["strateji"]:

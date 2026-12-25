@@ -38,14 +38,14 @@ def hazirla(V, isci):
                     f.append(float(x) * 100)
     G = V["gunluk"]; ar = ((G.h - G.l) / G.o * 100).tail(63).mean(); vd = [(V["vade"][V["agun"][i]] - V["agun"][i]).days for i in dg.gv if V["vade"][V["agun"][i]]]; ad, borsa = isim(sym)
     o = SC.sec(dg, isci); hac = [V["kal"][V["agun"][i]][3] for i in dg.gv]
-    out = {"sym": sym, "ad": ad, "borsa": borsa, "tarih": pd.Timestamp.now(tz="Europe/Istanbul").strftime("%Y-%m-%d %H:%M"), "ilk": dg.gl[0], "son": dg.gl[-1], "gun": dg.G, "atlanan": dg.ngun - dg.G, "ayi_gun": int(dg.ayi[dg.gv].sum()),
+    out = {"sym": sym, "ad": ad, "borsa": borsa, "tarih": pd.Timestamp.now(tz="Europe/Istanbul").strftime("%Y-%m-%d %H:%M"), "ilk": dg.gl[0], "son": dg.gl[-1], "gun": dg.G, "atlanan": dg.ngun - dg.G, "ayi_gun": int(dg.ayi[dg.gv].sum()), "ay": len(dg.aylar),
            "fiyat": round(float(G.c.iloc[-1]), 2), "kontrat": SC.r_(np.mean(f)) if f else None, "hareket": round(float(ar), 1), "ops_hacim": SC.r_(np.median(hac)), "vade": {"ort": round(float(np.mean(vd)), 1), "sifir": SC.r_(100 * np.mean(np.array(vd) == 0)), "uzun": SC.r_(100 * np.mean(np.array(vd) > 10))},
            "deneme": len(M.S) * M.NF, "bolunme": M.duz.BOLUNME.get(sym) or [], "hafta": [dg.gl[h] for h in list(range(4, dg.G, 5)) + ([dg.G - 1] if (dg.G - 1) % 5 != 4 else [])], **o}
     b, r = (o["kategori"][k]["kar"][:1] for k in ("bull", "bear"))
     out["birlikte"] = SC.ikili(dg, int(b[0][1:]), int(r[0][1:])) if b and r else None
     u = []
     if out["gun"] < 300: u.append(["kisa", f"Geçmişi kısa: {out['gun']} gün. Sonuç az veriye dayanıyor."])
-    if out["kapsama"] < 75: u.append(["sig", f"Opsiyonu sığ: sinyallerin %{100 - out['kapsama']}'inde son 15 dakikada işlem yok. Bu fiyatlardan almak ya da satmak zor olabilir."])
+    if out["kapsama"] < 75: u.append(["sig", f"Opsiyonu sığ: 100 sinyalden {100 - out['kapsama']} tanesinde son 15 dakikada hiç işlem yok. Almak ya da satmak zor olabilir."])
     if out["kontrat"] and out["kontrat"] < 100: u.append(["ucuz", f"Kontratı ucuz, ortalama {out['kontrat']} $. 100 $ altı kontratlar geçmişte çoğu çeyrekte kaybettirdi."])
     if out["vade"]["uzun"] > 50: u.append(["aylik", "Haftalık vadesi yok ya da seyrek. En yakın aylık vade kullanıldı, kontrat daha pahalı ve daha yavaş."])
     for k, x in (("bull", "bull"), ("bear", "bear")):
