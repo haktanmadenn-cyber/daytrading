@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const V = '2', NB = '\u00a0', AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], KUR = 51.2, TUT = 2000, SINIR = 4e8;
+const V = '3', NB = '\u00a0', AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], KUR = 51.2, TUT = 2000, SINIR = 4e8;
 const say = v => Math.abs(Math.round(v)).toLocaleString('tr-TR'), dol = v => `${Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : ''}${say(v)}${NB}$`, renk = (v, m) => `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : 'mut'}">${m ?? dol(v)}</span>`;
 const ond = (v, n = 1) => v.toLocaleString('tr-TR', { minimumFractionDigits: n, maximumFractionDigits: n }).replace('-', '−'), art = (v, n) => (v > 0 ? '+' : '') + ond(v, n), tl = v => `${say(v * KUR / 1000)} bin TL`, trh = t => t.split('-').reverse().join('.');
 const adet = n => n >= 1e6 ? `${ond(n / 1e6, n < 1e7 ? 1 : 0)} milyon` : n >= 1e4 ? `${say(n / 1e3)} bin` : say(n);
@@ -12,7 +12,8 @@ const PAR = { G: '14:00 sınırı', D: 'Dar bölge', Y: 'Yapışık bölge', U: 
 // olcu: { kar, k26, dd, ddy, r2, zay, kotu, hz, ger, kyok }
 const EN = { kar: ['💰', 'En kârlı', 'toplam kâr', c => dol(c.kar), (a, b) => renk(b.kar - a.kar)], istikrar: ['📈', 'En istikrarlı', 'kâr çizgisi en düz', c => ond(c.r2, 3), (a, b) => renk(b.r2 - a.r2, art(b.r2 - a.r2, 3))],
   zay: ['🎯', 'En az zararlı ay', 'zararla kapanan ay', c => `${c.zay} / ${aylar.length} ay`, (a, b) => b.zay === a.zay ? renk(b.kar - a.kar) : renk(a.zay - b.zay, `${art(b.zay - a.zay, 0)} ay`)], guven: ['🛡️', 'En güvenli', 'kâr ÷ en büyük düşüş', c => `${ond(kat(c))} kat`, (a, b) => renk(kat(b) - kat(a), `${art(kat(b) - kat(a), 1)} kat`)],
-  denge: ['⚖️', 'Dengeli', 'kâr, düzlük, zararlı ay birlikte', c => dol(c.kar), (a, b) => renk(b.kar - a.kar)] }, KE = Object.keys(EN), kat = c => c.kar / Math.max(c.dd, 100);
+  denge: ['⚖️', 'Dengeli', 'kâr, düzlük, zararlı ay birlikte', c => dol(c.kar), () => '<span class="up">geçti</span>'] }      // dengeli tek bir sayı değil, kâr farkı yanıltır
+ , KE = Object.keys(EN), kat = c => c.kar / Math.max(c.dd, 100);
 let T, L, aylar, ay, hafta, SN = null, X = {}, ON = null, SO = null, IS = 0, GEN = innerWidth >= 1000; const D = { s: [], k: oku('boy', '4'), b: oku('but', '100'), x: oku('en', 'kar'), gor: 'son', ben: oku('ben', '') === '1', n: 0, ac: null };
 
 // ---------- veri
@@ -83,7 +84,7 @@ function suz(P, k, n) {      // benzerleri gizle: bir oncekinden tek stratejisi 
   const o = []; for (let i = 0; i < P.length && o.length < n; i++) { if (D.ben && k > 2 && o.some(([, q]) => P[i].c.filter(x => q.c.includes(x)).length >= k - 1)) continue; o.push([i + 1, P[i]]); } return o;
 }
 function hucre(x, c, no) {
-  const o = olc(c), b = bizNo(c.c), e0 = no === 1 && D.gor === 'son' && SO.en && c.c.some(yeni) && ON.en[x][0], es = D.gor === 'son' && SO.en && !c.c.some(yeni) ? ON.sira[x].get(anah(c.c)) : 0, et = es ? es === no ? 'yeri aynı' : `önce ${es}.` : '';
+  const o = olc(c), b = bizNo(c.c), e0 = no === 1 && x !== 'denge' && D.gor === 'son' && SO.en && c.c.some(yeni) && ON.en[x][0], es = D.gor === 'son' && SO.en && !c.c.some(yeni) ? ON.sira[x].get(anah(c.c)) : 0, et = es ? es === no ? 'yeri aynı' : `önce ${es}.` : '';
   return `<button class="dgr">${EN[x][3](o)}</button>${e0 ? `<span class="et">${EN[x][4](olc(e0), o)}</span>` : et ? `<span class="et">${et}</span>` : ''}${adlar(c.c)}<span class="alt_">${x === 'kar' ? '' : x === 'denge' ? `düzlük ${ond(o.r2, 3)}, zararlı ${o.zay} ay, ` : dol(o.kar) + ', '}${tl(o.ger)}${b ? `, ${b}` : ''}</span>`;
 }
 function baslik() { $('ad').textContent = D.s.length ? `${D.s.length > 6 ? D.s.slice(0, 6).join(' + ') + ` + ${D.s.length - 6} ticker` : D.s.join(' + ')} eklenince` : 'Ticker eklemeden'; document.querySelectorAll('#sec button[data-s]').forEach(b => b.setAttribute('aria-pressed', D.s.includes(b.dataset.s))); $('tem').hidden = !D.s.length; }
