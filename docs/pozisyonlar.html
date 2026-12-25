@@ -193,7 +193,7 @@ async function hisseGrafik(el,r){if(!el||!r)return;const izl=!!(r.st&&r.st.lengt
  E.forEach(e=>g+=`<text x="${W-sagP+8}" y="${e.y+5}" style="fill:var(${e.c})">${dar?e.k:e.t}</text>`);
  // islem noktalari
  const m0=dk(r.paper?r.paper.bg:r.giris),m1=r.cikis?dk(r.cikis):null,p0=hisse(m0),x0=xD(m0),up=r.yon>0;const ucg=(x,y,yn)=>`M${x} ${y}l-8 ${yn*14}h16Z`;
- const ms=m1??(H.dk.length===2&&Array.isArray(H.dk[1])?H.dk[0]+H.dk[1].length-1:m0),p1=hisse(ms),x1=xD(ms),rn=(r.net||0)>0?'var(--up)':'var(--dn)';
+ const ms=m1??(Array.isArray(H.dk[0])?H.dk[H.dk.length-1][0]:H.dk[0]+H.dk[1].length-1),p1=hisse(ms),x1=xD(ms),rn=(r.net||0)>0?'var(--up)':'var(--dn)';
  const yakin=Math.abs(x1-x0)<18,g0=up?Math.max(Y(p0)+6,yakin?Y(p1)+10:0):Math.min(Y(p0)-6,yakin?Y(p1)-10:1e9),yz_=(x,y,ank,t)=>`<text x="${x}" y="${y}" text-anchor="${ank}" font-weight="600" style="paint-order:stroke;stroke:var(--soft);stroke-width:5px;stroke-linejoin:round">${t}</text>`,sagS=W-sagP;
  g+=`<line x1="${x0}" y1="${Y(p0)}" x2="${x1}" y2="${Y(p1)}" stroke="${rn}" stroke-width="2" stroke-dasharray="3 4"/><path d="${ucg(x0,g0,up?1:-1)}" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>`;
  {const y=g0+(up?1:-1)*(x0<96?30:9)+5,t=`giriş ${st(gb,r.giris)}`;g+=x0<96?yz_(Math.max(2,x0-9),y,'start',t):yz_(x0-13,y,'end',t)}
