@@ -64,7 +64,8 @@ def ozet(s):
 def bitir(kayit):
     for x in json.loads(kayit or "[]"):
         yaz(x["no"], "\n\n".join(ozet(s) for s in x["sym"]), True)
-    if not os.environ.get("EL") and acik():                      # tarama sirasinda gelen yeni istekler
+    biten = {x["no"] for x in json.loads(kayit or "[]")}         # yeni kapananlar listede bir sure daha acik gorunebiliyor
+    if not os.environ.get("EL") and [x for x in acik() if x["number"] not in biten]:   # tarama sirasinda gelen yeni istekler
         r = requests.post(f"{U}/actions/workflows/ticker.yml/dispatches", json={"ref": "main"}, headers=B, timeout=20); print("yeni istek var, tekrar baslatildi", r.status_code)
 
 
