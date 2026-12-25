@@ -25,6 +25,9 @@ def puanla(R, t, G):
         return u, {}, z, say
     kaz = b("kazgun") / b("gun"); P = {"kar": b("top"), "istikrar": b("r2"), "basari": kaz, "denge": -(sira(b("top")) + sira(b("r2")) + sira(kaz)), "guven": b("top") / np.maximum(b("dd"), 100),
         "saglam": b("top") - b("ilk5"), "kucuk": np.where(b("usd") > 0, b("usd") / (b("primtop") / np.maximum(b("islem"), 1) + 1.5 * b("usd_dd")), -1), "yildiz": b("p10") + b("p5") + b("p3")}
+    az = P["kar"] < np.median(P["kar"])                             # bu uc kategoride kâr, kârda kalan ayarlarin ust yarisinda olmali: 2,8 yilda 9 $ kazanan "en basarili" sayilmaz
+    for k in ("istikrar", "basari", "yildiz"):
+        P[k] = np.where(az, -1e9, P[k])
     return u, P, z, say
 
 
@@ -32,6 +35,8 @@ def ilkler(u, p, n=5, seri=None):
     """en iyi n; ayni ailenin (yontem, mum, RSI) ve gun gun neredeyse ayni sonucu verenlerin kopyalari atlanir"""
     out, gor, eski = [], set(), []
     for i in np.argsort(-p, kind="stable")[:20000]:
+        if p[i] < -1e8:
+            break
         s = int(u[i]) // NF; a = aile(s)
         if a in gor:
             continue

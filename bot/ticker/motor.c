@@ -111,7 +111,7 @@ static void olc(int G, int G1, const double *v, const double *u, const int *ay, 
     }
     for (int a = 0; a < na; a++) { if (A[a] < kotu) kotu = A[a]; zay += A[a] < 0; }
     double vx = G * ((double)G * G - 1) / 12.0, ve = see - se * se / G, r2 = ve > 1e-9 && vx > 0 ? sxe * sxe / (vx * ve) : 0;
-    M[0] = n; M[1] = w; M[2] = top; M[3] = t1; M[4] = top > 0 ? r2 : -r2; M[5] = dd; M[6] = kotu; M[7] = zay; M[8] = us; M[9] = udd; M[10] = b5[0] + b5[1] + b5[2] + b5[3] + b5[4];
+    M[0] = n; M[1] = w; M[2] = top; M[3] = t1; M[4] = top > 0 && sxe > 0 ? r2 : -r2;   /* duz ama asagi giden cizgi istikrarli sayilmaz */ M[5] = dd; M[6] = kotu; M[7] = zay; M[8] = us; M[9] = udd; M[10] = b5[0] + b5[1] + b5[2] + b5[3] + b5[4];
     M[11] = G >= 10 ? (double)k10 / (G / 10) : 0; M[12] = G >= 5 ? (double)k5 / (G / 5) : 0; M[13] = G >= 3 ? (double)k3 / (G / 3) : 0;
 }
 

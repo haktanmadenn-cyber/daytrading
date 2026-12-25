@@ -38,7 +38,7 @@ def olcu_kontrol(dg, R, sec, G=None):
     for s, f in sec:
         for t in (0, 1):
             v = dg.seri(s, f, t)[:G]; z = R[s, f, t]; q = np.cumsum(v); x = np.arange(len(v)); g1 = min(G, dg.G1); ay = np.array([x_[:7] for x_ in dg.gl[:G]])
-            r2 = np.corrcoef(x, q)[0, 1] ** 2 * (1 if q[-1] > 0 else -1) if q.std() > 0 else 0
+            r2 = np.corrcoef(x, q)[0, 1] ** 2 * (1 if q[-1] > 0 and np.corrcoef(x, q)[0, 1] > 0 else -1) if q.std() > 0 else 0
             dd = (np.maximum.accumulate(np.maximum(q, 0)) - q).max(); a = pd.Series(v).groupby(ay).sum()
             b10 = [v[i:i + 10].sum() > 0 for i in range(0, len(v) // 10 * 10, 10)]
             bek = {"gun": (v != 0).sum(), "kazgun": (v > 0).sum(), "top": v.sum(), "top25": v[:g1].sum(), "r2": r2, "dd": dd, "kotuay": min(a.min(), 0), "zay": (a < 0).sum(),

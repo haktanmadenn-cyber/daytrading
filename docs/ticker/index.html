@@ -48,6 +48,7 @@ tr.det>td{background:var(--soft);white-space:normal;text-align:left;padding:16px
 .dgm{display:inline-flex;align-items:center;font:500 15px "IBM Plex Sans",sans-serif;min-height:42px;padding:0 14px;border:1.5px solid var(--axis);border-radius:10px;background:none;color:inherit;cursor:pointer;text-decoration:none}
 .grp{margin-top:18px}.grp h3{font-size:16px;font-weight:600}.grp div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.grp button{font:500 15px "IBM Plex Sans",sans-serif;min-height:38px;padding:0 12px;border:1.5px solid var(--axis);border-radius:9px;background:none;color:inherit;cursor:pointer}.grp button:hover{background:var(--soft)}.grp button i{font-style:normal;color:var(--mut);margin-left:6px}
 select{font:500 15px "IBM Plex Sans",sans-serif;min-height:42px;max-width:100%;padding:0 8px;border:1.5px solid var(--axis);border-radius:10px;background:var(--bg);color:var(--ink)}
+.sec{display:flex;flex-wrap:wrap;gap:8px}
 .up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
 .nk{display:inline-flex;gap:4px;vertical-align:middle}.nk i{width:11px;height:11px;border-radius:50%;background:var(--upf)}.nk i.k{background:none;border:2px solid var(--dnf)}
 svg{display:block;width:100%;height:auto;margin-top:12px;touch-action:pan-y}svg text{font:14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}
@@ -64,7 +65,7 @@ details summary{cursor:pointer;font-weight:600;font-size:clamp(18px,2.2vw,22px)}
 <div id="dur" aria-live="polite"></div></div></header>
 <main>
 <div id="sonuc"></div>
-<section><div class="w"><div class="bas"><h2>Taranan değerler</h2><select id="sira" aria-label="Sıralama"><option value="bull">En iyi Bull kârına göre</option><option value="bear">En iyi Bear kârına göre</option><option value="sinav">Sınavı geçme sayısına göre</option><option value="ad">Alfabetik</option></select></div><p class="acikla" id="lisA"></p><div class="kay" id="lis"></div></div></section>
+<section><div class="w"><div class="bas"><h2>Taranan değerler</h2><div class="sec"><select id="kat" aria-label="Kategori"></select><select id="sira" aria-label="Sıralama"><option value="bull">Bull’a göre sırala</option><option value="bear">Bear’e göre sırala</option><option value="sinav">Sınava göre sırala</option><option value="ad">Alfabetik</option></select></div></div><p class="acikla" id="lisA"></p><div class="kay" id="lis"></div></div></section>
 <section id="krB" hidden><div class="w"><h2>Hangi kategori sınavda daha iyi tuttu</h2><p class="acikla" id="krA"></p><div class="kay" id="kr" style="max-width:760px"></div></div></section>
 <section><div class="w"><h2>Dünya piyasaları</h2><p class="acikla">Bir borsayı, emtiayı ya da yabancı şirketi seç. Hepsinin ABD’de opsiyonu olan karşılığı taranır, çünkü ücretsiz geçmiş dakikalık opsiyon fiyatını sadece orada bulabildik.</p><div id="dunya"></div></div></section>
 <section><div class="w"><details><summary>Nasıl çalışıyor</summary><ul>
@@ -72,6 +73,7 @@ details summary{cursor:pointer;font-weight:600;font-size:clamp(18px,2.2vw,22px)}
 <li><b>Bull ve bear:</b> Bull her gün çalışır. Bear sadece ayı günlerinde: dünkü kapanış MA 30’un altında ve MA 20 düşüyorsa.</li>
 <li><b>Kurallar panelle aynı:</b> En yakın vade, fiyata en yakın kullanım fiyatı, giriş mum kapanınca, çıkış fiyat çıkış çizgisine değince ya da gün sonu. Kâr al ve zarar durdur yok. Her işleme 100 $, masraf düşülmüş.</li>
 <li><b>En az işlem:</b> 2,8 yılda bull için 60, bear için 30 işlem günü olmayan ayar listeye girmez. Geçmişi kısa olanda bu sayı aynı oranda azalır.</li>
+<li><b>Kategoriler:</b> En istikrarlı, En başarılı ve Yıldız’da kârın da kârda kalan ayarların üst yarısında olması gerekir. Neredeyse aynı işlemleri yapan ayarlar bir kez yazılır.</li>
 <li><b>Sınav:</b> 30 Haziran 2025, 31 Aralık 2025 ve 30 Haziran 2026’da, sadece o güne kadarki veriyle aynı kategorinin en iyisi seçilir, sonraki yarı yılda ne yaptığına bakılır. Dolu yeşil nokta kâr, içi boş kırmızı nokta zarar demek. Kategorinin güvenilirliğini gösterir, bugünkü stratejinin kendi geçmişini değil.</li>
 <li><b>Süre:</b> Yeni bir değer genelde 10–25 dakika sürer, çünkü opsiyon fiyatlarının inmesi gerekir. Aynı değeri yeniden taramak birkaç dakikadır. Taranan değerler her cumartesi kendiliğinden yenilenir.</li></ul></details></div></section>
 </main>
