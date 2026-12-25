@@ -1,0 +1,118 @@
+name: Ticker taramasi (en iyi bull ve bear stratejisi)
+# Emir gondermez; panele, listelere ve botlara dokunmaz. Istegi sadece depo sahibi acabilir.
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      semboller:
+        description: "Virgullu semboller (bos: acik istekler)"
+        default: ""
+      paralel:
+        description: "Ayni anda kac deger"
+        default: "1"
+      hiz:
+        description: "Istek siniri kaca bolunsun"
+        default: "1"
+      kuyruk:
+        description: "istek ya da toplu (toplu, sayfadan gelen istekleri bekletmez)"
+        default: "istek"
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: ticker-tara-${{ inputs.kuyruk || 'istek' }}
+  cancel-in-progress: false
+jobs:
+  sira:
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Samurai tara'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      liste: ${{ steps.k.outputs.liste }}
+      kayit: ${{ steps.k.outputs.kayit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - id: k
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EL: ${{ inputs.semboller }}
+        run: python bot/ticker/kuyruk.py al
+  tara:
+    needs: sira
+    if: needs.sira.outputs.liste != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.paralel || '1') }}
+      matrix:
+        sembol: ${{ fromJSON(needs.sira.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -q -r bot/requirements.txt
+      - name: Daha once inen opsiyon fiyatlari
+        uses: actions/cache/restore@v4
+        with:
+          path: bot/veri_onbellek
+          key: ticker-${{ matrix.sembol }}-${{ github.run_id }}
+          restore-keys: |
+            ticker-${{ matrix.sembol }}-
+            deney-${{ matrix.sembol }}-
+            uzun-${{ matrix.sembol }}-
+      - name: Tara
+        id: t
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          SEMBOL: ${{ matrix.sembol }}
+          HIZ_BOL: ${{ inputs.hiz || '1' }}
+        run: |
+          mkdir -p bot/veri_onbellek; A=$(ls bot/veri_onbellek | grep -c "ops_\|yok_" || true)
+          python -u bot/ticker/tara.py --sembol "$SEMBOL" --cikti /tmp/sonuc
+          B=$(ls bot/veri_onbellek | grep -c "ops_\|yok_" || true); rm -f bot/veri_onbellek/v3_hisse_* bot/veri_onbellek/gercek_*; du -sh bot/veri_onbellek
+          [ $((B - A)) -ge 40 ] && echo "yeni=1" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/cache/save@v4
+        if: steps.t.outputs.yeni == '1'
+        with:
+          path: bot/veri_onbellek
+          key: ticker-${{ matrix.sembol }}-${{ github.run_id }}
+      - name: Siteye yaz
+        env:
+          SEMBOL: ${{ matrix.sembol }}
+        run: |
+          git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main && mkdir -p docs/ticker/veri && cp /tmp/sonuc/*.json docs/ticker/veri/ && python bot/ticker/liste.py
+            git add docs/ticker/veri && git commit -q -m "Ticker taramasi: $SEMBOL" && git push -q && break; sleep $((RANDOM % 12 + 4))
+          done
+  bitir:
+    needs: [sira, tara]
+    if: always() && needs.sira.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          KAYIT: ${{ needs.sira.outputs.kayit }}
+          EL: ${{ inputs.semboller }}
+        run: python bot/ticker/kuyruk.py bitir "$KAYIT"
