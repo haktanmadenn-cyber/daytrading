@@ -8,7 +8,7 @@ import os, json, glob, re
 
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "veri")
 CIKTI = os.path.join(KOK, "pozisyonlar.json")
-KOLON = ["gun", "sym", "yon", "strike", "vade", "giris", "cikis", "p0", "p1", "net", "strateji", "aday_sayisi", "replay"]
+KOLON = ["gun", "sym", "yon", "strike", "vade", "giris", "cikis", "p0", "p1", "net", "strateji", "aday_sayisi", "replay", "adaylar"]      # adaylar: izlemedigimiz pozisyonu acan aday numaralari (grafigi icin)
 
 
 def oku(ad, yoksa=None):
@@ -97,7 +97,7 @@ def main():
             for (yon, strike, giris, cikis), (p0, p1, net, st, ad) in P.items():
                 if rp and not st:
                     continue
-                satir.append([gun, sym, yon, strike, d.get("vade"), giris, cikis, p0, p1, net, sorted(st), len(ad), rp])
+                satir.append([gun, sym, yon, strike, d.get("vade"), giris, cikis, p0, p1, net, sorted(st), len(ad), rp] + ([] if st else [sorted(ad)]))
                 if cikis is None and st and p1 is not None:
                     yol = iz.setdefault(f"{gun}|{sym}|{yon}|{strike}|{giris}", [])
                     if not yol or yol[-1][0] != G["veri_son"]:

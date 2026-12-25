@@ -81,7 +81,7 @@ footer{padding-block:40px 60px;color:var(--mut);font-size:15px}footer p{max-widt
  <p class="acikla">Her satır bir pozisyonun gün içindeki ömrü: çizgi, opsiyon priminin girişe göre yüzde kaç yukarıda ya da aşağıda olduğunu gösterir (satırın ortası giriş primi, alt kenarı −%100). Satıra dokununca altta hissenin kendi grafiği açılır.</p>
  <div id="seans"></div><div id="hgS"></div></section>
 <section aria-labelledby="hK"><div class="gunsec"><h2 id="hK">Kapanmış pozisyonlar</h2><button class="dgm" id="csv">Listeyi indir (CSV)</button></div>
- <div class="ozet" id="ozet"></div><div id="gunluk"></div><div class="kay" id="kapali"></div><div id="daha"></div></section>
+ <p class="acikla">Satıra dokununca hissenin grafiği açılır, girişi ve çıkışı üstünde görünür.</p><div class="ozet" id="ozet"></div><div id="gunluk"></div><div class="kay" id="kapali"></div><div id="daha"></div></section>
 <section aria-labelledby="hO" id="bOzet"><h2 id="hO">Strateji strateji</h2><p class="acikla">Seçili dönemde kapanan pozisyonlar. Bir stratejiye dokununca yukarıdaki listeler sadece onu gösterir.</p><div class="kay" id="ozetT"></div></section>
 </main>
 <footer class="w"><p id="dip"></p></footer>
@@ -115,7 +115,7 @@ function paperSatir(){const P=J.paper;if(!P)return [];const Q=Object.fromEntries
 function hepsi(){let R;
  if(D.kaynak==='paper')R=paperSatir();
  else{const K=D.kaynak==='izlenen'&&D.kombi!==''?J.kombi[+D.kombi]:null;
-  R=J.poz.filter(a=>D.kaynak==='tum'?!a[12]:a[10].length).map(a=>({gun:a[0],sym:a[1],yon:a[2],strike:a[3],vade:a[4],giris:a[5],cikis:a[6],p0:a[7],p1:a[8],net:a[9],st:a[10],n:a[11],rp:a[12],adet:1,kapandi:a[6]!=null}));
+  R=J.poz.filter(a=>D.kaynak==='tum'?!a[12]:a[10].length).map(a=>({gun:a[0],sym:a[1],yon:a[2],strike:a[3],vade:a[4],giris:a[5],cikis:a[6],p0:a[7],p1:a[8],net:a[9],st:a[10],n:a[11],rp:a[12],ad:a[13]||[],adet:1,kapandi:a[6]!=null}));
   if(D.kaynak==='izlenen'){R=R.map(r=>({...r,st:r.st.filter(i=>(!K||K.u.includes(i))&&(!D.taraf||J.strateji[i].t===D.taraf)&&(D.strateji==null||i===D.strateji))})).filter(r=>r.st.length);if(K)R.forEach(r=>r.adet=r.st.length)}}
  const kom=+D.kom;
  return R.filter(r=>(!D.hisse||r.sym===D.hisse)&&(!D.yon||r.yon===+D.yon)).map(r=>{const net=r.net==null?null:(r.net-2*(kom-0.05))*r.adet;return {...r,net,yz:net==null||!r.p0?null:net/(r.p0*r.adet),k:anahtar(r)}})}
@@ -131,7 +131,7 @@ function detay(r,ks){const u=uc(r),P=r.paper;let h=`<b>${esc(kont(r))}</b>, vade
  if(u)h+=` 15 dakikalık ölçümlerde prim en yüksek ${prim(u.mx)} (${yuz(100*(u.mx/r.p0-1))}), en düşük ${prim(u.mn)} (${yuz(100*(u.mn/r.p0-1))}).`;
  if(P)h+=` Botun sinyal primi ${prim(P.sp)}, paper dolumu ${prim(r.p0)}. ${P.neden?`Satış nedeni: ${esc(P.neden)}.`:''} ${P.hata?`Emir hatası: ${esc(JSON.stringify(P.hata))}`:''}`;
  if(r.st&&r.st.length)h+=`<ul>${r.st.map(i=>{const s=J.strateji[i];return `<li>${esc(stAd(i))}: ${esc(s.ad)}. Filtre: ${esc(s.f==='Yok'?'yok':s.f)}. ${s.l.length?'Listeler: '+esc(s.l.join(', ')):''}</li>`}).join('')}</ul>`;
- else if(r.n)h+=`<br>Bu kontratı aynı dakikada açıp kapatan aday sayısı: ${r.n}. İzlediğimiz listede yok.`;
+ else if(r.n)h+=`<br>${r.n>1?`Botun ${r.n} adayı bu kontratı aynı dakikada açıp kapattı`:'Botun 1 adayı açtı'}, izlediğimiz listede değil.`;
  return `<tr class="det"><td colspan="${ks}"><div class="ic">${h}<div class="hgd"></div></div></td></tr>`}
 const stS=r=>r.st&&r.st.length?(r.st.length===1?esc(J.strateji[r.st[0]].kisa):`${r.st.length} strateji`):`${r.n} aday`;
 
@@ -158,18 +158,20 @@ function ciz(){if(!J)return;const H=hepsi(),A=H.filter(r=>!r.kapandi),R=donemde(
  $('hgA').innerHTML=A.filter(r=>r.st&&r.st.length).slice(0,8).map(()=>'<div></div>').join('');A.filter(r=>r.st&&r.st.length).slice(0,8).forEach((r,i)=>hisseGrafik($('hgA').children[i],r));
  seansCiz(H);kapaliCiz(R,pap);if(D.kaynak==='izlenen')stratejiCiz(R);
  document.querySelectorAll('tr.sat').forEach(t=>{t.tabIndex=0;t.onclick=()=>{D.ac=D.ac===t.dataset.k?null:t.dataset.k;ciz()};t.onkeydown=e=>{if(e.key==='Enter'){t.onclick()}}});
- document.querySelectorAll('tr.det').forEach(t=>{const k=t.previousElementSibling.dataset.k;const r=(k[0]==='A'?A:R).find(r=>k[0]==='A'?k==='A'+r.k+r.st:k==='K'+r.k+r.cikis+r.st+r.n);if(r&&k[0]==='K')hisseGrafik(t.querySelector('.hgd'),r)});
+ document.querySelectorAll('tr.det').forEach(t=>{const k=t.previousElementSibling.dataset.k;const r=(k[0]==='A'?A:R).find(r=>k[0]==='A'?k==='A'+r.k+r.st:k==='K'+r.k+r.cikis+r.st+r.n);if(r&&(k[0]==='K'||!(r.st&&r.st.length)))hisseGrafik(t.querySelector('.hgd'),r)});       // izlenen acik pozisyonlarin grafigi zaten yukarida
  $('dip').innerHTML=pap?'Paper hesabı Alpaca\'nın sanal parayla çalışan hesabıdır. Emirler, botun sinyalinden 15–30 dakika sonra gider; çünkü ücretsiz veri 16 dakika gecikmeli ve bot 15 dakikada bir çalışır.':`Bu defter sanaldır: gerçek opsiyon fiyatlarıyla tutulur ama emir gitmez. Giriş ve çıkışta kontrat başına 2'şer sent fiyat farkı ve seçtiğin komisyon düşülür. Aynı kontratı aynı dakikada açıp kapatan stratejiler tek satırda toplanır ve bir kez sayılır${D.kombi!==''?'; kombinasyon seçiliyken her stratejinin kontratı ayrı sayılır':''}. Veri ${J.gecikme_dk} dakika gecikmelidir. 8 Eylül – 8 Aralık arası, botun aynı kodla geçmişte oynatılmış halidir.`}
 
 // ---- hissenin kendi grafigi: mumlar + RSI tunel cizgileri (yatirimci sunumundaki bicim)
 const GR={};async function grOku(g){const son=GR[g];if(son&&(g!==J.gun||son.v===J.guncel))return son.d;
  try{const r=await fetch(`veri/grafik/${g}.json?${g===J.gun?encodeURIComponent(J.guncel):''}`);const d=r.ok?await r.json():null;GR[g]={d,v:J.guncel};return d}catch(e){return null}}
+const GA={};async function grAday(g,sym){const k=g+sym,son=GA[k];if(son&&(g!==J.gun||son.v===J.guncel))return son.d;
+ try{const r=await fetch(`veri/grafik/aday/${g}/${sym}.json?${g===J.gun?encodeURIComponent(J.guncel):''}`);const d=r.ok?await r.json():null;GA[k]={d,v:J.guncel};return d}catch(e){return null}}
 const ond=(v,b)=>v==null?'—':v.toLocaleString('tr-TR',{minimumFractionDigits:b??(v<100?2:1),maximumFractionDigits:b??(v<100?2:1)}),vir=x=>String(x).replace('.',',');
 const SEC={};
-async function hisseGrafik(el,r){if(!el||!r)return;if(!r.st||!r.st.length){el.innerHTML='<p class="acikla">Bu kontratı izlediğimiz bir strateji açmadığı için hisse grafiği tutulmuyor.</p>';return}
- const F=await grOku(r.gun),H=F&&F[r.sym];if(!el.isConnected)return;
- const hz=r.st.filter(i=>H&&H.st[i]);if(!hz.length){el.innerHTML='<p class="acikla">Bu pozisyonun hisse grafiği henüz hazırlanmadı. Bot bir sonraki çalışmasında ekleyecek.</p>';return}
- const no=hz.includes(SEC[r.k])?SEC[r.k]:hz[0],s=H.st[no],T=H.tf[s.tf],gb=r.gun,sg=J.strateji[no];
+async function hisseGrafik(el,r){if(!el||!r)return;const izl=!!(r.st&&r.st.length);
+ const H=izl?((await grOku(r.gun))||{})[r.sym]:await grAday(r.gun,r.sym);if(!el.isConnected)return;       // izlemedigimiz adaylarin grafigi hisse basina ayri dosyada
+ const adi=i=>izl?stAd(i):H.st[i].ad,hz=(izl?r.st:r.ad||[]).filter(i=>H&&H.st[i]);if(!hz.length){el.innerHTML='<p class="acikla">Bu pozisyonun hisse grafiği henüz hazırlanmadı. Bot bir sonraki çalışmasında ekleyecek.</p>';return}
+ const no=hz.includes(SEC[r.k])?SEC[r.k]:hz[0],s=H.st[no],T=H.tf[s.tf],gb=r.gun;
  const W=Math.max(300,el.clientWidth||900),dar=W<620,ilk=T.findIndex(q=>q[0]===1),bas=Math.max(0,ilk-(dar?3:7)),K=T.slice(bas),C=s.c.slice(bas),n=K.length;
  const sagP=dar?54:128,h1=dar?300:380,h2=dar?74:92,ara=26,alt=26,ust=16,Hh=ust+h1+ara+h2+alt,sw=(W-sagP)/n,Xc=i=>(i+.5)*sw;
  const adim=n-(ilk-bas)>1?K[ilk-bas+1][1]-K[ilk-bas][1]:s.tf;                 // 240 dk ve gunlukte adim 30 dk
@@ -202,8 +204,8 @@ async function hisseGrafik(el,r){if(!el||!r)return;if(!r.st||!r.st.length){el.in
  K.forEach((q,i)=>{if(!q[0])return;const k=i-(ilk-bas),e=Math.ceil((dar?58:62)/sw);if(k%e===0)g+=`<text class="m" x="${i*sw}" y="${Hh-6}" text-anchor="${i?'middle':'start'}">${st(gb,hm(q[1]))}</text>`});
  K.forEach((q,i)=>g+=`<rect data-i="${i}" x="${i*sw}" y="0" width="${sw}" height="${Hh}" fill="transparent"/>`);
  const tk=s.tf>=390?'günlük':`${s.tf} dakikalık`;
- el.innerHTML=`<div class="hg"><h3>${esc(r.sym)} hisse grafiği, ${trh(r.gun,1)}</h3><p class="alt2">${esc(kont(r))}: ${st(gb,r.giris)} girişte hisse ${ond(p0,2)} $, ${m1!=null?`${st(gb,r.cikis)} çıkışta ${ond(p1,2)} $`:`şu an ${ond(p1,2)} $`}. Opsiyon ${prim(r.p0)} → ${prim(r.p1)}, <b class="${rk(r.net)}">${dol(r.net)}</b>. ${esc(stAd(no))}, ${tk} mum${s.tf>180?' (30 dakikada bir kontrol)':''}.</p>
-  ${hz.length>1?`<div class="cok" role="group" aria-label="Strateji">${hz.map(i=>`<button class="dgm" data-no="${i}" aria-pressed="${i===no}">${esc(stAd(i))}</button>`).join('')}</div>`:''}${g}</svg>
+ el.innerHTML=`<div class="hg"><h3>${esc(r.sym)} hisse grafiği, ${trh(r.gun,1)}</h3><p class="alt2">${esc(kont(r))}: ${st(gb,r.giris)} girişte hisse ${ond(p0,2)} $, ${m1!=null?`${st(gb,r.cikis)} çıkışta ${ond(p1,2)} $`:`şu an ${ond(p1,2)} $`}. Opsiyon ${prim(r.p0)} → ${prim(r.p1)}, <b class="${rk(r.net)}">${dol(r.net)}</b>. ${esc(adi(no))}, ${tk} mum${s.tf>180?' (30 dakikada bir kontrol)':''}.</p>
+  ${hz.length>1?`<div class="cok" role="group" aria-label="Strateji">${hz.map(i=>`<button class="dgm" data-no="${i}" aria-pressed="${i===no}">${esc(adi(i))}</button>`).join('')}</div>`:''}${g}</svg>
   <p class="acl"><span><i style="border-color:var(--uc)"></i>Call giriş çizgisi</span><span><i style="border-color:var(--uc);border-top-style:dashed"></i>Call çıkış çizgisi</span><span><i style="border-color:var(--dc)"></i>Put giriş çizgisi</span><span><i style="border-color:var(--dc);border-top-style:dashed"></i>Put çıkış çizgisi</span><span>Gölgeli alan: tünel</span><span>${up?'▲':'▼'} giriş</span><span>${m1!=null?'✕ çıkış':'● şimdi'}</span></p></div>`;
  el.querySelectorAll('[data-no]').forEach(b=>b.onclick=e=>{e.stopPropagation();SEC[r.k]=+b.dataset.no;hisseGrafik(el,r)});
  el.querySelectorAll('[data-i]').forEach(e=>{const i=+e.dataset.i,q=K[i],c=C[i];ipucu(e,()=>`<b>${q[0]?'':'Önceki seans '}${st(gb,hm(q[1]))}</b><br>Açılış ${ond(q[2],2)}, kapanış ${ond(q[5],2)}<br>En yüksek ${ond(q[3],2)}, en düşük ${ond(q[4],2)}<br>Call giriş ${ond(c[0],2)}, çıkış ${ond(c[1],2)}<br>Put giriş ${ond(c[3],2)}, çıkış ${ond(c[2],2)}<br>RSI ${ond(c[4],1)}`)})}

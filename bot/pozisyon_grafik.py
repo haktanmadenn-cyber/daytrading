@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Pozisyon ekranindaki HISSE GRAFIGI icin veri: hissenin mumlari + RSI tunel cizgileri (bot ile ayni formul, ayni veri).
-Sadece okur ve docs/veri/grafik/GUN.json yazar. Sinyal uretmez, emir gondermez.
-Kullanim: python bot/pozisyon_grafik.py [GUN ...]   (bos: bugun; 'hepsi': canli testin basindan beri; 'gecmis': 8 Eylul'den beri)"""
-import os, sys, json
+Sadece okur ve docs/veri/grafik/GUN.json yazar (izledigimiz stratejiler); botun geri kalan adaylarinin islemleri icin docs/veri/grafik/aday/GUN/HISSE.json.
+Sinyal uretmez, emir gondermez.
+Kullanim: python bot/pozisyon_grafik.py [GUN ...]   (bos: bugun; 'hepsi': canli testin basindan beri; 'gecmis': 8 Eylul'den beri; 'aday': canli testin basindan beri, yalniz izlemedigimiz adaylar)"""
+import os, sys, json, re, time
 from datetime import datetime, timedelta, timezone, date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -11,7 +12,8 @@ import canli, pozisyonlar as PZ
 
 T, NY = canli.T, canli.NY
 CIKTI = os.path.join(canli.CIKTI, "grafik")
-ONCE = 390                       # onceki seanstan gosterilecek dakika (tam gun)
+SURE = 120                       # canlida aday grafiklerine en cok bu kadar saniye (kalanlar bir sonraki calismada)
+VERI = {}                        # (hisse, gun) -> hazir mumlar; ayni calismada iki kez indirilmesin
 
 
 def f(x, b=2):
@@ -28,7 +30,19 @@ def seviyeler(y, cfg):
     return cfg[0], T.TEK_SEVIYE, cfg[0 if y == "tek" else 2], T.TEK_SEVIYE
 
 
-def sembol(sym, gun, stler, bit_utc, tum=None):
+def aday_adi(ad):
+    """'TSLA Y2 · RSI 3 · Aday 57.5 · Onay 62.5 · 30dk · ...' -> 'Y2 · RSI 3 · 57,5/62,5 · 30 dk'"""
+    m = re.match(r"\S+ (.*?· )(\d+) ?dk", ad)
+    return PZ.kisalt(f"{m[1]}{m[2]} dk") if m else ad
+
+
+def veri(sym, gun, bit_utc, tum=None):
+    if (sym, gun) not in VERI:
+        VERI[(sym, gun)] = veri_(sym, gun, bit_utc, tum)
+    return VERI[(sym, gun)]
+
+
+def veri_(sym, gun, bit_utc, tum):
     bit_hist = datetime(gun.year, gun.month, gun.day, 13, 0, tzinfo=timezone.utc)
     if tum is not None:                                     # gecmis doldurma: butun donem bir kez cekildi, ayni pencere kesiliyor
         df = tum[(tum.index >= pd.Timestamp(bit_hist - timedelta(days=canli.GECMIS_GUN))) & (tum.index.date <= gun)]
@@ -40,7 +54,15 @@ def sembol(sym, gun, stler, bit_utc, tum=None):
         if bg is None or bg.empty:
             return None
         df = pd.concat([hist[hist.index.date < gun], bg]); df = df[~df.index.duplicated(keep="last")]
-    D = T.Dakika(df); g0 = D.gun_no[gun]; M30 = T.Mumlar(D, 30)
+    D = T.Dakika(df)
+    return D, T.Mumlar(D, 30)
+
+
+def sembol(sym, gun, stler, bit_utc, tum=None):
+    v = veri(sym, gun, bit_utc, tum)
+    if v is None:
+        return None
+    D, M30 = v; g0 = D.gun_no[gun]
     m = D.gun == g0
     out = {"dk": [int(D.dk[m][0]), [f(x) for x in D.c[m]]] if (np.diff(D.dk[m]) == 1).all() else [[int(a), f(b)] for a, b in zip(D.dk[m], D.c[m])], "tf": {}, "st": {}}
     for tf in sorted({s["tf"] for s in stler.values()}):
@@ -80,19 +102,50 @@ def gunu_yaz(gun, poz, S, bit_utc, TUM=None):
         print(f"grafik {gun}: {len(out)} hisse, {os.path.getsize(yol) // 1024} KB", flush=True)
 
 
+def aday_yaz(gun, poz, bit_utc, TUM=None, sure=None):
+    """izlemedigimiz adaylarin islemleri: hisse basina ayri dosya, sayfa yalniz tiklaninca indirir. Islemi degismeyen hisse yeniden yazilmaz."""
+    ADAY = json.load(open(canli.ADAY_DOSYA, encoding="utf-8")); G = {}; t0 = time.time(); n = 0
+    for r in poz:
+        if r[0] == str(gun) and len(r) > 13:
+            G.setdefault(r[1], []).append(r)
+    kls = os.path.join(CIKTI, "aday", str(gun)); os.makedirs(kls, exist_ok=True)
+    for sym, L in sorted(G.items()):
+        yol = os.path.join(kls, f"{sym}.json"); acik = any(r[6] is None for r in L); imza = "|".join(sorted(f"{r[5]}-{r[6]}-{','.join(map(str, r[13]))}" for r in L))
+        eski = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
+        bitti = pd.Timestamp(bit_utc).tz_convert(NY).hour >= 16
+        if eski.get("z") == imza and (eski.get("bitti") or not (acik or bitti)):
+            continue
+        if sure and time.time() - t0 > sure:
+            print("aday grafikleri: sure doldu, kalanlar sonraki calismada", flush=True); break
+        try:
+            st = {str(a): ADAY[sym][a] for a in sorted({a for r in L for a in r[13]})}; o = sembol(sym, gun, st, bit_utc, None if TUM is None else TUM[sym])
+            if not o:
+                continue
+            for a, s in o["st"].items():
+                s["ad"] = aday_adi(st[a]["ad"])
+            o["z"], o["bitti"] = imza, int(bitti); json.dump(o, open(yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); n += 1
+        except Exception as e:
+            print(gun, sym, "aday grafigi yazilamadi:", type(e).__name__, e)
+    print(f"aday grafigi {gun}: {n} hisse yazildi, {time.time() - t0:.0f} sn", flush=True)
+
+
 def main(gunler=None):
     S = PZ.izlenenler()[0]; poz = PZ.oku("pozisyonlar.json")["poz"]
     ny = pd.Timestamp.now(tz=NY)
     T.OTURUM.headers.get("APCA-API-KEY-ID") or canli.anahtar()
     son = datetime.now(timezone.utc) - timedelta(minutes=canli.GECIKME_DK); TUM = None
-    if gunler in (["hepsi"], ["gecmis"]):
-        gunler = sorted({r[0] for r in poz if r[10] and r[0] < str(ny.date()) and (gunler == ["gecmis"] or not r[12])})
+    yalniz = gunler == ["aday"]
+    if gunler in (["hepsi"], ["gecmis"], ["aday"]):
+        gunler = sorted({r[0] for r in poz if (r[10] or len(r) > 13) and r[0] < str(ny.date()) and (gunler == ["gecmis"] or not r[12])})
         bas = datetime.fromisoformat(gunler[0]).replace(tzinfo=timezone.utc) - timedelta(days=canli.GECMIS_GUN + 1); os.makedirs(T.ONBELLEK, exist_ok=True)
-        TUM = {x: T.hisse_cek(x, bas, son) for x in sorted({r[1] for r in poz if r[10] and r[0] in set(gunler)})}
+        TUM = {x: T.hisse_cek(x, bas, son) for x in sorted({r[1] for r in poz if (r[10] or len(r) > 13) and r[0] in set(gunler)})}
     gunler = gunler or [str(ny.date())]
     for g in gunler:
         d = date.fromisoformat(g)
-        gunu_yaz(d, poz, S, min(son, pd.Timestamp(f"{g} 16:00", tz=NY).tz_convert("UTC").to_pydatetime()), TUM)
+        bit = min(son, pd.Timestamp(f"{g} 16:00", tz=NY).tz_convert("UTC").to_pydatetime())
+        if not yalniz:
+            gunu_yaz(d, poz, S, bit, TUM)
+        aday_yaz(d, poz, bit, TUM, None if TUM is not None else SURE); VERI.clear()
 
 
 if __name__ == "__main__":
