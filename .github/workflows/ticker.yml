@@ -98,8 +98,10 @@ jobs:
         run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
           for i in 1 2 3 4 5 6 7 8; do
-            git fetch -q origin main && git reset -q --hard origin/main && mkdir -p docs/ticker/veri && cp /tmp/sonuc/*.json docs/ticker/veri/ && python bot/ticker/liste.py
-            git add docs/ticker/veri && git commit -q -m "Ticker taramasi: $SEMBOL" && git push -q && break; sleep $((RANDOM % 12 + 4))
+            git fetch -q origin main && git reset -q --hard origin/main && mkdir -p docs/ticker/veri docs/ticker/seri docs/ticker/kombi && cp /tmp/sonuc/*.json docs/ticker/veri/ && python bot/ticker/liste.py
+            cp /tmp/sonuc/seri/*.json docs/ticker/seri/ 2>/dev/null || true
+            if [ -f bot/ticker/kombi.py ]; then python bot/ticker/kombi.py --sembol "$SEMBOL" || true; fi
+            git add docs/ticker && git commit -q -m "Ticker taramasi: $SEMBOL" && git push -q && break; sleep $((RANDOM % 12 + 4))
           done
   bitir:
     needs: [sira, tara]

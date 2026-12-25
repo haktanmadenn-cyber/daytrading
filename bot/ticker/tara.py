@@ -23,6 +23,15 @@ def isim(sym):
     return "", ""
 
 
+def seriler(dg, o, kontrat):
+    """kombinasyon hesabi icin: kategori birincilerinin ve sinavda secilenlerin gun gun sonucu (her islem 100 $)"""
+    en = {k: {kt: L[0] for kt, L in o["kategori"][k].items() if L} for k in ("bull", "bear")}; sn = {x["kesim"]: {k: {kt: v[2] for kt, v in x[k].items() if kt != "_"} for k in ("bull", "bear")} for x in o["sinav"]}
+    s = {}
+    for i in sorted({i for d in [en, *sn.values()] for k in d.values() for i in k.values()}):
+        v = dg.seri(*divmod(int(i[1:]), M.NF), int(i[0] == "e")); j = np.flatnonzero(v); s[i] = [j.tolist(), [round(float(x), 1) for x in v[j]]]
+    return {"gun": dg.gl, "kontrat": kontrat, "en": en, "sinav": sn, "s": s}
+
+
 def hazirla(V, isci):
     """V: veri.yukle ciktisi -> sayfanin okudugu sozluk"""
     sym = V["sym"]; dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"])
@@ -50,7 +59,7 @@ def hazirla(V, isci):
     if out["vade"]["uzun"] > 50: u.append(["aylik", "Haftalık vadesi yok ya da seyrek. En yakın aylık vade kullanıldı, kontrat daha pahalı ve daha yavaş."])
     for k, x in (("bull", "bull"), ("bear", "bear")):
         if not o["kategori"][k]["kar"]: u.append([k, f"Yeterli işlem yapan ve kârda kalan {x} ayarı çıkmadı."])
-    out["uyari"] = u; return out
+    out["uyari"] = u; return out, {"sym": sym, "ad": ad, "tarih": out["tarih"], **seriler(dg, o, out["kontrat"])}
 
 
 def main():
@@ -59,12 +68,15 @@ def main():
         sys.exit("gecersiz sembol")
     os.makedirs(a.cikti, exist_ok=True); dosya = os.path.join(a.cikti, f"{sym}.json")
     import veri
+    seri = None
     try:
-        out = hazirla(veri.yukle(sym), int(os.environ.get("ISCI", "4")))
+        out, seri = hazirla(veri.yukle(sym), int(os.environ.get("ISCI", "4")))
     except (ValueError, RuntimeError) as e:
         ad, borsa = isim(sym); mesaj = str(e); print("OLMADI", sym, mesaj, flush=True)
         if "Alpaca 4" in mesaj: mesaj = "bu sembol veri kaynağında bulunamadı"
         out = {"sym": sym, "ad": ad, "borsa": borsa, "tarih": pd.Timestamp.now(tz="Europe/Istanbul").strftime("%Y-%m-%d %H:%M"), "hata": mesaj}
+    if seri:
+        os.makedirs(os.path.join(a.cikti, "seri"), exist_ok=True); json.dump(seri, open(os.path.join(a.cikti, "seri", f"{sym}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(out, open(dosya, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(sym, "yazildi", os.path.getsize(dosya) // 1024, "KB,", round(time.time() - t0), "sn", flush=True)
     for k in ("bull", "bear"):
         for kt, L in (out.get("kategori") or {}).get(k, {}).items():

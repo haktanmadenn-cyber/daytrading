@@ -99,7 +99,7 @@ def sinav(dg, isci):
             sat[ad]["_"] = [r_(so[say].mean()) if say.any() else None, r_(100 * (so[say] > 0).mean()) if say.any() else None, int(say.sum())]
             for kt in KAT:
                 if len(u):
-                    i = ilkler(u, P[kt], 1)[0]; sat[ad][kt] = [r_(z[i, KI["top"]]), r_(so[i])]
+                    i = ilkler(u, P[kt], 1)[0]; sat[ad][kt] = [r_(z[i, KI["top"]]), r_(so[i]), f"{ad[1]}{i}"]
         out.append(sat); del R, sonra
     return out
 
