@@ -3,7 +3,7 @@
 Sadece okur ve docs/veri/grafik/GUN.json yazar (izledigimiz stratejiler); botun geri kalan adaylarinin islemleri icin docs/veri/grafik/aday/GUN/HISSE.json.
 Sinyal uretmez, emir gondermez.
 Kullanim: python bot/pozisyon_grafik.py [GUN ...]   (bos: bugun; 'hepsi': canli testin basindan beri; 'gecmis': 8 Eylul'den beri; 'aday': canli testin basindan beri, yalniz izlemedigimiz adaylar)"""
-import os, sys, json, re, time
+import os, sys, json, time
 from datetime import datetime, timedelta, timezone, date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -30,10 +30,18 @@ def seviyeler(y, cfg):
     return cfg[0], T.TEK_SEVIYE, cfg[0 if y == "tek" else 2], T.TEK_SEVIYE
 
 
-def aday_adi(ad):
-    """'TSLA Y2 · RSI 3 · Aday 57.5 · Onay 62.5 · 30dk · ...' -> 'Y2 · RSI 3 · 57,5/62,5 · 30 dk'"""
-    m = re.match(r"\S+ (.*?· )(\d+) ?dk", ad)
-    return PZ.kisalt(f"{m[1]}{m[2]} dk") if m else ad
+def aday_adi(v):
+    """sayfadaki strateji adlariyla ayni yazim: 'Y2 · RSI 3 · 57,5/62,5 · 30 dk'"""
+    y, c, y_ = v["yontem"], v["cfg"], lambda x: f"{x:g}".replace(".", ",")
+    if y == "tek":
+        o = f"Tek · RSI {c[0]} · {y_(T.TEK_SEVIYE)}/{y_(100 - T.TEK_SEVIYE)}"
+    elif y == "m1":
+        o = f"Y1 · RSI {c[0]}/{c[1]}/{c[2]}"
+    elif y == "m2":
+        o = f"Y2 · RSI {c[0]} · {y_(c[1])}/{y_(c[3])}"
+    else:
+        o = "Y3 · " + " · ".join(f"{p}@{y_(q)}" for p, q in zip(c[:3], T.KARMA_SETLERI[c[3]]))
+    return f"{o} · {v['tf']} dk"
 
 
 def veri(sym, gun, bit_utc, tum=None):
@@ -122,7 +130,7 @@ def aday_yaz(gun, poz, bit_utc, TUM=None, sure=None):
             if not o:
                 continue
             for a, s in o["st"].items():
-                s["ad"] = aday_adi(st[a]["ad"])
+                s["ad"] = aday_adi(st[a])
             o["z"], o["bitti"] = imza, int(bitti); json.dump(o, open(yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); n += 1
         except Exception as e:
             print(gun, sym, "aday grafigi yazilamadi:", type(e).__name__, e)
