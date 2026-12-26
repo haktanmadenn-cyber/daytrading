@@ -28,11 +28,11 @@ class _Mum(C.Structure):
 
 
 class _Pazar(C.Structure):
-    _fields_ = [(k, C.c_void_p) for k in ("dl", "dh", "dk", "yer", "nk", "P", "gecerli")]
+    _fields_ = [(k, C.c_void_p) for k in ("dl", "dh", "dk", "yer", "nk", "P", "gecerli", "P2")]
 
 
 def kutuphane():
-    c, so = os.path.join(KLASOR, "motor.c"), os.path.join(os.environ.get("MOTOR_KLASOR", "/tmp"), "samurai_motor.so")
+    c, so = os.path.join(KLASOR, "motor.c"), os.path.join(os.environ.get("MOTOR_KLASOR", "/tmp"), "samurai_motor2.so")
     if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(c):
         subprocess.run(["gcc", "-O3", "-march=native", "-shared", "-fPIC", c, "-o", so + ".yeni", "-lm"], check=True); os.replace(so + ".yeni", so)
     k = C.CDLL(so); assert k.nm() == NM == len(KOL)
@@ -81,7 +81,7 @@ class Deger:
                     dk = np.floor_divide(np.asarray(q[0], np.int64) - t0, 60_000_000_000).astype(np.int32); f = np.asarray(q[1], np.float32); y = self.yer[i] + (ti * self.nk[i] + ki) * 390
                     self.k.doldur(len(dk), pt(dk), pt(f), self.P[y:].ctypes.data_as(C.c_void_p))
         self.dl, self.dh, self.dk = np.ascontiguousarray(D.l, float), np.ascontiguousarray(D.h, float), (D.dk - 570).astype(np.int32)
-        self.pz = _Pazar(*[pt(a) for a in (self.dl, self.dh, self.dk, self.yer, self.nk, self.P, self.gecerli)])
+        self.pz = _Pazar(*[pt(a) for a in (self.dl, self.dh, self.dk, self.yer, self.nk, self.P, self.gecerli, self.P)])
         self.kat = kat; self.M30 = T.Mumlar(D, 30); self.kap = parca_kapilari(D, self.M30, self.gun0)
 
     def tf(self, tf):

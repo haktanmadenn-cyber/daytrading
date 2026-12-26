@@ -29,6 +29,7 @@ typedef struct {                     // dakikalar ve opsiyon fiyatlari
     const int *nk;                   // gun -> strike sayisi
     const float *P;                  // [Call strikelari, sonra Put strikelari] x 390; bos = NaN
     const uint8_t *gecerli;
+    const float *P2;                 // cikis fiyatlari (ayni duzen)
 } Pazar;
 
 // donus: aday sayisi. gi, ci (mum), yon, gdk, cdk (dakika), d (gun), p0, p1, r (100 $'lik islem), gec
@@ -67,7 +68,7 @@ int adaylar(const Mum *m, const Pazar *p, const double *Ug, const double *Lg, co
         int d = m->gun[i], k = m->kix[i]; double p0 = NAN, p1 = NAN;
         if (d >= 0 && k >= 0) {
             const float *A = p->P + p->yer[d] + (int64_t)((y > 0 ? 0 : p->nk[d]) + k) * 390;
-            p0 = A[p->dk[m->e[i]]]; p1 = A[p->dk[cd]];
+            const float *B = p->P2 + (A - p->P); p0 = A[p->dk[m->e[i]]]; p1 = B[p->dk[cd]];
         }
         gi[n] = i; ci[n] = cik; yon[n] = (int8_t)y; gdk[n] = m->e[i]; cdk[n] = cd; gd[n] = d; P0[n] = p0; P1[n] = p1;
         gec[n] = d >= 0 && !isnan(p0) && !isnan(p1) && p0 > 0 && p->gecerli[d];

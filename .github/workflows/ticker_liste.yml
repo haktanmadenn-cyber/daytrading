@@ -1,26 +1,40 @@
 name: Ticker taramasi - opsiyonu olan semboller listesi
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "40 5 2 * *"
 permissions:
   contents: write
 jobs:
-  liste:
+  taze:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        sembol: [IONQ, CVNA, ASTS, NBIS, HOOD, NVDA, COIN, MSTR, RKLB, CRWV, ORCL, AMD, AVGO, MU, GOOGL, TQQQ, GLD, SNDK]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests numpy
+          cache: pip
+          cache-dependency-path: bot/requirements.txt
+      - run: pip install -q -r bot/requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: bot/veri_onbellek
+          key: taze-${{ matrix.sembol }}-${{ github.run_id }}
+          restore-keys: |
+            ticker-${{ matrix.sembol }}-
+            deney-${{ matrix.sembol }}-
+            uzun-${{ matrix.sembol }}-
       - env:
-          DK_ISTEK: "30"
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
-        run: python bot/ticker/fark2.py; CIKTI=ek.json python bot/ticker/aktif2.py
+          SEMBOL: ${{ matrix.sembol }}
+          HIZ_BOL: "30"
+        run: mkdir -p bot/veri_onbellek && ls bot/veri_onbellek | wc -l && python -u bot/ticker/taze.py
       - run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
-          git add -f fark2.json ek.json && git commit -q -m "En hareketli hisseler (ham)"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done
+          mkdir -p taze && cp /tmp/sonuc/*.json taze/ && git add -f taze && git commit -q -m "Bayat fiyat sinavi (ham)"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 10 + 3)); done
