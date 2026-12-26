@@ -1,0 +1,22 @@
+name: Yeni kombinasyon listeleri (bir kez, sonuc ayri dallara)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        havuz: [hepsi, saglam]
+        sermaye: ["100", "250", "0"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy
+      - run: nproc && python -u bot/izle/ara.py ${{ matrix.havuz }} ${{ matrix.sermaye }}
+      - run: |
+          mkdir /tmp/c && cp /tmp/ara_${{ matrix.havuz }}_${{ matrix.sermaye }}.json /tmp/c/ && cd /tmp/c && git init -q -b "izle-ara-${{ matrix.havuz }}-${{ matrix.sermaye }}" && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "Yeni kombinasyon listeleri, ara sonuc"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD

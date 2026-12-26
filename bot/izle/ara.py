@@ -2,7 +2,7 @@
 """Yeni havuzdan (havuz.json) 2'li, 3'lu, 4'lu ve 5'lilerin ilk 100 listeleri: 5 "en" x 3 sermaye. Kurallar ve olculer Ticker eklenince sayfasiyla ayni (hesap.js):
 en az 1 bull 1 bear, ayni hisseden en cok 2, ikizler yan yana gelmez, hicbir ay hepsi birden zararda degil (2'lide en cok 2 ay), gereken para = kontratlar + 1,5 x en buyuk dusus.
 2'li, 3'lu ve 4'lu: butun kombinasyonlar tek tek. 5'li: 1,4 trilyon kombinasyon denenemez; secilmis havuzda hepsi denenir, sonra listedeki her kombinasyonun her uyesi butun havuzla degistirilip
-daha iyisi kalmayana kadar havuz buyutulur. Kullanim: python bot/izle/ara.py hepsi|saglam [2 3 4 5]  (ara sonuc /tmp/ara_*.json, sayfaya yaz.py yazar)"""
+daha iyisi kalmayana kadar havuz buyutulur. Kullanim: python bot/izle/ara.py hepsi|saglam 100|250|0  (sonuc /tmp/ara_*.json, sayfaya yaz.py yazar)"""
 import ctypes as C, json, os, subprocess, sys, time
 from multiprocessing import get_context
 import numpy as np
@@ -107,11 +107,10 @@ def besli(Hv, but, taban, agir, izin, n0=130, sinir=230):
 
 def main():
     sys.path.insert(0, os.path.join(BU, "..", "ticker")); import kombi as KM
-    J = json.load(open(os.path.join(BU, "havuz.json"), encoding="utf-8")); S = J["uye"]; Hv = Havuz(S, J["gun"], J["var"]); _, (_, _, _, tab) = KM.temel_yaz(KM.Havuz(), KM.lib()); os.makedirs(CIK, exist_ok=True); say = {}; YH = {}; sec = [int(x) for x in sys.argv[2:]] or [2, 3, 4, 5]; hv = sys.argv[1]; gecici = f"/tmp/ara_{hv}.json"
+    J = json.load(open(os.path.join(BU, "havuz.json"), encoding="utf-8")); S = J["uye"]; Hv = Havuz(S, J["gun"], J["var"]); _, (_, _, _, tab) = KM.temel_yaz(KM.Havuz(), KM.lib()); os.makedirs(CIK, exist_ok=True); say = {}; YH = {}; hv, bs = sys.argv[1], sys.argv[2]; gecici = f"/tmp/ara_{hv}_{bs}.json"
     izin = [i for i, s in enumerate(S) if hv == "hepsi" or (not s["seyrek"] and J["var"][s["sym"]].count("1") >= 30)]; print("havuz", hv, len(izin), "strateji", flush=True)      # saglam: en az 30 aylik gecmisi olan ve sik islem goren degerler
-    if os.path.exists(gecici): z = json.load(open(gecici)); YH = {tuple(a.split("|")): {e: [(p, tuple(c)) for p, c in l] for e, l in y.items()} for a, y in z["YH"].items()}; say = z["say"]
-    for k in sec:
-        for b, but in BUTCE.items():
+    for k in (2, 3, 4, 5):
+        for b, but in ((bs, BUTCE[bs]),):
             a = f"{k}|{b}"; taban = tab.get(a, tab.get(f"{k - 1}|{b}", 0.0)); t = time.time()
             if k < 5: Y, u, d, _ = tara(Hv, izin, k, but, taban); say[a] = [int(u), int(d), len(izin), 0]
             else:
