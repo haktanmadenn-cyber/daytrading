@@ -75,7 +75,8 @@ function olc(c) {
   const g26 = T.gun.findIndex(g => g >= '2026'); return c.o = { kar: e[n - 1], k26: e[n - 1] - e[g26 - 1], dd, ddy: ddy * 100, r2: sxy * sxy / (sxx * syy) * (sxy > 0 ? 1 : -1), zay, kotu, hz, ger, kyok, e, A };
 }
 const nokta = v => v.length ? `<span class="nk" role="img" aria-label="${v.length} dönemin ${v.filter(q => q > 0).length} tanesinde kârda">${v.map(q => `<i class="${q > 0 ? '' : 'k'}"></i>`).join('')}</span>` : '';
-const diz = c => [...c].sort((p, q) => yeni(q) - yeni(p) || uye(p).t - uye(q).t), adlar = c => `<div class="un">${diz(c).map(i => `<span class="${uye(i).t ? 'r' : ''}${yeni(i) ? ' y' : ''}">${esc(kisa(i))}</span>`).join('')}</div>`;
+const tekP = i => { const u = uye(i); if (u.tek == null) { let t = 0, m = 0; for (const v of u.r) { t += v; if (v > m) m = v; } u.tek = t > 0 ? Math.round(100 * m / t) : 0; } return u.tek; }, uyr = i => tekP(i) >= 50 ? ` <span role="img" aria-label="tek güne yaslanıyor" title="Kârında tek günün payı %${tekP(i)}">⚠️</span>` : '';      // kari tek gune yaslananlar
+const diz = c => [...c].sort((p, q) => yeni(q) - yeni(p) || uye(p).t - uye(q).t), adlar = c => `<div class="un">${diz(c).map(i => `<span class="${uye(i).t ? 'r' : ''}${yeni(i) ? ' y' : ''}">${esc(kisa(i))}${uyr(i)}</span>`).join('')}</div>`;
 const bizNo = c => { const n = T.liste[anah(c)]; return n ? `${LI[n[0]]} #${n.split('-')[1]}` : ''; };
 
 // ---------- siralama
@@ -125,7 +126,7 @@ function detay() {
   return `<div class="dtb"><h3>${EN[x][0]} ${EN[x][1]}, ${ad}</h3>${adlar(y.c)}</div><div class="iki"><div><p class="acl">${o ? `<span style="--c:var(--esk)"><i></i>Önceki birinci${bizNo(o.c) ? `, ${bizNo(o.c)}` : ''}</span>` : ''}<span style="--c:var(--upf)"><i></i>Bu kombinasyon</span></p>${grafik(o, y)}
   <h3 class="ara">Ay ay</h3><p class="acl"><span style="--c:var(--upf)"><b></b>kâr</span><span style="--c:var(--dnf)"><b></b>zarar</span><span style="--c:var(--bos)"><b></b>işlem yok</span></p>${ayIzgara(y)}</div>
   <table><thead><tr><th class="l"></th>${o ? '<th>Önceki birinci</th>' : ''}<th>Bu</th></tr></thead><tbody>${S.map(([a, f]) => `<tr><td class="l">${a}</td>${o ? `<td class="nw">${f(olc(o))}</td>` : ''}<td class="nw">${f(olc(y))}</td></tr>`).join('')}</tbody></table></div>
-  <h3 class="ara">Stratejiler</h3><ul class="uy">${diz(y.c).map(i => { const u = uye(i); return `<li>${u.t ? '🔴' : '🟢'} ${yeni(i) ? `<a href="../#${u.sym}">${esc(kisa(i))}</a>` : `<a href="../../gecmis/#${u.kod}">${esc(kisa(i))}</a> <span class="mut">#${u.no}</span>`} ${renk(H.kar[ix.get(i)])}<small>${esc(ayar(u))}${u.t ? ', ayı günleri' : ''}</small>${yeni(i) && u.sinav.length ? `<small>Geçmişte seçilseydi, sonraki ${u.sinav.length} yarıyıl ${nokta(u.sinav)}</small>` : ''}</li>`; }).join('')}</ul>`;
+  <h3 class="ara">Stratejiler</h3><ul class="uy">${diz(y.c).map(i => { const u = uye(i); return `<li>${u.t ? '🔴' : '🟢'} ${yeni(i) ? `<a href="../#${u.sym}">${esc(kisa(i))}</a>` : `<a href="../../gecmis/#${u.kod}">${esc(kisa(i))}</a> <span class="mut">#${u.no}</span>`} ${renk(H.kar[ix.get(i)])}<small>${esc(ayar(u))}${u.t ? ', ayı günleri' : ''}</small>${uyr(i) ? `<small>⚠️ kârında tek günün payı %${tekP(i)}</small>` : ''}${yeni(i) && u.sinav.length ? `<small>Geçmişte seçilseydi, sonraki ${u.sinav.length} yarıyıl ${nokta(u.sinav)}</small>` : ''}</li>`; }).join('')}</ul>`;
 }
 function fare() {
   const g = $('gr'), ip = $('ip'); if (!g) return; const { o, y } = acik(), A = o && cizgi(o), B = cizgi(y), n = hafta.length;

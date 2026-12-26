@@ -30,17 +30,27 @@ def takvim(a, b):
     r = requests.get(PAPER + "/v2/calendar", params={"start": a, "end": b}, headers=dict(T.OTURUM.headers), timeout=30); r.raise_for_status(); return {x["date"]: int(x["close"][:2]) * 60 + int(x["close"][3:5]) for x in r.json()}
 
 
+def aralik(sym, a, b):
+    """a-b (UTC) arasi dakikalar, tek parca (veri.dakikalar ayni tabloyu uzun aralik icin alti parcada indirir, bir gunluk aralikta calismaz)"""
+    satir, token = [], None
+    while True:
+        p = {"timeframe": "1Min", "start": T.zs(a), "end": T.zs(b), "limit": 10000, "adjustment": "raw", "feed": "sip"}; p.update({"page_token": token} if token else {}); j = T.api_get(f"/v2/stocks/{sym}/bars", p); satir += j.get("bars") or []; token = j.get("next_page_token")
+        if not token: break
+    if not satir: return None
+    df = pd.DataFrame(satir); df["t"] = pd.to_datetime(df["t"], utc=True); df = df.drop_duplicates("t").set_index("t").sort_index().reindex(columns=["o", "h", "l", "c", "v", "n", "vw"]).astype(float).fillna(0.0); df.index = df.index.tz_convert(NY); dk = df.index.hour * 60 + df.index.minute; return df[(dk >= 570) & (dk < 960)].copy()
+
+
 def hisse(sym, bit):
     """gecmis dakikalar: onbellekten, eksigi tamamlanir. bit (UTC) dahil"""
     f = os.path.join(ONB, f"izle_{sym}.pkl"); df = None; bas = datetime(bit.year, bit.month, bit.day, 4, tzinfo=timezone.utc) - timedelta(days=GECMIS)
-    try: df = pickle.load(open(f, "rb"))
+    try: z = pickle.load(open(f, "rb")); df, ilk = z["df"], z["bas"]
     except Exception: pass
-    if df is not None and len(df) and df.index[0] <= pd.Timestamp(bas + timedelta(days=12)):
-        son = df.index[-1].date(); y = veri.dakikalar(sym, datetime(son.year, son.month, son.day, 4, tzinfo=timezone.utc), bit)
+    if df is not None and len(df) and ilk <= bas + timedelta(days=12):           # ilk: istenen baslangic (yeni hisselerin gecmisi daha kisa)
+        df = df[df.index <= pd.Timestamp(bit)]; son = df.index[-1].date(); y = aralik(sym, datetime(son.year, son.month, son.day, 4, tzinfo=timezone.utc), bit)
         if y is not None: df = pd.concat([df[df.index.date < son], y])
-    else: df = veri.dakikalar(sym, bas, bit)
+    else: df, ilk = veri.dakikalar(sym, bas, bit), bas
     if df is None or not len(df): raise ValueError("fiyat yok")
-    df = df[df.index >= pd.Timestamp(bas)]; pickle.dump(df, open(f, "wb")); return df
+    df = df[df.index >= pd.Timestamp(bas)]; pickle.dump({"df": df, "bas": ilk}, open(f + ".yeni", "wb")); os.replace(f + ".yeni", f); return df
 
 
 def indir(sym, gunler, simdi):
@@ -159,7 +169,7 @@ def dongu(dakika):
     while time.time() - bas < dakika * 60:
         try:
             ny = pd.Timestamp.now(tz=NY) - pd.Timedelta(seconds=KAYDIR); bugun = str(ny.date()); tk = takvim(BAS, max(bugun, BAS)); TP = oku(ftp, {"bas": BAS, "gun": [], "s": {}}); simdi = datetime.now(timezone.utc) - timedelta(minutes=17, seconds=KAYDIR); vny = pd.Timestamp(simdi).tz_convert(NY); vdk = vny.hour * 60 + vny.minute
-            bitti = [g for g in tk if g not in TP["gun"] and (g < bugun or (g == bugun and vdk >= tk[g] + 3))]
+            bitti = [g for g in tk if g not in TP["gun"] and (g < bugun or (g == bugun and vdk >= tk[g] + 2))]
             if bitti:
                 git("pull", "-q", "--rebase", "origin", "main"); TP = oku(ftp, TP); bitti = [g for g in bitti if g not in TP["gun"]]
             if bitti:

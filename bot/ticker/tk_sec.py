@@ -78,7 +78,7 @@ def ayrinti(dg, i, t, z):
     return {"i": i, "t": t, "u": unsur(i), "top": r_(k("top")), "t25": r_(k("top25")), "t26": r_(k("top") - k("top25")), "yil": {y: r_(q) for y, q in yil.items()}, "gun": int(k("gun")), "islem": int(islem), "kaz": r_(100 * k("kazgun") / max(k("gun"), 1)),
             "r2": r_(max(k("r2"), 0), 2), "dd": r_(k("dd")), "kotuay": r_(k("kotuay")), "zay": int(k("zay")), "usd": r_(k("usd")), "usd_dd": r_(k("usd_dd")), "ilk5": r_(k("ilk5")), "p10": r_(100 * k("p10")), "p5": r_(100 * k("p5")), "p3": r_(100 * k("p3")),
             "kontrat": r_(k("primtop") / max(islem, 1)), "tutma": r_(k("tutma") / max(islem, 1)), "call": r_(100 * k("call") / max(islem, 1)), "ucuz": r_(100 * k("ucuzn") / max(islem, 1)), "ucuzkar": r_(k("ucuzkar")),
-            "kap": r_(100 * islem / max(k("sinyal"), 1)), "eq": [r_(eq[h]) for h in hafta], "son": ax}
+            "kap": r_(100 * islem / max(k("sinyal"), 1)), "tek": r_(100 * v.max() / v.sum()) if v.sum() > 0 else 0, "eq": [r_(eq[h]) for h in hafta], "son": ax}
 
 
 def T_yaz(dg, a, j, ks, ham):
