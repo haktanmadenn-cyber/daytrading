@@ -1,0 +1,32 @@
+name: Yeni canli test provasi (saati geri alir, ayri dallara yazar)
+on:
+  workflow_dispatch:
+    inputs:
+      an: { description: "New York saati", default: "2026-12-23 15:50" }
+      dakika: { description: "Kac dakika", default: "45" }
+permissions:
+  contents: write
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: bot/requirements.txt }
+      - run: pip install -q -r bot/requirements.txt && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com"
+      - uses: actions/cache@v4
+        with:
+          path: bot/veri_onbellek/izle_*.pkl
+          key: izle-prova-${{ github.run_id }}
+          restore-keys: izle-
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          IZLE_ANA: izle-prova-ana
+          IZLE_DAL: izle-prova-veri
+          AN: ${{ inputs.an }}
+          DK: ${{ inputs.dakika }}
+        run: |
+          export IZLE_BAS="${AN%% *}"; f=$(( $(date +%s) - $(TZ=America/New_York date -d "$AN" +%s) )); export IZLE_KAYDIR=$(( f / 900 * 900 ))
+          echo "bas $IZLE_BAS kaydir $IZLE_KAYDIR"; python -u bot/izle/izle.py --dakika "$DK"

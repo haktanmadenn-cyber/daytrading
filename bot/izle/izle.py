@@ -15,7 +15,8 @@ import requests
 import motor as M, veri, fiyat, duz
 from motor import T, V4, TU
 from uzun_ma_opt import durum as ma_durum
-NY, VERI, BAS = T.NY, os.path.join(KOK, "docs", "izle", "veri"), "2026-12-28"; GECMIS = 330; ONB = T.ONBELLEK; PAPER = "https://paper-api.alpaca.markets"; GUNLUK = {}
+NY, VERI, BAS = T.NY, os.path.join(KOK, "docs", "izle", "veri"), os.environ.get("IZLE_BAS") or "2026-12-28"; GECMIS = 330; ONB = T.ONBELLEK; PAPER = "https://paper-api.alpaca.markets"; GUNLUK = {}
+ANA, DAL, KAYDIR = os.environ.get("IZLE_ANA") or "main", os.environ.get("IZLE_DAL") or "izle-veri", int(os.environ.get("IZLE_KAYDIR") or 0)      # sadece prova icin: baska dallara yazar, saati geri alir (saniye)
 yaz = lambda *a: print(f"{pd.Timestamp.now(tz=NY):%H:%M}", *a, flush=True)
 oku = lambda f, v=None: json.load(open(f, encoding="utf-8")) if os.path.exists(f) else v
 
@@ -74,7 +75,7 @@ def hesapla(sym, V, g, kes, kap, uyeler):
             if a["gun"][q] != 0 or D.dk[e0] - 570 > kes: continue
             y, k = int(a["yon"][q]), int(H["a"]["kix"][a["gi"][q]]); acik = D.dk[e1] - 570 > kes; p0, p1 = float(a["p0"][q]), float(a["p1"][q])
             if acik: p1 = float(dg.P[(dg.nk[0] * (y < 0) + k) * 390 + kes]) if k >= 0 else np.nan
-            net = round(((max(p1 - .02, 0) - (p0 + .02)) * 100 - .1), 1) if r(p0) and r(p1) else None; L.append([y, float(ks[k]) if k >= 0 else None, saat(e0), None if acik else saat(int(a["cdk"][q])), r(p0), r(p1), net])
+            net = round(((max(p1 - .02, 0) - (p0 + .02)) * 100 - .1), 1) if r(p0) and r(p1) and p0 >= .05 else None; L.append([y, float(ks[k]) if k >= 0 else None, saat(e0), None if acik else saat(int(a["cdk"][q])), r(p0), r(p1), net])
         if L: I[u["id"]] = L
     return {"rejim": int(ayi), "vade": str(vade) if vade else None, "fiyat": round(float(b.c.iloc[-1]), 2), "ops": int(len(ks))}, I
 
@@ -86,7 +87,7 @@ def _is(a):
 
 def gun_yap(LS, V, g, kes, kap):
     """butun degerler, paralel"""
-    S, I = {}, {}
+    S, I = {}, {}; M.kutuphane()                               # surecler ayrilmadan once bir kez derlensin
     with get_context("fork").Pool(int(os.environ.get("ISCI", "4"))) as p:
         for s, r, h in p.imap_unordered(_is, [(s, V[s], g, kes, kap, LS[s]) for s in LS if s in V]):
             if h: yaz(s, "hesap hatasi", h); continue
@@ -125,17 +126,17 @@ def anaya(mesaj):
     git("commit", "-q", "-m", mesaj)
     for _ in range(6):
         git("pull", "-q", "--rebase", "origin", "main")
-        if git("push", "-q", "origin", "HEAD:main").returncode == 0: return
+        if git("push", "-q", *(["-f"] if ANA != "main" else []), "origin", f"HEAD:refs/heads/{ANA}").returncode == 0: return
         time.sleep(7)
     yaz("ana dala yazilamadi")
 
 
 def dala(x):
     """seans ici durum: tek kayitlik izle-veri dali"""
-    d = tempfile.mkdtemp(); yazd(os.path.join(d, "bugun.json"), x); url = git("remote", "get-url", "origin").stdout.strip(); ek = git("config", "--get-regexp", r"^http\..*extraheader").stdout.strip().split(" ", 1); git("init", "-q", "-b", "izle-veri", d=d)
+    d = tempfile.mkdtemp(); yazd(os.path.join(d, "bugun.json"), x); url = git("remote", "get-url", "origin").stdout.strip(); ek = git("config", "--get-regexp", r"^http\..*extraheader").stdout.strip().split(" ", 1); git("init", "-q", "-b", DAL, d=d)
     if len(ek) == 2: git("config", ek[0], ek[1], d=d)
-    git("config", "user.name", "tunel-bot", d=d); git("config", "user.email", "tunel-bot@users.noreply.github.com", d=d); git("add", "-A", d=d); git("commit", "-q", "-m", "Yeni canli test: seans ici durum", d=d); r = git("push", "-q", "-f", url, "izle-veri", d=d)
-    if r.returncode: yaz("izle-veri dalina yazilamadi", r.stderr[-200:])
+    git("config", "user.name", "tunel-bot", d=d); git("config", "user.email", "tunel-bot@users.noreply.github.com", d=d); git("add", "-A", d=d); git("commit", "-q", "-m", "Yeni canli test: seans ici durum", d=d); r = git("push", "-q", "-f", url, DAL, d=d)
+    if r.returncode: yaz(DAL, "dalina yazilamadi", r.stderr[-200:])
 
 
 def liste():
@@ -157,7 +158,7 @@ def dongu(dakika):
     bas = time.time(); LS = liste(); ftp = os.path.join(VERI, "toplam.json"); hazir = None; hata = 0
     while time.time() - bas < dakika * 60:
         try:
-            ny = pd.Timestamp.now(tz=NY); bugun = str(ny.date()); tk = takvim(BAS, max(bugun, BAS)); TP = oku(ftp, {"bas": BAS, "gun": [], "s": {}}); simdi = datetime.now(timezone.utc) - timedelta(minutes=17); vny = pd.Timestamp(simdi).tz_convert(NY); vdk = vny.hour * 60 + vny.minute
+            ny = pd.Timestamp.now(tz=NY) - pd.Timedelta(seconds=KAYDIR); bugun = str(ny.date()); tk = takvim(BAS, max(bugun, BAS)); TP = oku(ftp, {"bas": BAS, "gun": [], "s": {}}); simdi = datetime.now(timezone.utc) - timedelta(minutes=17, seconds=KAYDIR); vny = pd.Timestamp(simdi).tz_convert(NY); vdk = vny.hour * 60 + vny.minute
             bitti = [g for g in tk if g not in TP["gun"] and (g < bugun or (g == bugun and vdk >= tk[g] + 3))]
             if bitti:
                 git("pull", "-q", "--rebase", "origin", "main"); TP = oku(ftp, TP); bitti = [g for g in bitti if g not in TP["gun"]]
