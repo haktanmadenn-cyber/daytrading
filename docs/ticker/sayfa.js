@@ -66,7 +66,7 @@ function liste() {
   const o = A => `%${Math.round(100 * A.filter(v => v > 0).length / A.length)}`, B = L.flatMap(d => bir(d, 'bull')?.sinav || []), R = L.flatMap(d => bir(d, 'bear')?.sinav || []), ad = KAT.find(x => x[0] === g)[1].replace(/^\S+ /, '');
   $('lisA').textContent = B.length && R.length ? `Her değerin “${ad}” stratejisi. Bu kategori sınavda bull tarafında ${o(B)}, bear tarafında ${o(R)} kârda kaldı. Kazandıran ayar: denenen ayarların yüzde kaçı 1 kontratla para kazandırdı.` : '';
   const k = KR && KR.bull && KR.bear; $('krB').hidden = !k; if (!k) return; const h = v => v ? `<b>${renk(v[0])}</b><small>%${v[1]} kârda</small>` : '<span class="mut">—</span>';
-  $('krA').textContent = `Geçmişteki üç tarihte her kategorinin en iyisini seçip sonraki yarı yılda ne kazandırdığına baktık. İşlem başına 100 $, ${L.filter(d => !d.hata).length} değerin ortalaması.`;
+  $('krA').textContent = `Geçmişteki üç tarihte her kategorinin en iyisini seçip sonraki yarı yılda ne kazandırdığına baktık. İşlem başına 100 $, ${L.filter(d => ['bull', 'bear'].some(t => Object.values(d[t] || {}).some(z => z?.sinav?.length))).length} değerin ortalaması.`;
   $('kr').innerHTML = `<table><thead><tr><th class="l">Kategori</th><th>🟢 Bull</th><th>🔴 Bear</th></tr></thead><tbody>${[...KAT].sort((a, b) => (KR.bull[b[0]] || [-1e9])[0] + (KR.bear[b[0]] || [-1e9])[0] - (KR.bull[a[0]] || [-1e9])[0] - (KR.bear[a[0]] || [-1e9])[0]).map(([q, ad]) => `<tr><td class="l"><b>${ad}</b></td><td>${h(KR.bull[q])}</td><td>${h(KR.bear[q])}</td></tr>`).join('')}<tr><td class="l">Rastgele bir ayar</td><td>${h(KR.bull._)}</td><td>${h(KR.bear._)}</td></tr></tbody></table>`;
 }
 const ayir = j => { L = (j && j.degerler) || []; KR = j && j.karne; };
