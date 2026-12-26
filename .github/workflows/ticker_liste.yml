@@ -9,9 +9,9 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 12
       matrix:
-        sembol: [CVNA, IONQ, ASTS, NBIS, HOOD, RKLB, AMD, COIN, MSTR, MU, GLD, GOOGL, TQQQ, AVGO, NVDA, TSM, CRWV, ORCL, SPCX, RDDT, NOW, SNDK, IREN, SKHY, SOXL, INTC, SQQQ, EWY, TSLA, SPY, QQQ, PLTR, BABA, CRCL, MP, MRVL, RBLX, SHOP, SMCI, SOXX]
+        sembol: [SPCX, RDDT, NOW, CRWV, ORCL, SNDK, IREN, SKHY, SOXL, INTC, EWY, NVDA, MRVL, RBLX, CRCL, MP, SOXX, SQQQ, TSLA, SPY, QQQ, PLTR, BABA]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +32,7 @@ jobs:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           SEMBOL: ${{ matrix.sembol }}
-          HIZ_BOL: "40"
+          HIZ_BOL: "20"
         run: mkdir -p bot/veri_onbellek && ls bot/veri_onbellek | wc -l && python -u bot/ticker/taze3.py
       - run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
