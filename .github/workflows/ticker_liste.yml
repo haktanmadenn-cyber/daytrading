@@ -9,9 +9,9 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 3
       matrix:
-        sembol: [HOOD, IONQ, ASTS, CVNA, NBIS, RKLB, ORCL, RDDT, CRWV, SPCX, NOW, INTC, AMD, COIN, MSTR, MU, GLD, GOOGL, TQQQ, AVGO, NVDA, SNDK, TSM, MRVL, RBLX, CRCL, MP, SOXX, SOXL, SKHY, IREN, TSLA, PLTR, SPY, QQQ, EWY, ASML, AAPL, AMZN, META, MSFT, BABA, SQQQ, SOFI, IBIT, SLV, UNG, FCX, IWM, TLT, USO, EWZ, SHOP, SMCI]
+        sembol: [SHOP, SMCI, TSM]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,9 +32,9 @@ jobs:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           SEMBOL: ${{ matrix.sembol }}
-          HIZ_BOL: "20"
-        run: mkdir -p bot/veri_onbellek && ls bot/veri_onbellek | wc -l && python -u bot/ticker/taze4.py
+          HIZ_BOL: "8"
+        run: mkdir -p bot/veri_onbellek && ls bot/veri_onbellek | wc -l && python -u bot/ticker/taze3.py
       - run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
-          mkdir -p taze4 && cp /tmp/sonuc/*.json taze4/ && git add -f taze4 && git commit -q -m "Bayat fiyat sinavi (ham)"
+          mkdir -p taze3 && cp /tmp/sonuc/*.json taze3/ && git add -f taze3 && git commit -q -m "Bayat fiyat sinavi (ham)"
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 10 + 3)); done
