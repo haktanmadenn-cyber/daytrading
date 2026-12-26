@@ -2,7 +2,7 @@
 """TICKER EKLENINCE: bizim 18 temel stratejiye (7 bull, 11 bear) taranan ticker'larin kategori birincileri eklenince 2'li-5'li "en"ler nasil degisiyor.
 Bu dosya sayfanin verisini yazar (her stratejinin gun gun sonucu). Siralamalari, istenen sayida ticker'la, sayfanin kendisi hesaplar (docs/ticker/kombi/hesap.js); buradaki C hesabi tek ticker'lik karsilastirma tablosu icindir. Gecmis sinavi: kombi_sinav.js.
 Kural (22 Aralik'taki yeni kombinasyonlarla ayni): 3'lu-5'lide hicbir ay stratejilerin hepsi birden zarar etmez (2'lide en cok 2 ay), en az 1 bull 1 bear, ayni hisseden en cok 2.
-Her stratejiye 1 kontrat, panelle ayni donem ve ayni olcu.
+Her stratejiye 1 kontrat, panelle ayni donem ve ayni olcu; opsiyon fiyatlari duzeltilmis (fiyat.py), panelde ise eski kural duruyor.
 Mevcut listelere, panele ve botlara dokunmaz. Kullanim: python bot/ticker/kombi.py [--sembol NVDA | --hepsi]   (docs/ticker/seri -> docs/ticker/kombi)"""
 import argparse, ctypes, glob, itertools, json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -40,19 +40,20 @@ net = lambda a, b: (max(b - .02, 0) - (a + .02)) * 100 - .1               # 1 ko
 
 
 class Havuz:
-    """temel 18 strateji: panelin uzun testindeki islemleri, 1 kontrat bugunku fiyatla"""
+    """temel 18 strateji: panelin uzun testindeki kurallar ve donem, fiyatlar duzeltilmis (fiyat.py), 1 kontrat bugunku fiyatla"""
 
     def __init__(self):
         L = oku("gecmis", "veri", "liste.json"); P, I = oku("veri", "portfoy.json")["uyeler"], oku("veri", "ikili.json")["uyeler"]; U = {**I, **P}
         self.gun = [g for g in L["gun"] if g <= L["test"]["bit"]]; self.ng = len(self.gun); self.ix = {g: i for i, g in enumerate(self.gun)}
         self.aylar = sorted({g[:7] for g in self.gun}); m = {a: i for i, a in enumerate(self.aylar)}; self.ay = np.array([m[g[:7]] for g in self.gun]); self.g26 = sum(g < "2026" for g in self.gun)
         self.ad = sorted(U, key=lambda k: (k[0], int(k[1:]))); self.U = U; no = {n: s for s in L["strateji"] for n in s["no"]}; D = np.zeros((len(self.ad), self.ng)); self.s = []
+        duz = json.load(open(os.path.join(BU, "temel_duz.json"), encoding="utf-8"))["kod"]      # 18 stratejinin islemleri, duzeltilmis fiyatla (panel eski fiyatla kaliyor)
         for i, k in enumerate(self.ad):
             s = no[U[k]["no"]]; self.s.append(s)
-            for t in oku("gecmis", "veri", s["kod"] + ".json")["i"]:
-                g = self.ix.get(L["gun"][t[0]])
+            for gun, p0, p1 in duz[s["kod"]]:
+                g = self.ix.get(gun)
                 if g is not None:
-                    D[i, g] += net(t[5], t[6]) / t[5]
+                    D[i, g] += net(p0, p1) / p0
         self.D = D; self.bull = np.array([k[0] == "B" for k in self.ad])  # D: her islem 100 $
         # panelde 2'lilerle 3'lu-5'lilerin kontrat fiyati ayri gunlerde alinmisti (AMD 415 / 420 gibi); ikisi de panelle birebir tutsun
         k_ = lambda A, B: np.array([float((A.get(k) or B.get(k))["kontrat"]) for k in self.ad]); self.kon = {2: k_(I, P), 3: k_(P, I)}; self.sem = {U[k]["sembol"]: {q: v[i] for q, v in self.kon.items()} for i, k in enumerate(self.ad)}

@@ -6,7 +6,7 @@ import argparse, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import pandas as pd
-import motor as M, tk_sec as SC
+import motor as M, tk_sec as SC, fiyat
 from motor import KI, T
 
 SEMBOL = re.compile(r"^[A-Z]{1,5}(\.[A-Z])?$")
@@ -37,6 +37,7 @@ def hazirla(V, isci):
     sym = V["sym"]; dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"])
     if dg.G < 60:
         raise ValueError(f"opsiyonu düzenli işlem gören gün sayısı {dg.G}, test için az")
+    fiyat.uygula(dg, V["ops"], V["vade"])                                    # son islem fiyati sinyal anina tasinir (fiyat.py)
     H = dg._tf(30); a = H["a"]; son = set(dg.gv[-20:].tolist()); f = []
     for i in range(H["m"].N):
         g, k = int(a["gun"][i]), int(a["kix"][i])

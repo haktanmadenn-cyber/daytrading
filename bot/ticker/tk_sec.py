@@ -93,21 +93,21 @@ def sinav(dg, isci):
         G, H = ks[q], ks[q + 1]
         if G < 180 or H - G < 40:
             continue
-        R = dg.tara(isci, G); sonra = dg.tara(isci, H)[:, :, :, KI["top"]] - R[:, :, :, KI["top"]]; sat = {"kesim": k, "gun": H - G, "bull": {}, "bear": {}}
+        R = dg.tara(isci, G); R2 = dg.tara(isci, H); sonra, sonra1 = (R2[:, :, :, KI[x]] - R[:, :, :, KI[x]] for x in ("top", "usd")); del R2; sat = {"kesim": k, "gun": H - G, "bull": {}, "bear": {}}
         for t, ad in enumerate(("bull", "bear")):
-            u, P, z, say = puanla(R, t, G); so = sonra[:, :, t].reshape(-1)
-            sat[ad]["_"] = [r_(so[say].mean()) if say.any() else None, r_(100 * (so[say] > 0).mean()) if say.any() else None, int(say.sum())]
+            u, P, z, say = puanla(R, t, G); so = sonra[:, :, t].reshape(-1); s1 = sonra1[:, :, t].reshape(-1)      # s1: 1 kontratla gercek $
+            sat[ad]["_"] = [r_(so[say].mean()) if say.any() else None, r_(100 * (so[say] > 0).mean()) if say.any() else None, int(say.sum()), r_(s1[say].mean()) if say.any() else None]
             for kt in KAT:
                 if len(u):
-                    i = ilkler(u, P[kt], 1)[0]; sat[ad][kt] = [r_(z[i, KI["top"]]), r_(so[i]), f"{ad[1]}{i}"]
-        out.append(sat); del R, sonra
+                    i = ilkler(u, P[kt], 1)[0]; sat[ad][kt] = [r_(z[i, KI["top"]]), r_(so[i]), f"{ad[1]}{i}", r_(s1[i])]
+        out.append(sat); del R, sonra, sonra1
     return out
 
 
 def sec(dg, isci=4):
     R = dg.tara(isci); out = {"kategori": {"bull": {}, "bear": {}}, "strateji": {}, "genel": {}}
     for t, ad in enumerate(("bull", "bear")):
-        u, P, z, say = puanla(R, t, dg.G); out["genel"][ad] = {"uygun": int(say.sum()), "karli": r_(100 * len(u) / max(int(say.sum()), 1)), "ort": r_(z[say][:, KI["top"]].mean()) if say.any() else None}
+        u, P, z, say = puanla(R, t, dg.G); out["genel"][ad] = {"uygun": int(say.sum()), "karli": r_(100 * len(u) / max(int(say.sum()), 1)), "ort": r_(z[say][:, KI["top"]].mean()) if say.any() else None, "usd": r_(100 * (z[say][:, KI["usd"]] > 0).mean()) if say.any() else None, "ort_usd": r_(z[say][:, KI["usd"]].mean()) if say.any() else None}      # usd: 1 kontratla gercek $
         for kt in KAT:
             L = ilkler(u, P[kt], seri=lambda i: dg.seri(*divmod(i, NF), t)) if len(u) else []; out["kategori"][ad][kt] = [f"{ad[1]}{i}" for i in L]
             for i in L:

@@ -16,7 +16,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(K, "*.json"))):
         if os.path.basename(f) == "liste.json":
             continue
-        d = json.load(open(f, encoding="utf-8")); z = {k: d.get(k) for k in ("sym", "ad", "tarih", "gun", "kontrat", "hareket", "kapsama", "hata")}; z["uyari"] = [x[0] for x in d.get("uyari", [])]
+        d = json.load(open(f, encoding="utf-8")); z = {k: d.get(k) for k in ("sym", "ad", "tarih", "gun", "kontrat", "hareket", "kapsama", "hata")}; z["uyari"] = [x[0] for x in d.get("uyari", [])]; z["yuzde"] = [((d.get("genel") or {}).get(k) or {}).get("usd") for k in ("bull", "bear")]      # 1 kontratla kazandiran ayar yuzdesi
         for k in ("bull", "bear"):
             for x in d.get("sinav", []):
                 if x[k]["_"][0] is not None:
