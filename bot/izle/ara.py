@@ -106,7 +106,7 @@ def besli(Hv, but, taban, agir, izin, n0=130, sinir=230):
 
 
 def main():
-    sys.path.insert(0, os.path.join(BU, "..", "ticker")); import kombi as KM
+    sys.path.insert(0, os.path.join(BU, "..", "ticker")); import kombi as KM; lib()      # surecler ayrilmadan once bir kez derlensin
     J = json.load(open(os.path.join(BU, "havuz.json"), encoding="utf-8")); S = J["uye"]; Hv = Havuz(S, J["gun"], J["var"]); _, (_, _, _, tab) = KM.temel_yaz(KM.Havuz(), KM.lib()); os.makedirs(CIK, exist_ok=True); say = {}; YH = {}; hv, bs = sys.argv[1], sys.argv[2]; gecici = f"/tmp/ara_{hv}_{bs}.json"
     izin = [i for i, s in enumerate(S) if hv == "hepsi" or (not s["seyrek"] and J["var"][s["sym"]].count("1") >= 30)]; print("havuz", hv, len(izin), "strateji", flush=True)      # saglam: en az 30 aylik gecmisi olan ve sik islem goren degerler
     for k in (2, 3, 4, 5):
