@@ -87,30 +87,45 @@ def puan(en, Z, taban):
     return {"kar": Z["kar"], "istikrar": np.where(az, -1e18, Z["r2"]), "zay": np.where(az, -1e18, -Z["zay"] * 1e7 + Z["kar"]), "guven": Z["kar"] / np.maximum(Z["dd"], 100)}[en]
 
 
-def besli(Hv, but, taban, agir, izin, n0=130, sinir=230):
-    """secilmis havuzda tam arama + butun havuzla tek uye degistirme, yeni uye cikmayana kadar"""
+def komsular(Hv, L, en, izin, but, taban, haric=None):
+    """listenin basindaki 150 kombinasyonun her uyesi butun havuzla degistirilir; 100. siradan iyi olanlar (haric: hepsi bu havuzdansa zaten denendi)"""
+    if not L: return []
+    L = L[:150]; esik = L[99][0] if len(L) >= 100 else -1e17; c = np.array([x for _, x in L]); q = np.repeat(c, 5 * len(izin), 0); r = np.arange(len(q)); q[r, (r // len(izin)) % 5] = izin[r % len(izin)]
+    q = np.unique(np.sort(q, 1), axis=0); q = q[(np.diff(q, axis=1) > 0).all(1)]; q = q if haric is None else q[~np.isin(q, haric).all(1)]
+    if not len(q): return []
+    Z = degerle(Hv, 5, q, but); p = np.where(Z["uygun"], puan(en, Z, taban), -1e18); return [(float(p[j]), tuple(int(v) for v in q[j])) for j in np.flatnonzero(p > esik + 1e-9)]
+
+
+def besli(Hv, but, taban, agir, izin, n0=130, sinir=265):
+    """secilmis havuzda tam arama + butun havuzla tek uye degistirme, daha iyisi cikmayana kadar"""
     izin = np.asarray(izin); ix = list(agir[:n0]); tur = 0
     while True:
         tur += 1; t = time.time(); Y, u, d, h = tara(Hv, ix, 5, but, taban); ek = {}
         for en in EN[:4]:
-            L = Y[en][:150]
-            if not L: continue
-            esik = L[min(99, len(L) - 1)][0] if len(L) >= 100 else -1e17; c = np.array([x for _, x in L]); q = np.repeat(c, 5 * len(izin), 0); r = np.arange(len(q)); q[r, (r // len(izin)) % 5] = izin[r % len(izin)]; q = np.unique(np.sort(q, 1), axis=0); q = q[(np.diff(q, axis=1) > 0).all(1)]; q = q[~np.isin(q, ix).all(1)]
-            Z = degerle(Hv, 5, q, but); p = np.where(Z["uygun"], puan(en, Z, taban), -1e18)
-            for j in np.flatnonzero(p > esik + 1e-9):
-                for i in q[j]:
-                    if i not in ix: ek[int(i)] = ek.get(int(i), 0) + 1
+            for _, c in komsular(Hv, Y[en], en, izin, but, taban, ix):
+                for i in c:
+                    if i not in ix: ek[i] = ek.get(i, 0) + 1
         print(f"      5'li tur {tur}: havuz {len(ix)}, uygun {u:.3g}, listeye girebilecek yeni uye {len(ek)}, {time.time() - t:.0f} sn", flush=True)
-        if not ek or len(ix) >= sinir: return Y, u, d, len(ix), len(ek)
+        if not ek or len(ix) >= sinir: break
         ix += sorted(ek, key=lambda i: -ek[i])[:sinir - len(ix)]
+    for en in EN[:4]:                                         # havuza sigmayanlar tek tek listeye eklenir
+        for n in range(20):
+            var = {c for _, c in Y[en]}; yeni = [x for x in komsular(Hv, Y[en], en, izin, but, taban, ix) if x[1] not in var]
+            if not yeni: break
+            Y[en] = sorted(Y[en] + yeni, key=lambda x: (-x[0], x[1]))[:3000]; print(f"      5'li {en}: {len(yeni)} kombinasyon eklendi", flush=True)
+        else: raise RuntimeError("5'li listesi kapanmadi")
+    return Y, u, d, len(ix), len(ek)
 
 
 def main():
     sys.path.insert(0, os.path.join(BU, "..", "ticker")); import kombi as KM; lib()      # surecler ayrilmadan once bir kez derlensin
     J = json.load(open(os.path.join(BU, "havuz.json"), encoding="utf-8")); S = J["uye"]; Hv = Havuz(S, J["gun"], J["var"]); _, (_, _, _, tab) = KM.temel_yaz(KM.Havuz(), KM.lib()); os.makedirs(CIK, exist_ok=True); say = {}; YH = {}; hv, bs = sys.argv[1], sys.argv[2]; gecici = f"/tmp/ara_{hv}_{bs}.json"
     izin = [i for i, s in enumerate(S) if hv == "hepsi" or (not s["seyrek"] and J["var"][s["sym"]].count("1") >= 30)]; print("havuz", hv, len(izin), "strateji", flush=True)      # saglam: en az 30 aylik gecmisi olan ve sik islem goren degerler
+    if os.path.exists(gecici):                                 # 2'li - 4'lu zaten hesaplanmissa sadece 5'li
+        z = json.load(open(gecici)); say = z["say"]; YH = {tuple(q.split("|")): {e: [(p, tuple(c)) for p, c in l] for e, l in y.items()} for q, y in z["YH"].items()}
     for k in (2, 3, 4, 5):
         for b, but in ((bs, BUTCE[bs]),):
+            if k < 5 and (str(k), b) in YH: continue
             a = f"{k}|{b}"; taban = tab.get(a, tab.get(f"{k - 1}|{b}", 0.0)); t = time.time()
             if k < 5: Y, u, d, _ = tara(Hv, izin, k, but, taban); say[a] = [int(u), int(d), len(izin), 0]
             else:
