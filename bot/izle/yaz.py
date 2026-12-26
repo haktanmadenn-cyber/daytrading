@@ -10,7 +10,7 @@ def main():
     for h in ("hepsi", "saglam"):
         W[h] = {"YH": {}, "say": {}}
         for b in A.BUTCE: z = json.load(open(f"{sys.argv[1]}/ara_{h}_{b}.json")); W[h]["YH"].update(z["YH"]); W[h]["say"].update(z["say"])
-   ; os.makedirs(A.CIK, exist_ok=True); Dm = Hv.D.max(1); hata = 0; ust = {"say": {}, "bas": J["gun"][0], "bit": J["gun"][-1], "ay": Hv.NM, "havuz": {h: 0 for h in W}}
+    os.makedirs(A.CIK, exist_ok=True); Dm = Hv.D.max(1); hata = 0; ust = {"say": {}, "bas": J["gun"][0], "bit": J["gun"][-1], "ay": Hv.NM, "havuz": {h: 0 for h in W}}
     ust["havuz"] = {"hepsi": Hv.n, "saglam": sum(not s["seyrek"] and J["var"][s["sym"]].count("1") >= 30 for s in J["uye"])}
     for k in (2, 3, 4, 5):
         out = {}; kon = np.array([s["kon"][k > 2] for s in J["uye"]], float)
