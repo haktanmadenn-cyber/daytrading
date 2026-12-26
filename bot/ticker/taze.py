@@ -27,6 +27,41 @@ def matrisler(dg, ops):
     return Pe, Px, Y
 
 
+N_ = lambda x: 0.5 * (1 + _erf(x / 1.4142135623730951))
+
+
+def _erf(x):                                     # Abramowitz-Stegun 7.1.26 (hata < 1.5e-7)
+    s = np.sign(x); x = np.abs(x); t = 1 / (1 + 0.3275911 * x); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * np.exp(-x * x))
+
+
+def bs(S, X, tt, iv, call):
+    v = np.maximum(iv * np.sqrt(tt), 1e-9); d1 = np.log(S / X) / v + v / 2; d2 = d1 - v; return np.where(call, S * N_(d1) - X * N_(d2), X * N_(-d2) - S * N_(-d1))
+
+
+def duzelt(dg, ops, vade):
+    """son islem fiyati, o andan sinyale kadar hissenin oynadigi kadar duzeltilir (zimni oynaklik sabit). Ayni islemler, sadece fiyat bugune getirilir."""
+    P = np.full(len(dg.P), np.nan, np.float32); D = dg.D
+    for i, g in enumerate(dg.agun):
+        t0 = pd.Timestamp(f"{g} 09:30", tz=T.NY).tz_convert("UTC").value; dep = ops.get(dg.gun0 + i, {}); q0 = np.flatnonzero(D.gun == dg.gun0 + i)
+        if not len(q0) or not vade.get(g): continue
+        S = np.full(390, np.nan); S[(D.dk[q0] - 570).astype(int)] = D.c[q0] * dg.kat[q0]; S = pd.Series(S).ffill().bfill().values
+        kal = (pd.Timestamp(f"{vade[g]} 16:00", tz=T.NY).tz_convert("UTC").value - t0) / 60e9; tt = np.maximum(kal - K, 1) / 525600; A, B, X, F, C_, Y = [], [], [], [], [], []
+        for ti, tip in enumerate("CP"):
+            for ki, kk in enumerate(dg.ks[i]):
+                q = dep.get((tip, float(kk)))
+                if q is None or not len(q[0]): continue
+                dk = np.floor_divide(np.asarray(q[0], np.int64) - t0, 60_000_000_000); f = np.asarray(q[1], np.float64); m = (dk >= 0) & (dk < 390)
+                if not m.any(): continue
+                dk, f = dk[m].astype(int), f[m]; a = np.searchsorted(dk, K, "right") - 1; k = K[(a >= 0) & (K - dk[np.maximum(a, 0)] <= 15)]; a = a[k]
+                A.append(dk[a]); B.append(k); F.append(f[a]); X.append(np.full(len(k), float(kk))); C_.append(np.full(len(k), tip == "C")); Y.append(dg.yer[i] + (ti * dg.nk[i] + ki) * 390 + k)
+        if not A: continue
+        A, B, X, F, C_, Y = (np.concatenate(z) for z in (A, B, X, F, C_, Y)); lo, hi = np.full(len(A), .02), np.full(len(A), 9.)
+        for _ in range(26):
+            o = (lo + hi) / 2; b = bs(S[A], X, tt[A], o, C_) < F; lo = np.where(b, o, lo); hi = np.where(b, hi, o)
+        iv = (lo + hi) / 2; fark = bs(S[B], X, tt[B], iv, C_) - bs(S[A], X, tt[A], iv, C_); P[Y] = np.where(A == B, F, np.maximum(F + fark, .01))
+    return P
+
+
 def bagla(dg, P, P2):
     dg.P[:] = P; dg._P2 = np.array(P2, np.float32); dg.pz.P2 = dg._P2.ctypes.data
 
@@ -47,10 +82,20 @@ def yaslar(dg, Y, ids):
     return {"giris": q(ge), "cikis": q(ck), "n": len(ge)}
 
 
-def uygula(dg, ops, isci):
-    eski = dg.P.copy(); o = SC.sec(dg, isci); out = {"eski": ozet(o)}; Pe, Px, Y = matrisler(dg, ops); ids = sorted({L[0] for y in ("bull", "bear") for L in o["kategori"][y].values() if L}); out["yas"] = yaslar(dg, Y, ids)
+def panel(dg, L):
+    """paneldeki stratejilerin gun gun sonucu (her islem 100 $)"""
+    out = {}
+    for kod, no, kisa, t, i, top, n in L:
+        v = dg.seri(*divmod(i, M.NF), int(t == "bear")); j = np.flatnonzero(v); out[kod] = [j.tolist(), [round(float(x), 1) for x in v[j]]]
+    return out
+
+
+def uygula(dg, ops, isci, vade=None, L=()):
+    eski = dg.P.copy(); o = SC.sec(dg, isci); out = {"eski": ozet(o), "panel": {"gun": dg.gl, "eski": panel(dg, L)}}; Pe, Px, Y = matrisler(dg, ops); ids = sorted({L[0] for y in ("bull", "bear") for L in o["kategori"][y].values() if L}); out["yas"] = yaslar(dg, Y, ids)
     top = lambda i: round(float(dg.seri(*divmod(int(i[1:]), M.NF), int(i[0] == "e")).sum())); e0 = {i: top(i) for i in ids}
-    bagla(dg, Pe, Px); out["ayni_ayar"] = {i: [e0[i], top(i)] for i in ids}; out["yeni"] = ozet(SC.sec(dg, isci))
+    bagla(dg, Pe, Px); out["ayni_ayar"] = {i: [e0[i], top(i)] for i in ids}; out["yeni"] = ozet(SC.sec(dg, isci)); out["panel"]["yeni"] = panel(dg, L)
+    if vade is not None:
+        J = duzelt(dg, ops, vade); bagla(dg, J, J); out["ayni_duz"] = {i: top(i) for i in ids}; out["duz"] = ozet(SC.sec(dg, isci)); out["panel"]["duz"] = panel(dg, L)
     taze = np.where(Y <= 1, eski, np.nan); bagla(dg, taze, taze); R = dg.tara(isci); out["taze"] = {}      # sadece fiyati en cok 1 dk eski islemler
     for t, ad in enumerate(("bull", "bear")):
         u, P, z, say = SC.puanla(R, t, dg.G); out["taze"][ad] = {"uygun": int(say.sum()), "karli": SC.r_(100 * len(u) / max(int(say.sum()), 1)), "ort": SC.r_(z[say][:, KI["top"]].mean()) if say.any() else None}
@@ -59,6 +104,6 @@ def uygula(dg, ops, isci):
 
 if __name__ == "__main__":
     import veri
-    sym = os.environ["SEMBOL"]; t0 = time.time(); V = veri.yukle(sym); dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"]); out = {"sym": sym, "gun": dg.G, **uygula(dg, V["ops"], int(os.environ.get("ISCI", "4")))}
+    sym = os.environ["SEMBOL"]; t0 = time.time(); V = veri.yukle(sym); dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"]); out = {"sym": sym, "gun": dg.G, **uygula(dg, V["ops"], int(os.environ.get("ISCI", "4")), V["vade"], json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "panel_str.json"))).get(sym, []))}
     os.makedirs("/tmp/sonuc", exist_ok=True); json.dump(out, open(f"/tmp/sonuc/{sym}.json", "w"), separators=(",", ":")); print(json.dumps({k: out[k] for k in ("yas", "taze", "ayni_ayar")}), round(time.time() - t0), "sn", flush=True)
-    for k in ("eski", "yeni"): print(k, out[k]["genel"], flush=True)
+    for k in ("eski", "yeni", "duz"): print(k, out[k]["genel"], flush=True)
