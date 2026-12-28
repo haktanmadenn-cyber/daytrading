@@ -17,10 +17,11 @@
     "sanal": 2.18
    },
    "simdi": {
-    "zaman": "15:02",
-    "alis": 2.19,
-    "satis": 2.23
-   }
+    "zaman": "15:17",
+    "alis": 2.25,
+    "satis": 2.29
+   },
+   "dogru": true
   }
  },
  "kapali": [
@@ -98,6 +99,6 @@
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-28 15:02:06",
+ "guncel": "2026-12-28 15:17:06",
  "emir": false
 }
