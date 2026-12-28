@@ -1,22 +1,5 @@
 {
- "acik": {
-  "2026-12-28|R10|14:59|1": {
-   "uye": "R10",
-   "sembol": "MSTR",
-   "occ": "MSTR261231C00063500",
-   "yon": "Call",
-   "adet": 1,
-   "sinyal_prim": 2.13,
-   "bakiye_usd": 2005.12,
-   "al": {
-    "id": "dbdc70fb-b521-4203-8932-7b0fc96717d8",
-    "durum": "pending_new",
-    "kod": 200,
-    "hata": null,
-    "zaman": "15:30"
-   }
-  }
- },
+ "acik": {},
  "kapali": [
   {
    "anahtar": "2026-12-23|B2|10:59|1",
@@ -45,19 +28,45 @@
    },
    "neden": "gün sonu",
    "kar": 52.0
+  },
+  {
+   "anahtar": "2026-12-28|R10|14:59|1",
+   "uye": "R10",
+   "sembol": "MSTR",
+   "occ": "MSTR261231C00063500",
+   "yon": "Call",
+   "adet": 1,
+   "sinyal_prim": 2.13,
+   "bakiye_usd": 2005.12,
+   "al": {
+    "id": "dbdc70fb-b521-4203-8932-7b0fc96717d8",
+    "durum": "filled",
+    "kod": 200,
+    "hata": null,
+    "zaman": "15:30",
+    "fiyat": 2.16
+   },
+   "sat": {
+    "id": "66f5d2d9-48e6-42b7-9150-6c328bddc297",
+    "durum": "new",
+    "kod": 200,
+    "hata": null,
+    "zaman": "15:45"
+   },
+   "neden": "gün sonu"
   }
  ],
  "sanal_bakiye_usd": 2005.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100051.88",
-  "cash": "100051.88",
-  "buying_power": "400207.52",
-  "options_buying_power": "100051.88",
+  "equity": "100046.85",
+  "cash": "99835.85",
+  "buying_power": "399343.4",
+  "options_buying_power": "99835.85",
   "options_approved_level": 3,
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-28 15:30",
+ "guncel": "2026-12-28 15:45",
  "pozisyonlar": []
 }
