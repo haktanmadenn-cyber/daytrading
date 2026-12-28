@@ -1,29 +1,5 @@
 {
- "acik": {
-  "2026-12-28|R10|900": {
-   "uye": "R10",
-   "sembol": "MSTR",
-   "kisa": "MSTR RSI 25",
-   "poz": 1,
-   "occ": "MSTR261231C00063500",
-   "mum_son": 900,
-   "hisse_giris": 63.55,
-   "iex_dk": 13,
-   "gecikme_sn": 4,
-   "al": {
-    "zaman": "15:00:08",
-    "alis": 2.15,
-    "satis": 2.18,
-    "sanal": 2.18
-   },
-   "simdi": {
-    "zaman": "15:32",
-    "alis": 2.05,
-    "satis": 2.09
-   },
-   "dogru": true
-  }
- },
+ "acik": {},
  "kapali": [
   {
    "anahtar": "2026-12-22|B2|629",
@@ -90,6 +66,39 @@
    "neden": "gün sonu",
    "hisse_cikis": 98.04,
    "kar": 43.9
+  },
+  {
+   "anahtar": "2026-12-28|R10|900",
+   "uye": "R10",
+   "sembol": "MSTR",
+   "kisa": "MSTR RSI 25",
+   "poz": 1,
+   "occ": "MSTR261231C00063500",
+   "mum_son": 900,
+   "hisse_giris": 63.55,
+   "iex_dk": 13,
+   "gecikme_sn": 4,
+   "al": {
+    "zaman": "15:00:08",
+    "alis": 2.15,
+    "satis": 2.18,
+    "sanal": 2.18
+   },
+   "simdi": {
+    "zaman": "15:32",
+    "alis": 2.05,
+    "satis": 2.09
+   },
+   "dogru": true,
+   "sat": {
+    "zaman": "15:40:06",
+    "alis": 2.16,
+    "satis": 2.2,
+    "sanal": 2.16
+   },
+   "neden": "gün sonu",
+   "hisse_cikis": 63.58,
+   "kar": -2.1
   }
  ],
  "kacan": [],
@@ -99,6 +108,6 @@
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-28 15:32:06",
+ "guncel": "2026-12-28 15:40:06",
  "emir": false
 }
