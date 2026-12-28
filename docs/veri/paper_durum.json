@@ -1,5 +1,22 @@
 {
- "acik": {},
+ "acik": {
+  "2026-12-28|R10|14:59|1": {
+   "uye": "R10",
+   "sembol": "MSTR",
+   "occ": "MSTR261231C00063500",
+   "yon": "Call",
+   "adet": 1,
+   "sinyal_prim": 2.13,
+   "bakiye_usd": 2005.12,
+   "al": {
+    "id": "dbdc70fb-b521-4203-8932-7b0fc96717d8",
+    "durum": "pending_new",
+    "kod": 200,
+    "hata": null,
+    "zaman": "15:30"
+   }
+  }
+ },
  "kapali": [
   {
    "anahtar": "2026-12-23|B2|10:59|1",
@@ -41,6 +58,6 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-28 15:15",
+ "guncel": "2026-12-28 15:30",
  "pozisyonlar": []
 }
