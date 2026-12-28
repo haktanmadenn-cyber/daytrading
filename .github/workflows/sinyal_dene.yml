@@ -1,0 +1,21 @@
+name: Sinyal botu deneme bildirimi (telefona tek mesaj, botu degistirmez)
+on: workflow_dispatch
+permissions: {}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NTFY_KONU: ${{ secrets.NTFY_KONU }}
+    steps:
+      - run: |
+          python3 - <<'P'
+          import json, os, urllib.request, urllib.error
+          k = os.environ.get("NTFY_KONU", "").strip()
+          if not k: print("kanal girilmemis"); raise SystemExit(1)
+          v = json.dumps({"topic": k, "title": "Samurai deneme bildirimi", "message": "Bunu görüyorsan bildirimler telefonuna ulaşıyor. İşlem sinyali değildir.", "tags": ["white_check_mark"], "priority": 5}).encode()
+          try:
+              with urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", v, {"Content-Type": "application/json"}), timeout=15) as r: print("ntfy cevap", r.status)
+          except urllib.error.HTTPError as e: print("ntfy cevap", e.code); raise SystemExit(1)
+          except Exception as e: print("hata", type(e).__name__); raise SystemExit(1)
+          P
