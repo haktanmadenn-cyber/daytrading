@@ -1,5 +1,23 @@
 {
- "acik": {},
+ "acik": {
+  "2026-12-28|R10|900": {
+   "uye": "R10",
+   "sembol": "MSTR",
+   "kisa": "MSTR RSI 25",
+   "poz": 1,
+   "occ": "MSTR261231C00063500",
+   "mum_son": 900,
+   "hisse_giris": 63.55,
+   "iex_dk": 13,
+   "gecikme_sn": 4,
+   "al": {
+    "zaman": "15:00:08",
+    "alis": 2.15,
+    "satis": 2.18,
+    "sanal": 2.18
+   }
+  }
+ },
  "kapali": [
   {
    "anahtar": "2026-12-22|B2|629",
@@ -75,6 +93,6 @@
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-28 14:59:53",
+ "guncel": "2026-12-28 15:00:08",
  "emir": false
 }
