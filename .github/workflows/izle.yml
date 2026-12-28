@@ -1,6 +1,6 @@
 name: Yeni canli test (sanal, emir gondermez)
 # Eski dongu, listeler ve botlardan tamamen ayri. Bitmis gunler docs/izle/veri, seans ici durum izle-veri dali.
-# Hafta sonu durur: zincir cuma aksami kesilir, pazartesi sabahi zamanlayici yeniden baslatir (uc yedek saatle).
+# Zincir hafta sonu da surer (diger donguler gibi): 28 Aralik pazartesi zamanlayici 5 saatten yalniz birinde, acilisa 21 dakika kala basladi.
 on:
   workflow_dispatch:
   schedule:
@@ -36,6 +36,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          g=$(TZ=America/New_York date +%u); s=$(TZ=America/New_York date +%-H)
-          if [ "$g" -ge 6 ] || { [ "$g" = 5 ] && [ "$s" -ge 19 ]; }; then echo "hafta sonu, zincir pazartesi baslar"; exit 0; fi
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/izle.yml/dispatches" -f ref=main
