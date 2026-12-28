@@ -48,25 +48,27 @@
    },
    "sat": {
     "id": "66f5d2d9-48e6-42b7-9150-6c328bddc297",
-    "durum": "new",
+    "durum": "filled",
     "kod": 200,
     "hata": null,
-    "zaman": "15:45"
+    "zaman": "15:45",
+    "fiyat": 2.11
    },
-   "neden": "gün sonu"
+   "neden": "gün sonu",
+   "kar": -5.0
   }
  ],
  "sanal_bakiye_usd": 2005.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100046.85",
-  "cash": "99835.85",
-  "buying_power": "399343.4",
-  "options_buying_power": "99835.85",
+  "equity": "100046.83",
+  "cash": "100046.83",
+  "buying_power": "400187.32",
+  "options_buying_power": "100046.83",
   "options_approved_level": 3,
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-28 15:45",
+ "guncel": "2026-12-28 16:00",
  "pozisyonlar": []
 }
