@@ -1,0 +1,63 @@
+name: Samurai v1.1 - bastan test (sonuc ayri dala, panele dokunmaz)
+on:
+  workflow_dispatch:
+    inputs:
+      semboller:
+        description: "Virgullu semboller (bos: canli testteki 55 hisse)"
+        default: ""
+      dal:
+        default: "v11-ham"
+permissions:
+  contents: write
+concurrency:
+  group: v11-test
+jobs:
+  sira:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.k.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: k
+        env:
+          EL: ${{ inputs.semboller }}
+        run: python3 -c "import json,os; e=[x for x in os.environ['EL'].upper().replace(' ','').split(',') if x.isalpha()]; s=sorted({x['sym'] for x in json.load(open('bot/izle/liste.json'))}); print('liste='+json.dumps([x for x in s if x in e] or s))" >> "$GITHUB_OUTPUT"
+  t:
+    needs: sira
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        sembol: ${{ fromJSON(needs.sira.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: bot/requirements.txt }
+      - run: pip install -q -r bot/requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: bot/veri_onbellek
+          key: ticker-${{ matrix.sembol }}-yok
+          restore-keys: ticker-${{ matrix.sembol }}-
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          HIZ_BOL: "9"
+        run: ls bot/veri_onbellek | wc -l; python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v11-${{ matrix.sembol }}
+          path: /tmp/cik/
+          retention-days: 3
+  topla:
+    needs: t
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "v11-*", path: /tmp/v, merge-multiple: true }
+      - run: |
+          cd /tmp/v && ls | wc -l && du -sh . && git init -q -b "${{ inputs.dal }}" && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "Samurai v1.1 bastan test, ham sonuc"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
