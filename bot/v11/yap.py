@@ -16,8 +16,18 @@ def ozet(H, M, u, t26):
 def takim(H, M, u, B): return max(int(B / H.olcu(tuple(m[:, u].sum(1) for m in M[:4]))["gerek"] + 1e-4), 1) if B else 1      # butceyle kac takim (yuvarlanmamis gereken para ile)
 
 
-def main(yol, cik=os.path.join(KOK, "docs", "v11", "veri")):
-    os.makedirs(cik, exist_ok=True); t0 = time.time(); H = Havuz(yol); T26 = next(i for i, g in enumerate(H.gun) if g >= "2026"); T25 = next(i for i, g in enumerate(H.gun) if g >= "2025"); IL = {f"{x['sym']}:{'ue'[x['t']]}{x['i']}": x["id"] for x in json.load(open(os.path.join(KOK, "bot", "izle", "liste.json"), encoding="utf-8"))}
+def canli_ek():
+    """uc kuralin listelerinde olup canli testte olmayan stratejiler -> bot/v11/canli_ek.json (izle.py okur)"""
+    D = {}
+    for k in ("", "atla", "sonraki"):
+        f = os.path.join(KOK, "docs", "v11", "veri", k, "canli_ek.json")
+        if os.path.exists(f): D.update({x["id"]: x for x in json.load(open(f))})
+    json.dump([D[k] for k in sorted(D)], open(os.path.join(BU, "canli_ek.json"), "w"), indent=0); return len(D)
+
+
+def main(yol, cik=os.path.join(KOK, "docs", "v11", "veri"), vade_min=0):
+    """vade_min=1: 1. kural (vade gunu islem yok). 2. kural (sonraki vade) icin yol: o kuralla yapilmis testin klasoru"""
+    os.makedirs(cik, exist_ok=True); t0 = time.time(); H = Havuz(yol, vade_min=int(vade_min)); T26 = next(i for i, g in enumerate(H.gun) if g >= "2026"); T25 = next(i for i, g in enumerate(H.gun) if g >= "2025"); IL = {f"{x['sym']}:{'ue'[x['t']]}{x['i']}": x["id"] for x in json.load(open(os.path.join(KOK, "bot", "izle", "liste.json"), encoding="utf-8"))}
     S = []
     for x in H.L:
         o = H.olcu(x); p = x["p"]; k = x["kar"]; kar = max(o["kar"], 1); son = x["prim"][-20:]
@@ -48,7 +58,7 @@ def main(yol, cik=os.path.join(KOK, "docs", "v11", "veri")):
     json.dump(cikti, open(os.path.join(cik, "liste_v10.json"), "w"), separators=(",", ":")); ust["grup"] = {**GRUP, "v10": "v1.0’daki 144 kombinasyon"}; print("v1.0 kombinasyonlari", {k: len(v["0"]["kar"]) for k, v in cikti.items()})
     al = list(S[0]); json.dump({"ust": ust, "alan": al, "s": [[s[a] for a in al] for s in S]}, open(os.path.join(cik, "strateji.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     kul = {S[i]["k"] for g in GRUP for f in [json.load(open(os.path.join(cik, f"liste_{g}.json")))] for k in f.values() for b in k.values() for e in b.values() for z in e for i in z[0]}; yok = sorted(k for k in kul if k not in IL)
-    json.dump([{"id": k, "sym": k.split(":")[0], "t": int(k.split(":")[1][0] == "e"), "i": int(k.split(":")[1][1:])} for k in yok], open(os.path.join(BU, "canli_ek.json"), "w"), indent=0); print("listelerde gecen strateji", len(kul), "canli testte olmayan", len(yok), "| sure", round(time.time() - t0), "sn")
+    json.dump([{"id": k, "sym": k.split(":")[0], "t": int(k.split(":")[1][0] == "e"), "i": int(k.split(":")[1][1:])} for k in yok], open(os.path.join(cik, "canli_ek.json"), "w"), indent=0); canli_ek(); print("listelerde gecen strateji", len(kul), "canli testte olmayan", len(yok), "| sure", round(time.time() - t0), "sn")
 
 
 if __name__ == "__main__": main(*sys.argv[1:])

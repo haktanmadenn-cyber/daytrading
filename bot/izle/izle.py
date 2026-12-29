@@ -4,7 +4,7 @@ Motor tarama sayfasinin motoru (bot/ticker/motor.py, duzeltilmis fiyat). Bugunun
 boylece seans icindeki hesap ile geriye donuk hesap ayni koddan gecer. Bear stratejileri sadece ayi gunlerinde. Kaciran gun olursa sonraki calisma tamamlar.
 Mevcut listelere, panele, botlara dokunmaz. Bitmis gunler docs/izle/veri (ana dal), seans ici durum izle-veri dali (site yeniden kurulmasin diye).
 Kullanim: python bot/izle/izle.py --dakika 325 | --sina 2026-12-21,2026-12-22 --cikti /tmp/sina"""
-import argparse, json, os, pickle, subprocess, sys, tempfile, time, traceback
+import argparse, json, math, os, pickle, subprocess, sys, tempfile, time, traceback
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from multiprocessing import get_context
@@ -67,11 +67,35 @@ def indir(sym, gunler, simdi):
     df = hisse(sym, simdi); a = (sym, str(max(gunler)))                      # gunluk mumlar seans icinde bir kez
     if a not in GUNLUK:
         duz.GUNLUK.pop(sym, None); G = duz.gunluk(sym); GUNLUK[a] = (G, veri.kat_bul(veri.gunluk_ham(sym), G.c))
-    G, veri.KAT[sym] = GUNLUK[a]; ops = {}
+    G, veri.KAT[sym] = GUNLUK[a]; ops, ops2 = {}, {}
     for g in gunler:
         x = df[df.index.date == g]
-        if len(x): ops[g] = veri.ops_gun(sym, g, float(x.l.min()), float(x.h.max()), float(x.o.iloc[0]))
-    return dict(df=df, G=G, kat=veri.KAT[sym], ops=ops)
+        if not len(x): continue
+        y = (float(x.l.min()), float(x.h.max()), float(x.o.iloc[0])); ops[g] = veri.ops_gun(sym, g, *y)
+        if ops[g][0] == g:                                    # vade gunu: bir sonraki vadenin fiyatlari da (Samurai v1.1, 2. kural). Alinamazsa digerleri etkilenmez
+            try: ops2[g] = sonraki_ops(sym, g, *y)
+            except Exception as e: yaz(sym, "sonraki vade alinamadi", str(e)[:100])
+    return dict(df=df, G=G, kat=veri.KAT[sym], ops=ops, ops2=ops2)
+
+
+SONRA = {}
+
+
+def sonraki_ops(sym, g, lo, hi, S):
+    """VADE GUNU KURALI 2: vadesi bugun biten hissede BIR SONRAKI vadenin bugunku dakikalari -> (vade, depo). Kontrat adimi test ile ayni: acilisin iki yaninda da islem gormus en ince adim"""
+    a = (sym, g)
+    if a not in SONRA:
+        gl = [g + timedelta(days=d) for d in range(1, 12) if (g + timedelta(days=d)).weekday() < 5]; ks = {round(math.floor(S / q) * q + r * q, 2) for q in V4.ADIMLAR for r in (0, 1)}; adlar = {V4.occ(sym, e, "C", k): (e, k) for e in gl for k in ks}; bul = {}
+        for x, l in V4.bar_cek(adlar, g, "1Hour").items():
+            if l and x in adlar: bul.setdefault(adlar[x][0], set()).add(adlar[x][1])
+        for e in sorted(bul):
+            q = next((q for q in V4.ADIMLAR if round(math.floor(S / q) * q, 2) in bul[e] and round(math.floor(S / q) * q + q, 2) in bul[e]), None)
+            if q: SONRA[a] = (e, q); break
+        if a not in SONRA: return None, {}
+    e, q = SONRA[a]; ks = [float(k) for k in np.round(np.arange(math.floor(lo / q) * q, math.ceil(hi / q) * q + .01 * q, q), 2)]; adlar = {V4.occ(sym, e, t, k): (t, k) for k in ks for t in "CP"}; var = V4.bar_cek(adlar, g); dep = {}
+    for x, key in adlar.items():
+        l = var.get(x) or []; t = pd.to_datetime([b["t"] for b in l], utc=True).values.astype("datetime64[ns]").astype("int64") if l else np.array([], "int64"); o = np.argsort(t); dep[key] = (t[o], np.array([b["c"] for b in l], float)[o], np.array([b.get("v", 0) for b in l], float)[o])
+    return (e, dep) if any(len(x[0]) for x in dep.values()) else (None, {})
 
 
 def hesapla(sym, V, g, kes, kap, uyeler):
@@ -101,18 +125,24 @@ def hesapla(sym, V, g, kes, kap, uyeler):
 
 
 def _is(a):
-    try: return a[0], hesapla(*a), None
-    except Exception: return a[0], None, traceback.format_exc()[-900:]
+    try:
+        r, j = hesapla(*a), None
+        if r and (a[1].get("ops2") or {}).get(a[2], (None,))[0]:          # vade gunu: ayni islemler bir de sonraki vadeyle
+            try: x = hesapla(a[0], {**a[1], "ops": a[1]["ops2"]}, *a[2:]); j = x and (x[0]["vade"], x[1])
+            except Exception: j = None
+        return a[0], r, None, j
+    except Exception: return a[0], None, traceback.format_exc()[-900:], None
 
 
 def gun_yap(LS, V, g, kes, kap):
     """butun degerler, paralel"""
-    S, I = {}, {}; M.kutuphane()                               # surecler ayrilmadan once bir kez derlensin
+    S, I, J = {}, {}, {}; M.kutuphane()                        # surecler ayrilmadan once bir kez derlensin. J: vade gunu olan hisselerde sonraki vadeyle islemler
     with get_context("fork").Pool(int(os.environ.get("ISCI", "4"))) as p:
-        for s, r, h in p.imap_unordered(_is, [(s, V[s], g, kes, kap, LS[s]) for s in LS if s in V]):
+        for s, r, h, j in p.imap_unordered(_is, [(s, V[s], g, kes, kap, LS[s]) for s in LS if s in V]):
             if h: yaz(s, "hesap hatasi", h); continue
             if r: S[s], x = r; I.update(x)
-    return {"gun": str(g), "S": S, "I": I}
+            if r and j: S[s]["vade2"] = j[0]; J.update(j[1])
+    return {"gun": str(g), "S": S, "I": I, "J": J}
 
 
 def hepsini_indir(LS, gunler, simdi):
@@ -131,10 +161,11 @@ def hepsini_indir(LS, gunler, simdi):
 def toplam_ekle(TP, x):
     """bitmis gun -> her stratejinin gunluk $ sonucu (1 kontrat)"""
     n = len(TP["gun"]); TP["gun"].append(x["gun"])
-    for i, L in x["I"].items():
-        v = [q[6] for q in L if q[6] is not None]
-        if v: TP["s"].setdefault(i, []).append([n, round(sum(v), 1), len(v)])
-    return TP
+    for a, X in (("s", x["I"]), ("j", x.get("J") or {})):     # j: sadece vade gunu olan hisseler, sonraki vadeyle
+        for i, L in X.items():
+            v = [q[6] for q in L if q[6] is not None]
+            if v: TP.setdefault(a, {}).setdefault(i, []).append([n, round(sum(v), 1), len(v)])
+    TP.setdefault("v", {})[str(n)] = sorted(s for s, q in x["S"].items() if q.get("vade") == x["gun"]); return TP      # v: o gun vadesi biten hisseler
 
 
 def git(*a, d=KOK): return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True)
