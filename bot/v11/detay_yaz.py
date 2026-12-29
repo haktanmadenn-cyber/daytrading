@@ -24,6 +24,7 @@ def acik(u): return f"{'Günlük' if u['mum'] == 390 else str(u['mum']) + ' daki
 
 def main(ham):
     os.makedirs(os.path.join(CIK, "yol"), exist_ok=True); L = oku(DOCS, "gecmis", "veri", "liste.json"); IZ = oku(DOCS, "izle", "veri", "strateji.json")["s"]; IL = {x["id"]: f"{x['sym']}:{'ue'[x['t']]}{x['i']}" for x in oku(KOK, "bot", "izle", "liste.json")}
+    ekf = os.path.join(BU, "canli_ek.json"); EK = {x["id"] for x in oku(ekf)} if os.path.exists(ekf) else set(); IL.update({k: k for k in EK})      # v1.1 listeleri icin sonradan izlemeye alinanlar (29 Aralik'tan beri)
     P7 = {k: f"{v[0]}:{'ue'[v[1]]}{v[2]}" for k, v in oku(BU, "panel70.json").items()}; GS = {s["kod"]: s for s in L["strateji"]}; tersi = {}; izi = {}
     for k, a in P7.items(): tersi.setdefault(a, []).append(k)
     for i, a in IL.items(): izi.setdefault(a, []).append(i)
@@ -36,6 +37,7 @@ def main(ham):
             S[k] = {"a": g["kisa"] if g else kisa(s, q["u"]), "t": int(k[0] == "e"), "x": acik(q["u"]), "k": round(kon), "i": [[*map(int, z[:4]), z[4], round(z[5], 3), round(z[6], 3), z[7], z[8]] for z in q["i"]]}
             if g: S[k]["c"] = g["sec"] if g["t"] == "yildiz" else L["canli"]
             if iz: S[k]["iz"] = iz
+            if a in EK and iz == [a]: S[k]["ib"] = "2026-12-29"
             bilinen.add(a)
         y = oku(ham, f"yol_{s}.json"); assert y["gun"] == X["gun"]; yaz({"sym": s, "ad": T.get("ad"), "gun": X["gun"], "son": round(son_fiyat(y["y"][-1]) / X["kat"][-1], 4), "kat": kat, "vade": X["vade"], "s": S}, CIK, f"{s}.json"); yaz({"y": y["y"]}, CIK, "yol", f"{s}.json"); top += sum(len(v["i"]) for v in S.values())
     for f in glob.glob(os.path.join(CIK, "*.json")):                                  # bu kosuda olmayan hisselerin eski dokumu yerinde kalir

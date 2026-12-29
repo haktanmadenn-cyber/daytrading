@@ -55,11 +55,12 @@ def tekil(U, S):
     return o
 
 
-def ayikla(L, k, n=100):
-    """birbirinin neredeyse aynisi olan (k-1 uyesi ortak) kombinasyonlardan yalniz en iyisi kalir"""
-    o, g = [], []
+def ayikla(L, k, yas, n=100):
+    """birbirinin neredeyse aynisi olan kombinasyonlardan yalniz en iyisi kalir: uyelerinin k-1'i (2'lide ikisi de) ortak ya da ikiz olanlar tekrar sayilir. yas: ikiz matrisi (kendisi dahil)"""
+    o, kap, esik = [], np.zeros((n, yas.shape[0]), bool), max(2, k - 1)
     for u, s in L:
-        if k > 2 and any(len(set(u) & x) >= k - 1 for x in g): continue
-        o.append((u, s)); g.append(set(u))
+        u_ = list(u)
+        if o and (kap[:len(o)][:, u_].sum(1) >= esik).any(): continue
+        kap[len(o)] = yas[u_].any(0); o.append((u, s))
         if len(o) >= n: break
     return o

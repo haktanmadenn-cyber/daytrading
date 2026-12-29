@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Samurai v1.1 'Ne ogrendik' bolumu: butun rakamlar hesaptan gelir, elle yazilan sayi yok (olay tablosu haric: /tmp/v11/olay.json).
-python bot/v11/arastirma.py HAM OLAY.json SINAV_0.json SINAV_1.json"""
+python bot/v11/arastirma.py HAM OLAY.json SINAV_0.json SINAV_1.json YENI_HISSELER_0.json YENI_HISSELER_1.json   (0: oldugu gibi, 1: vade gunu haric)"""
 import json, os, re, sys
 import numpy as np
 from havuz import *
@@ -24,10 +24,14 @@ NASIL = ["<b>Gerçek 1 kontrat:</b> her işlemde o günkü opsiyon fiyatı kulla
          "<b>Bear stratejiler</b> sadece ayı günlerinde (MA 30/20/3) işlem açar, bull stratejiler her gün."]
 
 
-def SON_SOZ(D): return []
+def SON_SOZ(D):
+    z, y, c = D["sinav"], D["yeni27"], D["v10_canli"]; d9 = D["dokuz"]
+    return [f"<b>Olduğu gibi:</b> 100 bin TL listesi sonraki 6 ayda ortalama {dol(z['100']['kar0'][1])}, 250 bin TL listesi {dol(z['250']['kar0'][1])}, sınırsız liste {dol(z['0']['kar0'][1])} yaptı. v1.0 kuralıyla da sonuç hemen hemen aynı: önce kâra bakmak tek başına ne düzeltti ne bozdu.",
+            f"<b>Vade günü hariç:</b> 3 tarih × 3 bütçe, {d9[1]} sonucun {d9[0]}’{'u' if d9[0] in (6, 9, 10) else 'i' if d9[0] in (1, 5, 8) else 'si' if d9[0] in (2, 7) else 'ü'} kârda. Kuralı ilk test ettiğim 15 hissede buldum, sonra hiç bakmadığım 27 hissede denedim. Orada da işe yaradı: 250 bin TL listesinin sonraki 6 ayı {dol(y['h'])}’dan {dol(y['v'])}’a çıktı.",
+            {"n": f"Karşı kanıt da var: v1.0 stratejilerinin 9–24 Aralık canlı döneminde vade günü işlemleri daha çok kazandırdı (100 $ başına {vir(c[0], 0)} $, diğer günler {vir(c[1], 0)} $, {c[2]} işlem). İki hafta kısa bir süre. Bu yüzden kuralı hemen uygulamak yerine ikisini yan yana izlemeyi öneriyorum."}]
 
 
-def main(ham, olay, s0, s1):
+def main(ham, olay, s0, s1, y0, y1):
     H = Havuz(ham); L = json.load(open(os.path.join(KOK, "docs", "gecmis", "veri", "liste.json"), encoding="utf-8")); GS = {s["kod"]: s for s in L["strateji"]}; KD = {k: x for x in H.L for k in x["kod"]}; O = json.load(open(olay)); S0, S1 = json.load(open(s0)), json.load(open(s1)); B = []; D = {}
     T18 = {next(k for k in x["kod"] if re.fullmatch(r"[BR]\d+", k)): x for x in H.L if any(re.fullmatch(r"[BR]\d+", k) for k in x["kod"])}
     # ---- 1) neden bu kadar kazandi
@@ -35,11 +39,13 @@ def main(ham, olay, s0, s1):
     for k in ("R4", "B1", "R6", "R9", "R10", "B2", "B4", "B5", "B7"):
         x = T18[k]; kr = x["kar"]; o = np.argsort(-kr)[:5]; v = vadeler(H, x); s = GS[next(c for c in x["kod"] if c.startswith("s-"))]; t = kr.sum(); bil[k] = dict(kar=t, bes=100 * kr[o].sum() / t, siz=t - kr[o].sum(), n=len(kr), vg=100 * kr[v == 0].sum() / t, prim=x["prim"].mean(), liste=s["o"]["kar"], ad=s["kisa"].replace(" · 60dk", ""), r=x["isl"][:, 9].sum())
         sat.append({"dt": f"{x['sym']}:{x['k']}", "c": [bil[k]["ad"], {"d": round(t)}, str(len(kr)), f"{say(x['prim'].mean())} $", yz(bil[k]["bes"]), {"d": round(bil[k]["siz"])}, yz(bil[k]["vg"])]})
-    gun = {"2025-02-21": "Tüketici güveni ve hizmet verisi kötü geldi, aynı saatlerde Bybit borsası soyuldu", "2025-11-20": "Nvidia bilançosuyla gelen sabah yükselişi birkaç saatte geri verildi", "2025-01-03": "Bitcoin yükselişi. Ayrı bir haber bulamadım", "2026-11-02": "ABD ara seçiminden bir gün önce çip hisselerinde satış", "2024-08-23": "Fed başkanı “faizi indirme zamanı geldi” dedi", "2025-10-10": "Trump, Çin’e yeni gümrük vergisiyle tehdit etti", "2025-06-18": "Senato kripto yasasını geçirdi, COIN bir günde %16 yükseldi", "2026-02-06": "Bitcoin 60 binden 71 bin dolara döndü", "2026-08-14": "AMD’nin yapay zekâ etkinliği ve Super Micro bilançosu", "2024-12-18": "Fed toplantısı, borsa sert düştü"}
-    gs = [[trh(g), {"d": k}, ", ".join(f"{s} {dol(v)}" for s, v in sorted(h.items(), key=lambda q: -q[1])[:3] if v > 0), gun.get(g, "")] for g, k, h in O["gunler"][:10]]; D["neden"] = bil; D["gunler"] = O["gunler"]
+    gun = {"2025-02-21": ("Tüketici güveni beklentinin altında geldi, aynı gün Bybit borsası soyuldu", "https://hotfix.coindesk.com/markets/2025/02/21/plunging-u-s-stocks-help-add-to-crypto-s-bad-day"), "2025-11-20": ("Nvidia bilançosuyla gelen sabah yükselişi birkaç saatte geri verildi", "https://www.thenationalnews.com/business/economy/2025/11/20/us-stocks-reverse-gains-as-fed-rate-cut-hopes-dim"), "2025-01-03": ("Bitcoin yükselişi. Ayrı bir haber bulamadım", None),
+           "2026-11-02": ("ABD ara seçiminden bir gün önce çip hisselerinde satış", "https://www.trefis.com/stock/mu/articles/623345/what-sent-micron-stock-lower/2026-11-06"), "2024-08-23": ("Fed başkanı “faizi indirme zamanı geldi” dedi", "https://www.theblock.co/news/markets/2024-08-23-bitcoin-spikes-up-as-fed-says-time-for-policy-adjustment-at-jackson-hole-312797"), "2025-10-10": ("Trump, Çin’i yeni gümrük vergisiyle tehdit etti", "https://www.pbs.org/newshour/economy/wall-street-tumbles-in-its-worst-day-since-april-after-trump-threatens-more-tariffs-on-china"),
+           "2025-06-18": ("Senato kripto yasasını geçirdi, COIN bir günde %16 yükseldi", "https://www.nasdaq.com/articles/coinbase-stock-pops-senate-passes-genius-stablecoin-bill/"), "2026-02-06": ("Bitcoin 60 binden 71 bin dolara döndü", "https://www.nasdaq.com/articles/why-strategy-stock-bounced-back-today"), "2026-08-14": ("AMD, yapay zekâ yatırımı için 4,75 milyar dolarlık tahvil sattı", "https://www.webull.ca/news-detail/15403115002143744"), "2024-12-18": ("Fed toplantısı, borsa sert düştü", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm")}
+    gs = [[trh(g).replace(" ", "\u00a0"), {"d": k}, ", ".join(f"{s} {dol(v)}" for s, v in sorted(h.items(), key=lambda q: -q[1])[:3] if v > 0), {"t": gun[g][0], "u": gun[g][1]} if g in gun else ""] for g, k, h in O["gunler"][:10]]; D["neden"] = bil; D["gunler"] = O["gunler"]
     b1, b2 = bil["B1"], T18["B1"]; bk = int(np.argmax(b2["isl"][:, 9])); D["amd"] = dict(gun=H.gun[b2["g"][bk]], p0=b2["isl"][bk, 5], p1=b2["isl"][bk, 6], r=b2["isl"][bk, 9], kon=GS["s-1"]["k"])
     B.append({"id": "neden", "b": "AMD, MSTR ve COIN neden bu kadar kazandı?", "p": ["Üç sebep var. <b>Kontratları pahalı:</b> aynı yüzde kazanç, GLD’ye göre 4–5 kat dolar yapıyor. <b>Çok oynuyorlar:</b> bir günde %5–15 gittikleri oluyor. <b>Aynı birkaç gün:</b> kârın çoğu 5 işlemden, o işlemlerin çoğu da ortak günlerden geliyor."],
-              "t": [{"s": ["Strateji", "Kâr (1 kontrat)", "İşlem", "Ort. kontrat", "En iyi 5 işlemin payı", "O 5 işlem olmasa", "Vade gününün payı"], "v": sat, "gz": [2, 3, 6]}, {"ad": f"18 temel stratejinin en iyi 10 günü (toplam kârın %{O['pay']['10']}’i, {O['gun_say']} işlem gününden)", "s": ["Gün", "Kâr", "En çok kazananlar", "O gün ne oldu"], "v": gs, "gz": [2]}],
+              "t": [{"s": ["Strateji", "Kâr (1 kontrat)", "İşlem", "Ort. kontrat", "En iyi 5 işlemin payı", "O 5 işlem olmasa", "Vade gününün payı"], "v": sat, "gz": [2, 3, 6]}, {"ad": f"18 temel stratejinin en iyi 10 günü (toplam kârın %{O['pay']['10']}’i, {O['gun_say']} işlem gününden)", "s": ["Gün", "Kâr", "En çok kazananlar", "O gün ne oldu"], "v": gs, "gz": [2], "sl": [2, 3]}],
               "s": [{"n": f"Paneldeki listede AMD RSI 2’nin kârı {dol(b1['liste'])} yazıyor, gerçek 1 kontratla {dol(b1['kar'])}. Liste her işleme aynı parayı koyar. {trh(D['amd']['gun'])}’te {say(D['amd']['p0'] * 100)} $’lık kontrat {say(D['amd']['p1'] * 100)} $ oldu, listede bu tek işlem {dol(D['amd']['r'] / 100 * D['amd']['kon'])} sayılıyor. v1.1’deki bütün rakamlar gerçek 1 kontrat."}]})
     # ---- 2) kurala cevrilir mi
     G = {}
@@ -78,6 +84,9 @@ def main(ham, olay, s0, s1):
     for b, ad in (("100", "100 bin TL"), ("250", "250 bin TL"), ("0", "Sınırsız")):
         D["sinav"][b] = {f"{q}{j}": [ort(S, q, b, a) for a in ("once", "ort", "arti")] for j, S in ((0, S0), (1, S1)) for q in ("kar", "kayip", "v10", "rast")}; z = D["sinav"][b]
         st.append([ad, {"d": round(z["kar0"][1])}, yz(100 * z["kar0"][2]), {"d": round(z["v100"][1])}, yz(100 * z["v100"][2]), {"d": round(z["rast0"][1])}, {"d": round(z["kar1"][1])}, yz(100 * z["kar1"][2])])
+    Y0, Y1 = json.load(open(y0)), json.load(open(y1)); D["yeni27"] = {"h": ort(Y0, "kar", "250", "ort"), "v": ort(Y1, "kar", "250", "ort"), "h100": ort(Y0, "kar", "100", "ort"), "v100": ort(Y1, "kar", "100", "ort"), "h0": ort(Y0, "kar", "0", "ort"), "v0": ort(Y1, "kar", "0", "ort")}
+    q9 = [np.mean([v["ort"] for k, v in S1.items() if k.startswith(c) and k.endswith(f"|{b}|kar")]) for c in KESIM for b in ("100", "250", "0")]; D["dokuz"] = [int(sum(v > 0 for v in q9)), len(q9)]
+    cn = [(vadeler(H, x), x) for x in H.L if any(re.fullmatch(r"[BR]\d+|[sy]-\d+", k) for k in x["kod"])]; cb = next(i for i, g in enumerate(H.gun) if g >= L["canli"]); vg = np.concatenate([x["isl"][:, 9][(x["g"] >= cb) & (v == 0)] for v, x in cn]); dg = np.concatenate([x["isl"][:, 9][(x["g"] >= cb) & (v != 0)] for v, x in cn]); D["v10_canli"] = [float(vg.mean()), float(dg.mean()), len(vg) + len(dg)]
     B.append({"id": "sinav", "b": "Aynı yöntem geçmişte denense ne olurdu?", "p": ["3 ayrı tarihte (30 Haziran 2025, 31 Aralık 2025, 30 Haziran 2026) sadece o güne kadarki verilerle aynı listeler kuruldu. Tabloda bu kombinasyonların <b>sonraki 6 aydaki</b> ortalama sonucu ve kaçının kârda kaldığı var."],
               "t": [{"s": ["Bütçe", "v1.1 (önce kâr)", "Kârda", "v1.0 kuralıyla", "Kârda ", "Rastgele", "v1.1, vade günü hariç", "Kârda  "], "v": st, "gz": [3, 4, 5]}], "s": SON_SOZ(D)})
     ust = {b: f"Dikkat: aynı yöntem geçmişte 3 kez denendiğinde, bulunan kombinasyonlar sonraki 6 ayda ortalama <b>{dol(D['sinav'][b]['kar0'][1])}</b> yaptı, %{round(100 * D['sinav'][b]['kar0'][2])}{iy(100 * D['sinav'][b]['kar0'][2])} kârda kaldı. Geçmiş kâr tek başına garanti değil. Ayrıntısı “Ne öğrendik” bölümünde." for b in ("100", "250", "0")}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Samurai v1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0e0f0f);--ink:light-dark(#141615,#eceeed);--mut:light-dark(#5a605d,#9aa09d);--line:light-dark(#e3e6e4,#272b29);--axis:light-dark(#bfc5c1,#474d4a);
+ --soft:light-dark(#f4f6f5,#171a19);--mint:light-dark(#b8f5d0,#163a27);--mintk:light-dark(#0c3a22,#b8f5d0);
+ --up:light-dark(#0a7a3c,#5fe39a);--dn:light-dark(#c0262d,#ff7b7b);--upf:#0aac23;--dnf:light-dark(#dc3c3d,#eb6263);--acc:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
+h1,h2,h3,p{margin:0}a{color:inherit}button{font-family:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.ust{background:var(--mint);color:var(--mintk);padding-block:18px 0}
+.bar{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.ust h1{font-size:clamp(36px,6.4vw,68px);line-height:1;font-weight:700;letter-spacing:-.03em;margin-top:clamp(18px,3vw,34px)}
+.ust .alt{font-size:clamp(16px,1.6vw,19px);margin-top:12px;max-width:62ch}
+.sekme{display:flex;gap:2px;margin-top:clamp(20px,3vw,32px);overflow-x:auto}
+.sekme button{font-weight:600;font-size:16px;border:0;background:none;color:inherit;min-height:50px;padding:0 20px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}.sekme button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+section{padding-block:clamp(24px,3.4vw,40px) 0}
+h2{font-size:clamp(21px,2.7vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.01em}h3{font-size:17px;font-weight:600}
+.acikla{color:var(--mut);font-size:15px;max-width:78ch;margin-top:6px}.acikla b{color:var(--ink);font-weight:600}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.nw{white-space:nowrap}
+.kont{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}.kont .w{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--axis);border-radius:10px;overflow:hidden}.seg button{font-weight:500;font-size:15px;border:0;background:none;color:inherit;padding:0 14px;min-height:42px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1.5px solid var(--axis)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search],.dg{font:500 15px "IBM Plex Sans",system-ui,sans-serif;min-height:42px;max-width:100%;padding:0 12px;border:1.5px solid var(--axis);border-radius:10px;background:var(--bg);color:var(--ink)}select{padding:0 8px}.dg{cursor:pointer}
+.kay{overflow-x:auto;margin:14px -10px 0;padding:0 10px}
+table{border-collapse:collapse;width:100%;font:15px/1.35 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}th{font-weight:500;color:var(--mut);font-size:14px;vertical-align:bottom;padding-block:8px}
+tr>:first-child{padding-left:0}tr>:last-child{padding-right:0}.l{text-align:left}td.l{white-space:normal}td small{display:block;color:var(--mut);font-size:14px}td b{font-weight:600}
+tr.sat{cursor:pointer}tr.sat:hover{background:var(--soft);box-shadow:-10px 0 0 var(--soft),10px 0 0 var(--soft)}
+.no{width:34px;color:var(--mut);font-weight:600;text-align:left}
+.bir{table-layout:fixed;max-width:900px}.bir th,.bir td{text-align:left;vertical-align:middle}.bir td{padding:0;border-bottom:1px solid var(--line)}.bir th:first-child{width:76px}.bir tbody th{font-size:17px;font-weight:600;color:var(--ink)}
+.bir button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;padding:11px 12px;cursor:pointer;border-radius:8px}.bir button:hover{background:var(--soft)}.bir button[aria-pressed=true]{background:var(--mint);color:var(--mintk)}
+.bir b{display:block;font:700 clamp(17px,2.1vw,23px)/1.2 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.bir span{font-size:14px;opacity:.8}
+.un{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px;font-weight:500}.un span{display:inline-flex;align-items:center;gap:6px}.un span::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--upf)}.un span.r::before{background:var(--dnf)}.un i{font-style:normal;font-size:13px;font-weight:600;color:var(--s2)}
+.ac{font:inherit;text-align:left;border:0;background:none;color:inherit;padding:0;cursor:pointer;width:100%}
+.not{border-left:4px solid var(--s2);padding:2px 0 2px 14px;margin-top:16px;font-size:15px;max-width:80ch}
+.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(28px,5vw,64px);align-items:start}
+svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font:14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}svg .k{fill:var(--ink);font-weight:600}
+.acl{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:10px;color:var(--mut)}.acl i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);vertical-align:-1px;margin-right:7px}
+details{margin-top:8px}details summary{cursor:pointer;font-weight:600;font-size:clamp(18px,2.2vw,22px)}details ul{margin:10px 0 0;padding-left:20px;max-width:80ch;font-size:15px}details li{margin-top:6px}
+.bos{padding:18px 0;color:var(--mut)}.bas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}footer{padding-block:44px 64px;color:var(--mut);font-size:15px}
+.mb{display:none!important}
+@media(max-width:999px){.kont{position:static}}
+@media(max-width:760px){.gz,.gz_{display:none!important}th{white-space:normal;vertical-align:bottom}.un{gap:2px 0;flex-direction:column;font-size:14px}.un span{white-space:nowrap}.no{width:22px}td small.mb,span.mb{display:block!important}.kont .seg{display:flex;flex:1 1 100%}.kont .seg button{flex:1;padding:0 4px}.kont select{flex:1 1 40%}.iki{grid-template-columns:1fr}.sekme button{padding:0 14px;font-size:15px}.bir th:first-child{width:48px}.bir button{padding:10px 6px}th,td{padding:11px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="ust"><div class="w"><div class="bar"><a href="../">← Samurai paneli</a><span id="dur"></span></div>
+<h1>Samurai v1.1</h1><p class="alt" id="alt">Yükleniyor…</p>
+<nav class="sekme" aria-label="Bölümler"><button data-v="k" aria-pressed="true">Kombinasyonlar</button><button data-v="s" aria-pressed="false">Stratejiler</button><button data-v="a" aria-pressed="false">Ne öğrendik</button></nav></div></header>
+<main id="ana"></main>
+<footer><div class="w"><p>Geçmiş sonuç geleceği garanti etmez. Yatırım tavsiyesi değildir.</p></div></footer>
+<script src="sayfa.js?v=1"></script><script src="../detay/detay.js?v=2" defer></script></body></html>

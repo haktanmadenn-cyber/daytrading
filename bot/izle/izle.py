@@ -160,8 +160,9 @@ def dala(x):
 
 
 def liste():
-    LS = {}
-    for u in oku(os.path.join(BU, "liste.json")): LS.setdefault(u["sym"], []).append(u)
+    LS, gor = {}, set()                                       # canli_ek: Samurai v1.1 listelerinde olup bu listede olmayan stratejiler (sadece izlenir, bu sayfanin listelerine girmez)
+    for u in oku(os.path.join(BU, "liste.json")) + (oku(os.path.join(KOK, "bot", "v11", "canli_ek.json")) or []):
+        if u["id"] not in gor: gor.add(u["id"]); LS.setdefault(u["sym"], []).append(u)
     return LS
 
 

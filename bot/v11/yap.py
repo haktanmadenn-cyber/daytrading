@@ -26,13 +26,13 @@ def main(yol, cik=os.path.join(KOK, "docs", "v11", "veri")):
     uy = np.array([i for i, (s, x) in enumerate(zip(S, H.L)) if s["kar"] > 0 and s["n"] >= EN_AZ_ISLEM and s["kp"] >= KAPSAM]); print("strateji", len(S), "kombinasyona uygun", len(uy), "yeni hisseden", sum(S[i]["y"] for i in uy), round(time.time() - t0), "sn", flush=True)
     B = [BUT["100"], BUT["250"], 0.0]; bad = ["100", "250", "0"]; ust = dict(bas=H.gun[0], bit=H.gun[-1], gun=H.T, kur=KUR, pay=F, hisse=len(H.X), strateji=len(S), uygun=len(uy), grup=GRUP, enaz=EN_AZ_ISLEM, kapsam=KAPSAM, seyrek=sorted(s for s, v in H.kap.items() if v < KAPSAM), eski=sorted(H.eski), say={})
     for g in GRUP:
-        sec = uy if g != "yeni" else np.array([i for i in uy if S[i]["y"]]); M = tuple(q[:, sec] for q in HM[:4]) + (BG[sec],); A = Arama(M[0], M[1], [S[i]["s"] for i in sec], [S[i]["y"] for i in sec], M[2], M[3]); R = A.ara(B, K=8000, gen=40000, tam=2500, enaz=int(g == "enaz1"), yaz=lambda *a: print(" ", g, *a, flush=True)); cikti = {}
+        sec = uy if g != "yeni" else np.array([i for i in uy if S[i]["y"]]); M = tuple(q[:, sec] for q in HM[:4]) + (BG[sec],); A = Arama(M[0], M[1], [S[i]["s"] for i in sec], [S[i]["y"] for i in sec], M[2], M[3]); R = A.ara(B, K=30000, gen=40000, tam=2500, enaz=int(g == "enaz1"), yaz=lambda *a: print(" ", g, *a, flush=True)); cikti = {}
         for k in R:
             cikti[k] = {}
             for b in range(3):
                 cikti[k][bad[b]] = {}
                 for e in ("kar", "kayip"):
-                    L = ayikla(R[k][b][e], k, 100); z = []
+                    L = ayikla(R[k][b][e], k, A.yas, 100); z = []
                     for u, puan in L:
                         o = ozet(H, M, list(u), T26); tk = takim(H, M, list(u), B[b]); olan = tk * o[0] if e == "kar" else o[9]; assert (not B[b] or o[1] <= B[b] + .6) and abs(olan - puan) <= max(3.0 * max(tk, 1), .02 * abs(puan)), (g, k, bad[b], e, u, puan, olan)
                         assert not any(A.yas[i, j] for i in u for j in u if i < j) and max([S[sec[i]]["s"] for i in u].count(S[sec[i]]["s"]) for i in u) <= 2; z.append([[int(sec[i]) for i in u], max(tk, 1), *o])
