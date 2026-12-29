@@ -12,7 +12,7 @@ const al = async (u, yok) => { try { const r = await fetch(u, { cache: 'no-cache
 async function canli() { TP = await al('../izle/veri/toplam.json', TP); const b = await al(`${DAL}?t=${Math.floor(Date.now() / 6e4)}`, null); BG = b && b.gun && !TP.gun.includes(b.gun) && b.gun >= CANLI ? b : null; SON = {}; }
 function cn(k) { if (SON[k]) return SON[k]; const x = S.find(s => s.k === k), i = x && x.iz || k, o = { t: 0, n: 0, a: 0 }; for (const [g, v, n] of TP.s[i] || []) if (TP.gun[g] >= CANLI) { o.t += v; o.n += n; } for (const q of (BG && BG.I[i]) || []) if (q[6] !== null) { o.t += q[6]; q[3] ? o.n++ : o.a++; } return SON[k] = o; }
 const topla = (I, c = 1) => I.reduce((o, i) => { const q = cn(S[i].k); o.t += q.t * c; o.n += q.n; o.a += q.a; return o; }, { t: 0, n: 0, a: 0 });
-const basladi = () => BG || TP.gun.some(g => g >= CANLI), cnY = c => !basladi() ? '<span class="mut">—</span>' : c.n + c.a ? `${renk(c.t)}<small>${c.n} işlem${c.a ? `, ${c.a} açık` : ''}</small>` : '<span class="mut">işlem yok</span>';
+const basladi = () => BG || TP.gun.some(g => g >= CANLI), cnY = c => !basladi() ? '<span class="mut">—</span>' : c.n + c.a ? `${renk(c.t)}<small>${c.n ? `${c.n} işlem${c.a ? `, ${c.a} açık` : ''}` : `${c.a} açık işlem`}</small>` : '<span class="mut">işlem yok</span>';
 
 // ---------- parçalar
 const seg = (ad, o, s, at) => `<div class="seg" role="group" aria-label="${ad}">${o.map(([k, v]) => `<button data-${at}="${k}" aria-pressed="${k === s}">${v}</button>`).join('')}</div>`, sec = (id, ad, o, s) => `<select id="${id}" aria-label="${ad}">${o.map(([k, v]) => `<option value="${k}"${k === s ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
