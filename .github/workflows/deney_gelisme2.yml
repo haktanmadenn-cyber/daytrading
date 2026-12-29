@@ -11,6 +11,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests && python -u bot/deney/gelisme_kayit.py --cikti /tmp/cik
-      - run: |
+        timeout-minutes: 50
+      - if: always()
+        run: |
           cd /tmp/cik && git init -q -b gelisme-acik && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "Gelismeler arastirmasi, acik kaynak kayitlari"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
