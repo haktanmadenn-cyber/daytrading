@@ -88,3 +88,49 @@ def hazirla(sym, bilgi, kol=6, yaz=print):
             if any(len(x[0]) for x in dep.values()): pickle.dump({"vade": e, "adim": adim, "depo": dep}, open(dosya(g), "wb")); n += 1
         return n
     n = sum(ex.map(indir, sorted(gr))); ex.shutdown(); yaz(sym, "toplu inen gun", n, "/", len(gl), "istek", veri.SAYAC["istek"], round(time.time() - t0), "sn", flush=True); return n
+
+
+def sonraki(sym, B, vade, kol=6, yaz=print):
+    """VADE GUNU KURALI 2 (bir sonraki vadeyi al): vadesi o gun biten gunler icin SONRAKI vadenin dakikalik fiyatlari. B: {gun: (alt, ust, acilis)} ham fiyat, vade: {gun: o gunun en yakin vadesi}
+    -> {gun: (vade, depo)}. Kendi deposuna yazar (V11_SONRA klasoru), normal depoya dokunmaz. Secim kurali ayni: acilis fiyatinin iki yaninda da o gun islem gormus en ince adim."""
+    kl_ = os.environ.get("V11_SONRA") or os.path.join(T.ONBELLEK, "..", "veri_onbellek_s"); os.makedirs(kl_, exist_ok=True); t0 = time.time(); dosya = lambda g: os.path.join(kl_, f"s_{sym}_{g:%Y%m%d}.pkl")
+    gl = sorted(g for g in B if vade.get(g) == g); VAR = sorted({v for v in vade.values() if v}); out = {}; ex = ThreadPoolExecutor(kol); kalan = []
+    for g in gl:
+        if os.path.exists(dosya(g)): z = pickle.load(open(dosya(g), "rb")); out[g] = (z["vade"], z["depo"]) if z["vade"] else None
+        else: kalan.append(g)
+    var0 = len(out)
+    for tur in range(3):                                                 # 1. ve 2. sonraki bilinen vade, olmazsa sonraki haftalik cuma
+        yv = {}
+        for g in kalan:
+            sr = [e for e in VAR if g < e <= g + 14 * D1]; c = sr[tur] if tur < 2 and tur < len(sr) else None if tur < 2 else g + ((4 - g.weekday()) % 7 or 7) * D1
+            if c: yv[g] = c
+        if not yv: continue
+        L = sorted({(e, V4.occ(sym, e, "C", k)) for g, e in yv.items() for k in iki_yan(B[g][2])}); ilkg, song = {}, {}
+        for g, e in yv.items(): ilkg[e] = min(ilkg.get(e, g), g); song[e] = max(song.get(e, g), g)
+        def kim(G): return cek([a for _, a in G], min(ilkg[e] for e, _ in G), max(song[e] for e, _ in G), "1Day")
+        gor = {}
+        for r in ex.map(kim, grupla(L)):
+            for a, l in r.items():
+                for b in l: gor.setdefault(a, set()).add(pd.Timestamp(b["t"]).tz_convert(T.NY).date())
+        gr = {}
+        for g, e in yv.items():
+            lo, hi, S = B[g]; R = {k for k in iki_yan(S) if g in gor.get(V4.occ(sym, e, "C", k), ())}
+            if len(R) < 2: continue
+            adim = next((a for a in EL if round(math.floor(S / a) * a, 2) in R and round(math.floor(S / a) * a + a, 2) in R), None)
+            if adim is None: continue
+            gr.setdefault(e, {})[g] = (adim, [float(k) for k in np.round(np.arange(math.floor(lo / adim) * adim, math.ceil(hi / adim) * adim + .01 * adim, adim), 2)])
+        yaz(sym, "sonraki vade, tur", tur + 1, "bulunan gun", sum(map(len, gr.values())), "/", len(kalan), "istek", veri.SAYAC["istek"], flush=True)
+        def indir(e):
+            o = {}
+            for g, (adim, ks) in gr[e].items():
+                adlar = {V4.occ(sym, e, t, k): (t, k) for k in ks for t in "CP"}; top = {}
+                for G in grupla(list(adlar)): top.update(cek(G, g, g, "1Min"))
+                dep = {}
+                for a, key in adlar.items():
+                    l = top.get(a) or []; t = pd.to_datetime([b["t"] for b in l], utc=True).values.astype("datetime64[ns]").astype("int64") if l else np.array([], "int64"); q = np.argsort(t); dep[key] = (t[q], np.array([b["c"] for b in l], float)[q], np.array([b.get("v", 0) for b in l], float)[q])
+                if any(len(x[0]) for x in dep.values()): pickle.dump({"vade": e, "adim": adim, "depo": dep}, open(dosya(g), "wb")); o[g] = (e, dep)
+            return o
+        for o in ex.map(indir, sorted(gr)): out.update(o)
+        kalan = [g for g in kalan if g not in out]
+    for g in kalan: pickle.dump({"vade": None, "adim": None, "depo": {}}, open(dosya(g), "wb"))      # sonraki vadede islem yok: bir daha aranmaz
+    ex.shutdown(); out = {g: v for g, v in out.items() if v}; yaz(sym, "vade gunu", len(gl), "| sonraki vadesi bulunan", len(out), "| depodan", var0, "| istek", veri.SAYAC["istek"], round(time.time() - t0), "sn", flush=True); return out

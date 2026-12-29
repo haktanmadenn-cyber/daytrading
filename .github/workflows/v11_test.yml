@@ -15,6 +15,9 @@ on:
       bol:
         description: "Alpaca istek siniri kaca bolunsun (ayni anda calisan butun isler toplami)"
         default: "9"
+      vade:
+        description: "normal: o gunun en yakin vadesi | sonraki: vade gunu gelen sinyalde bir sonraki vade (2. kural)"
+        default: "normal"
 permissions:
   contents: write
 concurrency:
@@ -53,19 +56,31 @@ jobs:
             ticker-${{ matrix.sembol }}-
             deney-${{ matrix.sembol }}-
             uzun-${{ matrix.sembol }}-
+      - uses: actions/cache/restore@v4
+        if: inputs.vade == 'sonraki'
+        with:
+          path: bot/veri_onbellek_s
+          key: sonra-${{ matrix.sembol }}-yok
+          restore-keys: sonra-${{ matrix.sembol }}-
       - id: t
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           HIZ_BOL: ${{ inputs.bol }}
+          V11_VADE: ${{ inputs.vade }}
         run: |
-          set +e; mkdir -p bot/veri_onbellek; A=$(ls bot/veri_onbellek | wc -l); python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik; K=$?
+          set +e; mkdir -p bot/veri_onbellek bot/veri_onbellek_s; A=$(ls bot/veri_onbellek | wc -l); python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik; K=$?
           B=$(ls bot/veri_onbellek | wc -l); echo "depo $A -> $B"; [ $((B - A)) -ge 100 ] && echo "yeni=1" >> "$GITHUB_OUTPUT" || true; exit $K
       - uses: actions/cache/save@v4
         if: always() && steps.t.outputs.yeni == '1' && inputs.depo != 'yok'
         with:
           path: bot/veri_onbellek
           key: ticker-${{ matrix.sembol }}-${{ github.run_id }}
+      - uses: actions/cache/save@v4
+        if: always() && inputs.vade == 'sonraki'
+        with:
+          path: bot/veri_onbellek_s
+          key: sonra-${{ matrix.sembol }}-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: v11-${{ matrix.sembol }}

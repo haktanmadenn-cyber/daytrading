@@ -19,9 +19,21 @@ def yol_yaz(x):
     n = len(KUTU); lo, hi = float(x.min()), float(x.max()); k = np.round((x - lo) / max(hi - lo, 1e-9) * (n * n - 1)).astype(int); return [round(lo, 3), round(hi, 3), "".join(KUTU[a // n] + KUTU[a % n] for a in k)]
 
 
+def sonraki_vade(sym, V):
+    """2. kural: vade gunu gelen sinyalde o gun biten yerine bir sonraki vade alinir. Diger gunler ayni kalir, gecerli gun listesi degismez"""
+    D = V["D"]; H = D.ham; B = {}
+    for g in V["agun"]:
+        if V["vade"].get(g) == g: ix = np.flatnonzero(H.gun == D.gun_no[g]); B[g] = (float(H.l[ix].min()), float(H.h[ix].max()), float(H.o[ix[0]]))
+    Y = toplu.sonraki(sym, B, V["vade"])
+    for g in B:
+        gn = D.gun_no[g]; v, dep = Y.get(g) or (None, {}); ks = np.array(sorted({k for (_, k), x in dep.items() if len(x[0])}), float); V["ops"][gn], V["strik"][gn], V["vade"][g] = dep, ks, v; veri.V4.OPSMETA[(sym, gn)] = (v, ks)
+
+
 class Test:
     def __init__(self, sym):
-        V = veri.yukle(sym, SON, once=toplu.hazirla); self.sym, self.V = sym, V; dg = self.dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"])
+        V = veri.yukle(sym, SON, once=toplu.hazirla); self.sym, self.V = sym, V
+        if os.environ.get("V11_VADE") == "sonraki": sonraki_vade(sym, V)
+        dg = self.dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"])
         if dg.G < 60: raise ValueError(f"gecerli gun az: {dg.G}")
         fiyat.uygula(dg, V["ops"], V["vade"]); D = dg.D; self.isci = int(os.environ.get("ISCI", "4"))
         ilk = np.searchsorted(D.gun, dg.gun0 + np.arange(dg.ngun)); self.kat = dg.kat[ilk]                # gun -> bolunme kati (ham = duz x kat)
