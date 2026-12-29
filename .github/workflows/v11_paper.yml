@@ -1,0 +1,50 @@
+name: Samurai v1.1 paper bot (kendi paper hesabimiz, 3 kural yan yana)
+# Eski paper botundan (dongu.yml, 4'lu #2) ayri. Emir sadece paper-api.alpaca.markets'e gider. Ayar: bot/v11/paper11.json, kayit: docs/v11/veri/paper.json
+on:
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Bos: normal calisir. Tarih(ler): gecmis gunu dakika dakika oynatir, emir gondermez"
+        default: ""
+  schedule:
+    - cron: "41 5,12,13,14 * * 1-5"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: v11-paper${{ inputs.prova && '-prova' || '' }}
+  cancel-in-progress: false
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: bot/requirements.txt }
+      - run: pip install -q -r bot/requirements.txt && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com"
+      - id: gun
+        run: echo "g=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: bot/veri_onbellek/izle_*.pkl
+          key: izle-${{ steps.gun.outputs.g }}
+          restore-keys: izle-
+      - if: ${{ !inputs.prova }}
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python -u bot/v11/paper11.py --dakika 325
+      - if: ${{ inputs.prova }}
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          GUN: ${{ inputs.prova }}
+        run: |
+          mkdir -p /tmp/p && python -u bot/v11/paper11.py --prova "$GUN" --cikti /tmp/p/prova.json
+          cd /tmp/p && git init -q -b v11-prova && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "v1.1 paper bot provasi" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" v11-prova
+      - name: Sonraki isi baslat
+        if: ${{ always() && !inputs.prova }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/v11_paper.yml/dispatches" -f ref=main

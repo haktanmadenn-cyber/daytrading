@@ -1,0 +1,29 @@
+{
+ "aktif": false,
+ "basla": "2026-12-30",
+ "adet": 1,
+ "kombi": [
+  {
+   "kod": "N",
+   "kural": "normal",
+   "ad": "QQQ RSI 14, CRCL RSI 13, GLD RSI 20, SPY Tek RSI 47 · 45dk",
+   "uye": [
+    "QQQ:e39928",
+    "CRCL:u39645",
+    "GLD:u49504",
+    "SPY:u154160"
+   ]
+  },
+  {
+   "kod": "A",
+   "kural": "atla",
+   "ad": "ORCL RSI 42, NVDA Tek RSI 4 · 240dk, IONQ RSI 9 · 45dk, IREN RSI 13",
+   "uye": [
+    "ORCL:u80310",
+    "NVDA:e906712",
+    "IONQ:u184297",
+    "IREN:e38575"
+   ]
+  }
+ ]
+}
