@@ -8,6 +8,7 @@ KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); sys.
 import numpy as np
 import pandas as pd
 import motor as M, tk_sec as SC, fiyat, veri
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import toplu
 from motor import KI, NF, T
 SON = date(2026, 12, 24)                         # canli takip 28 Aralik'ta basladi; test ondan once biter
 KUTU = "!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~"
@@ -20,7 +21,7 @@ def yol_yaz(x):
 
 class Test:
     def __init__(self, sym):
-        V = veri.yukle(sym, SON); self.sym, self.V = sym, V; dg = self.dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"])
+        V = veri.yukle(sym, SON, once=toplu.hazirla); self.sym, self.V = sym, V; dg = self.dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"])
         if dg.G < 60: raise ValueError(f"gecerli gun az: {dg.G}")
         fiyat.uygula(dg, V["ops"], V["vade"]); D = dg.D; self.isci = int(os.environ.get("ISCI", "4"))
         ilk = np.searchsorted(D.gun, dg.gun0 + np.arange(dg.ngun)); self.kat = dg.kat[ilk]                # gun -> bolunme kati (ham = duz x kat)

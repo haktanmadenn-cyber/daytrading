@@ -195,8 +195,8 @@ def dakikalar(sym, bas, bit):
     return df[(dk >= 570) & (dk < 960)].copy()
 
 
-def yukle(sym, son=None, durum=lambda *a: None):
-    """-> dict(D, agun, ops, strik, vade, kal, ayi, gunluk). son: bu tarihten sonrasini alma (sinama icin)"""
+def yukle(sym, son=None, durum=lambda *a: None, once=None):
+    """-> dict(D, agun, ops, strik, vade, kal, ayi, gunluk). son: bu tarihten sonrasini alma (sinama icin). once(sym, [(gun, alt, ust, acilis)]): opsiyonlardan once calisir (toplu indirme)"""
     t0 = time.time(); os.makedirs(T.ONBELLEK, exist_ok=True); TU.canli.anahtar()
     V4.AKTIF_SYM[0] = sym; G = duz.gunluk(sym); KAT[sym] = kat_bul(gunluk_ham(sym), G.c); bit = datetime.now(timezone.utc) - timedelta(minutes=20); bugun = pd.Timestamp.now(tz=NY).date(); son = son or bugun - timedelta(days=1)
     durum("Hisse fiyatları iniyor"); df = dakikalar(sym, datetime(BAS.year, BAS.month, BAS.day, tzinfo=timezone.utc) - timedelta(days=150), bit)
@@ -207,6 +207,7 @@ def yukle(sym, son=None, durum=lambda *a: None):
         raise ValueError(f"sadece {len(agun)} günlük geçmiş var")
     print(sym, len(agun), "gun", agun[0], agun[-1], "| bolunme", duz.BOLUNME.get(sym), "| hisse", round(time.time() - t0), "sn", flush=True)
     H = D.ham; sir = {g: np.flatnonzero(H.gun == D.gun_no[g]) for g in agun}; ops, strik, vade, bit_ = {}, {}, {}, [0]
+    if once: once(sym, [(g, float(H.l[sir[g]].min()), float(H.h[sir[g]].max()), float(H.o[sir[g][0]])) for g in agun])
 
     def gun_is(g):
         ix = sir[g]
