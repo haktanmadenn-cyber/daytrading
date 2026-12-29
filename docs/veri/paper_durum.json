@@ -10,10 +10,11 @@
    "bakiye_usd": 2000.12,
    "al": {
     "id": "621a7457-9259-40b0-bf29-37d8d20c3a4b",
-    "durum": "pending_new",
+    "durum": "filled",
     "kod": 200,
     "hata": null,
-    "zaman": "10:46"
+    "zaman": "10:46",
+    "fiyat": 2.34
    }
   }
  },
@@ -78,14 +79,22 @@
  "sanal_bakiye_usd": 2000.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100046.76",
-  "cash": "100046.76",
-  "buying_power": "400187.04",
-  "options_buying_power": "100046.76",
+  "equity": "100002.73",
+  "cash": "99812.73",
+  "buying_power": "399250.92",
+  "options_buying_power": "99812.73",
   "options_approved_level": 3,
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-29 10:46",
- "pozisyonlar": []
+ "guncel": "2026-12-29 11:00",
+ "pozisyonlar": [
+  {
+   "symbol": "COIN261231P00097500",
+   "qty": "1",
+   "avg_entry_price": "2.34",
+   "current_price": "1.9",
+   "unrealized_pl": "-44"
+  }
+ ]
 }
