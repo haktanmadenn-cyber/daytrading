@@ -1,0 +1,25 @@
+name: Deney - gelismeler ile getiri (sadece veri toplar, sonuc sifreli ayri dallara)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        grup: [cekirdek, buyuk, diger]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python -u bot/deney/gelisme_cek.py --grup ${{ matrix.grup }} --cikti /tmp/cik
+      - run: |
+          mkdir /tmp/d && tar -C /tmp/cik -czf /tmp/v.tgz . && openssl rand -hex 32 > /tmp/k && openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/v.tgz -out /tmp/d/v.enc -pass file:/tmp/k && openssl pkeyutl -encrypt -pubin -inkey bot/deney/gelisme_acik.pem -in /tmp/k -out /tmp/d/k.enc && rm /tmp/k
+          cd /tmp/d && split -b 45m v.enc v.enc. && rm v.enc && git init -q -b "gelisme-${{ matrix.grup }}" && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "Gelismeler arastirmasi, sifreli ham veri" && ls -la
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
