@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+"""Panelin her yerinden acilan detay penceresinin (docs/detay) verisi: her hissenin butun stratejilerinin islemleri, gunluk 5 dakikalik fiyat yolu, kod -> strateji eslemesi.
+python bot/v11/detay_yaz.py HAM_KLASOR"""
+import glob, json, os, sys
+BU = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.abspath(os.path.join(BU, "..", "..")); DOCS = os.path.join(KOK, "docs"); CIK = os.path.join(DOCS, "detay", "veri")
+FIL = {"G": "girişler 14:00’e kadar", "D": "dar bölgede girme", "Y": "çizgiler yapışıkken girme", "U": "çizgiler aynı yönde", "A": "çizgiden 0,5 ATR uzakta", "V": "fiyat dünün VWAP’ının doğru yanında", "H": "düşük hacimde ve testerede girme"}
+oku = lambda *a: json.load(open(os.path.join(*a), encoding="utf-8")); yaz = lambda x, *a: json.dump(x, open(os.path.join(*a), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+vir = lambda x: f"{x:g}".replace(".", ",")
+
+
+def kisa(sym, u): return f"{sym} {'' if u['y'] == 'Y2' else u['y'] + ' '}RSI {'/'.join(map(str, u['rsi']))}" + ("" if u["mum"] == 30 else " · günlük" if u["mum"] == 390 else f" · {u['mum']}dk")
+
+
+def acik(u): return f"{'Günlük' if u['mum'] == 390 else str(u['mum']) + ' dakikalık'} mum, RSI {'/'.join(map(str, u['rsi']))}, giriş {vir(u['gir'])}, çıkış {vir(u['cik'])}" + (f", süzgeç: {', '.join(FIL[q] for q in u['f'])}" if u["f"] else ", süzgeç yok")
+
+
+def main(ham):
+    os.makedirs(os.path.join(CIK, "yol"), exist_ok=True); L = oku(DOCS, "gecmis", "veri", "liste.json"); IZ = oku(DOCS, "izle", "veri", "strateji.json")["s"]; IL = {x["id"]: f"{x['sym']}:{'ue'[x['t']]}{x['i']}" for x in oku(KOK, "bot", "izle", "liste.json")}
+    P7 = {k: f"{v[0]}:{'ue'[v[1]]}{v[2]}" for k, v in oku(BU, "panel70.json").items()}; GS = {s["kod"]: s for s in L["strateji"]}; tersi = {}; izi = {}
+    for k, a in P7.items(): tersi.setdefault(a, []).append(k)
+    for i, a in IL.items(): izi.setdefault(a, []).append(i)
+    bilinen, top = set(), 0
+    for f in sorted(glob.glob(os.path.join(ham, "islem_*.json"))):
+        X = oku(f); s = X["sym"]; al = set(X["id"].values()) | {f"{t}{i}" for t, ad in (("u", "bull"), ("e", "bear")) for v in X["en"][ad].values() for i in v}; vf = os.path.join(DOCS, "ticker", "veri", f"{s}.json"); T = oku(vf) if os.path.exists(vf) else {}
+        kat = [[0, X["kat"][0]]]; [kat.append([i, k]) for i, k in enumerate(X["kat"]) if k != kat[-1][1]]; S = {}
+        for k in sorted(al):
+            q, a = X["s"][k], f"{s}:{k}"; pk = tersi.get(a, []); iz = izi.get(a, []); g = next((GS[p] for p in pk if p in GS), None); kon = g["k"] if g else IZ[iz[0]]["kon"][0] if iz and iz[0] in IZ else T.get("kontrat") or 0
+            S[k] = {"a": g["kisa"] if g else kisa(s, q["u"]), "t": int(k[0] == "e"), "x": acik(q["u"]), "k": round(kon), "i": [[*map(int, z[:4]), z[4], round(z[5], 3), round(z[6], 3), z[7], z[8]] for z in q["i"]]}
+            if g: S[k]["c"] = g["sec"] if g["t"] == "yildiz" else L["canli"]
+            if iz: S[k]["iz"] = iz
+            bilinen.add(a)
+        yaz({"sym": s, "ad": T.get("ad"), "gun": X["gun"], "kat": kat, "vade": X["vade"], "s": S}, CIK, f"{s}.json"); y = oku(ham, f"yol_{s}.json"); assert y["gun"] == X["gun"]; yaz({"y": y["y"]}, CIK, "yol", f"{s}.json"); top += sum(len(v["i"]) for v in S.values())
+    kod = {k: a for k, a in {**P7, **IL}.items() if ":" not in k and a in bilinen}; [kod.setdefault(f"s-{n}", P7[x["kod"]]) for x in L["strateji"] for n in x["no"] if x["kod"] in P7 and P7[x["kod"]] in bilinen]
+    kom = {k["kod"]: {"u": [P7[L["strateji"][i]["kod"]] for i in k["u"]], "k": k["k"]} for k in L["kombi"]}; kom = {k: v for k, v in kom.items() if all(a in bilinen for a in v["u"])}
+    yaz({"bas": "2026-12-28", "kod": kod, "kom": kom}, CIK, "kod.json"); print("hisse", len(glob.glob(os.path.join(CIK, "*.json"))) - 1, "strateji", len(bilinen), "islem", top, "kod", len(kod), "kombinasyon", len(kom), "/", len(L["kombi"]))
+
+
+if __name__ == "__main__": main(sys.argv[1])
