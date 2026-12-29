@@ -21,6 +21,15 @@ yaz = lambda *a: print(f"{pd.Timestamp.now(tz=NY):%H:%M}", *a, flush=True)
 oku = lambda f, v=None: json.load(open(f, encoding="utf-8")) if os.path.exists(f) else v
 
 
+KUTU = "!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+
+
+def yol_yaz(b):
+    """gunun 5 dakikalik hisse yolu (acilis + her 5 dakikanin kapanisi), detay penceresindeki grafik icin: [alt, ust, iki harfli kod] (bot/v11/test.py ile ayni bicim)"""
+    dk = b.index.hour * 60 + b.index.minute - 570; f = np.full(int(dk.max()) + 1, np.nan); f[dk] = b.c.values; f = pd.Series(f).ffill().bfill().values; x = np.r_[float(b.o.iloc[0]), f[4::5]]; n = len(KUTU); lo, hi = float(x.min()), float(x.max())
+    return [round(lo, 3), round(hi, 3), "".join(KUTU[a // n] + KUTU[a % n] for a in np.round((x - lo) / max(hi - lo, 1e-9) * (n * n - 1)).astype(int))]
+
+
 def yazd(f, x):
     os.makedirs(os.path.dirname(f), exist_ok=True); json.dump(x, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
@@ -69,6 +78,7 @@ def hesapla(sym, V, g, kes, kap, uyeler):
     """g gunu, kes: son tamamlanmis dakika (0-389), kap: kapanisin son dakikasi. -> gunun ozeti, {id: islemler}"""
     V4.AKTIF_SYM[0] = sym; veri.KAT[sym] = V["kat"]; duz.GUNLUK[sym] = V["G"]; t0 = pd.Timestamp(f"{g} 09:30", tz=NY); df = V["df"]; df = df[df.index.date <= g]; b = df[df.index.date == g]; b = b[b.index <= t0 + pd.Timedelta(minutes=kes)]
     if not len(b): return None
+    yol = yol_yaz(b)
     if kes < kap:                                             # kapanisa kadar son fiyatla doldur
         i = pd.date_range(t0 + pd.Timedelta(minutes=kes + 1), t0 + pd.Timedelta(minutes=kap), freq="1min"); c = float(b.c.iloc[-1]); ek = pd.DataFrame({k: c for k in ("o", "h", "l", "c", "vw")}, index=i); ek["v"] = 0.0; ek["n"] = 0.0; b = pd.concat([b, ek[b.columns]])
     D = T.Dakika(pd.concat([df[df.index.date < g], b])); gn = D.gun_no[g]; vade, dep = V["ops"].get(g) or (None, {}); son = int((t0 + pd.Timedelta(minutes=kes + 1)).tz_convert("UTC").value)
@@ -87,7 +97,7 @@ def hesapla(sym, V, g, kes, kap, uyeler):
             if acik: p1 = float(dg.P[(dg.nk[0] * (y < 0) + k) * 390 + kes]) if k >= 0 else np.nan
             net = round(((max(p1 - .02, 0) - (p0 + .02)) * 100 - .1), 1) if r(p0) and r(p1) and p0 >= .05 else None; L.append([y, float(ks[k]) if k >= 0 else None, saat(e0), None if acik else saat(int(a["cdk"][q])), r(p0), r(p1), net])
         if L: I[u["id"]] = L
-    return {"rejim": int(ayi), "vade": str(vade) if vade else None, "fiyat": round(float(b.c.iloc[-1]), 2), "ops": int(len(ks))}, I
+    return {"rejim": int(ayi), "vade": str(vade) if vade else None, "fiyat": round(float(b.c.iloc[-1]), 2), "ops": int(len(ks)), "yol": yol}, I
 
 
 def _is(a):
@@ -164,7 +174,26 @@ def sina(gunler, cikti):
     out["sayac"] = veri.SAYAC; yazd(os.path.join(cikti, "sina.json"), out)
 
 
+def yol_tamamla(LS, simdi):
+    """yol alani eklenmeden once yazilmis gunlere 5 dakikalik hisse yolunu ekler"""
+    GF = [f for f in (os.path.join(VERI, f"gun_{g}.json") for g in oku(os.path.join(VERI, "toplam.json"), {"gun": []})["gun"]) if any("yol" not in v for v in (oku(f) or {"S": {}})["S"].values())]
+    if not GF: return
+    X = {f: oku(f) for f in GF}
+    for sym in LS:
+        try: df = hisse(sym, simdi)
+        except Exception as e: yaz(sym, "yol icin fiyat yok", str(e)[:80]); continue
+        for f, x in X.items():
+            b = df[df.index.date == date.fromisoformat(x["gun"])]
+            if sym in x["S"] and len(b): x["S"][sym]["yol"] = yol_yaz(b)
+    git("pull", "-q", "--rebase", "origin", "main")
+    for f, x in X.items(): yazd(f, x)
+    anaya("Yeni canli test: gunlerin hisse yolu eklendi"); yaz("yol eklendi", len(X), "gun")
+
+
 def dongu(dakika):
+    os.makedirs(ONB, exist_ok=True)
+    try: yol_tamamla(liste(), datetime.now(timezone.utc) - timedelta(minutes=17, seconds=KAYDIR))
+    except Exception as e: yaz("yol tamamlanamadi", str(e)[:200])
     bas = time.time(); LS = liste(); ftp = os.path.join(VERI, "toplam.json"); hazir = None; hata = 0
     while time.time() - bas < dakika * 60:
         try:
