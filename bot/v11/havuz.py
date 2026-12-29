@@ -13,13 +13,15 @@ def gerek(P, C, f=F):
 
 
 class Havuz:
-    """yol: test ciktilari. hangi: 'son' (bugunku secimler + canli testteki 735 + paneldeki 70) ya da bir kesim tarihi (o gune kadar secilenler)"""
-    def __init__(self, yol, hangi="son", kod70=True):
+    """yol: test ciktilari. hangi: 'son' (bugunku secimler + canli testteki 735 + paneldeki 70) ya da bir kesim tarihi (o gune kadar secilenler). vade_min=1: vade gunu acilan islemler sayilmaz"""
+    def __init__(self, yol, hangi="son", vade_min=0, semboller=None):
         self.X = {}; L = []; P7 = json.load(open(os.path.join(BU, "panel70.json"), encoding="utf-8")); self.kap = {}
-        for f in sorted(glob.glob(os.path.join(yol, "islem_*.json"))): x = json.load(open(f, encoding="utf-8")); self.X[x["sym"]] = x
+        for f in sorted(glob.glob(os.path.join(yol, "islem_*.json"))):
+            x = json.load(open(f, encoding="utf-8"))
+            if semboller is None or x["sym"] in semboller: self.X[x["sym"]] = x
         self.gun = sorted({g for x in self.X.values() for g in x["gun"]}); gi = {g: i for i, g in enumerate(self.gun)}; T = self.T = len(self.gun); self.eski = {v[0] for v in P7.values()}
         for s, x in self.X.items():
-            f = os.path.join(KOK, "docs", "ticker", "veri", f"{s}.json"); self.kap[s] = json.load(open(f, encoding="utf-8")).get("kapsama", 0) if os.path.exists(f) else 0; gx = np.array([gi[g] for g in x["gun"]]); kat = np.array(x["kat"]); kod = {}
+            f = os.path.join(KOK, "docs", "ticker", "veri", f"{s}.json"); self.kap[s] = json.load(open(f, encoding="utf-8")).get("kapsama", 0) if os.path.exists(f) else 0; gx = np.array([gi[g] for g in x["gun"]]); kat = np.array(x["kat"]); vd = np.array(x["vade"]); kod = {}
             for a, k in x["id"].items(): kod.setdefault(k, []).append(a)
             if hangi == "son":
                 sec = {}
@@ -31,7 +33,7 @@ class Havuz:
                 if hangi not in x["sinav"]: continue
                 sec = {f"{t}{i}": [kt] for t, ad in (("u", "bull"), ("e", "bear")) for kt, v in x["sinav"][hangi][ad].items() for i in v}; kl = set(sec)
             for k in sorted(kl):
-                q = x["s"][k]; z = np.array(q["i"], float).reshape(-1, 10); g = gx[z[:, 0].astype(int)]; kt = kat[z[:, 0].astype(int)]; prim = z[:, 5] / kt * 100; kar = z[:, 9] / 100 * prim
+                q = x["s"][k]; z = np.array(q["i"], float).reshape(-1, 10); z = z[vd[z[:, 0].astype(int)] >= vade_min] if vade_min else z; g = gx[z[:, 0].astype(int)]; kt = kat[z[:, 0].astype(int)]; prim = z[:, 5] / kt * 100; kar = z[:, 9] / 100 * prim
                 p, c, r = np.zeros(T), np.zeros(T), np.zeros(T); np.add.at(p, g, kar); np.add.at(c, g, prim); np.add.at(r, g, z[:, 9]); L.append(dict(sym=s, k=k, t=int(k[0] == "e"), u=q["u"], kod=kod.get(k, []), kat=sec.get(k, []), n=len(z), p=p, c=c, r=r, isl=z, g=g, kar=kar, prim=prim, ilk=int(gx[0]), kap=self.kap[s]))
         self.L = L; self.P = np.array([x["p"] for x in L]).T; self.C = np.array([x["c"] for x in L]).T; self.R = np.array([x["r"] for x in L]).T
 

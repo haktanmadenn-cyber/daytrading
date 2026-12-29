@@ -21,7 +21,7 @@ def main(ham):
     for i, a in IL.items(): izi.setdefault(a, []).append(i)
     bilinen, top = set(), 0
     for f in sorted(glob.glob(os.path.join(ham, "islem_*.json"))):
-        X = oku(f); s = X["sym"]; al = set(X["id"].values()) | {f"{t}{i}" for t, ad in (("u", "bull"), ("e", "bear")) for v in X["en"][ad].values() for i in v}; vf = os.path.join(DOCS, "ticker", "veri", f"{s}.json"); T = oku(vf) if os.path.exists(vf) else {}
+        X = oku(f); s = X["sym"]; al = set(X["id"].values()) | {f"{t}{i}" for t, ad in (("u", "bull"), ("e", "bear")) for v in X["en"][ad].values() for i in v} | set(X.get("tara", [])); vf = os.path.join(DOCS, "ticker", "veri", f"{s}.json"); T = oku(vf) if os.path.exists(vf) else {}
         kat = [[0, X["kat"][0]]]; [kat.append([i, k]) for i, k in enumerate(X["kat"]) if k != kat[-1][1]]; S = {}
         for k in sorted(al):
             q, a = X["s"][k], f"{s}:{k}"; pk = tersi.get(a, []); iz = izi.get(a, []); g = next((GS[p] for p in pk if p in GS), None); kon = g["k"] if g else IZ[iz[0]]["kon"][0] if iz and iz[0] in IZ else T.get("kontrat") or 0
@@ -30,6 +30,9 @@ def main(ham):
             if iz: S[k]["iz"] = iz
             bilinen.add(a)
         yaz({"sym": s, "ad": T.get("ad"), "gun": X["gun"], "kat": kat, "vade": X["vade"], "s": S}, CIK, f"{s}.json"); y = oku(ham, f"yol_{s}.json"); assert y["gun"] == X["gun"]; yaz({"y": y["y"]}, CIK, "yol", f"{s}.json"); top += sum(len(v["i"]) for v in S.values())
+    for f in glob.glob(os.path.join(CIK, "*.json")):                                  # bu kosuda olmayan hisselerin eski dokumu yerinde kalir
+        x = os.path.basename(f)[:-5]
+        if x != "kod" and not os.path.exists(os.path.join(ham, f"islem_{x}.json")): bilinen |= {f"{x}:{k}" for k in oku(f)["s"]}
     kod = {k: a for k, a in {**P7, **IL}.items() if ":" not in k and a in bilinen}; [kod.setdefault(f"s-{n}", P7[x["kod"]]) for x in L["strateji"] for n in x["no"] if x["kod"] in P7 and P7[x["kod"]] in bilinen]
     kom = {k["kod"]: {"u": [P7[L["strateji"][i]["kod"]] for i in k["u"]], "k": k["k"]} for k in L["kombi"]}; kom = {k: v for k, v in kom.items() if all(a in bilinen for a in v["u"])}
     yaz({"bas": "2026-12-28", "kod": kod, "kom": kom}, CIK, "kod.json"); print("hisse", len(glob.glob(os.path.join(CIK, "*.json"))) - 1, "strateji", len(bilinen), "islem", top, "kod", len(kod), "kombinasyon", len(kom), "/", len(L["kombi"]))

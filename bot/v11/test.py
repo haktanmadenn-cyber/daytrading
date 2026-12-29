@@ -10,7 +10,7 @@ import pandas as pd
 import motor as M, tk_sec as SC, fiyat, veri
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import toplu
 from motor import KI, NF, T
-SON = date(2026, 12, 24)                         # canli takip 28 Aralik'ta basladi; test ondan once biter
+SON = date.fromisoformat(os.environ["V11_SON"]) if os.environ.get("V11_SON") else date(2026, 12, 24)                         # canli takip 28 Aralik'ta basladi; v1.1 testi ondan once biter. Haftalik detay yenilemesi V11_SON ile son gune kadar alir
 KUTU = "!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 
 
@@ -73,24 +73,26 @@ class Test:
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--sembol", required=True); ap.add_argument("--cikti", required=True); a = ap.parse_args(); sym = a.sembol; t0 = time.time(); X = Test(sym); dg = X.dg; os.makedirs(a.cikti, exist_ok=True)
     print(sym, "hazir", dg.G, "gun", round(time.time() - t0), "sn", flush=True); L = json.load(open(os.path.join(KOK, "bot", "izle", "liste.json"), encoding="utf-8")); en, ort = X.sec(dg.G); print(sym, "secim", round(time.time() - t0), "sn", flush=True); sn = {}
+    hafif = bool(os.environ.get("V11_HAFIF")); tf = os.path.join(KOK, "docs", "ticker", "veri", f"{sym}.json")      # hafif: sinav secimleri ve kosul kupu yok, ama tarama sayfasinda gorunen butun stratejiler var
     ks = [sum(x <= k for x in dg.gl) for k in SC.KESIM] + [dg.G]
-    for q, k in enumerate(SC.KESIM):
+    for q, k in enumerate(() if hafif else SC.KESIM):
         if ks[q] >= 180 and ks[q + 1] - ks[q] >= 40: sn[k], ort2 = X.sec(ks[q]); ort[k] = ort2
     P7 = {k: v for k, v in json.load(open(os.path.join(KOK, "bot", "v11", "panel70.json"), encoding="utf-8")).items() if v[0] == sym}      # paneldeki 70 strateji: kod -> [hisse, taraf, sira]
     ist = {(x["t"], x["i"]) for x in L if x["sym"] == sym} | {(v[1], v[2]) for v in P7.values()}
     for s in [en, *sn.values()]:
         for t, ad in enumerate(("bull", "bear")): ist |= {(t, i) for v in s[ad].values() for i in v}
+    tara = {q for ad in ("bull", "bear") for v in (json.load(open(tf, encoding="utf-8")).get("kategori", {}).get(ad, {}).values() if os.path.exists(tf) else []) for q in v}; ist |= {(int(q[0] == "e"), int(q[1:])) for q in tara}
     S = {}
     for t, i in sorted(ist):
         z, sinyal = X.islemler(i, t); S[f"{'ue'[t]}{i}"] = {"u": SC.unsur(i), "s": sinyal, "i": z}
     # denetim: islemlerden toplanan 100 $ olcusu, motorun gunluk serisiyle ayni mi
     for t, i in sorted(ist)[:: max(1, len(ist) // 12)]:
         v = dg.seri(*divmod(i, NF), t).sum(); w = sum(z[9] for z in S[f"{'ue'[t]}{i}"]["i"]); assert abs(v - w) < .06 * len(S[f"{'ue'[t]}{i}"]["i"]) + .5, (t, i, v, w)
-    gl = [str(g) for g in X.V["agun"]]; json.dump({"sym": sym, "gun": gl, "gecerli": dg.gecerli.tolist(), "vade": X.vade.tolist(), "kat": [round(float(k), 6) for k in X.kat], "rej": X.rej.tolist(), "en": en, "sinav": sn, "ort": ort, "id": {x["id"]: f"{'ue'[x['t']]}{x['i']}" for x in L if x["sym"] == sym} | {k: f"{'ue'[v[1]]}{v[2]}" for k, v in P7.items()}, "s": S}, open(os.path.join(a.cikti, f"islem_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+    gl = [str(g) for g in X.V["agun"]]; json.dump({"sym": sym, "gun": gl, "gecerli": dg.gecerli.tolist(), "vade": X.vade.tolist(), "kat": [round(float(k), 6) for k in X.kat], "rej": X.rej.tolist(), "en": en, "tara": sorted(tara), "sinav": sn, "ort": ort, "id": {x["id"]: f"{'ue'[x['t']]}{x['i']}" for x in L if x["sym"] == sym} | {k: f"{'ue'[v[1]]}{v[2]}" for k, v in P7.items()}, "s": S}, open(os.path.join(a.cikti, f"islem_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":"))
     D = dg.D; Y = []
     for i in range(dg.ngun):
         q = np.flatnonzero(D.gun == dg.gun0 + i); f = np.full(390, np.nan); f[(D.dk[q] - 570).astype(int)] = D.c[q] * dg.kat[q]; f = pd.Series(f).ffill().bfill().values; son = int(D.dk[q[-1]]) - 570; x = np.r_[D.o[q[0]] * dg.kat[q[0]], f[4::5]]; Y.append(yol_yaz(x[: son // 5 + 2]))
-    json.dump({"gun": gl, "y": Y}, open(os.path.join(a.cikti, f"yol_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":")); np.savez_compressed(os.path.join(a.cikti, f"kup_{sym}.npz"), **X.kup())
+    json.dump({"gun": gl, "y": Y}, open(os.path.join(a.cikti, f"yol_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":")); hafif or np.savez_compressed(os.path.join(a.cikti, f"kup_{sym}.npz"), **X.kup())
     print(sym, "strateji", len(S), "islem", sum(len(x["i"]) for x in S.values()), "istek", veri.SAYAC["istek"], "sure", round(time.time() - t0), flush=True)
 
 

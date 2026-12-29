@@ -48,7 +48,7 @@ color-scheme:light dark;border:0;padding:0;margin:0 0 0 auto;width:min(1040px,10
   async function topla(U) {                                    // butun islemler: gecmis test + canli
     const A = [], kon = {}; U.forEach((k, j) => {
       const [s] = k.split(':'), H = SD[s], X = STR(k); if (!X) return; const kt = g => { let v = 1; for (const [i, q] of H.kat) if (g >= i) v = q; return v; };
-      X.i.forEach(t => { const g = H.gun[t[0]], n = net(t[5], t[6]) / kt(t[0]); A.push({ g, u: j, s, y: t[1], a: t[2] + 1, b: t[3] + 1, k: t[4], p0: t[5], p1: t[6], h0: t[7], h1: t[8], n, ya: net(t[5], t[6]) / t[5] * D.K[j] / 100, od: t[5] / kt(t[0]) * 100, c: X.c && g >= X.c, vd: H.vade[t[0]] }); });
+      X.i.forEach(t => { const g = H.gun[t[0]]; if (X.iz && g >= KD.bas) return; const n = net(t[5], t[6]) / kt(t[0]); A.push({ g, u: j, s, y: t[1], a: t[2] + 1, b: t[3] + 1, k: t[4], p0: t[5], p1: t[6], h0: t[7], h1: t[8], n, ya: net(t[5], t[6]) / t[5] * D.K[j] / 100, od: t[5] / kt(t[0]) * 100, c: X.c && g >= X.c, vd: H.vade[t[0]] }); });
     });
     const G = [...new Set(U.flatMap(k => (STR(k)?.iz || []).slice(0, 1).flatMap(i => (TP.s[i] || []).map(q => TP.gun[q[0]]))))]; await Promise.all(G.map(gunDos));
     const ekle = (d, g) => d && U.forEach((k, j) => { const X = STR(k), i = X?.iz?.[0]; (i && d.I[i] || []).forEach(q => { if (q[4] == null || q[6] == null) return; A.push({ g, u: j, s: k.split(':')[0], y: q[0], a: dkk(q[2]), b: q[3] ? dkk(q[3]) : null, k: q[1], p0: q[4], p1: q[5], h0: null, h1: null, n: q[6], ya: q[6] / q[4] * D.K[j] / 100, od: q[4] * 100, c: 1, ac: !q[3], vd: null, cg: 1 }); }); });

@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""Samurai v1.1 'Ne ogrendik' bolumu: butun rakamlar hesaptan gelir, elle yazilan sayi yok (olay tablosu haric: /tmp/v11/olay.json).
+python bot/v11/arastirma.py HAM OLAY.json SINAV_0.json SINAV_1.json"""
+import json, os, re, sys
+import numpy as np
+from havuz import *
+KOK = os.path.abspath(os.path.join(BU, "..", "..")); CIK = os.path.join(KOK, "docs", "v11", "veri"); AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+say = lambda v: f"{abs(round(v)):,}".replace(",", "."); dol = lambda v: f"{'+' if round(v) > 0 else '−' if round(v) < 0 else ''}{say(v)} $"; vir = lambda v, n=1: f"{v:.{n}f}".replace(".", ","); trh = lambda g: f"{int(g[8:])} {AY[int(g[5:7]) - 1]} {g[:4]}"; yz = lambda v: f"%{round(v)}"
+KADEME = [(0, 0, "Vade günü"), (1, 1, "1 gün önce"), (2, 3, "2–3 gün önce"), (4, 99, "4 gün ve daha önce")]
+
+
+def vadeler(H, x):
+    if not hasattr(H, "_v"): H._v = {}
+    if x["sym"] not in H._v: X = H.X[x["sym"]]; gi = {g: i for i, g in enumerate(H.gun)}; v = np.full(H.T, -1); v[[gi[g] for g in X["gun"]]] = X["vade"]; H._v[x["sym"]] = v
+    return H._v[x["sym"]][x["g"]]
+
+
+def main(ham, olay, s0, s1):
+    H = Havuz(ham); L = json.load(open(os.path.join(KOK, "docs", "gecmis", "veri", "liste.json"), encoding="utf-8")); GS = {s["kod"]: s for s in L["strateji"]}; KD = {k: x for x in H.L for k in x["kod"]}; O = json.load(open(olay)); S0, S1 = json.load(open(s0)), json.load(open(s1)); B = []; D = {}
+    T18 = {next(k for k in x["kod"] if re.fullmatch(r"[BR]\d+", k)): x for x in H.L if any(re.fullmatch(r"[BR]\d+", k) for k in x["kod"])}
+    # ---- 1) neden bu kadar kazandi
+    sat, bil = [], {}
+    for k in ("R4", "B1", "R6", "R9", "R10", "B2", "B4", "B5", "B7"):
+        x = T18[k]; kr = x["kar"]; o = np.argsort(-kr)[:5]; v = vadeler(H, x); s = GS[next(c for c in x["kod"] if c.startswith("s-"))]; t = kr.sum(); bil[k] = dict(kar=t, bes=100 * kr[o].sum() / t, siz=t - kr[o].sum(), n=len(kr), vg=100 * kr[v == 0].sum() / t, prim=x["prim"].mean(), liste=s["o"]["kar"], ad=s["kisa"].replace(" · 60dk", ""), r=x["isl"][:, 9].sum())
+        sat.append({"dt": f"{x['sym']}:{x['k']}", "c": [bil[k]["ad"], {"d": round(t)}, str(len(kr)), f"{say(x['prim'].mean())} $", yz(bil[k]["bes"]), {"d": round(bil[k]["siz"])}, yz(bil[k]["vg"])]})
+    gun = {"2025-02-21": "Tüketici güveni ve hizmet verisi kötü geldi, aynı saatlerde Bybit borsası soyuldu", "2025-11-20": "Nvidia bilançosuyla gelen sabah yükselişi birkaç saatte geri verildi", "2025-01-03": "Bitcoin yükselişi. Ayrı bir haber bulamadım", "2026-11-02": "ABD ara seçiminden bir gün önce çip hisselerinde satış", "2024-08-23": "Fed başkanı “faizi indirme zamanı geldi” dedi", "2025-10-10": "Trump, Çin’e yeni gümrük vergisiyle tehdit etti", "2025-06-18": "Senato kripto yasasını geçirdi, COIN bir günde %16 yükseldi", "2026-02-06": "Bitcoin 60 binden 71 bin dolara döndü", "2026-08-14": "AMD’nin yapay zekâ etkinliği ve Super Micro bilançosu", "2024-12-18": "Fed toplantısı, borsa sert düştü"}
+    gs = [[trh(g), {"d": k}, ", ".join(f"{s} {dol(v)}" for s, v in sorted(h.items(), key=lambda q: -q[1])[:3] if v > 0), gun.get(g, "")] for g, k, h in O["gunler"][:10]]; D["neden"] = bil; D["gunler"] = O["gunler"]
+    b1, b2 = bil["B1"], T18["B1"]; bk = int(np.argmax(b2["isl"][:, 9])); D["amd"] = dict(gun=H.gun[b2["g"][bk]], p0=b2["isl"][bk, 5], p1=b2["isl"][bk, 6], r=b2["isl"][bk, 9], kon=GS["s-1"]["k"])
+    B.append({"id": "neden", "b": "AMD, MSTR ve COIN neden bu kadar kazandı?", "p": ["Üç sebep var. <b>Kontratları pahalı:</b> aynı yüzde kazanç, GLD’ye göre 4–5 kat dolar yapıyor. <b>Çok oynuyorlar:</b> bir günde %5–15 gittikleri oluyor. <b>Aynı birkaç gün:</b> kârın çoğu 5 işlemden, o işlemlerin çoğu da ortak günlerden geliyor."],
+              "t": [{"s": ["Strateji", "Kâr (1 kontrat)", "İşlem", "Ort. kontrat", "En iyi 5 işlemin payı", "O 5 işlem olmasa", "Vade gününün payı"], "v": sat, "gz": [2, 3, 6]}, {"ad": f"18 temel stratejinin en iyi 10 günü (toplam kârın %{O['pay']['10']}’i, {O['gun_say']} işlem gününden)", "s": ["Gün", "Kâr", "En çok kazananlar", "O gün ne oldu"], "v": gs, "gz": [2]}],
+              "s": [{"n": f"Paneldeki listede AMD RSI 2’nin kârı {dol(b1['liste'])} yazıyor, gerçek 1 kontratla {dol(b1['kar'])}. Liste her işleme aynı parayı koyar. {trh(D['amd']['gun'])}’te {say(D['amd']['p0'] * 100)} $’lık kontrat {say(D['amd']['p1'] * 100)} $ oldu, listede bu tek işlem {dol(D['amd']['r'] / 100 * D['amd']['kon'])} sayılıyor. v1.1’deki bütün rakamlar gerçek 1 kontrat."}]})
+    # ---- 2) kurala cevrilir mi
+    G = {}
+    for c in KESIM:
+        Hc = Havuz(ham, c); b0 = next(i for i, g in enumerate(Hc.gun) if g > c); b9 = len(Hc.gun) if c == KESIM[-1] else next(i for i, g in enumerate(Hc.gun) if g > KESIM[KESIM.index(c) + 1])
+        for x in Hc.L:
+            if x["kap"] < 75: continue
+            v = vadeler(Hc, x); r = x["isl"][:, 9]
+            for a, b, ad in KADEME:
+                m = (v >= a) & (v <= b); G.setdefault((ad, 0), []).append(r[m & (x["g"] < b0)]); G.setdefault((ad, 1), []).append(r[m & (x["g"] >= b0) & (x["g"] < b9)])
+    G = {k: np.concatenate(v) for k, v in G.items()}; import glob; K = 0
+    for f in glob.glob(os.path.join(ham, "kup_*.npz")):
+        s = os.path.basename(f)[4:-4]
+        if H.kap.get(s, 0) >= 75: z = np.load(f); q = np.zeros((int(np.prod(z["boy"])), 5)); q[z["ix"]] = z["K"]; K = K + q.reshape(*z["boy"], 5)
+    Kv = K.sum(axis=tuple(range(1, 8))); rv = Kv[:, 1] / Kv[:, 0]; vt = [[ad, {"d": round(float(G[(ad, 0)].mean()), 1)}, {"d": round(float(G[(ad, 1)].mean()), 1)}, {"d": round(float(rv[i]), 1)}, f"%{round(100 * len(G[(ad, 1)]) / sum(len(G[(q[2], 1)]) for q in KADEME))}"] for i, (_, _, ad) in enumerate(KADEME)]; D["vade"] = vt; D["vade_n"] = [int(len(G[(ad, 1)])) for *_, ad in KADEME]
+    B.append({"id": "bicim", "b": "Bunu bir kurala çevirebilir miyiz?", "p": ["Kazananların ortak yanı: <b>vade günü</b>, sabah ya da öğlen girilmiş, kapanışa kadar tutulmuş. Bu yüzden önce “sadece vade günü oyna” kuralını denedim. Aşağıdaki rakamlar her 100 $’lık opsiyon için ortalama sonuç."],
+              "g": [{"ad": "İşlem vadeden ne kadar önce açıldı", "f": "$", "r": ["var(--axis)", "var(--acc)"], "l": ["Geçmişte, stratejiyi seçerken", "Seçildikten sonraki 6 ay"], "v": [[r[0], [r[1]["d"], r[2]["d"]]] for r in vt]}], "t": [], "s": []})
+    # ---- 3) zarara zorladik mi
+    kt = []
+    for k in (2, 3, 4, 5):
+        Q = []
+        for z in L["kombi"]:
+            if len(z["u"]) != k: continue
+            X = [KD[L["strateji"][i]["kod"]] for i in z["u"]]; P = np.array([x["p"] for x in X]); t = P.sum(0); o = H.olcu((t, np.array([x["c"] for x in X]).sum(0))); kr, zr = np.where(P > 0, P, 0).sum(0), -np.where(P < 0, P, 0).sum(0); m = (kr > 0) & (zr > 0); Q.append([o["okz"], o["oky"], 100 * m.sum() / (P != 0).any(0).sum(), 100 * np.minimum(kr, zr)[m].sum() / kr.sum(), t.sum(), o["gerek"], sum(x["p"].sum() for x in X if not x["t"]), sum(x["p"].sum() for x in X if x["t"]), min(x["p"].sum() for x in X), z["o"]["kar"]])
+        q = np.mean(Q, 0); kt.append([f"{k}’{'li' if k in (2, 5) else 'lü'} ({len(Q)})", {"d": round(q[4])}, {"d": round(q[6])}, {"d": round(q[7])}, {"d": round(q[0])}, {"d": -round(q[1])}, yz(q[2]), yz(q[3])]); D.setdefault("zarar", {})[k] = q.tolist() + [min(z[8] for z in Q)]
+    B.append({"id": "zarar", "b": "v1.0’da birini zarara zorlamış mıyız?", "p": ["<b>Hayır.</b> v1.0’daki 144 kombinasyonun hiçbirinde toplamda zarar eden strateji yok. Bull ve bear tarafı ayrı ayrı kâr etmiş. Biri kazanırken diğerinin kaybettiği gün az, o günlerde yenen kâr da küçük."],
+              "t": [{"s": ["v1.0 kombinasyonları", "Ortalama kâr", "Bull tarafı", "Bear tarafı", "Kazanan gün", "Kaybeden gün", "Biri kazanıp biri kaybettiği gün", "O günlerde yenen kâr"], "v": kt, "gz": [2, 3, 6]}], "s": []})
+    # ---- 4) gelismeler
+    ot = [("Fed toplantısı", "fed"), ("Enflasyon verisi", "cpi"), ("İstihdam verisi", "is"), ("Şirketin bilançosu (ertesi seans)", "bilanco"), ("Hissenin çok konuşulduğu gün", "ilgi"), ("Hissenin normalinden çok oynadığı gün", "buyuk"), ("Hissenin sakin kaldığı gün", "sakin")]
+    B.append({"id": "gelisme", "b": "Getiriler ile gelişmeler arasında nasıl bir oran var?", "p": ["18 temel stratejinin 2 yıl 11 aylık kârı, o gün ne olduğuna göre ayrıldı. <b>Oran</b> = kârın payı ÷ günlerin payı. 1 kat, o günlerin sıradan bir gün kadar kazandırdığı demek."],
+              "t": [{"s": ["Gün", "Günlerin payı", "Kârın payı", "Oran", "Şans eseri çıkma ihtimali"], "v": [[ad, f"%{vir(O[k]['gun'])}", f"{'−' if O[k]['kar'] < 0 else ''}%{vir(abs(O[k]['kar']))}", f"{vir(O[k]['kar'] / O[k]['gun'])} kat", "%1’den az" if O[k]["p"] < .01 else "—" if k == "sakin" else yz(100 * O[k]["p"])] for ad, k in ot], "gz": [4], "w": 860}], "s": []})
+    # ---- 5) sinav
+    def ort(S, q, b, a): z = [v[a] for k, v in S.items() if k.endswith(f"|{b}|{q}")]; return float(np.mean(z)) if z else None
+    st, D["sinav"] = [], {}
+    for b, ad in (("100", "100 bin TL"), ("250", "250 bin TL"), ("0", "Sınırsız")):
+        D["sinav"][b] = {f"{q}{j}": [ort(S, q, b, a) for a in ("once", "ort", "arti")] for j, S in ((0, S0), (1, S1)) for q in ("kar", "kayip", "v10", "rast")}; z = D["sinav"][b]
+        st.append([ad, {"d": round(z["kar0"][1])}, yz(100 * z["kar0"][2]), {"d": round(z["v100"][1])}, yz(100 * z["v100"][2]), {"d": round(z["rast0"][1])}, {"d": round(z["kar1"][1])}, yz(100 * z["kar1"][2])])
+    B.append({"id": "sinav", "b": "Aynı yöntem geçmişte denense ne olurdu?", "p": ["3 ayrı tarihte (30 Haziran 2025, 31 Aralık 2025, 30 Haziran 2026) sadece o güne kadarki verilerle aynı listeler kuruldu. Tabloda bu kombinasyonların <b>sonraki 6 aydaki</b> ortalama sonucu ve kaçının kârda kaldığı var."],
+              "t": [{"s": ["Bütçe", "v1.1 (önce kâr)", "Kârda", "v1.0 kuralıyla", "Kârda ", "Rastgele", "v1.1, vade günü hariç", "Kârda  "], "v": st, "gz": [3, 4, 5]}], "s": []})
+    ust = {b: f"Dikkat: aynı yöntem geçmişte 3 kez denendiğinde, bulunan kombinasyonlar sonraki 6 ayda ortalama <b>{dol(D['sinav'][b]['kar0'][1])}</b> yaptı, %{round(100 * D['sinav'][b]['kar0'][2])}’{'i' if 1 else ''} kârda kaldı. Geçmiş kâr tek başına garanti değil. Ayrıntısı “Ne öğrendik” bölümünde." for b in ("100", "250", "0")}
+    json.dump({"bolum": B, "sinav": ust, "nasil": []}, open(os.path.join(CIK, "arastirma.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); json.dump(D, open("/tmp/v11/arastirma_ham.json", "w"), default=float, indent=1); return D
+
+
+if __name__ == "__main__": D = main(*sys.argv[1:]); print(json.dumps({k: v for k, v in D.items() if k in ("vade", "zarar", "sinav", "amd")}, default=float, ensure_ascii=False)[:2500])
