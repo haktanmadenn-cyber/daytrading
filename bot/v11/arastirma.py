@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Samurai v1.1 'Ne ogrendik' bolumu: butun rakamlar hesaptan gelir, elle yazilan sayi yok (olay tablosu haric: /tmp/v11/olay.json).
-python bot/v11/arastirma.py HAM OLAY.json SINAV_0.json SINAV_1.json YENI_HISSELER_0.json YENI_HISSELER_1.json   (0: oldugu gibi, 1: vade gunu haric)"""
+python bot/v11/arastirma.py HAM OLAY.json SINAV_0.json SINAV_1.json YENI_HISSELER_0.json YENI_HISSELER_1.json [SINAV_sonraki.json] [SINAV_alpaca.json]
+(0: oldugu gibi, 1: vade gunu islem yok, sonraki: vade gunu bir sonraki vade, alpaca: oldugu gibi ama vade gunu Alpaca'nin saatinde kapanir)"""
 import json, os, re, sys
 import numpy as np
 from havuz import *
@@ -28,10 +29,21 @@ def SON_SOZ(D):
     z, y, c = D["sinav"], D["yeni27"], D["v10_canli"]; d9 = D["dokuz"]
     return [f"<b>Olduğu gibi:</b> 100 bin TL listesi sonraki 6 ayda ortalama {dol(z['100']['kar0'][1])}, 250 bin TL listesi {dol(z['250']['kar0'][1])}, sınırsız liste {dol(z['0']['kar0'][1])} yaptı. v1.0 kuralıyla da sonuç hemen hemen aynı: önce kâra bakmak tek başına ne düzeltti ne bozdu.",
             f"<b>Vade günü hariç:</b> 3 tarih × 3 bütçe, {d9[1]} sonucun {d9[0]}’{'u' if d9[0] in (6, 9, 10) else 'i' if d9[0] in (1, 5, 8) else 'si' if d9[0] in (2, 7) else 'ü'} kârda. Kuralı ilk test ettiğim 15 hissede buldum, sonra hiç bakmadığım {D['yeni_say']} hissede denedim. Orada da işe yaradı: 250 bin TL listesinin sonraki 6 ayı {dol(y['h'])}’dan {dol(y['v'])}’a çıktı.",
-            {"n": f"Karşı kanıt da var: v1.0 stratejilerinin 9–24 Aralık canlı döneminde vade günü işlemleri daha çok kazandırdı (100 $ başına {vir(c[0], 0)} $, diğer günler {vir(c[1], 0)} $, {c[2]} işlem). İki hafta kısa bir süre. Bu yüzden kuralı hemen uygulamak yerine ikisini yan yana izlemeyi öneriyorum."}]
+            {"n": f"Karşı kanıt da var: v1.0 stratejilerinin 9–24 Aralık canlı döneminde vade günü işlemleri daha çok kazandırdı (100 $ başına {vir(c[0], 0)} $, diğer günler {vir(c[1], 0)} $, {c[2]} işlem). İki hafta kısa bir süre. Bu yüzden kurallar yan yana deneniyor: sonuçları Kombinasyonlar ve Paper hesap sekmesinde."}]
 
 
-def main(ham, olay, s0, s1, y0, y1):
+def uc_kural(D, S0, S1, SS, SA):
+    """vade gunu kurallari yan yana: ileri sinav (listelerin ortalamasi), birinci 4'lu, vade gunu islemlerinde kontratin fiyati"""
+    KR = json.load(open(os.path.join(CIK, "kurallar.json"), encoding="utf-8")); st = []; D["kural"] = {}
+    for ad, S, r in (("O gün biten opsiyonu al", S0, ""), ("Aynısı, Alpaca’nın kapanış saatiyle", SA, None), ("O gün işlem açma", S1, "atla"), ("Bir sonraki vadeyi al", SS, "sonraki")):
+        if not S: continue
+        q = [np.mean([v["ort"] for k, v in S.items() if k.startswith(c) and k.endswith(f"|{b}|kar")]) for c in KESIM for b in ("100", "250", "0")]; z = {b: [float(np.mean([v[a] for k, v in S.items() if k.endswith(f"|{b}|kar")])) for a in ("ort", "arti")] for b in ("100", "250", "0")}; D["kural"][r if r is not None else "alpaca"] = {"sinav": z, "dokuz": int(sum(x > 0 for x in q))}
+        i = KR[r]["ilk"]["4"]["250"] if r is not None and r in KR else None; st.append([ad, {"d": i["tk"] * i["kar"]} if i else "—", {"d": round(z["100"][0])}, {"d": round(z["250"][0])}, {"d": round(z["0"][0])}, yz(100 * z["250"][1]), f"{int(sum(x > 0 for x in q))} / 9"])
+    return {"id": "vade", "b": "Vade günü ne yapmalı? Üç kural", "p": ["Vade günü, opsiyonun bittiği gün. O gün kontrat ucuz: arada bir 5–7 katına çıkıyor, çoğunlukla eriyor. Üç kuralı aynı yoldan baştan test ettim. <b>Sınav:</b> listeler geçmişte 3 ayrı tarihte sadece o güne kadarki veriyle kuruldu, tabloda sonraki 6 ayın ortalaması var."],
+            "t": [{"s": ["Vade günü", "En iyi 4’lü, geçmiş kâr (250 bin TL)", "Sınav: 100 bin TL", "Sınav: 250 bin TL", "Sınav: sınırsız", "Kârda kalan (250 bin TL)", "Kârlı sınav"], "v": st, "gz": [2, 4, 6]}], "s": D.get("kural_soz", [])}
+
+
+def main(ham, olay, s0, s1, y0, y1, sS=None, sA=None):
     H = Havuz(ham); L = json.load(open(os.path.join(KOK, "docs", "gecmis", "veri", "liste.json"), encoding="utf-8")); GS = {s["kod"]: s for s in L["strateji"]}; KD = {k: x for x in H.L for k in x["kod"]}; O = json.load(open(olay)); S0, S1 = json.load(open(s0)), json.load(open(s1)); B = []; D = {}
     T18 = {next(k for k in x["kod"] if re.fullmatch(r"[BR]\d+", k)): x for x in H.L if any(re.fullmatch(r"[BR]\d+", k) for k in x["kod"])}
     # ---- 1) neden bu kadar kazandi
@@ -62,7 +74,7 @@ def main(ham, olay, s0, s1, y0, y1):
         if H.kap.get(s, 0) >= 75: z = np.load(f); q = np.zeros((int(np.prod(z["boy"])), 5)); q[z["ix"]] = z["K"]; K = K + q.reshape(*z["boy"], 5)
     Kv = K.sum(axis=tuple(range(1, 8))); rv = Kv[:, 1] / Kv[:, 0]; vt = [[ad, {"d": round(float(G[(ad, 0)].mean()), 1)}, {"d": round(float(G[(ad, 1)].mean()), 1)}, {"d": round(float(rv[i]), 1)}, f"%{round(100 * len(G[(ad, 1)]) / sum(len(G[(q[2], 1)]) for q in KADEME))}"] for i, (_, _, ad) in enumerate(KADEME)]; D["vade"] = vt; D["vade_n"] = [int(len(G[(ad, 1)])) for *_, ad in KADEME]
     B.append({"id": "bicim", "b": "Bunu bir kurala çevirebilir miyiz?", "p": ["Kazananların ortak yanı: <b>vade günü</b>, sabah ya da öğlen girilmiş, kapanışa kadar tutulmuş. Bu yüzden önce “sadece vade günü oyna” kuralını denedim. Aşağıdaki rakamlar her 100 $’lık opsiyon için ortalama sonuç."],
-              "g": [{"ad": "İşlem vadeden ne kadar önce açıldı", "f": "$", "r": ["var(--axis)", "var(--acc)"], "l": ["Geçmişte, stratejiyi seçerken", "Seçildikten sonraki 6 ay"], "v": [[r[0], [r[1]["d"], r[2]["d"]]] for r in vt]}], "t": [], "s": [f"<b>“Sadece vade günü” kuralı işe yaramıyor.</b> Vade günü işlemleri stratejiyi seçtiğimiz geçmişte 100 $ başına {vir(vt[0][1]['d'])} $ kazandırmış, seçildikten sonra {vir(abs(vt[0][2]['d']))} $ kaybettirmiş. Hiç seçim yapmadan rastgele ayarlara bakınca da vade günü {vir(abs(vt[0][3]['d']))} $ kaybettiriyor. Sebebi: vade günü kontrat ucuz, arada bir 5–7 katına çıkıyor. Geçmişe bakıp seçince bu piyangoyu tutturmuş ayarlar öne geliyor, sonraki dönemde aynısı tekrar etmiyor.", "<b>SPY ve QQQ’da her gün vade günü.</b> Bütün işlemleri bu gruba giriyor. 100 ve 250 bin TL listelerinin başında bu kadar çok görünmelerinin sebebi de bu.", "<b>Tersi umut veriyor:</b> vade günü hiç işlem açmamak. Sonucu en alttaki sınav tablosunda. Bu kuralı listelere ve canlı teste koymadım, önce konuşacağız."]})
+              "g": [{"ad": "İşlem vadeden ne kadar önce açıldı", "f": "$", "r": ["var(--axis)", "var(--acc)"], "l": ["Geçmişte, stratejiyi seçerken", "Seçildikten sonraki 6 ay"], "v": [[r[0], [r[1]["d"], r[2]["d"]]] for r in vt]}], "t": [], "s": [f"<b>“Sadece vade günü” kuralı işe yaramıyor.</b> Vade günü işlemleri stratejiyi seçtiğimiz geçmişte 100 $ başına {vir(vt[0][1]['d'])} $ kazandırmış, seçildikten sonra {vir(abs(vt[0][2]['d']))} $ kaybettirmiş. Hiç seçim yapmadan rastgele ayarlara bakınca da vade günü {vir(abs(vt[0][3]['d']))} $ kaybettiriyor. Sebebi: vade günü kontrat ucuz, arada bir 5–7 katına çıkıyor. Geçmişe bakıp seçince bu piyangoyu tutturmuş ayarlar öne geliyor, sonraki dönemde aynısı tekrar etmiyor.", "<b>SPY ve QQQ’da her gün vade günü.</b> Bütün işlemleri bu gruba giriyor. 100 ve 250 bin TL listelerinin başında bu kadar çok görünmelerinin sebebi de bu.", "<b>Tersi umut veriyor:</b> vade günü hiç işlem açmamak. 30 Aralık’ta bu kural ve “bir sonraki vadeyi al” kuralı ayrı listelerle canlı teste ve paper hesaba alındı."]})
     # ---- 3) zarara zorladik mi
     kt = []
     for k in (2, 3, 4, 5):
@@ -89,7 +101,8 @@ def main(ham, olay, s0, s1, y0, y1):
     cn = [(vadeler(H, x), x) for x in H.L if any(re.fullmatch(r"[BR]\d+|[sy]-\d+", k) for k in x["kod"])]; cb = next(i for i, g in enumerate(H.gun) if g >= L["canli"]); vg = np.concatenate([x["isl"][:, 9][(x["g"] >= cb) & (v == 0)] for v, x in cn]); dg = np.concatenate([x["isl"][:, 9][(x["g"] >= cb) & (v != 0)] for v, x in cn]); D["v10_canli"] = [float(vg.mean()), float(dg.mean()), len(vg) + len(dg)]
     B.append({"id": "sinav", "b": "Aynı yöntem geçmişte denense ne olurdu?", "p": ["3 ayrı tarihte (30 Haziran 2025, 31 Aralık 2025, 30 Haziran 2026) sadece o güne kadarki verilerle aynı listeler kuruldu. Tabloda bu kombinasyonların <b>sonraki 6 aydaki</b> ortalama sonucu ve kaçının kârda kaldığı var."],
               "t": [{"s": ["Bütçe", "v1.1 (önce kâr)", "Kârda", "v1.0 kuralıyla", "Kârda ", "Rastgele", "v1.1, vade günü hariç", "Kârda  "], "v": st, "gz": [3, 4, 5]}], "s": SON_SOZ(D)})
-    ust = {b: f"Dikkat: aynı yöntem geçmişte 3 kez denendiğinde, bulunan kombinasyonlar sonraki 6 ayda ortalama <b>{dol(D['sinav'][b]['kar0'][1])}</b> yaptı, %{round(100 * D['sinav'][b]['kar0'][2])}{iy(100 * D['sinav'][b]['kar0'][2])} kârda kaldı. Geçmiş kâr tek başına garanti değil. Ayrıntısı “Ne öğrendik” bölümünde." for b in ("100", "250", "0")}
+    SS, SA = (json.load(open(f)) if f else None for f in (sS, sA)); B.insert(0, uc_kural(D, S0, S1, SS, SA))
+    ust = {r: {b: (lambda o, a: f"{'Dikkat: aynı' if o < 0 else 'Aynı'} yöntem bu kuralla geçmişte 3 kez denendiğinde, bulunan kombinasyonlar sonraki 6 ayda ortalama <b>{dol(o)}</b> yaptı, %{round(100 * a)}{iy(100 * a)} kârda kaldı. Geçmiş kâr tek başına garanti değil. Ayrıntısı “Ne öğrendik” bölümünde.")(*D["kural"][r]["sinav"][b]) for b in ("100", "250", "0")} for r in D["kural"] if r != "alpaca"}
     json.dump({"bolum": B, "sinav": ust, "nasil": NASIL}, open(os.path.join(CIK, "arastirma.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); json.dump(D, open("/tmp/v11/arastirma_ham.json", "w"), default=float, indent=1); return D
 
 

@@ -3,12 +3,13 @@
   normal : o gunun en yakin vadesi alinir (vade gunuyse o aksam biten opsiyon)
   atla   : hissenin vade gununde hic islem acilmaz
   sonraki: vade gunu gelen sinyalde bir sonraki vade alinir
-Eski paper botundan (alpaca_paper.py, 4'lu #2) ayri calisir: kendi kaydi (docs/v11/veri/paper.json) ve kendi emir adlari (v11-...) var, digerinin emirlerine dokunmaz.
+Eski paper botundan (alpaca_paper.py, 4'lu #2) ayri calisir: kendi kaydi ve kendi emir adlari (v11-...) var, digerinin emirlerine dokunmaz.
+Kayit: her alis ve satista docs/v11/veri/paper.json (ana dal), arada bes dakikada bir v11-paper dali (site her seferinde yeniden kurulmasin). Is yeniden baslarsa ikisinden yeni olani okur.
 Sinyal: canli testle ayni motor (bot/ticker/motor.py). 16 dakikadan eski kisim butun borsalardan (SIP), son 16 dakika ucretsiz anlik IEX. Her dakika bakilir.
 Giris: mum kapaninca. Cikis: motor cikis dedigi dakikada, yoksa gun sonu. Alpaca vade gunu biten opsiyonda alimi 15:15'te (SPY, QQQ, IWM 15:30) keser, 15:30'dan (15:45) sonra pozisyonu kendisi kapatir: bot ondan once cikar.
 Her alis ve satista o anki alis-satis teklifi de yazilir, gercek fark olculsun diye.
 Kullanim: python bot/v11/paper11.py --dakika 325  |  --kuru (emir yok)  |  --prova 2026-12-28 --cikti d.json (gecmis gunu dakika dakika oynatir, emir yok)"""
-import argparse, json, os, subprocess, sys, time, traceback
+import argparse, json, os, subprocess, sys, tempfile, time, traceback
 from datetime import date, datetime, timedelta, timezone
 from multiprocessing import get_context
 BU = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.abspath(os.path.join(BU, "..", "..")); sys.path.insert(0, os.path.join(KOK, "bot", "izle"))
@@ -22,7 +23,7 @@ GENIS = ("SPY", "QQQ", "IWM")                               # vade gunu son alim
 yaz = lambda *a: print(f"{pd.Timestamp.now(tz=NY):%H:%M:%S}", *a, flush=True)
 oku = lambda f, v=None: json.load(open(f, encoding="utf-8")) if os.path.exists(f) else v
 dk_ = lambda s: int(s[:2]) * 60 + int(s[3:5]); sa_ = lambda d: f"{d // 60:02d}:{d % 60:02d}"
-OT = requests.Session(); KURU = False
+OT = requests.Session(); KURU = False; DAL = "v11-paper"
 
 
 # ---------- veri (istek siniri kuyruguna girmez: dakikada 2-3 istek)
@@ -150,8 +151,12 @@ def emir(occ, taraf, adet, ad, bekle=12):
     except Exception: b, a = 0.0, 0.0
     o = {"zaman": f"{pd.Timestamp.now(tz=NY):%H:%M:%S}", "alis": b, "satis": a}
     if KURU: o.update(durum="kuru", fiyat=a if taraf == "buy" else b); return o
-    k, h = api("POST", "/v2/orders", json={"symbol": occ, "qty": str(adet), "side": taraf, "type": "market", "time_in_force": "day", "client_order_id": ad})
-    o.update(id=h.get("id"), durum=h.get("status") or "rejected")
+    try: k, h = api("POST", "/v2/orders", json={"symbol": occ, "qty": str(adet), "side": taraf, "type": "market", "time_in_force": "day", "client_order_id": ad})
+    except requests.RequestException as e: k, h = 0, f"client_order_id? baglanti {type(e).__name__}"; time.sleep(2)      # emir gitmis de olabilir: adindan sor
+    if k not in (200, 201) and "client_order_id" in str(h):                                       # bu emir daha once gitmis (is yeniden baslamis): eskisini sahiplen, ikinci kez alma
+        k, h = api("GET", "/v2/orders:by_client_order_id", params={"client_order_id": ad}); o["eski"] = 1
+    h = h if isinstance(h, dict) else {"message": str(h)}; o.update(id=h.get("id"), durum=h.get("status") or "rejected")
+    if h.get("filled_avg_price"): o["fiyat"] = float(h["filled_avg_price"])
     if k not in (200, 201): o["hata"] = str(h.get("message") or h)[:200]; o["durum"] = "rejected"
     t = time.time()
     while o.get("id") and o["durum"] not in ("filled", "rejected", "canceled", "expired") and time.time() - t < bekle: time.sleep(1); dolum(o)
@@ -186,74 +191,110 @@ def kar(p):
 # ---------- bir dakika
 def adim(ay, d, g, s, O, F, kap):
     """O: motorun su ana kadarki islemleri, F: son hisse fiyatlari. -> degisti mi"""
-    m = s.hour * 60 + s.minute; deg = False; son = 570 + kap + 1                                # m: su an; son: kapanis dakikasi (960, yarim gun 780)
+    deg = False
     for K in ay["kombi"]:
-        R = d["kombi"].setdefault(K["kod"], {"acik": {}, "kapali": [], "kacan": []})
+        R = d["kombi"].setdefault(K["kod"], {"acik": {}, "kapali": [], "kacan": []}); n = len(R["kapali"])
         for u in K["uye"]:
-            sym = u.split(":")[0]
-            if sym not in F: continue
-            L = {t[1]: t for t in O.get(u, [])}
-            for ak in [k for k, p in R["acik"].items() if p["uye"] == u]:
-                p = R["acik"][ak]; bugun_biter = p["vade"] == str(g); zor = son - (20 if sym in GENIS else 35) if bugun_biter else son - 3; q = next((L[x] for x in L if abs(x - p["e0"]) <= 1 and L[x][0] == p["yon"]), None); ne = None
-                if m >= zor: ne = "gün sonu"
-                elif q and q[2] is not None: ne = "çıkış çizgisi"
-                elif q is None and m >= p["e0"] + 19: ne = "sinyal tam veriyle kayboldu"
-                if ne:
-                    p["hisse_cikis"] = F[sym]; deg = True
-                    if cik(p, ne, f"v11-{K['kod']}-{ak}".replace("|", "-").replace(":", "")): R["kapali"].append({"anahtar": ak, **p}); del R["acik"][ak]
-            for e0, t in L.items():
-                ak = f"{g}|{u}|{sa_(e0)}"
-                if t[2] is not None and m - e0 <= GEC: continue
-                if any(k.rsplit("|", 1)[0] == f"{g}|{u}" and abs(dk_(k.rsplit("|", 1)[1]) - e0) <= 1 for k in [*R["acik"], *[x["anahtar"] for x in R["kapali"]], *[x["anahtar"] for x in R["kacan"]]]): continue
-                kac = lambda ne: R["kacan"].append({"anahtar": ak, "uye": u, "yon": t[0], "neden": ne, "gorulen": sa_(m)}); deg = True
-                if m - e0 > GEC: kac("anlık veride sinyal yoktu, geç göründü"); continue
-                V = vadeler(sym, g, F[sym]); v = V[0] if V else None
-                if not v: kac("kontrat bulunamadı"); continue
-                if v == g and K["kural"] == "atla": kac("vade günü, kural gereği pas"); continue
-                if v == g and K["kural"] == "sonraki": v = next((x for x in V if x > g), None)
-                if not v: kac("sonraki vade bulunamadı"); continue
-                if m >= (son - (32 if sym in GENIS else 47) if v == g else son - 5): kac("Alpaca vade günü bu saatte alım kabul etmiyor" if v == g else "kapanışa az kaldı"); continue
-                c = kontrat(sym, v, "C" if t[0] > 0 else "P", t[3])
-                if not c or c[2] < .05: kac("kontrat bulunamadı"); continue
-                a = emir(c[0], "buy", ay["adet"], f"v11-{K['kod']}-{ak}".replace("|", "-").replace(":", "") + "-a")
-                if a["durum"] == "rejected": kac("Alpaca reddetti: " + a.get("hata", "")); continue
-                R["acik"][ak] = {"uye": u, "sym": sym, "yon": t[0], "e0": e0, "occ": c[0], "vade": str(v), "adet": ay["adet"], "hisse_giris": t[3], "al": a}
+            try: deg |= uye_adim(ay, K, R, u, g, s, O, F, kap)
+            except Exception as e: traceback.print_exc(); d["hata"] = {"zaman": f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M}", "metin": f"{K['kod']} {u}: {type(e).__name__}: {e}"[:300]}      # bir hissenin hatasi digerlerini durdurmasin
+        for p in R["kapali"][max(0, n - 12):]:                 # satis emri sonradan iptal olduysa yeniden sat
+            q = p.get("sat") or {}
+            if (q.get("durum") in ("canceled", "expired") or q.get("durum") == "rejected" and p.get("deneme", 0) < 8) and q.get("fiyat") is None and p["anahtar"].startswith(str(g)): cik(p, p["neden"], f"v11-{K['kod']}-{p['anahtar']}".replace("|", "-").replace(":", "")); deg = True
+    return deg
+
+
+def uye_adim(ay, K, R, u, g, s, O, F, kap):
+    m = s.hour * 60 + s.minute; deg = False; son = 570 + kap + 1                        # m: su an; son: kapanis dakikasi (960, yarim gun 780)
+    sym = u.split(":")[0]; fy = F.get(sym); L = {t[1]: t for t in O.get(u, [])}                    # fy yoksa (veri gelmedi) sadece saatle kapanis yapilir
+    for ak in [k for k, p in R["acik"].items() if p["uye"] == u and not k.startswith(str(g))]:            # onceki gunden kalan (is kopmus): vadesi gecmediyse hemen sat
+        p = R["acik"][ak]; deg = True
+        if p["vade"] < str(g): p["neden"] = "önceki günden kaldı, vadesi doldu"; tamam = True
+        else: tamam = cik(p, "önceki günden kalmıştı", f"v11-{K['kod']}-{ak}".replace("|", "-").replace(":", ""))
+        if tamam: R["kapali"].append({"anahtar": ak, **p}); del R["acik"][ak]
+    for ak in [k for k, p in R["acik"].items() if p["uye"] == u and k.startswith(str(g))]:
+        p = R["acik"][ak]; bugun_biter = p["vade"] == str(g); zor = son - (20 if sym in GENIS else 35) if bugun_biter else son - 3; q = next((L[x] for x in L if abs(x - p["e0"]) <= 1 and L[x][0] == p["yon"]), None); ne = None
+        if m >= zor: ne = "gün sonu"
+        elif fy is None: continue
+        elif q and q[2] is not None: ne = "çıkış çizgisi"
+        elif q is None and m >= p["e0"] + 19: ne = "sinyal tam veriyle kayboldu"
+        if ne:
+            p["hisse_cikis"] = fy; deg = True
+            if cik(p, ne, f"v11-{K['kod']}-{ak}".replace("|", "-").replace(":", "")): R["kapali"].append({"anahtar": ak, **p}); del R["acik"][ak]
+    for e0, t in L.items() if fy else ():
+        ak = f"{g}|{u}|{sa_(e0)}"
+        if t[2] is not None and m - e0 <= GEC: continue
+        if any(k.rsplit("|", 1)[0] == f"{g}|{u}" and abs(dk_(k.rsplit("|", 1)[1]) - e0) <= 1 for k in [*R["acik"], *[x["anahtar"] for x in R["kapali"]], *[x["anahtar"] for x in R["kacan"]]]): continue
+        kac = lambda ne: R["kacan"].append({"anahtar": ak, "uye": u, "yon": t[0], "neden": ne, "gorulen": sa_(m)}); deg = True
+        if m - e0 > GEC: kac("sinyal geç göründü"); continue
+        V = vadeler(sym, g, fy); v = V[0] if V else None
+        if not v: kac("kontrat bulunamadı"); continue
+        if v == g and K["kural"] == "atla": kac("vade günü, kural gereği pas"); continue
+        if v == g and K["kural"] == "sonraki": v = next((x for x in V if x > g), None)
+        if not v: kac("sonraki vade bulunamadı"); continue
+        if m >= (son - (32 if sym in GENIS else 47) if v == g else son - 5): kac("Alpaca vade günü bu saatte alım kabul etmiyor" if v == g else "kapanışa az kaldı"); continue
+        c = kontrat(sym, v, "C" if t[0] > 0 else "P", t[3])
+        if not c or c[2] < .05: kac("kontrat bulunamadı"); continue
+        a = emir(c[0], "buy", ay["adet"], f"v11-{K['kod']}-{ak}".replace("|", "-").replace(":", "") + "-a")
+        if a["durum"] == "rejected":
+            if m - e0 >= GEC: kac("Alpaca reddetti: " + a.get("hata", ""))
+            continue                                         # yoksa bir sonraki dakika yeniden dener
+        R["acik"][ak] = {"uye": u, "sym": sym, "yon": t[0], "e0": e0, "occ": c[0], "vade": str(v), "adet": ay["adet"], "hisse_giris": t[3], "al": a}
     return deg
 
 
 def bos(): return {"kombi": {}, "guncel": None}
 
 
-def kaydet(d, mesaj):
+def yukle():
+    """son kayit: ana daldaki dosya ile v11-paper dalindakinden yeni olani"""
+    a = oku(DURUM, bos())
+    if os.environ.get("GITHUB_ACTIONS") and not KURU and Z.git("fetch", "-q", "--depth", "1", "origin", DAL).returncode == 0:
+        try: b = json.loads(Z.git("show", "FETCH_HEAD:paper.json").stdout); a = max(a, b, key=lambda x: x.get("guncel") or "")
+        except Exception as e: yaz("dal okunamadi", str(e)[:100])
+    return a
+
+
+def dala():
+    """anlik durum: tek kayitlik v11-paper dali"""
+    d = tempfile.mkdtemp(); json.dump(json.load(open(DURUM, encoding="utf-8")), open(os.path.join(d, "paper.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); url = Z.git("remote", "get-url", "origin").stdout.strip(); ek = Z.git("config", "--get-regexp", r"^http\..*extraheader").stdout.strip().split(" ", 1); Z.git("init", "-q", "-b", DAL, d=d)
+    if len(ek) == 2: Z.git("config", ek[0], ek[1], d=d)
+    Z.git("config", "user.name", "tunel-bot", d=d); Z.git("config", "user.email", "tunel-bot@users.noreply.github.com", d=d); Z.git("add", "-A", d=d); Z.git("commit", "-q", "-m", "Samurai v1.1 paper: anlik durum", d=d); r = Z.git("push", "-q", "-f", url, DAL, d=d)
+    if r.returncode: yaz(DAL, "dalina yazilamadi", r.stderr[-200:])
+
+
+def kaydet(d, ana):
+    """ana: islem oldu, ana dala da yaz"""
     d["guncel"] = f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M:%S}"; os.makedirs(os.path.dirname(DURUM), exist_ok=True); json.dump(d, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    if mesaj and os.environ.get("GITHUB_ACTIONS") and not KURU:
-        for _ in range(4):
-            if subprocess.run(f"git add docs/v11/veri/paper.json && (git diff --cached --quiet || git commit -q -m '{mesaj}') && git pull -q --rebase origin main && git push -q", shell=True, cwd=KOK).returncode == 0: break
-            time.sleep(4)
+    if not os.environ.get("GITHUB_ACTIONS") or KURU: return
+    dala()
+    for _ in range(4 if ana else 0):
+        if subprocess.run("git add docs/v11/veri/paper.json && (git diff --cached --quiet || git commit -q -m 'Samurai v1.1 paper bot') && git pull -q --rebase origin main && git push -q", shell=True, cwd=KOK).returncode == 0: break
+        subprocess.run("git rebase --abort", shell=True, cwd=KOK, capture_output=True); time.sleep(4)
 
 
 def dongu(dakika):
-    bas = time.time(); hg = None; ilk = True
+    bas = time.time(); hg = None; ilk = True; d = yukle(); yaz("kayit", d.get("guncel"), {k: (len(R["acik"]), len(R["kapali"])) for k, R in d["kombi"].items()})
     while time.time() - bas < dakika * 60:
         s = pd.Timestamp.now(tz=NY); g = s.date(); m = s.hour * 60 + s.minute; ay = oku(AYAR)
         if s.weekday() > 4 or m < 540 or m >= 965 or not ay.get("aktif") or str(g) < ay.get("basla", ""): time.sleep(300); continue
         try:
-            d = oku(DURUM, bos())
             if hg != g:
                 tk = Z.takvim(str(g), str(g))
                 if str(g) not in tk: yaz("bugun borsa kapali"); time.sleep(3600); continue
-                kap = tk[str(g)] - 571; rj = gun_hazirla(ay, g); hg = g; VADE.clear(); d["rejim"] = rj; yaz("hazir", rj, "kap", kap, "kuru" if KURU else "paper")
-                for R in d["kombi"].values():
-                    for k in [k for k in R["acik"] if not k.startswith(str(g))]: R["kapali"].append({"anahtar": k, **R["acik"].pop(k), "neden": "ertesi güne kaldı, kontrol et"})
+                kap = tk[str(g)] - 571; rj = gun_hazirla(ay, g); hg = g; VADE.clear(); d.update(rejim=rj, ayar=ay["kombi"], basla=ay["basla"]); yaz("hazir", rj, "kap", kap, "kuru" if KURU else "paper")
             if m < 600 or m > 571 + kap + 1: time.sleep(30 if m < 600 else 300); continue
-            sem = list(G_); B = bugunku(sem, g, s)
-            if m % 5 == 0:                                   # mum yeni kapandiysa ve son dakika henuz gelmediyse son islem fiyati kapanis sayilir
-                for x, (t, f) in son_islem(sem).items():
-                    t = min(t, s.floor("min") - pd.Timedelta(minutes=1)); b = B.get(x)
-                    if b is not None and len(b) and t > b.index[-1]: b.loc[t, ["o", "h", "l", "c", "vw"]] = f; b.loc[t, ["v", "n"]] = 0.0
-            t0 = time.time(); O, F = sinyaller(B, g, min(m - 571, kap), kap); deg = adim(ay, d, g, pd.Timestamp.now(tz=NY), O, F, kap)
-            if deg or ilk or m % 15 == 3:
-                d.pop("hata", None)
+            t0 = time.time(); O, F = {}, {}
+            try:
+                sem = list(G_); B = bugunku(sem, g, s)
+                if m % 5 == 0:                               # mum yeni kapandiysa ve son dakika henuz gelmediyse son islem fiyati kapanis sayilir
+                    for x, (t, f) in son_islem(sem).items():
+                        t = min(t, s.floor("min") - pd.Timedelta(minutes=1)); b = B.get(x)
+                        if b is not None and len(b) and t > b.index[-1]: b.loc[t, ["o", "h", "l", "c", "vw"]] = f; b.loc[t, ["v", "n"]] = 0.0
+                O, F = sinyaller(B, g, min(m - 571, kap), kap)
+            except Exception as e: traceback.print_exc(); d["hata"] = {"zaman": f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M}", "metin": f"veri: {type(e).__name__}: {e}"[:300]}      # veri yoksa bile saati gelen pozisyon kapanir
+            deg = adim(ay, d, g, pd.Timestamp.now(tz=NY), O, F, kap)
+            if (d.get("hata") or {}).get("zaman", "z") < f"{s - pd.Timedelta(minutes=10):%Y-%m-%d %H:%M}": d.pop("hata", None)
+            if deg or ilk or m % 5 == 3:
                 for R in d["kombi"].values():
                     for p in R["acik"].values():
                         try: b, a = teklif(p["occ"]); p["simdi"] = {"zaman": f"{s:%H:%M}", "alis": b, "satis": a}
@@ -262,10 +303,10 @@ def dongu(dakika):
                         if (p.get("sat") or {}).get("id") and p["sat"].get("fiyat") is None and not KURU: dolum(p["sat"]); kar(p)
                 if not KURU:
                     k, h = api("GET", "/v2/account"); d["hesap"] = {x: h.get(x) for x in ("equity", "cash", "options_trading_level")} if k == 200 else {"hata": str(h)[:200]}
-                kaydet(d, "Samurai v1.1 paper bot"); ilk = False
+                kaydet(d, deg or ilk); ilk = False
             if m % 30 == 0: yaz("tur", round(time.time() - t0, 1), "sn", {k: (len(R["acik"]), len(R["kapali"]), len(R["kacan"])) for k, R in d["kombi"].items()})
         except Exception as e:
-            traceback.print_exc(); d = oku(DURUM, bos()); d["hata"] = {"zaman": f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M}", "metin": f"{type(e).__name__}: {e}"[:300]}; kaydet(d, "Samurai v1.1 paper bot: hata"); time.sleep(20)
+            traceback.print_exc(); d["hata"] = {"zaman": f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M}", "metin": f"{type(e).__name__}: {e}"[:300]}; kaydet(d, False); time.sleep(20)
         time.sleep(max(1, 60 - pd.Timestamp.now(tz=NY).second + 4))
 
 

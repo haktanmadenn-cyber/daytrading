@@ -4,7 +4,7 @@ python bot/v11/yap.py HAM_KLASOR [CIKTI]"""
 import json, os, sys, time
 import numpy as np
 from kombi import *
-from detay_yaz import kisa, vir
+from detay_yaz import kisa, vir, KURAL_BAS
 KOK = os.path.abspath(os.path.join(BU, "..", "..")); GRUP = {"hepsi": "Bütün hisseler", "enaz1": "En az 1 yeni hisse", "yeni": "Sadece yeni hisseler"}; EN_AZ_ISLEM, KAPSAM = 20, 75; PAR = {"G": "14:00 sınırı", "D": "dar bölge", "Y": "yapışık bölge", "U": "yön uyumu", "A": "0,5 ATR uzak", "V": "dünün VWAP’ı", "H": "HY"}
 
 
@@ -18,11 +18,18 @@ def takim(H, M, u, B): return max(int(B / H.olcu(tuple(m[:, u].sum(1) for m in M
 
 def canli_ek():
     """uc kuralin listelerinde olup canli testte olmayan stratejiler -> bot/v11/canli_ek.json (izle.py okur)"""
-    D = {}
+    D, cf = {}, os.path.join(BU, "canli_ek.json"); esk = {x["id"]: x.get("b", "2026-12-29") for x in json.load(open(cf))} if os.path.exists(cf) else {}      # b: o stratejinin canli takibinin basladigi gun
     for k in ("", "atla", "sonraki"):
         f = os.path.join(KOK, "docs", "v11", "veri", k, "canli_ek.json")
-        if os.path.exists(f): D.update({x["id"]: x for x in json.load(open(f))})
-    json.dump([D[k] for k in sorted(D)], open(os.path.join(BU, "canli_ek.json"), "w"), indent=0); return len(D)
+        if os.path.exists(f): D.update({x["id"]: {**x, "b": esk.get(x["id"], KURAL_BAS)} for x in json.load(open(f))})
+    json.dump([D[k] for k in sorted(D)], open(cf, "w"), indent=0)
+    for k in ("", "atla", "sonraki"):                          # strateji.json: iz = canli testteki adi (bos: canli izlenmiyor)
+        f = os.path.join(KOK, "docs", "v11", "veri", k, "strateji.json")
+        if not os.path.exists(f): continue
+        x = json.load(open(f, encoding="utf-8")); a, b = x["alan"].index("k"), x["alan"].index("iz")
+        for z in x["s"]: z[b] = z[b] or (z[a] if z[a] in D else None)
+        json.dump(x, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return len(D)
 
 
 def main(yol, cik=os.path.join(KOK, "docs", "v11", "veri"), vade_min=0):

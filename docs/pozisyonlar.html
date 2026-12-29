@@ -271,4 +271,4 @@ function kontroller(){const g=[...new Set(J.poz.filter(a=>!a[12]).map(a=>a[0]))]
 async function yukle(ilk){try{const r=await fetch('veri/pozisyonlar.json?'+Date.now());if(!r.ok)throw new Error(r.status);const y=await r.json();const yeni=!J||y.guncel!==J.guncel||JSON.stringify(y.paper)!==JSON.stringify(J.paper);J=y;if(ilk)kontroller();if(yeni||ilk)ciz()}
  catch(e){if(!J){$('cumle').textContent='Pozisyon verisi açılamadı';$('alt').textContent='Bağlantını kontrol edip sayfayı yenile. Sorun sürerse bot dosyayı henüz yazmamış olabilir.'}}}
 yukle(1);setInterval(()=>yukle(0),60000);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(ciz,150)});
-</script><script src="detay/detay.js?v=3" defer></script></body></html>
+</script><script src="detay/detay.js?v=4" defer></script></body></html>

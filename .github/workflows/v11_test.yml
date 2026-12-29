@@ -16,7 +16,7 @@ on:
         description: "Alpaca istek siniri kaca bolunsun (ayni anda calisan butun isler toplami)"
         default: "9"
       vade:
-        description: "normal: o gunun en yakin vadesi | sonraki: vade gunu gelen sinyalde bir sonraki vade (2. kural)"
+        description: "normal: o gunun en yakin vadesi | sonraki: vade gunu gelen sinyalde bir sonraki vade (2. kural) | alpaca: normal, ama vade gunu Alpaca'nin saatlerinde kapanir"
         default: "normal"
 permissions:
   contents: write

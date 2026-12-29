@@ -29,13 +29,27 @@ def sonraki_vade(sym, V):
         gn = D.gun_no[g]; v, dep = Y.get(g) or (None, {}); ks = np.array(sorted({k for (_, k), x in dep.items() if len(x[0])}), float); V["ops"][gn], V["strik"][gn], V["vade"][g] = dep, ks, v; veri.V4.OPSMETA[(sym, gn)] = (v, ks)
 
 
+def alpaca_saati(sym, dg, vade):
+    """Alpaca vade gunu biten opsiyonda alimi 15:15'te (genis ETF 15:30) keser, 15:30'dan (15:45) sonra pozisyonu kendisi kapatir. V11_VADE=alpaca: o gunlerde 15:25'ten (15:40) sonraki fiyat dondurulur = pozisyon o saatte kapatilmis olur"""
+    n = 0
+    for i, g in enumerate(dg.agun):
+        if vade.get(g) != g or not dg.nk[i]: continue
+        q = np.flatnonzero(dg.D.gun == dg.gun0 + i); kap = int(dg.D.dk[q[-1]]) - 570; k = kap - (19 if sym in GENIS else 34); a = int(dg.yer[i]); B = dg.P[a: a + 2 * int(dg.nk[i]) * 390].reshape(-1, 390); B[:, k + 1:] = B[:, k: k + 1]; n += 1
+    return n
+
+
+GENIS = ("SPY", "QQQ", "IWM")
+
+
 class Test:
     def __init__(self, sym):
         V = veri.yukle(sym, SON, once=toplu.hazirla); self.sym, self.V = sym, V
         if os.environ.get("V11_VADE") == "sonraki": sonraki_vade(sym, V)
         dg = self.dg = M.Deger(sym, V["D"], V["agun"], V["ops"], V["strik"], V["gecerli"], V["ayi"])
         if dg.G < 60: raise ValueError(f"gecerli gun az: {dg.G}")
-        fiyat.uygula(dg, V["ops"], V["vade"]); D = dg.D; self.isci = int(os.environ.get("ISCI", "4"))
+        fiyat.uygula(dg, V["ops"], V["vade"]); D = dg.D
+        if os.environ.get("V11_VADE") == "alpaca": print(sym, "15:25'te kapanan vade gunu", alpaca_saati(sym, dg, V["vade"]), flush=True)
+        self.isci = int(os.environ.get("ISCI", "4"))
         ilk = np.searchsorted(D.gun, dg.gun0 + np.arange(dg.ngun)); self.kat = dg.kat[ilk]                # gun -> bolunme kati (ham = duz x kat)
         self.vade = np.array([(V["vade"][g] - g).days if V["vade"].get(g) else -1 for g in V["agun"]]); G = V["gunluk"]; pc = G.c.shift(1); tr = np.maximum(G.h, pc) - np.minimum(G.l, pc)
         a = pd.DataFrame({"pc": pc, "atr": tr.rolling(20).mean().shift(1)}).reindex([str(g) for g in V["agun"]]).ffill(); self.pc, self.atr = a.pc.values, a.atr.values
@@ -44,6 +58,7 @@ class Test:
     # ---- tek stratejinin islemleri
     def islemler(self, i, t):
         dg, D = self.dg, self.dg.D; a = dg.dok(*divmod(i, NF)); g = a["gun"]; sin = (dg.gix[g] >= 0) & ((self.V["ayi"][g] == 1) if t else True); m = sin & (a["gec"] == 1) & (a["p0"] >= .05); out = []
+        if os.environ.get("V11_VADE") == "alpaca": m &= ~((self.vade[g] == 0) & (D.dk[a["gdk"]] >= (928 if self.sym in GENIS else 913)))      # son alim saati
         for j in np.flatnonzero(m):
             q, d0, d1 = int(g[j]), int(a["gdk"][j]), int(a["cdk"][j]); ks = dg.ks[q]; h0 = D.c[d0] * dg.kat[d0]
             out.append([q, int(a["yon"][j]), int(D.dk[d0]), int(D.dk[d1]), float(ks[np.argmin(np.abs(ks - h0))]), round(float(a["p0"][j]), 3), round(float(a["p1"][j]), 3), round(float(h0), 2), round(float(D.c[d1] * dg.kat[d1]), 2), round(float(a["r"][j]), 1)])
@@ -94,13 +109,18 @@ def main():
     for s in [en, *sn.values()]:
         for t, ad in enumerate(("bull", "bear")): ist |= {(t, i) for v in s[ad].values() for i in v}
     tara = {q for ad in ("bull", "bear") for v in (json.load(open(tf, encoding="utf-8")).get("kategori", {}).get(ad, {}).values() if os.path.exists(tf) else []) for q in v}; ist |= {(int(q[0] == "e"), int(q[1:])) for q in tara}
+    ekf = os.path.join(KOK, "bot", "v11", "canli_ek.json"); ek = {f"{'ue'[x['t']]}{x['i']}" for x in (json.load(open(ekf, encoding="utf-8")) if os.path.exists(ekf) else []) if x["sym"] == sym}
+    for r in ("", "atla", "sonraki"):                          # v1.1 sayfasinda gorunen butun stratejiler (uc vade gunu kurali): pencerede hepsi acilsin, kurallar arasi gecilebilsin
+        f = os.path.join(KOK, "docs", "v11", "veri", r, "strateji.json")
+        if os.path.exists(f): x = json.load(open(f, encoding="utf-8")); j = x["alan"].index("k"); ek |= {z[j].split(":")[1] for z in x["s"] if z[j].startswith(sym + ":")}
+    ist |= {(int(q[0] == "e"), int(q[1:])) for q in ek}
     S = {}
     for t, i in sorted(ist):
         z, sinyal = X.islemler(i, t); S[f"{'ue'[t]}{i}"] = {"u": SC.unsur(i), "s": sinyal, "i": z}
     # denetim: islemlerden toplanan 100 $ olcusu, motorun gunluk serisiyle ayni mi
-    for t, i in sorted(ist)[:: max(1, len(ist) // 12)]:
+    for t, i in sorted(ist)[:: max(1, len(ist) // 12)] if os.environ.get("V11_VADE") != "alpaca" else ():      # (alpaca saatlerinde son alimdan sonraki islemler listeden atilir, motorda durur)
         v = dg.seri(*divmod(i, NF), t).sum(); w = sum(z[9] for z in S[f"{'ue'[t]}{i}"]["i"]); assert abs(v - w) < .06 * len(S[f"{'ue'[t]}{i}"]["i"]) + .5, (t, i, v, w)
-    gl = [str(g) for g in X.V["agun"]]; json.dump({"sym": sym, "gun": gl, "gecerli": dg.gecerli.tolist(), "vade": X.vade.tolist(), "kat": [round(float(k), 6) for k in X.kat], "rej": X.rej.tolist(), "en": en, "tara": sorted(tara), "sinav": sn, "ort": ort, "id": {x["id"]: f"{'ue'[x['t']]}{x['i']}" for x in L if x["sym"] == sym} | {k: f"{'ue'[v[1]]}{v[2]}" for k, v in P7.items()}, "s": S}, open(os.path.join(a.cikti, f"islem_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+    gl = [str(g) for g in X.V["agun"]]; json.dump({"sym": sym, "gun": gl, "gecerli": dg.gecerli.tolist(), "vade": X.vade.tolist(), "kat": [round(float(k), 6) for k in X.kat], "rej": X.rej.tolist(), "en": en, "tara": sorted(tara), "ek": sorted(ek), "sinav": sn, "ort": ort, "id": {x["id"]: f"{'ue'[x['t']]}{x['i']}" for x in L if x["sym"] == sym} | {k: f"{'ue'[v[1]]}{v[2]}" for k, v in P7.items()}, "s": S}, open(os.path.join(a.cikti, f"islem_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":"))
     D = dg.D; Y = []
     for i in range(dg.ngun):
         q = np.flatnonzero(D.gun == dg.gun0 + i); f = np.full(390, np.nan); f[(D.dk[q] - 570).astype(int)] = D.c[q] * dg.kat[q]; f = pd.Series(f).ffill().bfill().values; son = int(D.dk[q[-1]]) - 570; x = np.r_[D.o[q[0]] * dg.kat[q[0]], f[4::5]]; Y.append(yol_yaz(x[: son // 5 + 2]))

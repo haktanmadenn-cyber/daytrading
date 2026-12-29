@@ -16,7 +16,7 @@ h1,h2,h3,p{margin:0}a{color:inherit}button{font-family:inherit}
 .ust h1{font-size:clamp(36px,6.4vw,68px);line-height:1;font-weight:700;letter-spacing:-.03em;margin-top:clamp(18px,3vw,34px)}
 .ust .alt{font-size:clamp(16px,1.6vw,19px);margin-top:12px;max-width:62ch}
 .sekme{display:flex;gap:2px;margin-top:clamp(20px,3vw,32px);overflow-x:auto}
-.sekme button{font-weight:600;font-size:16px;border:0;background:none;color:inherit;min-height:50px;padding:0 20px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}.sekme button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.sekme button{flex:none;font-weight:600;font-size:16px;border:0;background:none;color:inherit;min-height:50px;padding:0 20px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}.sekme button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 section{padding-block:clamp(24px,3.4vw,40px) 0}
 h2{font-size:clamp(21px,2.7vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.01em}h3{font-size:17px;font-weight:600}
 .acikla{color:var(--mut);font-size:15px;max-width:78ch;margin-top:6px}.acikla b{color:var(--ink);font-weight:600}
@@ -36,6 +36,7 @@ tr.sat{cursor:pointer}tr.sat:hover{background:var(--soft);box-shadow:-10px 0 0 v
 .bir b{display:block;font:700 clamp(17px,2.1vw,23px)/1.2 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.bir span{font-size:14px;opacity:.8}
 .un{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px;font-weight:500}.un span{display:inline-flex;align-items:center;gap:6px}.un span::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--upf)}.un span.r::before{background:var(--dnf)}.un i{font-style:normal;font-size:13px;font-weight:600;color:var(--s2)}
 .ac{font:inherit;text-align:left;border:0;background:none;color:inherit;padding:0;cursor:pointer;width:100%}
+.kur{max-width:1000px}.kur td{vertical-align:middle}.kur button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:none;color:inherit;font:600 16px/1.3 "IBM Plex Sans",system-ui,sans-serif;text-align:left;padding:0;cursor:pointer}.kur i{flex:none;width:18px;height:18px;border:2px solid var(--axis);border-radius:50%}.kur .sec i{border:6px solid var(--upf)}.kur .sec td{background:var(--soft)}.kur .sec td:first-child{box-shadow:-10px 0 0 var(--soft)}.kur .sec td:last-child{box-shadow:10px 0 0 var(--soft)}.kur tr:not(.sec) button:hover{text-decoration:underline;text-underline-offset:3px}
 .not{border-left:4px solid var(--s2);padding:2px 0 2px 14px;margin-top:16px;font-size:15px;max-width:80ch}
 .iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(28px,5vw,64px);align-items:start}
 svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font:14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}svg .k{fill:var(--ink);font-weight:600}
@@ -49,7 +50,7 @@ details{margin-top:8px}details summary{cursor:pointer;font-weight:600;font-size:
 </style></head><body>
 <header class="ust"><div class="w"><div class="bar"><a href="../">← Samurai paneli</a><span id="dur"></span></div>
 <h1>Samurai v1.1</h1><p class="alt" id="alt">Yükleniyor…</p>
-<nav class="sekme" aria-label="Bölümler"><button data-v="k" aria-pressed="true">Kombinasyonlar</button><button data-v="s" aria-pressed="false">Stratejiler</button><button data-v="a" aria-pressed="false">Ne öğrendik</button></nav></div></header>
+<nav class="sekme" aria-label="Bölümler"><button data-v="k" aria-pressed="true">Kombinasyonlar</button><button data-v="s" aria-pressed="false">Stratejiler</button><button data-v="p" aria-pressed="false">Paper hesap</button><button data-v="a" aria-pressed="false">Ne öğrendik</button></nav></div></header>
 <main id="ana"></main>
 <footer><div class="w"><p>Geçmiş sonuç geleceği garanti etmez. Yatırım tavsiyesi değildir.</p></div></footer>
-<script src="sayfa.js?v=2"></script><script src="../detay/detay.js?v=3" defer></script></body></html>
+<script src="sayfa.js?v=3"></script><script src="../detay/detay.js?v=4" defer></script></body></html>
