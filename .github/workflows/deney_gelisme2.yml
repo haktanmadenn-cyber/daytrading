@@ -1,0 +1,16 @@
+name: Deney - gelismeler, acik kaynaklar (SEC bildirimleri, haber sayisi; ayri dala)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests && python -u bot/deney/gelisme_kayit.py --cikti /tmp/cik
+      - run: |
+          cd /tmp/cik && git init -q -b gelisme-acik && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "Gelismeler arastirmasi, acik kaynak kayitlari"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
