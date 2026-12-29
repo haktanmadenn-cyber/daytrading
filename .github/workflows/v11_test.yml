@@ -33,7 +33,7 @@ jobs:
   t:
     needs: sira
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.paralel) }}
