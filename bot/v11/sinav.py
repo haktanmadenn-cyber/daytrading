@@ -20,17 +20,17 @@ def main(yol, kapsam=75, but=("100", "250", "0"), yaz=print, tohum=5, vade_min=0
     O = {}; rng = np.random.default_rng(tohum)
     for c in KESIM:
         H = Havuz(yol, c, vade_min); b0 = next(i for i, g in enumerate(H.gun) if g > c); b1 = len(H.gun) if c == KESIM[-1] else next(i for i, g in enumerate(H.gun) if g > KESIM[KESIM.index(c) + 1])
-        se = [i for i, x in enumerate(H.L) if x["kap"] >= kapsam and x["p"][:b0].sum() > 0 and (x["p"][:b0] != 0).sum() >= 20]; P, C = H.P[:, se], H.C[:, se]; his = [H.L[i]["sym"] for i in se]; t = [H.L[i]["t"] for i in se]; yeni = [H.L[i]["sym"] not in H.eski for i in se]
-        A = Arama(P[:b0], C[:b0], his, yeni); B = [BUT[b] for b in but]; R = A.ara(B, K=6000, gen=15000); ay, na = ay_no(H.gun[:b0]); ek = f"{c}"; yaz(c, "havuz", len(se), "sonraki gun", b1 - b0, flush=True)
+        se = [i for i, x in enumerate(H.L) if x["kap"] >= kapsam and x["p"][:b0].sum() > 0 and (x["p"][:b0] != 0).sum() >= 20]; P, C, P2, C2 = (q[:, se] for q in (H.P, H.C, H.P2, H.C2)); ger = lambda u: max(gerek(P[:b0, u].sum(1), C[:b0, u].sum(1)), gerek(P2[:b0 + 1, u].sum(1), C2[:b0 + 1, u].sum(1))); his = [H.L[i]["sym"] for i in se]; t = [H.L[i]["t"] for i in se]; yeni = [H.L[i]["sym"] not in H.eski for i in se]
+        A = Arama(P[:b0], C[:b0], his, yeni, P2[:b0 + 1], C2[:b0 + 1]); B = [BUT[b] for b in but]; R = A.ara(B, K=6000, gen=15000); ay, na = ay_no(H.gun[:b0]); ek = f"{c}"; yaz(c, "havuz", len(se), "sonraki gun", b1 - b0, flush=True)
         def ileri(u, b): 
-            u = list(u); g = gerek(P[:b0, u].sum(1), C[:b0, u].sum(1)); tk = max(1, int(B[b] // g)) if B[b] else 1; q = P[b0:b1, u].sum(1) * tk; return q.sum(), P[:b0, u].sum() * tk, float((np.maximum.accumulate(np.r_[0, np.cumsum(q)]) - np.r_[0, np.cumsum(q)]).max())
+            u = list(u); g = ger(u); tk = max(1, int(B[b] // g)) if B[b] else 1; q = P[b0:b1, u].sum(1) * tk; return q.sum(), P[:b0, u].sum() * tk, float((np.maximum.accumulate(np.r_[0, np.cumsum(q)]) - np.r_[0, np.cumsum(q)]).max())
         for k in R:
             for b in range(len(B)):
                 L = {"kar": ayikla(R[k][b]["kar"], k), "kayip": ayikla(R[k][b]["kayip"], k), "v10": ayikla([z for z in R[k][b]["kar"] if v10_mu(P[:b0], z[0], t, ay, na, k)], k)}; r = []
                 while len(r) < 100:
                     u = tuple(sorted(rng.choice(len(se), k, replace=False)))
                     if any(A.yas[i, j] for i in u for j in u if i < j) or max(his.count(his[i]) and [his[x] for x in u].count(his[i]) for i in u) > 2: continue
-                    if B[b] and gerek(P[:b0, list(u)].sum(1), C[:b0, list(u)].sum(1)) > B[b]:
+                    if B[b] and ger(list(u)) > B[b]:
                         if rng.random() < .97: continue
                         break
                     r.append((u, 0))

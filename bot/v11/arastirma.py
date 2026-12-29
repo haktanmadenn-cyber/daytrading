@@ -6,6 +6,7 @@ import numpy as np
 from havuz import *
 KOK = os.path.abspath(os.path.join(BU, "..", "..")); CIK = os.path.join(KOK, "docs", "v11", "veri"); AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 say = lambda v: f"{abs(round(v)):,}".replace(",", "."); dol = lambda v: f"{'+' if round(v) > 0 else '−' if round(v) < 0 else ''}{say(v)} $"; vir = lambda v, n=1: f"{v:.{n}f}".replace(".", ","); trh = lambda g: f"{int(g[8:])} {AY[int(g[5:7]) - 1]} {g[:4]}"; yz = lambda v: f"%{round(v)}"
+iy = lambda n: "’" + (lambda b, o: {1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: "si", 8: "i", 9: "u"}[b] if b else {0: "ü" if round(n) else "ı", 1: "u", 2: "si", 3: "u", 4: "ı", 5: "si", 6: "ı", 7: "i", 8: "i", 9: "ı"}[o])(abs(round(n)) % 10, abs(round(n)) // 10 % 10)      # %23’ü, %60’ı
 KADEME = [(0, 0, "Vade günü"), (1, 1, "1 gün önce"), (2, 3, "2–3 gün önce"), (4, 99, "4 gün ve daha önce")]
 
 
@@ -13,6 +14,17 @@ def vadeler(H, x):
     if not hasattr(H, "_v"): H._v = {}
     if x["sym"] not in H._v: X = H.X[x["sym"]]; gi = {g: i for i, g in enumerate(H.gun)}; v = np.full(H.T, -1); v[[gi[g] for g in X["gun"]]] = X["vade"]; H._v[x["sym"]] = v
     return H._v[x["sym"]][x["g"]]
+
+
+NASIL = ["<b>Gerçek 1 kontrat:</b> her işlemde o günkü opsiyon fiyatı kullanıldı, hisse bölünmeleri düzeltildi. Alışta ve satışta 2’şer sent, işlem başına 10 sent masraf düşüldü.",
+         "<b>Gereken en az para:</b> hangi gün başlarsan başla paran bitmesin diye. O gün ödenen primler ile o güne kadarki düşüşün 1,5 katı toplanır, en yüksek gün alınır. Aynı hesap bugünkü kontrat fiyatlarıyla da yapılır ve büyük olan yazılır: AMD 120 $ iken yeten para, 480 $ iken yetmiyor.",
+         "<b>Takım:</b> bütçe ÷ gereken en az para. 2 takım, her stratejide 2 kontrat demek.",
+         "<b>En çok kâr:</b> takım sayısı × kâr. <b>Kayıpları en küçük:</b> o bütçedeki en yüksek kârın en az yarısını yapanlar içinde, kaybedilen her 1 $ için en çok kazanan.",
+         "<b>Listeye girme şartı:</b> en az 20 işlem, toplamda kâr ve opsiyonu sık işlem gören hisse. Aynı hisseden en çok 2 strateji alınır, birbirinin aynısı gibi davranan ikizler yan yana gelmez.",
+         "<b>Bear stratejiler</b> sadece ayı günlerinde (MA 30/20/3) işlem açar, bull stratejiler her gün."]
+
+
+def SON_SOZ(D): return []
 
 
 def main(ham, olay, s0, s1):
@@ -44,21 +56,22 @@ def main(ham, olay, s0, s1):
         if H.kap.get(s, 0) >= 75: z = np.load(f); q = np.zeros((int(np.prod(z["boy"])), 5)); q[z["ix"]] = z["K"]; K = K + q.reshape(*z["boy"], 5)
     Kv = K.sum(axis=tuple(range(1, 8))); rv = Kv[:, 1] / Kv[:, 0]; vt = [[ad, {"d": round(float(G[(ad, 0)].mean()), 1)}, {"d": round(float(G[(ad, 1)].mean()), 1)}, {"d": round(float(rv[i]), 1)}, f"%{round(100 * len(G[(ad, 1)]) / sum(len(G[(q[2], 1)]) for q in KADEME))}"] for i, (_, _, ad) in enumerate(KADEME)]; D["vade"] = vt; D["vade_n"] = [int(len(G[(ad, 1)])) for *_, ad in KADEME]
     B.append({"id": "bicim", "b": "Bunu bir kurala çevirebilir miyiz?", "p": ["Kazananların ortak yanı: <b>vade günü</b>, sabah ya da öğlen girilmiş, kapanışa kadar tutulmuş. Bu yüzden önce “sadece vade günü oyna” kuralını denedim. Aşağıdaki rakamlar her 100 $’lık opsiyon için ortalama sonuç."],
-              "g": [{"ad": "İşlem vadeden ne kadar önce açıldı", "f": "$", "r": ["var(--axis)", "var(--acc)"], "l": ["Geçmişte, stratejiyi seçerken", "Seçildikten sonraki 6 ay"], "v": [[r[0], [r[1]["d"], r[2]["d"]]] for r in vt]}], "t": [], "s": []})
+              "g": [{"ad": "İşlem vadeden ne kadar önce açıldı", "f": "$", "r": ["var(--axis)", "var(--acc)"], "l": ["Geçmişte, stratejiyi seçerken", "Seçildikten sonraki 6 ay"], "v": [[r[0], [r[1]["d"], r[2]["d"]]] for r in vt]}], "t": [], "s": [f"<b>“Sadece vade günü” kuralı işe yaramıyor.</b> Vade günü işlemleri stratejiyi seçtiğimiz geçmişte 100 $ başına {vir(vt[0][1]['d'])} $ kazandırmış, seçildikten sonra {vir(abs(vt[0][2]['d']))} $ kaybettirmiş. Hiç seçim yapmadan rastgele ayarlara bakınca da vade günü {vir(abs(vt[0][3]['d']))} $ kaybettiriyor. Sebebi: vade günü kontrat ucuz, arada bir 5–7 katına çıkıyor. Geçmişe bakıp seçince bu piyangoyu tutturmuş ayarlar öne geliyor, sonraki dönemde aynısı tekrar etmiyor.", "<b>Tersi umut veriyor:</b> vade günü hiç işlem açmamak. Sonucu en alttaki sınav tablosunda. Bu kuralı listelere ve canlı teste koymadım, önce konuşacağız."]})
     # ---- 3) zarara zorladik mi
     kt = []
     for k in (2, 3, 4, 5):
         Q = []
         for z in L["kombi"]:
             if len(z["u"]) != k: continue
-            X = [KD[L["strateji"][i]["kod"]] for i in z["u"]]; P = np.array([x["p"] for x in X]); t = P.sum(0); o = H.olcu((t, np.array([x["c"] for x in X]).sum(0))); kr, zr = np.where(P > 0, P, 0).sum(0), -np.where(P < 0, P, 0).sum(0); m = (kr > 0) & (zr > 0); Q.append([o["okz"], o["oky"], 100 * m.sum() / (P != 0).any(0).sum(), 100 * np.minimum(kr, zr)[m].sum() / kr.sum(), t.sum(), o["gerek"], sum(x["p"].sum() for x in X if not x["t"]), sum(x["p"].sum() for x in X if x["t"]), min(x["p"].sum() for x in X), z["o"]["kar"]])
+            X = [KD[L["strateji"][i]["kod"]] for i in z["u"]]; P = np.array([x["p"] for x in X]); t = P.sum(0); o = H.olcu((t, *(np.array([x[a_] for x in X]).sum(0) for a_ in ("c", "p2", "c2")))); kr, zr = np.where(P > 0, P, 0).sum(0), -np.where(P < 0, P, 0).sum(0); m = (kr > 0) & (zr > 0); Q.append([o["okz"], o["oky"], 100 * m.sum() / (P != 0).any(0).sum(), 100 * np.minimum(kr, zr)[m].sum() / kr.sum(), t.sum(), o["gerek"], sum(x["p"].sum() for x in X if not x["t"]), sum(x["p"].sum() for x in X if x["t"]), min(x["p"].sum() for x in X), z["o"]["kar"]])
         q = np.mean(Q, 0); kt.append([f"{k}’{'li' if k in (2, 5) else 'lü'} ({len(Q)})", {"d": round(q[4])}, {"d": round(q[6])}, {"d": round(q[7])}, {"d": round(q[0])}, {"d": -round(q[1])}, yz(q[2]), yz(q[3])]); D.setdefault("zarar", {})[k] = q.tolist() + [min(z[8] for z in Q)]
     B.append({"id": "zarar", "b": "v1.0’da birini zarara zorlamış mıyız?", "p": ["<b>Hayır.</b> v1.0’daki 144 kombinasyonun hiçbirinde toplamda zarar eden strateji yok. Bull ve bear tarafı ayrı ayrı kâr etmiş. Biri kazanırken diğerinin kaybettiği gün az, o günlerde yenen kâr da küçük."],
-              "t": [{"s": ["v1.0 kombinasyonları", "Ortalama kâr", "Bull tarafı", "Bear tarafı", "Kazanan gün", "Kaybeden gün", "Biri kazanıp biri kaybettiği gün", "O günlerde yenen kâr"], "v": kt, "gz": [2, 3, 6]}], "s": []})
+              "t": [{"s": ["v1.0 kombinasyonları", "Ortalama kâr", "Bull tarafı", "Bear tarafı", "Kazanan gün", "Kaybeden gün", "Biri kazanıp biri kaybettiği gün", "O günlerde yenen kâr"], "v": kt, "gz": [2, 3, 6]}], "s": ["v1.1’de bull–bear şartını ve “hepsinin zararda olduğu ay olmasın” kuralını yine de kaldırdım: önce en çok kâr eden gelir, küçük zarar sorun sayılmaz."]})
     # ---- 4) gelismeler
+    kat_ = lambda q: f"{'−' if q['kar'] / q['gun'] <= -.05 else ''}{vir(abs(q['kar'] / q['gun']))} kat"
     ot = [("Fed toplantısı", "fed"), ("Enflasyon verisi", "cpi"), ("İstihdam verisi", "is"), ("Şirketin bilançosu (ertesi seans)", "bilanco"), ("Hissenin çok konuşulduğu gün", "ilgi"), ("Hissenin normalinden çok oynadığı gün", "buyuk"), ("Hissenin sakin kaldığı gün", "sakin")]
     B.append({"id": "gelisme", "b": "Getiriler ile gelişmeler arasında nasıl bir oran var?", "p": ["18 temel stratejinin 2 yıl 11 aylık kârı, o gün ne olduğuna göre ayrıldı. <b>Oran</b> = kârın payı ÷ günlerin payı. 1 kat, o günlerin sıradan bir gün kadar kazandırdığı demek."],
-              "t": [{"s": ["Gün", "Günlerin payı", "Kârın payı", "Oran", "Şans eseri çıkma ihtimali"], "v": [[ad, f"%{vir(O[k]['gun'])}", f"{'−' if O[k]['kar'] < 0 else ''}%{vir(abs(O[k]['kar']))}", f"{vir(O[k]['kar'] / O[k]['gun'])} kat", "%1’den az" if O[k]["p"] < .01 else "—" if k == "sakin" else yz(100 * O[k]["p"])] for ad, k in ot], "gz": [4], "w": 860}], "s": []})
+              "t": [{"s": ["Gün", "Günlerin payı", "Kârın payı", "Oran", "Sadece bull", "Sadece bear", "Şans eseri çıkma ihtimali"], "v": [[ad, f"%{vir(O[k]['gun'])}", f"{'−' if O[k]['kar'] < 0 else ''}%{vir(abs(O[k]['kar']))}", kat_(O[k]), kat_(O[k]["yan"]["bull"]), kat_(O[k]["yan"]["bear"]), "%1’den az" if O[k]["p"] < .01 else "—" if k == "sakin" else yz(100 * O[k]["p"])] for ad, k in ot], "gz": [4, 5, 6], "w": 980}], "s": [f"<b>Takvimi belli haberler sıradan gün gibi.</b> Fed, enflasyon ve istihdam günleri toplam günlerin %{vir(O['uc']['gun'])}{iy(round(O['uc']['gun'] * 10) % 10 or O['uc']['gun'])}, kârın %{vir(O['uc']['kar'])}{iy(round(O['uc']['kar'] * 10) % 10 or O['uc']['kar'])}. Bu kadar fark şans eseri de çıkar. Fed günlerindeki fazlalığın çoğu iki günden geliyor: 18 Aralık 2024 ve 18 Haziran 2025. İkincisinde kazandıran Fed değil, Senato’dan geçen kripto yasasıydı.", f"<b>Parayı hareketin büyüklüğü getiriyor.</b> Hissenin normalinden çok oynadığı günler günlerin %{vir(O['buyuk']['gun'])}{iy(round(O['buyuk']['gun'] * 10) % 10 or O['buyuk']['gun'])}, kârın %{vir(O['buyuk']['kar'])}{iy(round(O['buyuk']['kar'] * 10) % 10 or O['buyuk']['kar'])}. Hissenin sakin kaldığı günler toplamda kaybettiriyor. Hangi günün büyük oynayacağını önceden gösteren bir takvim bulamadım.", {"n": "Haberi girişten önce görmek de fark yaratmadı: son 8 ayda, girişten önce şirkete özel yeni haber çıkan işlemler 100 $ başına 22 $, çıkmayanlar 19 $ kazandırdı."}]})
     # ---- 5) sinav
     def ort(S, q, b, a): z = [v[a] for k, v in S.items() if k.endswith(f"|{b}|{q}")]; return float(np.mean(z)) if z else None
     st, D["sinav"] = [], {}
@@ -66,9 +79,9 @@ def main(ham, olay, s0, s1):
         D["sinav"][b] = {f"{q}{j}": [ort(S, q, b, a) for a in ("once", "ort", "arti")] for j, S in ((0, S0), (1, S1)) for q in ("kar", "kayip", "v10", "rast")}; z = D["sinav"][b]
         st.append([ad, {"d": round(z["kar0"][1])}, yz(100 * z["kar0"][2]), {"d": round(z["v100"][1])}, yz(100 * z["v100"][2]), {"d": round(z["rast0"][1])}, {"d": round(z["kar1"][1])}, yz(100 * z["kar1"][2])])
     B.append({"id": "sinav", "b": "Aynı yöntem geçmişte denense ne olurdu?", "p": ["3 ayrı tarihte (30 Haziran 2025, 31 Aralık 2025, 30 Haziran 2026) sadece o güne kadarki verilerle aynı listeler kuruldu. Tabloda bu kombinasyonların <b>sonraki 6 aydaki</b> ortalama sonucu ve kaçının kârda kaldığı var."],
-              "t": [{"s": ["Bütçe", "v1.1 (önce kâr)", "Kârda", "v1.0 kuralıyla", "Kârda ", "Rastgele", "v1.1, vade günü hariç", "Kârda  "], "v": st, "gz": [3, 4, 5]}], "s": []})
-    ust = {b: f"Dikkat: aynı yöntem geçmişte 3 kez denendiğinde, bulunan kombinasyonlar sonraki 6 ayda ortalama <b>{dol(D['sinav'][b]['kar0'][1])}</b> yaptı, %{round(100 * D['sinav'][b]['kar0'][2])}’{'i' if 1 else ''} kârda kaldı. Geçmiş kâr tek başına garanti değil. Ayrıntısı “Ne öğrendik” bölümünde." for b in ("100", "250", "0")}
-    json.dump({"bolum": B, "sinav": ust, "nasil": []}, open(os.path.join(CIK, "arastirma.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); json.dump(D, open("/tmp/v11/arastirma_ham.json", "w"), default=float, indent=1); return D
+              "t": [{"s": ["Bütçe", "v1.1 (önce kâr)", "Kârda", "v1.0 kuralıyla", "Kârda ", "Rastgele", "v1.1, vade günü hariç", "Kârda  "], "v": st, "gz": [3, 4, 5]}], "s": SON_SOZ(D)})
+    ust = {b: f"Dikkat: aynı yöntem geçmişte 3 kez denendiğinde, bulunan kombinasyonlar sonraki 6 ayda ortalama <b>{dol(D['sinav'][b]['kar0'][1])}</b> yaptı, %{round(100 * D['sinav'][b]['kar0'][2])}{iy(100 * D['sinav'][b]['kar0'][2])} kârda kaldı. Geçmiş kâr tek başına garanti değil. Ayrıntısı “Ne öğrendik” bölümünde." for b in ("100", "250", "0")}
+    json.dump({"bolum": B, "sinav": ust, "nasil": NASIL}, open(os.path.join(CIK, "arastirma.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); json.dump(D, open("/tmp/v11/arastirma_ham.json", "w"), default=float, indent=1); return D
 
 
 if __name__ == "__main__": D = main(*sys.argv[1:]); print(json.dumps({k: v for k, v in D.items() if k in ("vade", "zarar", "sinav", "amd")}, default=float, ensure_ascii=False)[:2500])

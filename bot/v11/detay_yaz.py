@@ -8,6 +8,14 @@ oku = lambda *a: json.load(open(os.path.join(*a), encoding="utf-8")); yaz = lamb
 vir = lambda x: f"{x:g}".replace(".", ",")
 
 
+KUTU = "!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~"; NK = len(KUTU); IX = {c: i for i, c in enumerate(KUTU)}
+
+
+def son_fiyat(z):
+    """5 dakikalik fiyat yolunun (test.py: [en dusuk, en yuksek, yazi]) son noktasi"""
+    lo, hi, k = z; return lo + (IX[k[-2]] * NK + IX[k[-1]]) / (NK * NK - 1) * (hi - lo)
+
+
 def kisa(sym, u): return f"{sym} {'' if u['y'] == 'Y2' else u['y'] + ' '}RSI {'/'.join(map(str, u['rsi']))}" + ("" if u["mum"] == 30 else " · günlük" if u["mum"] == 390 else f" · {u['mum']}dk")
 
 
@@ -29,7 +37,7 @@ def main(ham):
             if g: S[k]["c"] = g["sec"] if g["t"] == "yildiz" else L["canli"]
             if iz: S[k]["iz"] = iz
             bilinen.add(a)
-        yaz({"sym": s, "ad": T.get("ad"), "gun": X["gun"], "kat": kat, "vade": X["vade"], "s": S}, CIK, f"{s}.json"); y = oku(ham, f"yol_{s}.json"); assert y["gun"] == X["gun"]; yaz({"y": y["y"]}, CIK, "yol", f"{s}.json"); top += sum(len(v["i"]) for v in S.values())
+        y = oku(ham, f"yol_{s}.json"); assert y["gun"] == X["gun"]; yaz({"sym": s, "ad": T.get("ad"), "gun": X["gun"], "son": round(son_fiyat(y["y"][-1]) / X["kat"][-1], 4), "kat": kat, "vade": X["vade"], "s": S}, CIK, f"{s}.json"); yaz({"y": y["y"]}, CIK, "yol", f"{s}.json"); top += sum(len(v["i"]) for v in S.values())
     for f in glob.glob(os.path.join(CIK, "*.json")):                                  # bu kosuda olmayan hisselerin eski dokumu yerinde kalir
         x = os.path.basename(f)[:-5]
         if x != "kod" and not os.path.exists(os.path.join(ham, f"islem_{x}.json")): bilinen |= {f"{x}:{k}" for k in oku(f)["s"]}

@@ -48,7 +48,7 @@ color-scheme:light dark;border:0;padding:0;margin:0 0 0 auto;width:min(1040px,10
   async function topla(U) {                                    // butun islemler: gecmis test + canli
     const A = [], kon = {}; U.forEach((k, j) => {
       const [s] = k.split(':'), H = SD[s], X = STR(k); if (!X) return; const kt = g => { let v = 1; for (const [i, q] of H.kat) if (g >= i) v = q; return v; };
-      X.i.forEach(t => { const g = H.gun[t[0]]; if (X.iz && g >= KD.bas) return; const n = net(t[5], t[6]) / kt(t[0]); A.push({ g, u: j, s, y: t[1], a: t[2] + 1, b: t[3] + 1, k: t[4], p0: t[5], p1: t[6], h0: t[7], h1: t[8], n, ya: net(t[5], t[6]) / t[5] * D.K[j] / 100, od: t[5] / kt(t[0]) * 100, c: X.c && g >= X.c, vd: H.vade[t[0]] }); });
+      X.i.forEach(t => { const g = H.gun[t[0]]; if (X.iz && g >= KD.bas) return; const K_ = kt(t[0]), n = net(t[5], t[6]) / K_, bf = H.son ? H.son / (t[7] / K_) / K_ : 1 / K_; A.push({ g, u: j, s, o2: t[5] * bf * 100, n2: net(t[5] * bf, t[6] * bf), y: t[1], a: t[2] + 1, b: t[3] + 1, k: t[4], p0: t[5], p1: t[6], h0: t[7], h1: t[8], n, ya: net(t[5], t[6]) / t[5] * D.K[j] / 100, od: t[5] / kt(t[0]) * 100, c: X.c && g >= X.c, vd: H.vade[t[0]] }); });
     });
     const G = [...new Set(U.flatMap(k => (STR(k)?.iz || []).slice(0, 1).flatMap(i => (TP.s[i] || []).map(q => TP.gun[q[0]]))))]; await Promise.all(G.map(gunDos));
     const ekle = (d, g) => d && U.forEach((k, j) => { const X = STR(k), i = X?.iz?.[0]; (i && d.I[i] || []).forEach(q => { if (q[4] == null || q[6] == null) return; A.push({ g, u: j, s: k.split(':')[0], y: q[0], a: dkk(q[2]), b: q[3] ? dkk(q[3]) : null, k: q[1], p0: q[4], p1: q[5], h0: null, h1: null, n: q[6], ya: q[6] / q[4] * D.K[j] / 100, od: q[4] * 100, c: 1, ac: !q[3], vd: null, cg: 1 }); }); });
@@ -56,10 +56,11 @@ color-scheme:light dark;border:0;padding:0;margin:0 0 0 auto;width:min(1040px,10
     return A.sort((a, b) => a.g < b.g ? -1 : a.g > b.g ? 1 : a.a - b.a);
   }
   const deg = t => D.ol === 'k' ? t.n : t.ya;
-  function hesap(A) {                                          // gun gun: kar, dusus, gereken para (hangi gun baslarsan basla para bitmesin, dususun 1,5 kati pay)
-    const G = new Map(); A.forEach(t => { const q = G.get(t.g) || [0, 0]; q[0] += deg(t); q[1] += D.ol === 'k' ? t.od : D.K[t.u]; G.set(t.g, q); });
-    let c = 0, m = 0, dd = 0, dg = null, ger = 0, kz = 0, ky = 0, nz = 0, ny = 0; for (const [g, [p, o]] of [...G].sort((a, b) => a[0] < b[0] ? -1 : 1)) { ger = Math.max(ger, o + 1.5 * (m - c)); c += p; m = Math.max(m, c); if (m - c > dd) { dd = m - c; dg = g; } if (p > 0) { kz += p; nz++; } else if (p < 0) { ky -= p; ny++; } }
-    return { kar: c, dd, dg, ger: Math.max(ger, 1.5 * (m - c)), oz: nz ? kz / nz : 0, oy: ny ? ky / ny : 0, nz, ny, n: A.length, w: A.filter(t => deg(t) > 0).length };
+  const bugunku = A => { const M = new Map(); A.forEach(t => { if (!t.cg) (M.get(t.u) || M.set(t.u, []).get(t.u)).push(t.o2); }); let s = 0; M.forEach(v => { v = v.slice(-30).sort((a, b) => a - b); const m = v.length >> 1; s += v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; }); return s; };      // hepsinden 1'er kontrat bugunku fiyatla yaklasik
+  function hesap(A) {                                          // gun gun: kar, dusus, gereken para (hangi gun baslarsan basla para bitmesin, dususun 1,5 kati pay; o gunku ve bugunku kontrat fiyatiyla, buyugu)
+    const G = new Map(), k = D.ol === 'k'; A.forEach(t => { const q = G.get(t.g) || [0, 0, 0, 0]; q[0] += deg(t); if (!t.cg) { q[1] += k ? t.od : D.K[t.u]; q[2] += k ? t.n2 : 0; q[3] += k ? t.o2 : 0; } G.set(t.g, q); });
+    let c = 0, m = 0, dd = 0, dg = null, ger = k ? bugunku(A) : 0, kz = 0, ky = 0, nz = 0, ny = 0, c2 = 0, m2 = 0; for (const [g, [p, o, p2, o2]] of [...G].sort((a, b) => a[0] < b[0] ? -1 : 1)) { if (o) ger = Math.max(ger, o + 1.5 * (m - c), o2 + 1.5 * (m2 - c2)); c += p; m = Math.max(m, c); c2 += p2; m2 = Math.max(m2, c2); if (o) ger = Math.max(ger, 1.5 * (m - c), 1.5 * (m2 - c2)); if (m - c > dd) { dd = m - c; dg = g; } if (p > 0) { kz += p; nz++; } else if (p < 0) { ky -= p; ny++; } }
+    return { kar: c, dd, dg, ger, oz: nz ? kz / nz : 0, oy: ny ? ky / ny : 0, nz, ny, n: A.length, w: A.filter(t => deg(t) > 0).length };
   }
 
   // ---------- pencere
@@ -82,8 +83,8 @@ color-scheme:light dark;border:0;padding:0;margin:0 0 0 auto;width:min(1040px,10
   function ciz() {
     const { U, A } = D, tek = U.length === 1, H = hesap(A), C = A.filter(t => t.c && !t.ac), hc = hesap(C), ac_ = A.filter(t => t.ac).length, cb = U.map(k => STR(k).c || KD.bas).sort()[0], X = STR(U[0]);
     el.innerHTML = `<div class="ub"><div><h2>${esc(D.ad)}</h2><p>${tek ? esc(`${X.t ? 'Bear, sadece ayı günlerinde' : 'Bull, her gün'}. ${X.x}`) : U.map(k => esc(STR(k).a)).join(', ')}</p></div><button class="kp" data-kap>Kapat</button></div><div class="ic">
-<div class="sy"><div><span>Toplam kâr</span><b>${renk(H.kar)}</b><span>${H.n} işlem, %${Math.round(100 * H.w / Math.max(1, H.n))} kârlı</span></div><div><span>Gereken en az para</span><b>${say(H.ger)}${NB}$</b><span>${tl(H.ger)}</span></div><div><span>En büyük düşüş</span><b class="dn">−${say(H.dd)}${NB}$</b><span>${H.dg ? trh(H.dg) : ''}</span></div><div class="cn"><span>Canlı, ${trh(cb, 0)}’tan beri</span><b>${C.length ? renk(hc.kar) : '<span class="mut">işlem yok</span>'}</b><span>${C.length} işlem${ac_ ? `, ${ac_} açık` : ''}</span></div></div>
-<p class="ac">Kazanan ${H.nz} günün ortalaması ${dol(H.oz)}, kaybeden ${H.ny} günün ortalaması ${dol(-H.oy)}.${D.not ? ' ' + esc(D.not) : ''}</p>
+<div class="sy"><div><span>Toplam kâr${A.some(t => t.cg) ? ' (canlı dahil)' : ''}</span><b>${renk(H.kar)}</b><span>${H.n} işlem, %${Math.round(100 * H.w / Math.max(1, H.n))} kârlı</span></div><div><span>Gereken en az para</span><b>${say(H.ger)}${NB}$</b><span>${tl(H.ger)}</span></div><div><span>En büyük düşüş</span><b class="dn">−${say(H.dd)}${NB}$</b><span>${H.dg ? trh(H.dg) : ''}</span></div><div class="cn"><span>Canlı, ${trh(cb, 0)}’tan beri</span><b>${C.length ? renk(hc.kar) : '<span class="mut">işlem yok</span>'}</b><span>${C.length} işlem${ac_ ? `, ${ac_} açık` : ''}</span></div></div>
+<p class="ac">Kazanan ${H.nz} günün ortalaması ${dol(H.oz)}, kaybeden ${H.ny} günün ortalaması ${dol(-H.oy)}.${D.ol === 'k' && SD[U[0].split(':')[0]].son ? ` Bugünkü fiyatla ${tek ? '1 kontrat' : 'hepsinden 1’er kontrat'} yaklaşık ${say(bugunku(A))}${NB}$ tutuyor.` : ''}${D.not ? ' ' + esc(D.not) : ''}</p>
 <div class="kn"><select data-ol aria-label="Ölçü"><option value="k">Her işlemde gerçek 1 kontrat</option><option value="y">Her işleme aynı para (paneldeki ölçü)</option></select>${D.gec ? `<a class="dg" href="${T}../gecmis/#${D.gec}" data-gec>Ay ay geçmiş sayfası</a>` : ''}</div>
 <h3>Birikmiş kâr</h3><div data-eg></div>${tek ? '' : `<div class="kn" data-fl role="group" aria-label="Strateji seç"></div>`}
 ${tek ? '' : `<h3>Stratejiler</h3><table data-st></table>`}
