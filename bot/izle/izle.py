@@ -197,18 +197,21 @@ def dongu(dakika):
     bas = time.time(); LS = liste(); ftp = os.path.join(VERI, "toplam.json"); hazir = None; hata = 0
     while time.time() - bas < dakika * 60:
         try:
-            ny = pd.Timestamp.now(tz=NY) - pd.Timedelta(seconds=KAYDIR); bugun = str(ny.date()); tk = takvim(BAS, max(bugun, BAS)); TP = oku(ftp, {"bas": BAS, "gun": [], "s": {}}); simdi = datetime.now(timezone.utc) - timedelta(minutes=17, seconds=KAYDIR); vny = pd.Timestamp(simdi).tz_convert(NY); vdk = vny.hour * 60 + vny.minute
-            bitti = [g for g in tk if g not in TP["gun"] and (g < bugun or (g == bugun and vdk >= tk[g] + 2))]
+            ny = pd.Timestamp.now(tz=NY) - pd.Timedelta(seconds=KAYDIR); bugun = str(ny.date()); tk = takvim(BAS, max(bugun, BAS)); TP = oku(ftp, {"bas": BAS, "gun": [], "s": {}}); simdi = datetime.now(timezone.utc) - timedelta(minutes=17, seconds=KAYDIR); vny = pd.Timestamp(simdi).tz_convert(NY); vdk, vgun = vny.hour * 60 + vny.minute, str(vny.date())
+            # gun, verinin gunune gore: gece yarisindan sonraki ilk 17 dakikada veri hala dunun (29 Aralik 00:07'de o gun bos "bitti" yazilmisti)
+            bitti = [g for g in tk if g not in TP["gun"] and (g < vgun or (g == vgun and vdk >= tk[g] + 2))]
             if bitti:
                 git("pull", "-q", "--rebase", "origin", "main"); TP = oku(ftp, TP); bitti = [g for g in bitti if g not in TP["gun"]]
             if bitti:
                 V = hepsini_indir(LS, [date.fromisoformat(g) for g in bitti], simdi); yaz("kapanan gun", bitti, len(V), "deger indi")
                 if len(V) < .8 * len(LS): raise RuntimeError("degerlerin cogu inmedi")
                 for g in bitti:
-                    x = gun_yap(LS, V, date.fromisoformat(g), tk[g] - 571, tk[g] - 571); x["guncelleme"] = f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M}"; yazd(os.path.join(VERI, f"gun_{g}.json"), x); TP = toplam_ekle(TP, x)
+                    x = gun_yap(LS, V, date.fromisoformat(g), tk[g] - 571, tk[g] - 571)
+                    if len(x["S"]) < .8 * len(LS): raise RuntimeError(f"{g}: sadece {len(x['S'])} degerin gunu hesaplandi, yazilmadi")
+                    x["guncelleme"] = f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M}"; yazd(os.path.join(VERI, f"gun_{g}.json"), x); TP = toplam_ekle(TP, x)
                 TP["guncelleme"] = f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M}"; yazd(ftp, TP); anaya(f"Yeni canli test: {', '.join(bitti)}"); dala({"gun": None}); yaz("yazildi", bitti); continue
             if bugun in tk and bugun >= BAS and bugun not in TP["gun"]:
-                if vdk < 600:                                  # acilistan once gecmisi indir, sonra ilk tamamlanan mumu bekle
+                if vgun != bugun or vdk < 600:                 # acilistan once gecmisi indir, sonra ilk tamamlanan mumu bekle
                     if hazir != bugun and ny.hour >= 7:
                         with ThreadPoolExecutor(6) as ex: list(ex.map(lambda s: _dene(hisse, s, simdi), list(LS)))
                         hazir = bugun; yaz("gecmis hazir", veri.SAYAC)
