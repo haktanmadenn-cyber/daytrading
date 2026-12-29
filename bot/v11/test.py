@@ -75,7 +75,8 @@ def main():
     ks = [sum(x <= k for x in dg.gl) for k in SC.KESIM] + [dg.G]
     for q, k in enumerate(SC.KESIM):
         if ks[q] >= 180 and ks[q + 1] - ks[q] >= 40: sn[k], ort2 = X.sec(ks[q]); ort[k] = ort2
-    ist = {(x["t"], x["i"]) for x in L if x["sym"] == sym}
+    P7 = {k: v for k, v in json.load(open(os.path.join(KOK, "bot", "v11", "panel70.json"), encoding="utf-8")).items() if v[0] == sym}      # paneldeki 70 strateji: kod -> [hisse, taraf, sira]
+    ist = {(x["t"], x["i"]) for x in L if x["sym"] == sym} | {(v[1], v[2]) for v in P7.values()}
     for s in [en, *sn.values()]:
         for t, ad in enumerate(("bull", "bear")): ist |= {(t, i) for v in s[ad].values() for i in v}
     S = {}
@@ -84,7 +85,7 @@ def main():
     # denetim: islemlerden toplanan 100 $ olcusu, motorun gunluk serisiyle ayni mi
     for t, i in sorted(ist)[:: max(1, len(ist) // 12)]:
         v = dg.seri(*divmod(i, NF), t).sum(); w = sum(z[9] for z in S[f"{'ue'[t]}{i}"]["i"]); assert abs(v - w) < .06 * len(S[f"{'ue'[t]}{i}"]["i"]) + .5, (t, i, v, w)
-    gl = [str(g) for g in X.V["agun"]]; json.dump({"sym": sym, "gun": gl, "gecerli": dg.gecerli.tolist(), "vade": X.vade.tolist(), "kat": [round(float(k), 6) for k in X.kat], "rej": X.rej.tolist(), "en": en, "sinav": sn, "ort": ort, "id": {x["id"]: f"{'ue'[x['t']]}{x['i']}" for x in L if x["sym"] == sym}, "s": S}, open(os.path.join(a.cikti, f"islem_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+    gl = [str(g) for g in X.V["agun"]]; json.dump({"sym": sym, "gun": gl, "gecerli": dg.gecerli.tolist(), "vade": X.vade.tolist(), "kat": [round(float(k), 6) for k in X.kat], "rej": X.rej.tolist(), "en": en, "sinav": sn, "ort": ort, "id": {x["id"]: f"{'ue'[x['t']]}{x['i']}" for x in L if x["sym"] == sym} | {k: f"{'ue'[v[1]]}{v[2]}" for k, v in P7.items()}, "s": S}, open(os.path.join(a.cikti, f"islem_{sym}.json"), "w", encoding="utf-8"), separators=(",", ":"))
     D = dg.D; Y = []
     for i in range(dg.ngun):
         q = np.flatnonzero(D.gun == dg.gun0 + i); f = np.full(390, np.nan); f[(D.dk[q] - 570).astype(int)] = D.c[q] * dg.kat[q]; f = pd.Series(f).ffill().bfill().values; son = int(D.dk[q[-1]]) - 570; x = np.r_[D.o[q[0]] * dg.kat[q[0]], f[4::5]]; Y.append(yol_yaz(x[: son // 5 + 2]))

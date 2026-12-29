@@ -40,7 +40,10 @@ jobs:
         with:
           path: bot/veri_onbellek
           key: ticker-${{ matrix.sembol }}-yok
-          restore-keys: ticker-${{ matrix.sembol }}-
+          restore-keys: |
+            ticker-${{ matrix.sembol }}-
+            deney-${{ matrix.sembol }}-
+            uzun-${{ matrix.sembol }}-
       - env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
