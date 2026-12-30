@@ -336,12 +336,20 @@ def prova(gunler, cikti):
 
 
 def baglanti(cikti):
-    """emir gondermeden: hesap okunuyor mu, her hissenin vadeleri ve kontrati bulunuyor mu"""
-    ay = oku(AYAR); k, h = api("GET", "/v2/account"); yaz("hesap", k, {x: h.get(x) for x in ("status", "equity", "options_buying_power", "options_trading_level", "trading_blocked")}); g = pd.Timestamp.now(tz=NY).date(); out = {}
-    k, h = api("GET", "/v2/orders:by_client_order_id", params={"client_order_id": "v11-olmayan-emir"}); yaz("adindan emir sorma", k, str(h)[:120])
-    for K in ay["kombi"]:
-        for u in K["uye"]:
-            sym = u.split(":")[0]; f = son_islem([sym]).get(sym, (None, None))[1]; V = vadeler(sym, g, f) if f else []; c = [kontrat(sym, v, t, f) for v in V[:2] for t in "CP"]; out[f"{K['kod']} {u}"] = [f, [str(v) for v in V[:4]], c]; yaz(K["kod"], u, f, [str(v) for v in V[:4]], c)
+    """gecici olcum: ilk emirlerin dolum fiyati, o dakikada gerceklesen islem fiyatlariyla ayni mi"""
+    from datetime import datetime as dt
+    g = pd.Timestamp.now(tz=NY).date(); a = pd.Timestamp(f"{g} 09:30", tz=NY).tz_convert("UTC"); b = (pd.Timestamp.now(tz=NY) - pd.Timedelta(minutes=16)).tz_convert("UTC"); out = {}
+    kk = ["CRCL%s%s%08d" % ("261231", t, int(k * 1000)) for t in "PC" for k in (43.5, 44, 44.5, 45)]; j = veri_al("/v1beta1/options/bars", {"symbols": ",".join(kk), "timeframe": "1Min", "start": T.zs(a), "end": T.zs(b), "limit": 10000})
+    for o, l in sorted((j.get("bars") or {}).items()):
+        L = [(pd.Timestamp(x["t"]).tz_convert(NY).strftime("%H:%M"), x["l"], x["h"], x["c"], x["v"]) for x in l]; out[o] = L; yaz(o, "dakika", len(L), "hacim", sum(x[4] for x in L), [x for x in L if "10:24" <= x[0] <= "10:40"])
+    h = barlar(["CRCL"], "sip", a, b)["CRCL"]; yaz("hisse", [(t.strftime("%H:%M"), float(r.l), float(r.h), float(r.c)) for t, r in h.iterrows() if "10:26" <= t.strftime("%H:%M") <= "10:40"])
+    k, p = api("GET", "/v2/positions"); yaz("pozisyon", k, [(x.get("symbol"), x.get("qty"), x.get("avg_entry_price"), x.get("current_price")) for x in p] if k == 200 else str(p)[:200])
+    for ad in ("v11-N-2026-12-30-CRCLu38829-1030-a", "v11-S-2026-12-30-CRCLu39853-1030-a"):
+        k, x = api("GET", "/v2/orders:by_client_order_id", params={"client_order_id": ad}); yaz(ad, k, {q: x.get(q) for q in ("symbol", "submitted_at", "filled_at", "filled_avg_price", "status")})
+    for o in ("CRCL261231P00044500",):
+        for f in ("indicative",):
+            try: yaz(f, veri_al("/v1beta1/options/quotes/latest", {"symbols": o, "feed": f}))
+            except Exception as e: yaz(f, str(e)[:200])
     json.dump(out, open(cikti, "w"))
 
 
