@@ -12,9 +12,9 @@ Kullanim: python bot/v11/paper11.py --dakika 325  |  --kuru (emir yok)  |  --pro
 import argparse, json, os, subprocess, sys, tempfile, time, traceback
 from datetime import date, datetime, timedelta, timezone
 from multiprocessing import get_context
-os.environ["IGNE"] = "0"                                    # cizgiye ilk degmede cik: mumun fitilli kapanip kapanmayacagi o anda bilinemez
 BU = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.abspath(os.path.join(BU, "..", "..")); sys.path.insert(0, os.path.join(KOK, "bot", "izle"))
 import izle as Z
+os.environ["IGNE"] = str(Z.CIKIS)                           # v1.1'in cikisi: mumun fitilli kapanip kapanmayacagi o anda bilinemez, test de bot da ayni kurali kullanir
 from izle import T, V4, M, veri, duz, ma_durum, np, pd, requests
 NY = T.NY
 PAPER = "https://paper-api.alpaca.markets"                  # SADECE paper. Gercek hesap adresi bu dosyada yok.

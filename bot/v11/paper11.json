@@ -9,7 +9,7 @@
    "ad": "QQQ RSI 14, CRCL RSI 13, GLD RSI 20, SPY Tek RSI 47 · 45dk",
    "uye": [
     "QQQ:e39928",
-    "CRCL:u39645",
+    "CRCL:u38829",
     "GLD:u49504",
     "SPY:u154160"
    ]
@@ -17,23 +17,23 @@
   {
    "kod": "A",
    "kural": "atla",
-   "ad": "ORCL RSI 42, NVDA Tek RSI 4 · 240dk, IONQ RSI 9 · 45dk, IREN RSI 13",
+   "ad": "ORCL RSI 42, NVDA Tek RSI 4 · 240dk, IONQ RSI 9 · 45dk, IREN Y3 RSI 9/14/30 · 45dk",
    "uye": [
     "ORCL:u80310",
     "NVDA:e906712",
     "IONQ:u184297",
-    "IREN:e38575"
+    "IREN:u279960"
    ]
   },
   {
    "kod": "S",
    "kural": "sonraki",
-   "ad": "SPY RSI 10 · 45dk, CRCL RSI 13, ORCL RSI 42, SPCX Y3 RSI 3/7/14",
+   "ad": "CRCL RSI 13, NVDA Tek RSI 4 · 240dk, ORCL RSI 42, IWM RSI 4 · 240dk",
    "uye": [
-    "SPY:u185725",
-    "CRCL:u39645",
-    "ORCL:u80310",
-    "SPCX:u95472"
+    "CRCL:u39853",
+    "NVDA:e906712",
+    "ORCL:e80310",
+    "IWM:u932887"
    ]
   }
  ]

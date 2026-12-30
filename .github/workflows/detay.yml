@@ -33,7 +33,7 @@ jobs:
   t:
     needs: sira
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -64,7 +64,9 @@ jobs:
           V11_HAFIF: "1"
         run: |
           mkdir -p bot/veri_onbellek bot/veri_onbellek_s && python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik
-          V11_VADE=sonraki python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik/s || echo "sonraki vade kurali bu hissede yapilamadi"
+          C=$(python -c "import re;print(re.search(r'^CIKIS = (\d)',open('bot/izle/izle.py',encoding='utf-8').read(),re.M).group(1))")      # v1.1'in cikisi
+          IGNE=$C python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik/n || echo "v1.1 testi bu hissede yapilamadi"
+          IGNE=$C V11_VADE=sonraki python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik/s || echo "sonraki vade kurali bu hissede yapilamadi"
       - uses: actions/cache/save@v4
         with:
           path: bot/veri_onbellek_s
@@ -84,5 +86,5 @@ jobs:
         with: { pattern: "detay-*", path: /tmp/v, merge-multiple: true }
       - run: |
           git config user.name "tunel-bot"; git config user.email "tunel-bot@users.noreply.github.com"
-          python3 bot/v11/detay_yaz.py /tmp/v && { [ ! -d /tmp/v/s ] || python3 bot/v11/detay_yaz.py /tmp/v/s sonraki; } && git add docs/detay/veri && (git diff --cached --quiet || git commit -q -m "Detay penceresi: haftalik islem dokumu")
+          python3 bot/v11/detay_yaz.py /tmp/v && for k in n s; do [ ! -d /tmp/v/$k ] || python3 bot/v11/detay_yaz.py /tmp/v/$k $k; done && git add docs/detay/veri && (git diff --cached --quiet || git commit -q -m "Detay penceresi: haftalik islem dokumu")
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done

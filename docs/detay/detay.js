@@ -1,7 +1,7 @@
 /* Samurai: bir stratejinin ya da kombinasyonun bütün geçmişi, bulunduğun sayfadan çıkmadan açılan pencerede.
    Sayfaya <script src="…/detay/detay.js" defer></script> eklemek yeter. Açan: data-dt="4-2" | "s-1" | "AMD:u326200" | "AMD:u1+MSTR:e2", gecmis/#… bağlantıları ve tr[data-g] satırları.
    Elle: Detay.ac(kod, { ad, islem: { u: 'AMD:u1', g: '2025-02-21', a: 749 }, kural: 'atla' })
-   Vade günü kuralı (data-kr): '' o gün biten opsiyon alınır, 'atla' vade günü işlem açılmaz, 'sonraki' vade günü bir sonraki vade alınır. Pencerenin içinden de değiştirilir. */
+   Kural (data-kr): '' v1.0'ın testi (panel). v1.1'in testi, çizgiye ilk değmede çıkış: 'n' vade günü o gün biten opsiyon alınır, 'atla' işlem açılmaz, 'sonraki' bir sonraki vade alınır. Pencerenin içinden de değiştirilir. */
 (() => {
   'use strict';
   const T = document.currentScript.src.replace(/detay\.js.*$/, ''), NB = '\u00a0', AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], GN = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'], KUR = 51.2;
@@ -33,10 +33,10 @@ color-scheme:light dark;border:0;padding:0;margin:0 0 0 auto;width:min(1040px,10
 @media(max-width:760px){.sdt .gz{display:none}.sdt .sy{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.sdt th,.sdt td{padding:10px 5px}}
 .sdt .mb{display:block}@media(min-width:761px){.sdt .mb{display:none}}
 @media(prefers-reduced-motion:no-preference){.sdt[open]{animation:sdt .18s ease-out}@keyframes sdt{from{transform:translateX(24px);opacity:.4}}}`;
-  const SD = {}, YL = {}, GF = {}, KRL = { '': 'Vade günü: o gün biteni al', atla: 'Vade günü: işlem açma', sonraki: 'Vade günü: sonraki vadeyi al' }, KBAS = '2026-12-30'; let KD, KZ, DL, el, TP, BG, D = null, KR = '';
+  const SD = {}, YL = {}, GF = {}, KRL = { '': 'v1.0 testi (panel)', n: 'v1.1, vade günü: o gün biteni al', atla: 'v1.1, vade günü: işlem açma', sonraki: 'v1.1, vade günü: sonraki vadeyi al' }, KBAS = '2026-12-30'; let KD, KZ, DL, el, TP, BG, D = null, KR = '';
 
   // ---------- veri
-  const sk = s => (KR === 'sonraki' ? 's/' : '') + s, SDk = s => SD[sk(s)], hisse = async s => { const a = sk(s); return SD[a] ??= await al(`${T}veri/${a}.json`); };
+  const sk = s => ({ '': '', sonraki: 's/' }[KR] ?? 'n/') + s, SDk = s => SD[sk(s)], hisse = async s => { const a = sk(s); return SD[a] ??= await al(`${T}veri/${a}.json`); };
   const gunDos = async g => GF[g] ??= await al(`${T}../izle/veri/gun_${g}.json`);
   async function canliAl() {
     TP ??= await al(`${T}../izle/veri/toplam.json`) || { gun: [], s: {} };
@@ -51,9 +51,9 @@ color-scheme:light dark;border:0;padding:0;margin:0 0 0 auto;width:min(1040px,10
       const [s] = k.split(':'), H = SDk(s), X = STR(k); if (!X) return; const kt = g => { let v = 1; for (const [i, q] of H.kat) if (g >= i) v = q; return v; };
       X.i.forEach(t => { const g = H.gun[t[0]]; if (X.iz && g >= (X.ib || KD.bas) || KR === 'atla' && H.vade[t[0]] === 0) return; const K_ = kt(t[0]), n = net(t[5], t[6]) / K_, bf = H.son ? H.son / (t[7] / K_) / K_ : 1 / K_; A.push({ g, u: j, s, o2: t[5] * bf * 100, n2: net(t[5] * bf, t[6] * bf), y: t[1], a: t[2] + 1, b: t[3] + 1, k: t[4], p0: t[5], p1: t[6], h0: t[7], h1: t[8], n, ya: net(t[5], t[6]) / t[5] * D.K[j] / 100, od: t[5] / kt(t[0]) * 100, c: KR ? g >= KBAS : X.c && g >= X.c, vd: H.vade[t[0]] }); });
     });
-    const G = [...new Set(U.flatMap(k => (STR(k)?.iz || []).slice(0, 1).flatMap(i => [...TP.s[i] || [], ...KR === 'sonraki' && TP.j?.[i] || []].map(q => TP.gun[q[0]]))))].filter(g => KR !== 'sonraki' || g >= KBAS); await Promise.all(G.map(gunDos));
-    const ekle = (d, g) => d && U.forEach((k, j) => { const X = STR(k), i = X?.iz?.[0], s = k.split(':')[0], V = d.S[s] || {}, son = V.vade === g; if (!i || g < (X.ib || '') || KR === 'atla' && son) return; const v = KR === 'sonraki' && son ? V.vade2 : V.vade; ((KR === 'sonraki' && son ? d.J?.[i] : d.I[i]) || []).forEach(q => { if (q[4] == null || q[6] == null) return; A.push({ g, u: j, s, y: q[0], a: dkk(q[2]), b: q[3] ? dkk(q[3]) : null, k: q[1], p0: q[4], p1: q[5], h0: null, h1: null, n: q[6], ya: q[6] / q[4] * D.K[j] / 100, od: q[4] * 100, c: KR ? g >= KBAS : 1, ac: !q[3], vd: v ? Math.round((new Date(v) - new Date(g)) / 864e5) : null, cg: 1 }); }); });
-    G.forEach(g => ekle(GF[g], g)); if (BG && (KR !== 'sonraki' || BG.gun >= KBAS)) ekle(BG, BG.gun);
+    const G = [...new Set(U.flatMap(k => (STR(k)?.iz || []).slice(0, 1).flatMap(i => (KR ? [...TP.k?.[i] || [], ...KR === 'sonraki' && TP.j?.[i] || []] : TP.s[i] || []).map(q => TP.gun[q[0]]))))].filter(g => !KR || g >= KBAS); await Promise.all(G.map(gunDos));
+    const ekle = (d, g) => d && U.forEach((k, j) => { const X = STR(k), i = X?.iz?.[0], s = k.split(':')[0], V = d.S[s] || {}, son = V.vade === g; if (!i || g < (X.ib || '') || KR === 'atla' && son) return; const v = KR === 'sonraki' && son ? V.vade2 : V.vade; ((KR ? KR === 'sonraki' && son ? d.J?.[i] : d.K?.[i] : d.I[i]) || []).forEach(q => { if (q[4] == null || q[6] == null) return; A.push({ g, u: j, s, y: q[0], a: dkk(q[2]), b: q[3] ? dkk(q[3]) : null, k: q[1], p0: q[4], p1: q[5], h0: null, h1: null, n: q[6], ya: q[6] / q[4] * D.K[j] / 100, od: q[4] * 100, c: 1, ac: !q[3], vd: v ? Math.round((new Date(v) - new Date(g)) / 864e5) : null, cg: 1 }); }); });
+    G.forEach(g => ekle(GF[g], g)); if (BG && (!KR || BG.gun >= KBAS)) ekle(BG, BG.gun);
     return A.sort((a, b) => a.g < b.g ? -1 : a.g > b.g ? 1 : a.a - b.a);
   }
   const deg = t => D.ol === 'k' ? t.n : t.ya;
