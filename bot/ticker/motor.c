@@ -13,7 +13,7 @@
 #define KOM 0.05
 #define MIN_P0 0.05
 
-static int IGNE = 1;                 // 1: mum T bicimli (fitil) kapanirsa cizgiye degme cikis sayilmaz (panelin kurali; ancak mum kapaninca bilinir). 0: ilk degmede cik (canli bot boyle yapmak zorunda)
+static int IGNE = 1;                 // 1: mum T bicimli (fitil) kapanirsa cizgiye degme cikis sayilmaz (panelin kurali; ancak mum kapaninca bilinir). 0: ilk degmede cik. 2: degince mumun kapanisini bekle, T bicimli degilse kapanista cik (0 ve 2 canli yapilabilir)
 void igne_ayar(int v) { IGNE = v; }
 
 typedef struct {                     // bir zaman dilimindeki mumlar
@@ -61,7 +61,7 @@ int adaylar(const Mum *m, const Pazar *p, const double *Ug, const double *Lg, co
             if (deg) {
                 int a = m->s[j], b = m->e[j], q = a;
                 if (y > 0) { while (q <= b && !(p->dl[q] <= sev)) q++; } else { while (q <= b && !(p->dh[q] >= sev)) q++; }
-                cik = j; cd = q <= b ? q : a; break;
+                cik = j; cd = IGNE == 2 ? b : q <= b ? q : a; break;
             }
             if (m->son_mum[j]) { cik = j; cd = m->e[j]; break; }
         }

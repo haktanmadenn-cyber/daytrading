@@ -19,7 +19,7 @@ on:
         description: "normal: o gunun en yakin vadesi | sonraki: vade gunu gelen sinyalde bir sonraki vade (2. kural) | alpaca: normal, ama vade gunu Alpaca'nin saatlerinde kapanir"
         default: "normal"
       igne:
-        description: "1: panelin kurali (mum T bicimli kapanirsa cikma) | 0: cizgiye ilk degmede cik (canli botun yapabildigi)"
+        description: "1: panelin kurali (mum T bicimli kapanirsa cikma) | 0: cizgiye ilk degmede cik | 2: degince mumun kapanisini bekle, T degilse kapanista cik"
         default: "1"
 permissions:
   contents: write
