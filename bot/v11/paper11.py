@@ -273,9 +273,16 @@ def kaydet(d, ana):
         subprocess.run("git rebase --abort", shell=True, cwd=KOK, capture_output=True); time.sleep(4)
 
 
+def devret(gecen, dakika, s):
+    """GitHub isi en cok 6 saat surer, seans 6,5 saat. Is, seansin sakin bir aninda (10:17 NY, 30 ve 45 dakikalik mumlarin kapanisina denk gelmez) devredilir; sonraki is kapanisa kadar gider"""
+    m = s.hour * 60 + s.minute; hafta = s.weekday() < 5
+    if hafta and (617 <= m < 624 and gecen >= 8 or 510 <= m < 520 and gecen >= 15): return True      # 08:30 NY: acilisa taze is girsin
+    return gecen >= dakika and not (hafta and 624 <= m < 965 and gecen < 350)
+
+
 def dongu(dakika):
     bas = time.time(); hg = None; ilk = True; d = yukle(); yaz("kayit", d.get("guncel"), {k: (len(R["acik"]), len(R["kapali"])) for k, R in d["kombi"].items()})
-    while time.time() - bas < dakika * 60:
+    while not devret((time.time() - bas) / 60, dakika, pd.Timestamp.now(tz=NY)):
         s = pd.Timestamp.now(tz=NY); g = s.date(); m = s.hour * 60 + s.minute; ay = oku(AYAR)
         if s.weekday() > 4 or m < 540 or m >= 965 or not ay.get("aktif") or str(g) < ay.get("basla", ""): time.sleep(300); continue
         try:
