@@ -35,7 +35,7 @@ def kutuphane():
     c, so = os.path.join(KLASOR, "motor.c"), os.path.join(os.environ.get("MOTOR_KLASOR", "/tmp"), "samurai_motor.so")
     if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(c):
         subprocess.run(["gcc", "-O3", "-march=native", "-shared", "-fPIC", c, "-o", so + ".yeni", "-lm"], check=True); os.replace(so + ".yeni", so)
-    k = C.CDLL(so); assert k.nm() == NM == len(KOL)
+    k = C.CDLL(so); assert k.nm() == NM == len(KOL); k.igne_ayar(int(os.environ.get("IGNE", "1")))
     return k
 
 

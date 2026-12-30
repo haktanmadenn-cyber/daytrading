@@ -8,10 +8,11 @@ Kayit: her alis ve satista docs/v11/veri/paper.json (ana dal), arada bes dakikad
 Sinyal: canli testle ayni motor (bot/ticker/motor.py). 16 dakikadan eski kisim butun borsalardan (SIP), son 16 dakika ucretsiz anlik IEX. Her dakika bakilir.
 Giris: mum kapaninca. Cikis: motor cikis dedigi dakikada, yoksa gun sonu. Alpaca vade gunu biten opsiyonda alimi 15:15'te (SPY, QQQ, IWM 15:30) keser, 15:30'dan (15:45) sonra pozisyonu kendisi kapatir: bot ondan once cikar.
 Her alis ve satista o anki alis-satis teklifi de yazilir, gercek fark olculsun diye.
-Kullanim: python bot/v11/paper11.py --dakika 325  |  --kuru (emir yok)  |  --prova 2026-12-28 --cikti d.json (gecmis gunu dakika dakika oynatir, emir yok)"""
+Kullanim: python bot/v11/paper11.py --dakika 325  |  --kuru (emir yok)  |  --prova 2026-12-28 --cikti d.json (gecmis gunu dakika dakika oynatir, emir yok)  |  --prova baglanti (hesap ve kontrat sorgulari calisiyor mu, emir yok)"""
 import argparse, json, os, subprocess, sys, tempfile, time, traceback
 from datetime import date, datetime, timedelta, timezone
 from multiprocessing import get_context
+os.environ["IGNE"] = "0"                                    # cizgiye ilk degmede cik: mumun fitilli kapanip kapanmayacagi o anda bilinemez
 BU = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.abspath(os.path.join(BU, "..", "..")); sys.path.insert(0, os.path.join(KOK, "bot", "izle"))
 import izle as Z
 from izle import T, V4, M, veri, duz, ma_durum, np, pd, requests
@@ -83,11 +84,11 @@ def _sinyal(a):
         D = T.Dakika(pd.concat([h, b])); gn = D.gun_no[g]; dg = M.Deger(sym, D, [g], {gn: {}}, {gn: np.array([])}, [1], [ayi]); O = {}
         for u, (t, i) in uy.items():
             if t and not ayi: continue
-            S_, F_ = divmod(i, M.NF); q = dg.dok(S_, F_); H = dg._tf(M.S[S_][0]); L = []
+            q = dg.dok(*divmod(i, M.NF)); L = []
             for j in range(len(q["gi"])):
-                e0, e1 = int(q["gdk"][j]), int(H["a"]["e"][q["ci"][j]])
+                e0, e1 = int(q["gdk"][j]), int(q["cdk"][j])                       # cikis cizgisi mum basinda bellidir: fiyat degdigi dakika kesinlesir, mumun kapanmasi beklenmez
                 if q["gun"][j] != 0 or D.dk[e0] - 570 > kes: continue
-                L.append((int(q["yon"][j]), int(D.dk[e0]) + 1, None if D.dk[e1] - 570 > kes else int(D.dk[int(q["cdk"][j])]) + 1, round(float(D.c[e0] * D.kat[e0]), 4)))      # yon, giris dakikasi (mum kapanisi), cikis dakikasi, giristeki hisse fiyati
+                L.append((int(q["yon"][j]), int(D.dk[e0]) + 1, None if D.dk[e1] - 570 > kes else int(D.dk[e1]) + 1, round(float(D.c[e0] * D.kat[e0]), 4)))      # yon, giris dakikasi (mum kapanisi), cikis dakikasi, giristeki hisse fiyati
             if L: O[u] = L
         return sym, O, fy
     except Exception: return sym, None, traceback.format_exc()[-700:]
@@ -327,8 +328,19 @@ def prova(gunler, cikti):
     json.dump(out, open(cikti, "w"), ensure_ascii=False)
 
 
+def baglanti(cikti):
+    """emir gondermeden: hesap okunuyor mu, her hissenin vadeleri ve kontrati bulunuyor mu"""
+    ay = oku(AYAR); k, h = api("GET", "/v2/account"); yaz("hesap", k, {x: h.get(x) for x in ("status", "equity", "options_buying_power", "options_trading_level", "trading_blocked")}); g = pd.Timestamp.now(tz=NY).date(); out = {}
+    k, h = api("GET", "/v2/orders:by_client_order_id", params={"client_order_id": "v11-olmayan-emir"}); yaz("adindan emir sorma", k, str(h)[:120])
+    for K in ay["kombi"]:
+        for u in K["uye"]:
+            sym = u.split(":")[0]; f = son_islem([sym]).get(sym, (None, None))[1]; V = vadeler(sym, g, f) if f else []; c = [kontrat(sym, v, t, f) for v in V[:2] for t in "CP"]; out[f"{K['kod']} {u}"] = [f, [str(v) for v in V[:4]], c]; yaz(K["kod"], u, f, [str(v) for v in V[:4]], c)
+    json.dump(out, open(cikti, "w"))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--dakika", type=int, default=325); ap.add_argument("--kuru", action="store_true"); ap.add_argument("--prova"); ap.add_argument("--cikti", default="/tmp/prova.json"); a = ap.parse_args()
     Z.TU.canli.anahtar(); OT.headers.update(T.OTURUM.headers); KURU = a.kuru
-    if a.prova: prova(a.prova.split(","), a.cikti)
+    if a.prova == "baglanti": baglanti(a.cikti)
+    elif a.prova: prova(a.prova.split(","), a.cikti)
     else: dongu(a.dakika)

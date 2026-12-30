@@ -13,6 +13,9 @@
 #define KOM 0.05
 #define MIN_P0 0.05
 
+static int IGNE = 1;                 // 1: mum T bicimli (fitil) kapanirsa cizgiye degme cikis sayilmaz (panelin kurali; ancak mum kapaninca bilinir). 0: ilk degmede cik (canli bot boyle yapmak zorunda)
+void igne_ayar(int v) { IGNE = v; }
+
 typedef struct {                     // bir zaman dilimindeki mumlar
     int N, i0;
     const double *o, *h, *l, *c, *atr;
@@ -50,10 +53,10 @@ int adaylar(const Mum *m, const Pazar *p, const double *Ug, const double *Lg, co
             double t2 = TAMPON * a2, cj = m->c[j], oj = m->o[j], hj = m->h[j], lj = m->l[j], sev, rng; int deg;
             if (y > 0) {
                 sev = Uc[j] - t2; deg = lj <= sev;
-                if (deg) { rng = hj - lj; if (rng > 0 && fabs(cj - oj) <= 0.3 * rng && (oj < cj ? oj : cj) - lj >= 0.6 * rng && cj > sev) deg = 0; }
+                if (deg) { rng = hj - lj; if (IGNE && rng > 0 && fabs(cj - oj) <= 0.3 * rng && (oj < cj ? oj : cj) - lj >= 0.6 * rng && cj > sev) deg = 0; }
             } else {
                 sev = Lc[j] + t2; deg = hj >= sev;
-                if (deg) { rng = hj - lj; if (rng > 0 && fabs(cj - oj) <= 0.3 * rng && hj - (oj > cj ? oj : cj) >= 0.6 * rng && cj < sev) deg = 0; }
+                if (deg) { rng = hj - lj; if (IGNE && rng > 0 && fabs(cj - oj) <= 0.3 * rng && hj - (oj > cj ? oj : cj) >= 0.6 * rng && cj < sev) deg = 0; }
             }
             if (deg) {
                 int a = m->s[j], b = m->e[j], q = a;

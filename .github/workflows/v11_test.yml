@@ -18,6 +18,9 @@ on:
       vade:
         description: "normal: o gunun en yakin vadesi | sonraki: vade gunu gelen sinyalde bir sonraki vade (2. kural) | alpaca: normal, ama vade gunu Alpaca'nin saatlerinde kapanir"
         default: "normal"
+      igne:
+        description: "1: panelin kurali (mum T bicimli kapanirsa cikma) | 0: cizgiye ilk degmede cik (canli botun yapabildigi)"
+        default: "1"
 permissions:
   contents: write
 concurrency:
@@ -68,6 +71,7 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           HIZ_BOL: ${{ inputs.bol }}
           V11_VADE: ${{ inputs.vade }}
+          IGNE: ${{ inputs.igne }}
         run: |
           set +e; mkdir -p bot/veri_onbellek bot/veri_onbellek_s; A=$(ls bot/veri_onbellek | wc -l); python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik; K=$?
           B=$(ls bot/veri_onbellek | wc -l); echo "depo $A -> $B"; [ $((B - A)) -ge 100 ] && echo "yeni=1" >> "$GITHUB_OUTPUT" || true; exit $K
