@@ -1,29 +1,5 @@
 {
- "acik": {
-  "2026-12-30|B2|630": {
-   "uye": "B2",
-   "sembol": "COIN",
-   "kisa": "COIN Y3",
-   "poz": -1,
-   "occ": "COIN261231P00095000",
-   "mum_son": 630,
-   "hisse_giris": 95.41,
-   "iex_dk": 12,
-   "gecikme_sn": 5,
-   "al": {
-    "zaman": "10:30:07",
-    "alis": 1.27,
-    "satis": 1.39,
-    "sanal": 1.39
-   },
-   "simdi": {
-    "zaman": "15:32",
-    "alis": 2.35,
-    "satis": 2.72
-   },
-   "dogru": false
-  }
- },
+ "acik": {},
  "kapali": [
   {
    "anahtar": "2026-12-22|B2|629",
@@ -156,6 +132,39 @@
    "neden": "çıkış çizgisi",
    "hisse_cikis": 95.855,
    "kar": 22.9
+  },
+  {
+   "anahtar": "2026-12-30|B2|630",
+   "uye": "B2",
+   "sembol": "COIN",
+   "kisa": "COIN Y3",
+   "poz": -1,
+   "occ": "COIN261231P00095000",
+   "mum_son": 630,
+   "hisse_giris": 95.41,
+   "iex_dk": 12,
+   "gecikme_sn": 5,
+   "al": {
+    "zaman": "10:30:07",
+    "alis": 1.27,
+    "satis": 1.39,
+    "sanal": 1.39
+   },
+   "simdi": {
+    "zaman": "15:32",
+    "alis": 2.35,
+    "satis": 2.72
+   },
+   "dogru": false,
+   "sat": {
+    "zaman": "15:40:05",
+    "alis": 2.2,
+    "satis": 2.67,
+    "sanal": 2.2
+   },
+   "neden": "gün sonu",
+   "hisse_cikis": 93.245,
+   "kar": 80.9
   }
  ],
  "kacan": [],
@@ -165,6 +174,6 @@
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-30 15:32:07",
+ "guncel": "2026-12-30 15:40:06",
  "emir": false
 }
