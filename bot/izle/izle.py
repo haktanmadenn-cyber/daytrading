@@ -21,6 +21,7 @@ yaz = lambda *a: print(f"{pd.Timestamp.now(tz=NY):%H:%M}", *a, flush=True)
 oku = lambda f, v=None: json.load(open(f, encoding="utf-8")) if os.path.exists(f) else v
 
 
+CIKIS = 0                                                    # Samurai v1.1'in cikisi (motor.c IGNE): 0 = cizgiye ilk degmede cik. Eski listeler 1 ile: mum fitilli (T) kapanirsa degme sayilmaz, ama bu ancak mum kapaninca bilinir
 KUTU = "!#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 
 
@@ -98,8 +99,8 @@ def sonraki_ops(sym, g, lo, hi, S):
     return (e, dep) if any(len(x[0]) for x in dep.values()) else (None, {})
 
 
-def hesapla(sym, V, g, kes, kap, uyeler):
-    """g gunu, kes: son tamamlanmis dakika (0-389), kap: kapanisin son dakikasi. -> gunun ozeti, {id: islemler}"""
+def hesapla(sym, V, g, kes, kap, uyeler, cikis=(1,)):
+    """g gunu, kes: son tamamlanmis dakika (0-389), kap: kapanisin son dakikasi. cikis: hangi cikis kurallariyla (motor.c IGNE). -> gunun ozeti, her cikis icin {id: islemler}"""
     V4.AKTIF_SYM[0] = sym; veri.KAT[sym] = V["kat"]; duz.GUNLUK[sym] = V["G"]; t0 = pd.Timestamp(f"{g} 09:30", tz=NY); df = V["df"]; df = df[df.index.date <= g]; b = df[df.index.date == g]; b = b[b.index <= t0 + pd.Timedelta(minutes=kes)]
     if not len(b): return None
     yol = yol_yaz(b)
@@ -109,26 +110,26 @@ def hesapla(sym, V, g, kes, kap, uyeler):
     dep = {k: tuple(np.asarray(y)[np.asarray(x[0]) < son] for y in x) for k, x in dep.items()}; ks = np.array(sorted({k for (_, k), x in dep.items() if len(x[0])}), float); V4.OPSMETA[(sym, gn)] = (vade, ks)
     s = V["G"].c.copy(); s = s[s.index <= str(g)]
     if str(g) not in s.index: s.loc[str(g)] = np.nan
-    ayi = int(ma_durum(s.values, 30, 20, 3)[-1]) == 1; dg = M.Deger(sym, D, [g], {gn: dep}, {gn: ks}, [1], [ayi]); fiyat.uygula(dg, {gn: dep}, {g: vade}); I = {}
+    ayi = int(ma_durum(s.values, 30, 20, 3)[-1]) == 1; dg = M.Deger(sym, D, [g], {gn: dep}, {gn: ks}, [1], [ayi]); fiyat.uygula(dg, {gn: dep}, {g: vade}); C_ = [{} for _ in cikis]
     saat = lambda d: f"{int(D.dk[d]) // 60:02d}:{int(D.dk[d]) % 60:02d}"; r = lambda x: None if not np.isfinite(x) or x <= 0 else round(float(x), 2)
-    for u in uyeler:
+    for ck, u in ((c, u) for c in range(len(cikis)) for u in uyeler):
         if u["t"] and not ayi: continue
-        S_, F_ = divmod(u["i"], M.NF); a = dg.dok(S_, F_); H = dg._tf(M.S[S_][0]); L = []
+        dg.k.igne_ayar(cikis[ck]); S_, F_ = divmod(u["i"], M.NF); a = dg.dok(S_, F_); H = dg._tf(M.S[S_][0]); L = []
         for q in range(len(a["gi"])):
-            e0, e1 = int(a["gdk"][q]), int(H["a"]["e"][a["ci"][q]])
+            e0, e1 = int(a["gdk"][q]), int(H["a"]["e"][a["ci"][q]]) if cikis[ck] == 1 else int(a["cdk"][q])
             if a["gun"][q] != 0 or D.dk[e0] - 570 > kes: continue
             y, k = int(a["yon"][q]), int(H["a"]["kix"][a["gi"][q]]); acik = D.dk[e1] - 570 > kes; p0, p1 = float(a["p0"][q]), float(a["p1"][q])
             if acik: p1 = float(dg.P[(dg.nk[0] * (y < 0) + k) * 390 + kes]) if k >= 0 else np.nan
             net = round(((max(p1 - .02, 0) - (p0 + .02)) * 100 - .1), 1) if r(p0) and r(p1) and p0 >= .05 else None; L.append([y, float(ks[k]) if k >= 0 else None, saat(e0), None if acik else saat(int(a["cdk"][q])), r(p0), r(p1), net])
-        if L: I[u["id"]] = L
-    return {"rejim": int(ayi), "vade": str(vade) if vade else None, "fiyat": round(float(b.c.iloc[-1]), 2), "ops": int(len(ks)), "yol": yol}, I
+        if L: C_[ck][u["id"]] = L
+    dg.k.igne_ayar(1); return {"rejim": int(ayi), "vade": str(vade) if vade else None, "fiyat": round(float(b.c.iloc[-1]), 2), "ops": int(len(ks)), "yol": yol}, *C_
 
 
 def _is(a):
     try:
-        r, j = hesapla(*a), None
+        r, j = hesapla(*a, cikis=(1, CIKIS)), None
         if r and (a[1].get("ops2") or {}).get(a[2], (None,))[0]:          # vade gunu: ayni islemler bir de sonraki vadeyle
-            try: x = hesapla(a[0], {**a[1], "ops": a[1]["ops2"]}, *a[2:]); j = x and (x[0]["vade"], x[1])
+            try: x = hesapla(a[0], {**a[1], "ops": a[1]["ops2"]}, *a[2:], cikis=(CIKIS,)); j = x and (x[0]["vade"], x[1])
             except Exception: j = None
         return a[0], r, None, j
     except Exception: return a[0], None, traceback.format_exc()[-900:], None
@@ -136,13 +137,13 @@ def _is(a):
 
 def gun_yap(LS, V, g, kes, kap):
     """butun degerler, paralel"""
-    S, I, J = {}, {}, {}; M.kutuphane()                        # surecler ayrilmadan once bir kez derlensin. J: vade gunu olan hisselerde sonraki vadeyle islemler
+    S, I, K, J = {}, {}, {}, {}; M.kutuphane()                 # surecler ayrilmadan once bir kez derlensin. K: v1.1 cikisiyla; J: v1.1 cikisiyla, vade gunu olan hisselerde sonraki vadeyle
     with get_context("fork").Pool(int(os.environ.get("ISCI", "4"))) as p:
         for s, r, h, j in p.imap_unordered(_is, [(s, V[s], g, kes, kap, LS[s]) for s in LS if s in V]):
             if h: yaz(s, "hesap hatasi", h); continue
-            if r: S[s], x = r; I.update(x)
+            if r: S[s], x, y = r; I.update(x); K.update(y)
             if r and j: S[s]["vade2"] = j[0]; J.update(j[1])
-    return {"gun": str(g), "S": S, "I": I, "J": J}
+    return {"gun": str(g), "S": S, "I": I, "K": K, "J": J}
 
 
 def hepsini_indir(LS, gunler, simdi):
@@ -161,7 +162,7 @@ def hepsini_indir(LS, gunler, simdi):
 def toplam_ekle(TP, x):
     """bitmis gun -> her stratejinin gunluk $ sonucu (1 kontrat)"""
     n = len(TP["gun"]); TP["gun"].append(x["gun"])
-    for a, X in (("s", x["I"]), ("j", x.get("J") or {})):     # j: sadece vade gunu olan hisseler, sonraki vadeyle
+    for a, X in (("s", x["I"]), ("k", x.get("K") or {}), ("j", x.get("J") or {})):      # s: eski listelerin cikisiyla, k: v1.1 cikisiyla, j: v1.1 cikisiyla ve sadece vade gunu olan hisseler, sonraki vadeyle
         for i, L in X.items():
             v = [q[6] for q in L if q[6] is not None]
             if v: TP.setdefault(a, {}).setdefault(i, []).append([n, round(sum(v), 1), len(v)])

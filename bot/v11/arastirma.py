@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Samurai v1.1 'Ne ogrendik' bolumu: butun rakamlar hesaptan gelir, elle yazilan sayi yok (olay tablosu haric: /tmp/v11/olay.json).
-python bot/v11/arastirma.py HAM OLAY.json SINAV_0.json SINAV_1.json YENI_HISSELER_0.json YENI_HISSELER_1.json [SINAV_sonraki.json SINAV_alpaca.json HAM_sonraki HAM_alpaca]
-(0: oldugu gibi, 1: vade gunu islem yok, sonraki: vade gunu bir sonraki vade, alpaca: oldugu gibi ama vade gunu Alpaca'nin saatinde kapanir)"""
+python bot/v11/arastirma.py ham=.. olay=.. s0=.. s1=.. y0=.. y1=.. [sS=.. sA=.. hamS=.. hamA=.. eski=.. bekle=..]
+s0: ileri sinav, o gun biten opsiyon; s1: vade gunu islem yok; sS: bir sonraki vade; sA: s0 ama Alpaca'nin kapanis saatiyle; y0, y1: ilk 15 hissede olmayan hisseler; hamS, hamA: o testlerin klasoru
+eski: v1.0'in cikisiyla (fitilli mum sayilmaz) ayni test; bekle: degince mumun kapanisini bekleyen cikis"""
 import json, os, re, sys
 import numpy as np
 from havuz import *
@@ -68,7 +69,30 @@ def kural_soz(D):
     return o
 
 
-def main(ham, olay, s0, s1, y0, y1, sS=None, sA=None, hamS=None, hamA=None):
+def cikis_bolum(D, ham, eski, bekle, L):
+    """v1.0'in testindeki cikis hatasi: mum fitilli (T) kapanirsa cizgiye degme sayilmiyordu, ama bu ancak mum kapaninca bilinir"""
+    import glob; P7 = {k: f"{v[0]}:{'ue'[v[1]]}{v[2]}" for k, v in json.load(open(os.path.join(BU, "panel70.json"), encoding="utf-8")).items()}; net = lambda z, kat: ((max(z[6] - .02, 0) - (z[5] + .02)) * 100 - .1) / kat; X, C = [{} for _ in range(3)], [0, 0, [], []]
+    for j, y in enumerate((eski, ham, bekle)):
+        for f in glob.glob(os.path.join(y, "islem_*.json")) if y else ():
+            x = json.load(open(f)); X[j].update({f"{x['sym']}:{k}": sum(net(z, x["kat"][z[0]]) for z in v["i"]) for k, v in x["s"].items()})
+            if j == 1:
+                e = json.load(open(os.path.join(eski, os.path.basename(f))))
+                for k in set(e["s"]) & set(x["s"]):
+                    a, b = ({tuple(z[:3]): z for z in q["s"][k]["i"]} for q in (e, x)); o = set(a) & set(b); C[0] += len(o)
+                    for q in o:
+                        if a[q][3] != b[q][3]: C[1] += 1; C[2].append(net(a[q], 1) / a[q][5]); C[3].append(net(b[q], 1) / b[q][5])
+    K = []
+    for z in L["kombi"]:
+        u = [P7[L["strateji"][i]["kod"]] for i in z["u"]]
+        if all(q in v for q in u for v in X[:2]): K.append((z["kod"], *[sum(v[q] for q in u) if all(q in v for q in u) else None for v in X]))
+    kd = {k[0]: k for k in K}; sat = lambda ad, k, dt=None: (lambda c: {"dt": dt, "c": c} if dt else c)([ad, {"d": round(k[1])}, {"d": round(k[2])}, f"%{round(100 * (k[2] / k[1] - 1))}".replace("%-", "−%")] + ([{"d": round(k[3])}] if bekle else [])); ort = ("", *[float(np.mean([k[j] for k in K])) if K[0][j] is not None else None for j in (1, 2, 3)])
+    tek = sorted({q for z in L["kombi"] for q in (P7[L["strateji"][i]["kod"]] for i in z["u"])}, key=lambda q: X[1].get(q, 0) - X[0].get(q, 0)); ad = {P7[s_["kod"]]: s_["kisa"].replace(" · 60dk", "") for s_ in L["strateji"]}; D["cikis"] = dict(oran=100 * C[1] / C[0], test=100 * float(np.mean(C[2])) / 100, ilk=100 * float(np.mean(C[3])) / 100, ort=ort, kombi={k: kd[k][1:] for k in ("4-2", "2-1") if k in kd}, tek=[(ad[q], X[0][q], X[1][q]) for q in tek[:4]])
+    return {"id": "cikis", "b": "Testte bulduğum hata: fitilli mum", "p": ["Çizgiye değince çıkıyoruz. Ama eski test, mum sonunda T gibi uzun fitilli kapandıysa o değmeyi yok sayıp işlemde kalıyordu. Değdiği anda mumun nasıl kapanacağı bilinmez, yani bu canlıda yapılamaz. <b>v1.1’de düzelttim:</b> çizgiye ilk değen fiyattan çıkılıyor. v1.0’a dokunmadım."],
+            "t": [{"s": ["Geçmiş kâr, her stratejide 1 kontrat", "Eski test", "Düzeltilmiş", "Fark"] + (["Mumun kapanışını bekleseydik"] if bekle else []), "v": [sat("4’lü #2", kd["4-2"], "4-2"), sat("2’li #1", kd["2-1"], "2-1"), sat("v1.0’daki 144 kombinasyonun ortalaması", ort)] + [sat(ad[q], ("", X[0][q], X[1][q], X[2].get(q))) for q in tek[:4]], "gz": [4], "w": 900}],
+            "s": [f"İşlemlerin %{round(D['cikis']['oran'])}’{'si' if round(D['cikis']['oran']) in (2, 7) else 'ı' if round(D['cikis']['oran']) == 6 else 'i' if round(D['cikis']['oran']) in (1, 5, 8) else 'ü'} böyle bir değmede çıkıyor. Etkisi stratejiye göre değişiyor: kısa RSI’lı MSTR, MU ve COIN’de büyük, GLD ve QQQ’da neredeyse yok."]}
+
+
+def main(ham, olay, s0, s1, y0, y1, sS=None, sA=None, hamS=None, hamA=None, eski=None, bekle=None):
     H = Havuz(ham); L = json.load(open(os.path.join(KOK, "docs", "gecmis", "veri", "liste.json"), encoding="utf-8")); GS = {s["kod"]: s for s in L["strateji"]}; KD = {k: x for x in H.L for k in x["kod"]}; O = json.load(open(olay)); S0, S1 = json.load(open(s0)), json.load(open(s1)); B = []; D = {}
     T18 = {next(k for k in x["kod"] if re.fullmatch(r"[BR]\d+", k)): x for x in H.L if any(re.fullmatch(r"[BR]\d+", k) for k in x["kod"])}
     # ---- 1) neden bu kadar kazandi
@@ -127,8 +151,9 @@ def main(ham, olay, s0, s1, y0, y1, sS=None, sA=None, hamS=None, hamA=None):
     B.append({"id": "sinav", "b": "Aynı yöntem geçmişte denense ne olurdu?", "p": ["3 ayrı tarihte (30 Haziran 2025, 31 Aralık 2025, 30 Haziran 2026) sadece o güne kadarki verilerle aynı listeler kuruldu. Tabloda bu kombinasyonların <b>sonraki 6 aydaki</b> ortalama sonucu ve kaçının kârda kaldığı var."],
               "t": [{"s": ["Bütçe", "v1.1 (önce kâr)", "Kârda", "v1.0 kuralıyla", "Kârda ", "Rastgele", "v1.1, vade günü hariç", "Kârda  "], "v": st, "gz": [3, 4, 5]}], "s": SON_SOZ(D)})
     SS, SA = (json.load(open(f)) if f else None for f in (sS, sA)); D["kural_olc"] = kural_olc(ham, hamS, hamA) if hamS else None; B.insert(0, uc_kural(D, S0, S1, SS, SA))
+    if eski: B.insert(1, cikis_bolum(D, ham, eski, bekle, L))
     ust = {r: {b: (lambda o, a: f"{'Dikkat: aynı' if o < 0 else 'Aynı'} yöntem bu kuralla geçmişte 3 kez denendiğinde, bulunan kombinasyonlar sonraki 6 ayda ortalama <b>{dol(o)}</b> yaptı, %{round(100 * a)}{iy(100 * a)} kârda kaldı. Geçmiş kâr tek başına garanti değil. Ayrıntısı “Ne öğrendik” bölümünde.")(*D["kural"][r]["sinav"][b]) for b in ("100", "250", "0")} for r in D["kural"] if r != "alpaca"}
     json.dump({"bolum": B, "sinav": ust, "nasil": NASIL}, open(os.path.join(CIK, "arastirma.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); json.dump(D, open("/tmp/v11/arastirma_ham.json", "w"), default=float, indent=1); return D
 
 
-if __name__ == "__main__": D = main(*sys.argv[1:]); print(json.dumps({k: v for k, v in D.items() if k in ("vade", "zarar", "sinav", "amd")}, default=float, ensure_ascii=False)[:2500])
+if __name__ == "__main__": D = main(**dict(a.split("=", 1) for a in sys.argv[1:])); print(json.dumps({k: v for k, v in D.items() if k in ("vade", "zarar", "sinav", "amd")}, default=float, ensure_ascii=False)[:2500])
