@@ -89,7 +89,7 @@
  "sanal_bakiye_usd": 1999.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100099.58",
+  "equity": "100079.58",
   "cash": "99867.58",
   "buying_power": "399470.32",
   "options_buying_power": "99867.58",
@@ -97,14 +97,14 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-30 11:45",
+ "guncel": "2026-12-30 12:00",
  "pozisyonlar": [
   {
    "symbol": "CRCL261231P00044500",
    "qty": "2",
    "avg_entry_price": "0.89",
-   "current_price": "1.16",
-   "unrealized_pl": "54"
+   "current_price": "1.06",
+   "unrealized_pl": "34"
   }
  ]
 }
