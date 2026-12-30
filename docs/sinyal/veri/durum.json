@@ -80,15 +80,15 @@
    "gitti_cik": true
   }
  ],
- "guncel": "2026-12-30T14:28:04Z",
+ "guncel": "2026-12-30T14:32:19Z",
  "rejim": {
   "AMD": "boga",
   "AVGO": "boga",
   "COIN": "ayi",
-  "GLD": "kararsiz",
+  "GLD": "ayi",
   "GOOGL": "boga",
   "MSTR": "ayi",
-  "MU": "boga",
+  "MU": "kararsiz",
   "NVDA": "ayi",
   "TQQQ": "boga",
   "TSM": "ayi"
