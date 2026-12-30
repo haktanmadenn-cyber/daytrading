@@ -15,9 +15,10 @@ EL, D1 = V4.ADIMLAR, timedelta(days=1)
 
 def cek(adlar, a, b, tf):
     """a..b gunleri arasinda (dahil) butun kontratlarin barlari; sayfa sayfa"""
-    top, token, adlar = {}, None, list(adlar); bit = min(datetime(b.year, b.month, b.day, 23, tzinfo=timezone.utc), datetime.now(timezone.utc) - timedelta(minutes=16))
+    top, token, adlar = {}, None, list(adlar); bit = min(datetime(b.year, b.month, b.day, 23, tzinfo=timezone.utc), datetime.now(timezone.utc) - timedelta(minutes=16)); bas = datetime(a.year, a.month, a.day, 0 if tf == "1Day" else 12, tzinfo=timezone.utc)
+    if bas >= bit: return top                                # henuz gelmemis gunler: Alpaca bunu anlik veri istegi sayip 403 veriyor
     while True:
-        p = {"symbols": ",".join(adlar), "timeframe": tf, "limit": 10000, "start": T.zs(datetime(a.year, a.month, a.day, 0 if tf == "1Day" else 12, tzinfo=timezone.utc)), "end": T.zs(bit)}
+        p = {"symbols": ",".join(adlar), "timeframe": tf, "limit": 10000, "start": T.zs(bas), "end": T.zs(bit)}
         if token: p["page_token"] = token
         j = T.api_get("/v1beta1/options/bars", p)
         for s, l in (j.get("bars") or {}).items(): top.setdefault(s, []).extend(l)
