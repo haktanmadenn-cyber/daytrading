@@ -24,6 +24,17 @@
     "IONQ:u184297",
     "IREN:e38575"
    ]
+  },
+  {
+   "kod": "S",
+   "kural": "sonraki",
+   "ad": "SPY RSI 10 · 45dk, CRCL RSI 13, ORCL RSI 42, SPCX Y3 RSI 3/7/14",
+   "uye": [
+    "SPY:u185725",
+    "CRCL:u39645",
+    "ORCL:u80310",
+    "SPCX:u95472"
+   ]
   }
  ]
 }
