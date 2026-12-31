@@ -167,13 +167,20 @@
    "kar": 80.9
   }
  ],
- "kacan": [],
+ "kacan": [
+  {
+   "anahtar": "2026-12-31|B2|810",
+   "uye": "B2",
+   "sembol": "COIN",
+   "zaman": "13:45"
+  }
+ ],
  "rejim": {
   "COIN": "ayi",
   "GLD": "ayi",
   "AMD": "boga",
   "MSTR": "ayi"
  },
- "guncel": "2026-12-31 13:38:19",
+ "guncel": "2026-12-31 13:45:07",
  "emir": false
 }
