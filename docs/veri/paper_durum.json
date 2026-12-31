@@ -1,5 +1,22 @@
 {
- "acik": {},
+ "acik": {
+  "2026-12-31|B2|13:29|-1": {
+   "uye": "B2",
+   "sembol": "COIN",
+   "occ": "COIN261231P00093500",
+   "yon": "Put",
+   "adet": 1,
+   "sinyal_prim": 0.56,
+   "bakiye_usd": 1999.12,
+   "al": {
+    "id": "e7985505-5d3b-434b-8272-054a891d8dbc",
+    "durum": "pending_new",
+    "kod": 200,
+    "hata": null,
+    "zaman": "13:47"
+   }
+  }
+ },
  "kapali": [
   {
    "anahtar": "2026-12-23|B2|10:59|1",
@@ -97,6 +114,6 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-31 13:46",
+ "guncel": "2026-12-31 13:47",
  "pozisyonlar": []
 }
