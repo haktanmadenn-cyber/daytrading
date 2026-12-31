@@ -1,23 +1,5 @@
 {
- "acik": {
-  "2026-12-31|B2|13:29|-1": {
-   "uye": "B2",
-   "sembol": "COIN",
-   "occ": "COIN261231P00093500",
-   "yon": "Put",
-   "adet": 1,
-   "sinyal_prim": 0.56,
-   "bakiye_usd": 1999.12,
-   "al": {
-    "id": "e7985505-5d3b-434b-8272-054a891d8dbc",
-    "durum": "filled",
-    "kod": 200,
-    "hata": null,
-    "zaman": "13:47",
-    "fiyat": 0.55
-   }
-  }
- },
+ "acik": {},
  "kapali": [
   {
    "anahtar": "2026-12-23|B2|10:59|1",
@@ -102,12 +84,38 @@
    },
    "neden": "bot kapattı",
    "kar": -1.0
+  },
+  {
+   "anahtar": "2026-12-31|B2|13:29|-1",
+   "uye": "B2",
+   "sembol": "COIN",
+   "occ": "COIN261231P00093500",
+   "yon": "Put",
+   "adet": 1,
+   "sinyal_prim": 0.56,
+   "bakiye_usd": 1999.12,
+   "al": {
+    "id": "e7985505-5d3b-434b-8272-054a891d8dbc",
+    "durum": "filled",
+    "kod": 200,
+    "hata": null,
+    "zaman": "13:47",
+    "fiyat": 0.55
+   },
+   "sat": {
+    "id": "80b9c79b-8676-494b-ae03-b030a4e2c00f",
+    "durum": "new",
+    "kod": 200,
+    "hata": null,
+    "zaman": "15:31"
+   },
+   "neden": "bot kapattı"
   }
  ],
  "sanal_bakiye_usd": 1999.12,
  "hesap": {
   "status": "ACTIVE",
-  "equity": "100039.4",
+  "equity": "100033.4",
   "cash": "100032.4",
   "buying_power": "400129.6",
   "options_buying_power": "100032.4",
@@ -115,14 +123,14 @@
   "options_trading_level": 3,
   "crypto_status": "ACTIVE"
  },
- "guncel": "2026-12-31 15:16",
+ "guncel": "2026-12-31 15:31",
  "pozisyonlar": [
   {
    "symbol": "COIN261231P00093500",
    "qty": "1",
    "avg_entry_price": "0.55",
-   "current_price": "0.07",
-   "unrealized_pl": "-48"
+   "current_price": "0.01",
+   "unrealized_pl": "-54"
   }
  ]
 }
