@@ -154,6 +154,10 @@ def main():
     # 1) her strateji x 68 filtre
     F = np.array([[E.satir(i // NF * NF + f, t) for f in range(NF)] for t, i in IX], np.float32); print(sym, "filtre", F.shape, round(time.time() - t0), flush=True)
     for (t, i), r in zip(IX, F): z = J["s"][f"{'ue'[t]}{i}"]["i"]; assert len(z) == r[i % NF][0], (sym, t, i)
+    # 1b) filtresiz ve tek parcali filtreli hallerin gunluk serisi (kombinasyonlarin filtresiz hali icin): [strateji, 8, gun] kar ve prim
+    GS, GP = np.zeros((2, len(IX), 8, E.T), np.float32)
+    for a, (t, i) in enumerate(IX):
+        for f in range(8): g, k, p = E.para(i // NF * NF + f, t); np.add.at(GS[a, f], g, k); np.add.at(GP[a, f], g, p)
     # 2) rastgele ayarlar
     rng = np.random.default_rng(3); SR = np.sort(rng.choice(len(M.S), 400, replace=False)); G = np.array([[[E.satir(int(s) * NF + f, t) for t in (0, 1)] for f in range(NF)] for s in SR], np.float32); print(sym, "rastgele", G.shape, round(time.time() - t0), flush=True)
     # 3) filtre sinavi
@@ -170,7 +174,7 @@ def main():
         o, r = E.bot(i, t); B[k] = [o, r]; z = [(q[0], q[1], q[2] - 570) for q in J["s"][k]["i"]]; w = [(q[0], q[1], q[2]) for q in o if q[4] is not None or True]; assert set(z) <= set(w), (sym, k, sorted(set(z) - set(w))[:3])
         xz = {(q[0], q[2] - 570): q[3] - 570 for q in J["s"][k]["i"]}; fk = [(q[0], q[2], q[3], xz[q[0], q[2]]) for q in o if (q[0], q[2]) in xz and q[3] != xz[q[0], q[2]]]; assert not fk or os.environ.get("IGNE") != "0", (sym, k, fk[:4])
     json.dump(B, open(os.path.join(cik, f"bot_{sym}.json"), "w"), separators=(",", ":"), default=lambda v: None if v != v else float(v))
-    np.savez_compressed(os.path.join(cik, f"filtre_{sym}.npz"), K=np.array(K), F=F, SR=SR, G=G, FS=np.array(FS, np.float64), gun=np.array(E.gl)); print(sym, "botlar", len(B), "IEX dakika", E.iexn, round(time.time() - t0), "sn", flush=True)
+    np.savez_compressed(os.path.join(cik, f"filtre_{sym}.npz"), K=np.array(K), F=F, GS=GS, GP=GP, SR=SR, G=G, FS=np.array(FS, np.float64), gun=np.array(E.gl)); print(sym, "botlar", len(B), "IEX dakika", E.iexn, round(time.time() - t0), "sn", flush=True)
 
 
 if __name__ == "__main__": main()
