@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from deney.kacan import *
 from deney import kacan as KC
-canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True); bit = datetime(2027, 1, 1, 12, tzinfo=timezone.utc); h = T.hisse_cek("COIN", bit - timedelta(days=canli.GECMIS_GUN + 50), bit)
+canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True); bit = datetime(2027, 1, 1, 3, tzinfo=timezone.utc); h = T.hisse_cek("COIN", bit - timedelta(days=canli.GECMIS_GUN + 50), bit)
 SEC = [i for i in range(len(S)) if S[i]["sym"] == "COIN" and any(k["kod"] in ("4-2", "5-1") and i in k["u"] for k in KOMBI)]; print("SEC", SEC, [S[i]["f"] for i in SEC])
 for g, kd in ((date(2026, 12, 31), 810), (date(2026, 12, 30), 630), (date(2026, 12, 29), 630)):
     z = pd.Timestamp(f"{g} 09:30", tz=NY).tz_convert("UTC"); son = z + pd.Timedelta(minutes=391)

@@ -34,7 +34,7 @@ def ayrinti(s, g, kd, i):
 
 
 if __name__ == "__main__":
-    n = int(sys.argv[1]); canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True); sy = sorted({x["sym"] for x in S}); bit = datetime(2027, 1, 1, 12, tzinfo=timezone.utc); HAM = {s: T.hisse_cek(s, bit - timedelta(days=canli.GECMIS_GUN + 50), bit) for s in sy}
+    n = int(sys.argv[1]); canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True); sy = sorted({x["sym"] for x in S}); bit = datetime(2027, 1, 1, 3, tzinfo=timezone.utc); HAM = {s: T.hisse_cek(s, bit - timedelta(days=canli.GECMIS_GUN + 50), bit) for s in sy}
     SEC = {i for k in KOMBI if k["kod"] in ("4-2", "5-1", "2-1") for i in k["u"]}; print("secili", [S[i]["kisa"] for i in sorted(SEC)]); R = []
     for g in sorted({x for x in HAM["AMD"].index.date})[-n:][::-1]:
         t0 = time.time(); z = pd.Timestamp(f"{g} 09:30", tz=NY).tz_convert("UTC"); IX.clear(); IX.update(Q.cek(sy, "iex", z, z + pd.Timedelta(minutes=391)))

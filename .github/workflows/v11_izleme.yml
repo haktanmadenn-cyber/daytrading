@@ -52,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GUN: ${{ inputs.prova }}
           SEC: ${{ inputs.sec }}
-        run: if [ "$GUN" = kacan ]; then python -u bot/deney/${SEC:-kacan2}.py 2; elif [ "$GUN" = duman ]; then python -u bot/v11/izleme11.py --duman; else python -u bot/v11/izleme11.py --prova "$GUN" --sec "$SEC"; fi
+        run: if [ "$GUN" = kacan ]; then python -u bot/deney/$SEC; elif [ "$GUN" = duman ]; then python -u bot/v11/izleme11.py --duman; else python -u bot/v11/izleme11.py --prova "$GUN" --sec "$SEC"; fi
       - name: Sonraki isi baslat
         if: ${{ always() && !inputs.prova && (steps.bot.outputs.devam == '1' || steps.bot.outcome == 'failure') }}
         env:
