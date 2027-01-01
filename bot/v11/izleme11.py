@@ -11,6 +11,7 @@ import argparse, json, os, re, secrets, subprocess, sys, time, traceback
 from datetime import date, datetime
 BU = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, BU)
 import paper11 as P
+sys.path.insert(0, os.path.join(BU, "..")); import canli_veri as CV
 from paper11 import NY, KOK, oku, sa_, dk_, np, pd, requests, Z
 yaz = P.yaz; DOCS = os.path.join(KOK, "docs"); DURUM = os.path.join(DOCS, "v11", "veri", "izleme.json"); SAYFA = "https://haktanmadenn-cyber.github.io/daytrading/sinyal/"
 KONU = os.environ.get("NTFY_KONU", "").strip(); GEC = 3; EN_COK = 20
@@ -86,7 +87,7 @@ def adim(d, sec, g, s, O, F, kap):
         if not ne: kalan.append(p); continue
         try: b = P.teklif(p["occ"])[0] if p.get("occ") else None
         except Exception as e: yaz("fiyat", p["occ"], type(e).__name__); b = None
-        p.update(neden=ne, saat1=saat, h1=F.get(p["sym"]), p1=b); cik.append(p)
+        p.update(neden=ne, ts1=time.time(), saat1=saat, h1=F.get(p["sym"]), p1=b); cik.append(p)
     d["acik"] = kalan; d["kapali"] = (d["kapali"] + cik)[-200:]; IS = {}
     for q in sec:
         r = q["k"].split("|")[0]
@@ -107,7 +108,7 @@ def adim(d, sec, g, s, O, F, kap):
             if a not in tek:
                 try: tek[a] = P.kontrat(sym, v, "C" if t[0] > 0 else "P", t[3]) if v else None
                 except Exception as e: yaz("kontrat", sym, type(e).__name__); tek[a] = None
-            c = tek[a]; p = {"r": r, "u": u, "sym": sym, "yon": t[0], "mum": e0, "h0": t[3], "kisa": AD[r].get(u, u), "adlar": ad, "occ": c[0] if c else None, "vade": str(v) if v else None, "p0": c[2] if c else None, "gun": str(g), "saat0": saat}; gir.append(p); d["acik"].append(p)
+            c = tek[a]; p = {"r": r, "u": u, "sym": sym, "yon": t[0], "mum": e0, "h0": t[3], "kisa": AD[r].get(u, u), "adlar": ad, "occ": c[0] if c else None, "vade": str(v) if v else None, "p0": c[2] if c else None, "gun": str(g), "saat0": saat, "ts0": time.time()}; gir.append(p); d["acik"].append(p)
     bildir(gir, "gir"); bildir(cik, "cik"); return bool(gir or cik)
 
 
@@ -138,8 +139,11 @@ def ayar_sec(K, sahip, son):
 def bos(): return {"ayar": {"z": 0, "acik": False, "sec": []}, "acik": [], "kapali": []}
 
 
+GIZLI = [False]
+
+
 def kaydet(d):
-    d["guncel"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"); json.dump(d, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    d["guncel"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"); k, GIZLI[0] = CV.gizle(d); json.dump(k, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if not os.environ.get("GITHUB_ACTIONS"): return
     for _ in range(5):
         if subprocess.run("git add docs/v11/veri/izleme.json && (git diff --cached --quiet || git commit -q -m 'Samurai v1.1 izleme') && git pull -q --rebase origin main && git push -q", shell=True, cwd=KOK).returncode == 0: return
@@ -183,12 +187,12 @@ def dongu(dakika):
                 if kap is not None and 600 <= m <= 571 + kap - 5:
                     O, F = {}, {}
                     try:
-                        sem = list(P.G_); B = P.bugunku(sem, g, s)
-                        if m % 5 == 0: fiyat_ekle(B, sem, s)
+                        sem = list(P.G_); B = CV.bugun(P.barlar, sem, g, s); tam = B is not None; B = B if tam else P.bugunku(sem, g, s)
+                        if m % 5 == 0 and not tam: fiyat_ekle(B, sem, s)
                         O, F = P.sinyaller(B, g, min(m - 571, kap), kap); d.pop("hata", None)
                     except Exception as e: traceback.print_exc(); d["hata"] = {"zaman": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), "metin": f"veri: {type(e).__name__}"}      # veri yoksa bile saati gelen cikis bildirilir
                     deg |= adim(d, sec, g, pd.Timestamp.now(tz=NY), O, F, kap)
-            if deg or time.time() - son_yaz > 3600: kaydet(d); son_yaz = time.time()
+            if deg or time.time() - son_yaz > 3600 or GIZLI[0] and not CV.gizle(d)[1]: kaydet(d); son_yaz = time.time()
         except Exception as e:
             traceback.print_exc(); d["hata"] = {"zaman": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), "metin": type(e).__name__}
             if time.time() - son_yaz > 600: kaydet(d); son_yaz = time.time()
@@ -231,7 +235,7 @@ if __name__ == "__main__":
         if not KONU: yaz("NTFY_KONU girilmemis, bot beklemede"); sys.exit(0)
         d_ = oku(DURUM, bos())
         if not (d_["acik"] or d_["ayar"]["acik"] and d_["ayar"]["sec"] or ayar_oku(d_["ayar"]["z"])): yaz("izlenen v1.1 secimi yok"); sys.exit(0)
-    Z.TU.canli.anahtar(); P.OT.headers.update(P.T.OTURUM.headers)
+    Z.TU.canli.anahtar(); P.OT.headers.update(P.T.OTURUM.headers); P.veri_al = CV.opra(P.veri_al)
     if a.duman: duman()
     elif a.prova: prova(a.prova, a.sec, a.cikti)
     elif dongu(a.dakika) and os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write("devam=1\n")

@@ -2,7 +2,7 @@
 """SINYAL BOTU: secilen tunel stratejilerinin giris ve cikislarini telefona bildirir (ntfy). EMIR GONDERMEZ, eski botlara ve panele dokunmaz.
   - Secim docs/sinyal sayfasindan yapilir; sayfa ayari depoda hazir doldurulmus bir GitHub kaydi (issue) olarak acar. Bot her dakika SADECE depo sahibinin actigi kayitlari okur ve kapatir.
   - Telefon kanali (ntfy) adi sadece GitHub Secret'ta durur (NTFY_KONU).
-  - Kurallar panelle ayni (aday + filtre + ayi gunu). Fiyat: 16 dakikadan eskisi butun borsalar, son 16 dakika ucretsiz anlik IEX.
+  - Kurallar panelle ayni (aday + filtre + ayi gunu). Fiyat: butun borsalar, gecikmesiz (canli_veri.py); abonelik yoksa 16 dakikadan eskisi butun borsalar, son 16 dakika ucretsiz IEX.
   - Giris: mum kapaninca. Cikis: fiyat cikis cizgisine deginca (her dakika) ya da 15:40 NY. T mumu istisnasi canlida bilinemedigi icin yok.
   - Bot durdurulsa ya da secim degisse de acik sinyalin cikisi bildirilir.
 Kullanim: python bot/sinyal.py --dakika 325 | --sina 8 (gecmis seanslarda motorla karsilastir) | --duman 1027 (gecici kanal, bugunun o saati gibi)"""
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import pandas as pd
 import requests
-import canli, pozisyonlar as PZ, anlik_paper as B
+import canli, pozisyonlar as PZ, anlik_paper as B, canli_veri as CV
 
 T, V4, VW, NY = canli.T, canli.V4, canli.VW, canli.NY
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -129,6 +129,9 @@ def cek(semboller, feed, bas, bit):
 
 
 def bugun_veri(semboller, gun, simdi):
+    tam = CV.bugun(cek, semboller, gun, simdi)
+    if tam is not None:
+        return tam
     bas = pd.Timestamp(f"{gun} 09:30", tz=NY).tz_convert("UTC"); su = simdi.tz_convert("UTC"); sinir = su - pd.Timedelta(minutes=16)
     sip = cek(semboller, "sip", bas, sinir) if sinir > bas else {}; iex = cek(semboller, "iex", bas, su); out = {}
     for s in semboller:
@@ -258,7 +261,7 @@ def adim(d, K, sec, acik_mi, gun, rejim, bg, s, H, vade, onb):
         if not neden and r and any(abs(k - p["mum"]) <= 2 for k in r["kapanan"]):
             neden = "Fiyat çıkış çizgisine değdi"
         if neden:
-            p.update(neden=neden, saat1=saat, dk1=m, h1=float(b["c"].iloc[-1]) if b is not None else None, p1=(B.kontrat_teklif(p["occ"])[0] if p.get("occ") else None)); cik.append(p)
+            p.update(neden=neden, ts1=time.time(), saat1=saat, dk1=m, h1=float(b["c"].iloc[-1]) if b is not None else None, p1=(B.kontrat_teklif(p["occ"])[0] if p.get("occ") else None)); cik.append(p)
     kapali = {p["i"] for p in cik}
     d["acik"] = [p for p in d["acik"] if p["i"] not in kapali]; d["kapali"] = (d["kapali"] + cik)[-200:]
     tek = {}
@@ -274,7 +277,7 @@ def adim(d, K, sec, acik_mi, gun, rejim, bg, s, H, vade, onb):
                 vade[sy] = vade.get(sy) or B.vade_bul(sy, gun); tek[(sy, yon)] = B.teklif(sy, vade[sy], "C" if yon > 0 else "P", h0) if vade[sy] else None
             except Exception as e:
                 print("kontrat", sy, type(e).__name__, flush=True); tek[(sy, yon)] = None
-        q = tek[(sy, yon)]; p = {"an": an, "i": i, "sym": sy, "yon": yon, "mum": mum, "h0": h0, "kisa": S[i]["kisa"], "adlar": adlar(K, sec, i), "occ": q[0] if q else None, "p0": q[2] if q else None, "gun": str(gun), "saat0": saat}
+        q = tek[(sy, yon)]; p = {"an": an, "i": i, "sym": sy, "yon": yon, "mum": mum, "h0": h0, "kisa": S[i]["kisa"], "adlar": adlar(K, sec, i), "occ": q[0] if q else None, "p0": q[2] if q else None, "gun": str(gun), "saat0": saat, "ts0": time.time()}
         gir.append(p); d["acik"].append(p)
     bildir(gir, "gir"); bildir(cik, "cik")
     return bool(gir or cik)
@@ -284,8 +287,11 @@ def oku():
     return json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {"ayar": {"z": 0, "acik": False, "sec": []}, "acik": [], "kapali": []}
 
 
+GIZLI = [False]                                              # sayfadaki kayitta henuz gizli fiyat var mi
+
+
 def yaz(d):
-    d["guncel"] = B.ny().tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"); json.dump(d, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    d["guncel"] = B.ny().tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"); k, GIZLI[0] = CV.gizle(d); json.dump(k, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if os.environ.get("GITHUB_ACTIONS"):
         for _ in range(5):
             if subprocess.run("git add docs/sinyal/veri/durum.json && (git diff --cached --quiet || git commit -q -m 'Sinyal botu') && git pull -q --rebase origin main && git push -q", shell=True, cwd=KOK).returncode == 0:
@@ -328,7 +334,7 @@ def dongu(dakika):
                 if bg:
                     degis |= adim(d, K, set(d["ayar"]["sec"]), d["ayar"]["acik"], gun, rejim, bg, s, H.submit, vade, onb)
                 d.pop("hata", None)
-            if degis or time.time() - son_yaz > 1800:
+            if degis or time.time() - son_yaz > 1800 or GIZLI[0] and not CV.gizle(d)[1]:
                 yaz(d); son_yaz = time.time()
         except Exception as e:
             traceback.print_exc(); d["hata"] = {"zaman": B.ny().tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), "metin": type(e).__name__}
@@ -391,7 +397,7 @@ if __name__ == "__main__":
     elif a.ayar:
         x = ayar_oku(0); print("AYAR", x, ozet_ad(KOMBI, x["sec"]) if x else None)
     else:
-        canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True)
+        canli.anahtar(); os.makedirs(T.ONBELLEK, exist_ok=True); T.api_get = CV.opra(T.api_get)
         if a.duman is not None:
             duman(a.duman)
         elif a.sina:
