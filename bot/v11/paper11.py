@@ -156,7 +156,7 @@ def emir(occ, taraf, adet, ad, bekle=12):
     """market emri; dolana kadar kisa sure bekler. donus: kayit (durum: filled / rejected / ...)"""
     try: b, a = teklif(occ)
     except Exception: b, a = 0.0, 0.0
-    o = {"zaman": f"{pd.Timestamp.now(tz=NY):%H:%M:%S}", "alis": b, "satis": a}
+    o = {"zaman": f"{pd.Timestamp.now(tz=NY):%H:%M:%S}", "alis": b, "satis": a, "fark": round(a - b, 2) if a and b else None}
     if KURU: o.update(durum="kuru", fiyat=a if taraf == "buy" else b); return o
     try: k, h = api("POST", "/v2/orders", json={"symbol": occ, "qty": str(adet), "side": taraf, "type": "market", "time_in_force": "day", "client_order_id": ad})
     except requests.RequestException as e: k, h = 0, f"client_order_id? baglanti {type(e).__name__}"; time.sleep(2)      # emir gitmis de olabilir: adindan sor
@@ -270,7 +270,7 @@ def dala():
 
 
 def gizle(d, n):
-    """anlik borsa teklifi ve hisse fiyati herkese acik dosyaya yazilmaz: son 16 dakikaninkiler bos birakilir, sonraki kayitta dolar. Kendi dolum fiyatimiz kalir"""
+    """anlik borsa teklifi ve hisse fiyati herkese acik dosyaya yazilmaz: son 16 dakikaninkiler bos birakilir, sonraki kayitta dolar. Kendi dolum fiyatimiz ve alis-satis farki (fark) kalir"""
     k = copy.deepcopy(d); k["veri"] = {True: "tam", False: "ucretsiz"}.get(CV.DURUM["tam"]); yeni = lambda z: z and f"{n - pd.Timedelta(minutes=CV.GIZLI_DK):%Y-%m-%d %H:%M:%S}" < z
     for R in k["kombi"].values():
         for a, p in [*R["acik"].items(), *[(x["anahtar"], x) for x in R["kapali"][-40:]]]:

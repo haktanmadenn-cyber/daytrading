@@ -73,7 +73,7 @@ jobs:
           V11_VADE: ${{ inputs.vade }}
           IGNE: ${{ inputs.igne }}
         run: |
-          set +e; mkdir -p bot/veri_onbellek bot/veri_onbellek_s; A=$(ls bot/veri_onbellek | wc -l); python -u bot/deney/fark.py; K=$?
+          set +e; mkdir -p bot/veri_onbellek bot/veri_onbellek_s; A=$(ls bot/veri_onbellek | wc -l); mkdir -p /tmp/cik; python -u bot/deney/paper_hizli.py 2026-12-23,2026-12-30,2026-12-31 /tmp/cik/hizli.json; K=$?
           B=$(ls bot/veri_onbellek | wc -l); echo "depo $A -> $B"; [ $((B - A)) -ge 100 ] && echo "yeni=1" >> "$GITHUB_OUTPUT" || true; exit $K
       - uses: actions/cache/save@v4
         if: always() && steps.t.outputs.yeni == '1' && inputs.depo != 'yok'
