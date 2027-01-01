@@ -104,7 +104,7 @@
    "gitti_cik": true
   }
  ],
- "guncel": "2027-01-01T09:09:05Z",
+ "guncel": "2027-01-01T09:25:30Z",
  "rejim": {
   "AMD": "boga",
   "AVGO": "boga",
@@ -117,5 +117,6 @@
   "TQQQ": "boga",
   "TSM": "ayi"
  },
- "yarim": "2026-12-24"
+ "yarim": "2026-12-24",
+ "veri": null
 }
