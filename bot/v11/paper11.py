@@ -5,15 +5,16 @@
   sonraki: vade gunu gelen sinyalde bir sonraki vade alinir
 Eski paper botundan (alpaca_paper.py, 4'lu #2) ayri calisir: kendi kaydi ve kendi emir adlari (v11-...) var, digerinin emirlerine dokunmaz.
 Kayit: her alis ve satista docs/v11/veri/paper.json (ana dal), arada bes dakikada bir v11-paper dali (site her seferinde yeniden kurulmasin). Is yeniden baslarsa ikisinden yeni olani okur.
-Sinyal: canli testle ayni motor (bot/ticker/motor.py). 16 dakikadan eski kisim butun borsalardan (SIP), son 16 dakika ucretsiz anlik IEX. Her dakika bakilir.
+Sinyal: canli testle ayni motor (bot/ticker/motor.py). 1 Ocak 2027'den beri butun borsalarin anlik verisi (SIP) ve gercek opsiyon teklifi (OPRA); abonelik biterse eski ucretsiz yonteme doner (16 dakikadan eskisi SIP, sonrasi IEX). Her dakika bakilir.
 Giris: mum kapaninca. Cikis: motor cikis dedigi dakikada, yoksa gun sonu. Alpaca vade gunu biten opsiyonda alimi 15:15'te (SPY, QQQ, IWM 15:30) keser, 15:30'dan (15:45) sonra pozisyonu kendisi kapatir: bot ondan once cikar.
 Her alis ve satista o anki alis-satis teklifi de yazilir, gercek fark olculsun diye.
 Kullanim: python bot/v11/paper11.py --dakika 325  |  --kuru (emir yok)  |  --prova 2026-12-28 --cikti d.json (gecmis gunu dakika dakika oynatir, emir yok)  |  --prova baglanti (hesap ve kontrat sorgulari calisiyor mu, emir yok)"""
-import argparse, json, os, subprocess, sys, tempfile, time, traceback
+import argparse, copy, json, os, subprocess, sys, tempfile, time, traceback
 from datetime import date, datetime, timedelta, timezone
 from multiprocessing import get_context
-BU = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.abspath(os.path.join(BU, "..", "..")); sys.path.insert(0, os.path.join(KOK, "bot", "izle"))
+BU = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.abspath(os.path.join(BU, "..", "..")); sys.path.insert(0, os.path.join(KOK, "bot", "izle")); sys.path.append(os.path.join(KOK, "bot"))
 import izle as Z
+import canli_veri as CV
 os.environ["IGNE"] = str(Z.CIKIS)                           # v1.1'in cikisi: mumun fitilli kapanip kapanmayacagi o anda bilinemez, test de bot da ayni kurali kullanir
 from izle import T, V4, M, veri, duz, ma_durum, np, pd, requests
 NY = T.NY
@@ -39,6 +40,9 @@ def veri_al(yol, p):
     raise RuntimeError("veri alinamadi: " + yol)
 
 
+ops_al = CV.opra(lambda yol, p: veri_al(yol, p))             # opsiyon teklifi: once OPRA, olmazsa eski yaklasik teklif
+
+
 def barlar(sem, feed, a, b):
     """cok hisse, tek istek: {hisse: dakika tablosu}"""
     o, token = {s: [] for s in sem}, None
@@ -55,7 +59,9 @@ def barlar(sem, feed, a, b):
 
 
 def bugunku(sem, g, s):
-    """bugunun tamamlanmis dakikalari: SIP (16 dakikadan eski) + IEX (hacmi SIP'e olceklenir)"""
+    """bugunun tamamlanmis dakikalari: butun borsalar, anlik. Olmazsa SIP (16 dakikadan eski) + IEX (hacmi SIP'e olceklenir)"""
+    V = CV.bugun(barlar, sem, g, s)
+    if V is not None: return {x: V.get(x) for x in sem}
     bas = pd.Timestamp(f"{g} 09:30", tz=NY).tz_convert("UTC"); su = s.tz_convert("UTC"); sin = su - pd.Timedelta(minutes=16); sip = barlar(sem, "sip", bas, sin) if sin > bas else {}; iex = barlar(sem, "iex", bas, su); out = {}
     for x in sem:
         a, b = sip.get(x), iex.get(x); b = None if b is None else b[b.index < s.floor("min")]
@@ -66,7 +72,7 @@ def bugunku(sem, g, s):
 
 
 def son_islem(sem):
-    j = veri_al("/v2/stocks/trades/latest", {"symbols": ",".join(sem), "feed": "iex"}).get("trades") or {}; return {s: (pd.Timestamp(x["t"]).tz_convert(NY).floor("min"), float(x["p"])) for s, x in j.items() if x.get("p")}
+    j = veri_al("/v2/stocks/trades/latest", {"symbols": ",".join(sem), "feed": "sip" if CV.DURUM["tam"] else "iex"}).get("trades") or {}; return {s: (pd.Timestamp(x["t"]).tz_convert(NY).floor("min"), float(x["p"])) for s, x in j.items() if x.get("p")}
 
 
 # ---------- sinyal: canli testin motoru, opsiyon fiyati olmadan
@@ -122,7 +128,7 @@ VADE = {}
 
 def vadeler(sym, g, f):
     if (sym, g) not in VADE:
-        j = veri_al(f"/v1beta1/options/snapshots/{sym}", {"feed": "indicative", "limit": 1000, "type": "call", "expiration_date_gte": str(g), "expiration_date_lte": str(g + timedelta(days=14)), "strike_price_gte": round(f * .97 - 1, 2), "strike_price_lte": round(f * 1.03 + 1, 2)})
+        j = ops_al(f"/v1beta1/options/snapshots/{sym}", {"feed": "indicative", "limit": 1000, "type": "call", "expiration_date_gte": str(g), "expiration_date_lte": str(g + timedelta(days=14)), "strike_price_gte": round(f * .97 - 1, 2), "strike_price_lte": round(f * 1.03 + 1, 2)})
         v = sorted({k[len(sym):len(sym) + 6] for k, x in (j.get("snapshots") or {}).items() if (x.get("latestQuote") or {}).get("ap")})
         if not v: return []
         VADE[(sym, g)] = [datetime.strptime(x, "%y%m%d").date() for x in v]
@@ -131,12 +137,12 @@ def vadeler(sym, g, f):
 
 def kontrat(sym, vade, tip, f):
     """giris fiyatina en yakin kullanim fiyati -> (kontrat adi, alis teklifi, satis teklifi)"""
-    b = max(1.5, f * .03); j = veri_al(f"/v1beta1/options/snapshots/{sym}", {"feed": "indicative", "limit": 200, "type": "call" if tip == "C" else "put", "expiration_date": str(vade), "strike_price_gte": round(f - b, 2), "strike_price_lte": round(f + b, 2)})
+    b = max(1.5, f * .03); j = ops_al(f"/v1beta1/options/snapshots/{sym}", {"feed": "indicative", "limit": 200, "type": "call" if tip == "C" else "put", "expiration_date": str(vade), "strike_price_gte": round(f - b, 2), "strike_price_lte": round(f + b, 2)})
     A = [(abs(int(o[-8:]) / 1000 - f), o, float(q.get("bp") or 0), float(q["ap"])) for o, x in (j.get("snapshots") or {}).items() for q in [x.get("latestQuote") or {}] if q.get("ap")]; return min(A)[1:] if A else None
 
 
-def teklif(occ):
-    q = ((veri_al("/v1beta1/options/quotes/latest", {"symbols": occ, "feed": "indicative"}).get("quotes") or {}).get(occ)) or {}; return float(q.get("bp") or 0), float(q.get("ap") or 0)
+def teklif(occ, al=None):
+    q = (((al or ops_al)("/v1beta1/options/quotes/latest", {"symbols": occ, "feed": "indicative"}).get("quotes") or {}).get(occ)) or {}; return float(q.get("bp") or 0), float(q.get("ap") or 0)
 
 
 # ---------- emir
@@ -150,7 +156,7 @@ def emir(occ, taraf, adet, ad, bekle=12):
     """market emri; dolana kadar kisa sure bekler. donus: kayit (durum: filled / rejected / ...)"""
     try: b, a = teklif(occ)
     except Exception: b, a = 0.0, 0.0
-    o = {"zaman": f"{pd.Timestamp.now(tz=NY):%H:%M:%S}", "alis": b, "satis": a}
+    o = {"zaman": f"{pd.Timestamp.now(tz=NY):%H:%M:%S}", "alis": b, "satis": a, "fark": round(a - b, 2) if a and b else None}
     if KURU: o.update(durum="kuru", fiyat=a if taraf == "buy" else b); return o
     try: k, h = api("POST", "/v2/orders", json={"symbol": occ, "qty": str(adet), "side": taraf, "type": "market", "time_in_force": "day", "client_order_id": ad})
     except requests.RequestException as e: k, h = 0, f"client_order_id? baglanti {type(e).__name__}"; time.sleep(2)      # emir gitmis de olabilir: adindan sor
@@ -263,9 +269,19 @@ def dala():
     if r.returncode: yaz(DAL, "dalina yazilamadi", r.stderr[-200:])
 
 
+def gizle(d, n):
+    """anlik borsa teklifi ve hisse fiyati herkese acik dosyaya yazilmaz: son 16 dakikaninkiler bos birakilir, sonraki kayitta dolar. Kendi dolum fiyatimiz ve alis-satis farki (fark) kalir"""
+    k = copy.deepcopy(d); k["veri"] = {True: "tam", False: "ucretsiz"}.get(CV.DURUM["tam"]); yeni = lambda z: z and f"{n - pd.Timedelta(minutes=CV.GIZLI_DK):%Y-%m-%d %H:%M:%S}" < z
+    for R in k["kombi"].values():
+        for a, p in [*R["acik"].items(), *[(x["anahtar"], x) for x in R["kapali"][-40:]]]:
+            for o, h in ((p.get("al"), "hisse_giris"), (p.get("sat"), "hisse_cikis")):
+                if o and yeni(f"{a[:10]} {o.get('zaman', '')}"): o["alis"] = o["satis"] = None; p[h] = None
+    return k
+
+
 def kaydet(d, ana):
     """ana: islem oldu, ana dala da yaz"""
-    d["guncel"] = f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M:%S}"; os.makedirs(os.path.dirname(DURUM), exist_ok=True); json.dump(d, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    d["guncel"] = f"{pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M:%S}"; os.makedirs(os.path.dirname(DURUM), exist_ok=True); json.dump(gizle(d, pd.Timestamp.now(tz=NY)), open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if not os.environ.get("GITHUB_ACTIONS") or KURU: return
     dala()
     for _ in range(4 if ana else 0):
@@ -305,7 +321,7 @@ def dongu(dakika):
             if deg or ilk or m % 5 == 3:
                 for R in d["kombi"].values():
                     for p in R["acik"].values():
-                        try: b, a = teklif(p["occ"]); p["simdi"] = {"zaman": f"{s:%H:%M}", "alis": b, "satis": a}
+                        try: b, a = teklif(p["occ"], veri_al); p["simdi"] = {"zaman": f"{s:%H:%M}", "alis": b, "satis": a}
                         except Exception: pass
                     for p in R["kapali"][-12:]:
                         if (p.get("sat") or {}).get("id") and p["sat"].get("fiyat") is None and not KURU: dolum(p["sat"]); kar(p)
