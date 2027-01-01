@@ -125,12 +125,12 @@ class Ek:
             for d in (0, 1, 5): v.append(s.kz(g, y, k, e + d, min(x + d, 369 - h + d)) if kd <= 930 - h and x > e else None)      # bildirim botu: son giris 15:30, kapanis 15:40; 0 / 1 / 5 dakika gec
             b = x + 570 + 16; tc = b + (1 - b) % 15; te = kd + 16; v.append(s.kz(g, y, k, e + 16, min(tc - 571, 375 - h)) if te <= 930 - h and x + 586 > te else None)      # eski paper botu: 15 dakika gecikme, 15 dakikada bir bakar
             s0, s1 = saatler(g); v.append(s.kz(g, y, k, e, min(x, s1)) if e + 1 < s0 else None); out.append([g, y, e, x, *v])
-        acik = -1                                                                       # ucretsiz veriyle botun actiklari
+        acik = None                                                                     # ucretsiz veriyle botun actiklari
         D0 = {n for n, _ in ok}; dolu = [(n, x[0]) for n, x in ok]; q = 0
         for n in np.flatnonzero(al1):
             if not gecerli(n): continue
             e, g = int(dk[n]), int(gn[n])
-            if acik >= 0 and acik[0] == g and e <= acik[1] if acik != -1 else False: continue      # botun kendi pozisyonu acik
+            if acik and acik[0] == g and e <= acik[1]: continue      # botun kendi pozisyonu acik
             while q < len(dolu) and dolu[q][1] <= n: q += 1
             if q < len(dolu) and dolu[q][0] < n < dolu[q][1]: continue                            # motor gercek veriyle acik sayiyor, yeni giris vermez
             y = int(y1[n]); x = cikis(n, y)
