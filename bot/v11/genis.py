@@ -45,7 +45,7 @@ def iex_cek(sym, a, b):
 class Ek:
     def __init__(s, X):
         s.X, dg = X, X.dg; s.dg, D = dg, dg.D; s.T = dg.ngun; s.gl = [str(g) for g in X.V["agun"]]; s.don = np.searchsorted(DON, s.gl); s.vade = X.vade; s.kat = X.kat; s.cep = {}
-        s.W = VW.vwap_seti(D, dg.M30); s.gi = np.searchsorted(D.gun, dg.gun0 + np.arange(dg.ngun)); s.gs = np.r_[s.gi[1:], len(D.c)]
+        s.W = VW.vwap_seti(D, dg.M30); s.gi = np.searchsorted(D.gun, dg.gun0 + np.arange(dg.ngun)); s.gs = np.r_[s.gi[1:], len(D.c)]; s.sh = 389 - (D.dk[s.gs - 1] - 570).astype(int)      # yarim gunlerde kapanis erken
 
     # ---- tek ayar x filtre: gercek 1 kontrat para
     def para(s, i, t):
@@ -118,12 +118,12 @@ class Ek:
             son = x[0]; ok.append((int(n), x))
         def gecerli(n): return dg.gix[gn[n]] >= 0 and kx[n] >= 0 and (not t or ayi[gn[n]] == 1)
         gen = s.X.sym in GENIS
-        def saatler(g): return ((913 if not gen else 928) - 570, (925 if not gen else 940) - 570 - 1) if s.vade[g] == 0 else (945 - 570 + 1, 957 - 570 - 1)      # paper11: (bu dakikadan once al, bu dakikada kapat)
+        def saatler(g): h = int(s.sh[g]); return ((913 if not gen else 928) - 570 - h, (925 if not gen else 940) - 570 - 1 - h) if s.vade[g] == 0 else (955 - 570 - h, 957 - 570 - 1 - h)      # paper11: (bu dakikadan once al, bu dakikada kapat)
         for n, (j, x, xi) in ok:
             if not gecerli(n): continue
-            g, y, k, e = int(gn[n]), int(y0[n]), int(kx[n]), int(dk[n]); kd = e + 571; v = [s.kz(g, y, k, e, x)]
-            for d in (0, 1, 5): v.append(s.kz(g, y, k, e + d, min(x + d, 369 + d)) if kd <= 930 and x > e else None)      # bildirim botu: son giris 15:30, kapanis 15:40; 0 / 1 / 5 dakika gec
-            b = x + 570 + 16; tc = b + (1 - b) % 15; te = kd + 16; v.append(s.kz(g, y, k, e + 16, min(tc - 571, 375)) if te <= 930 and x + 586 > te else None)      # eski paper botu: 15 dakika gecikme, 15 dakikada bir bakar
+            g, y, k, e = int(gn[n]), int(y0[n]), int(kx[n]), int(dk[n]); kd = e + 571; v = [s.kz(g, y, k, e, x)]; h = int(s.sh[g])
+            for d in (0, 1, 5): v.append(s.kz(g, y, k, e + d, min(x + d, 369 - h + d)) if kd <= 930 - h and x > e else None)      # bildirim botu: son giris 15:30, kapanis 15:40; 0 / 1 / 5 dakika gec
+            b = x + 570 + 16; tc = b + (1 - b) % 15; te = kd + 16; v.append(s.kz(g, y, k, e + 16, min(tc - 571, 375 - h)) if te <= 930 - h and x + 586 > te else None)      # eski paper botu: 15 dakika gecikme, 15 dakikada bir bakar
             s0, s1 = saatler(g); v.append(s.kz(g, y, k, e, min(x, s1)) if e + 1 < s0 else None); out.append([g, y, e, x, *v])
         acik = -1                                                                       # ucretsiz veriyle botun actiklari
         D0 = {n for n, _ in ok}; dolu = [(n, x[0]) for n, x in ok]; q = 0
@@ -135,7 +135,7 @@ class Ek:
             if q < len(dolu) and dolu[q][0] < n < dolu[q][1]: continue                            # motor gercek veriyle acik sayiyor, yeni giris vermez
             y = int(y1[n]); x = cikis(n, y)
             if x is None: continue
-            k = int(np.argmin(np.abs(dg.ks[g] - ci[n] * s.kat[g]))); kd = e + 571; s0, s1 = saatler(g); acik = (g, x[2]); ser.append([g, y, e, int(n in D0 and y0[n] == y), s.kz(g, y, k, e, min(x[2], 369)) if kd <= 930 else None, s.kz(g, y, k, e, min(x[2], s1)) if e + 1 < s0 else None])
+            k = int(np.argmin(np.abs(dg.ks[g] - ci[n] * s.kat[g]))); kd = e + 571; s0, s1 = saatler(g); acik = (g, x[2]); ser.append([g, y, e, int(n in D0 and y0[n] == y), s.kz(g, y, k, e, min(x[2], 369 - int(s.sh[g]))) if kd <= 930 - s.sh[g] else None, s.kz(g, y, k, e, min(x[2], s1)) if e + 1 < s0 else None])
         return out, ser
 
 
