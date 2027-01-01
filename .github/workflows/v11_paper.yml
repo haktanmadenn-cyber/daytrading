@@ -41,8 +41,8 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           GUN: ${{ inputs.prova }}
         run: |
-          mkdir -p /tmp/p && python -u bot/v11/paper11.py --prova "$GUN" --cikti /tmp/p/prova.json
-          cd /tmp/p && git init -q -b v11-prova && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "v1.1 paper bot provasi" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" v11-prova
+          mkdir -p /tmp/p && python -u bot/deney/paper_canli.py "$GUN" /tmp/p/prova.json
+          cd /tmp/p && git init -q -b deneme-paper-d && git config user.name "tunel-bot" && git config user.email "tunel-bot@users.noreply.github.com" && git add -A && git commit -q -m "v1.1 paper bot provasi" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" v11-prova
       - name: Sonraki isi baslat
         if: ${{ always() && !inputs.prova }}
         env:
