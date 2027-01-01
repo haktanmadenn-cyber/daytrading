@@ -72,8 +72,10 @@ jobs:
           HIZ_BOL: ${{ inputs.bol }}
           V11_VADE: ${{ inputs.vade }}
           IGNE: ${{ inputs.igne }}
+          V11_SON: "2026-12-31"
+          ISCI: "4"
         run: |
-          set +e; mkdir -p bot/veri_onbellek bot/veri_onbellek_s; A=$(ls bot/veri_onbellek | wc -l); python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik; K=$?
+          set +e; mkdir -p bot/veri_onbellek bot/veri_onbellek_s; A=$(ls bot/veri_onbellek | wc -l); if [ "$IGNE" = 0 ]; then python -u bot/v11/genis.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik; else V11_HAFIF=1 python -u bot/v11/test.py --sembol ${{ matrix.sembol }} --cikti /tmp/cik; fi; K=$?
           B=$(ls bot/veri_onbellek | wc -l); echo "depo $A -> $B"; [ $((B - A)) -ge 100 ] && echo "yeni=1" >> "$GITHUB_OUTPUT" || true; exit $K
       - uses: actions/cache/save@v4
         if: always() && steps.t.outputs.yeni == '1' && inputs.depo != 'yok'
