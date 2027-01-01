@@ -104,17 +104,17 @@
    "gitti_cik": true
   }
  ],
- "guncel": "2027-01-01T14:04:05Z",
+ "guncel": "2027-01-01T14:31:12Z",
  "rejim": {
   "AMD": "boga",
   "AVGO": "boga",
   "COIN": "ayi",
   "GLD": "ayi",
-  "GOOGL": "kararsiz",
+  "GOOGL": "ayi",
   "MSTR": "ayi",
-  "MU": "kararsiz",
+  "MU": "ayi",
   "NVDA": "ayi",
-  "TQQQ": "boga",
+  "TQQQ": "kararsiz",
   "TSM": "ayi"
  },
  "yarim": "2026-12-24",
