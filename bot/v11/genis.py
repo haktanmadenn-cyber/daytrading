@@ -63,8 +63,18 @@ class Ek:
     def iex(s):
         D = s.dg.D; s.ic, s.il, s.ih = (np.full((s.T, 390), np.nan) for _ in range(3)); gi = {g: i for i, g in enumerate(s.gl)}
         B = iex_cek(s.X.sym, s.gl[0] + "T00:00:00Z", T.zs(min(pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=1), pd.Timestamp(s.gl[-1], tz="UTC") + pd.Timedelta(days=1)))); t = pd.to_datetime([b["t"] for b in B], utc=True).tz_convert(T.NY); g = np.array([gi.get(x, -1) for x in t.strftime("%Y-%m-%d")]); k = t.hour * 60 + t.minute - 570; m = (g >= 0) & (k >= 0) & (k < 390); g, k = g[m], np.asarray(k[m])
+        s.iv = np.full((s.T, 390), 0.); s.iv[g, k] = np.array([b["v"] for b in B], float)[m] * s.kat[g]
         for A, x in ((s.ic, "c"), (s.il, "l"), (s.ih, "h")): A[g, k] = np.array([b[x] for b in B], float)[m] / s.kat[g]
-        s.iexn = int(m.sum())
+        s.iexn = int(m.sum()); s.hacim(D)
+
+    def hacim(s, D):
+        """dusuk hacim / testere filtresinin botun o anki verisiyle hali: son 16 dakikanin hacmi IEX'ten, o gunku orana gore buyutulmus"""
+        gx = D.gun.astype(int); dk = (D.dk - 570).astype(int); V = np.zeros((gx.max() + 1, 390)); V[gx, dk] = D.v; cs = np.cumsum(V, 1); V30 = cs - np.concatenate([np.zeros((len(V), 30)), cs[:, :-30]], 1); var = np.zeros_like(V, bool); var[gx, dk] = True; V30[~var] = np.nan; g0 = s.dg.gun0; s.hy1 = np.zeros((s.T, 390), bool)
+        st = M.V4.dakika_kapilari(D, s.dg.M30, M.V4.rejim_hesapla(D, s.dg.M30, g0))["Testere (3 oy)"]; s.st = np.zeros((s.T, 390), bool); w = gx >= g0; w &= gx < g0 + s.T; s.st[gx[w] - g0, dk[w]] = st[w]; ci = np.cumsum(s.iv, 1); nc = np.cumsum((s.iv > 0), 1); vi = np.cumsum(np.where(s.iv > 0, V[g0:g0 + s.T], 0), 1)
+        with np.errstate(all="ignore"):
+            for i in range(s.T):
+                if g0 + i < 20: continue
+                tb = np.nanmedian(V30[g0 + i - 20:g0 + i], 0); b = np.arange(390); a = b - 16; c = cs[g0 + i]; sip = np.where(a >= 0, c[np.maximum(a, 0)], 0) - np.where(b >= 30, c[np.maximum(b - 30, 0)], 0); r = np.where((a >= 0) & (nc[i][np.maximum(a, 0)] > 0), vi[i][np.maximum(a, 0)] / np.maximum(ci[i][np.maximum(a, 0)], 1), 1.0); iz = (ci[i] - np.where(a >= 0, ci[i][np.maximum(a, 0)], 0)) * r; s.hy1[i] = (sip + iz) / tb < M.TU.HACIM_ORAN
 
     def satir_f(s, g, y, k):
         """opsiyon kontratinin o gunku dakikalik fiyati (bosluk: son gecerli fiyat), ham ve doldurulmus"""
@@ -91,14 +101,14 @@ class Ek:
         for n in np.flatnonzero(uy):
             b = int(dk[n]); z = s.ic[gn[n], max(b - 15, 0):b + 1]; w = np.flatnonzero(z == z); ci[n] = z[w[-1]] if len(w) else D.c[max(E[n] - 16, s.gi[gn[n]])]
         W = s.W; vw, sg, a3, du = (W[k][E] for k in ("vw", "sig", "atr30", "dun"))
-        def kapi(c):
+        def kapi(c, hy=None):
             L_, S_ = np.zeros(N, bool), np.zeros(N, bool)
             with np.errstate(invalid="ignore", divide="ignore"):
                 z = np.where(sg > 0, (c - vw) / np.where(sg > 0, sg, 1), np.nan); u = (c - vw) / a3; dd = (c - du) / a3; K = {"D": ((z >= .5) & (z < 1), (-z >= .5) & (-z < 1)), "Y": ((z >= 0) & (z < 1), (-z >= 0) & (-z < 1)), "U": (c <= vw, c >= vw), "A": (u < .5, -u < .5), "V": (dd > 1, -dd > 1)}
             for x in M.FIL[f]:
-                q = K[x] if x in K else (dg.kap[x][0][E], dg.kap[x][1][E]); L_ |= q[0]; S_ |= q[1]
+                q = (hy, hy) if x == "H" and hy is not None else K[x] if x in K else (dg.kap[x][0][E], dg.kap[x][1][E]); L_ |= q[0]; S_ |= q[1]
             return L_, S_
-        y0, y1 = yon(c), yon(ci); g0, g1 = kapi(c), kapi(ci); al0 = (y0 > 0) & ~g0[0] | (y0 < 0) & ~g0[1]; al1 = (y1 > 0) & ~g1[0] | (y1 < 0) & ~g1[1]
+        y0, y1 = yon(c), yon(ci); g0 = kapi(c); hy = np.where((gn >= 0) & (gn < s.T), s.hy1[gk, dk] | s.st[gk, dk], False); g1 = kapi(ci, hy); al0 = (y0 > 0) & ~g0[0] | (y0 < 0) & ~g0[1]; al1 = (y1 > 0) & ~g1[0] | (y1 < 0) & ~g1[1]
 
         def cikis(n, y):
             """-> (cikis mumu, cikis dakikasi (gun ici), ucretsiz veriyle goruldugu dakika)"""
